@@ -1,5 +1,5 @@
 /* Bereitet freie 3D-Modelle (CC0) für Kraterkommando auf → kraterkommando/models/
-   - Figuren: Quaternius „Ultimate Monsters“ (CC0, Quelle im Repo: taschi/tools/modelle), nur benötigte Bewegungen, ausgedünnt, quantisiert
+   - Figuren: siehe tools/make-kraterkommando-figuren.mjs, Natur: tools/make-kraterkommando-natur.mjs
    - props.glb: Kenney-Modelle (CC0, Quelle im Repo: anmacha-quest-rpg/models), Farbtextur in Vertexfarben eingebrannt
      (keine Bilddatei, Farbe je Karte im Spiel tönbar), je Teil ein Knoten "p:<name>"
    Aufruf: GT=/pfad/node_modules node tools/make-kraterkommando-assets.mjs   (braucht @gltf-transform/core|extensions|functions@4 und pngjs) */
@@ -9,26 +9,12 @@ import path from 'path';
 const req = createRequire(path.join(process.env.GT || './node_modules', 'x.js'));
 const { NodeIO, Document } = req('@gltf-transform/core');
 const { KHRMeshQuantization, KHRTextureTransform } = req('@gltf-transform/extensions');
-const { prune, quantize, dedup, resample, weld, mergeDocuments, unpartition, flatten, join } = req('@gltf-transform/functions');
+const { prune, quantize, dedup, weld, mergeDocuments, unpartition, flatten, join } = req('@gltf-transform/functions');
 const { PNG } = req('pngjs');
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const OUT = path.join(ROOT, 'kraterkommando/models');
 fs.mkdirSync(OUT, { recursive: true });
 const io = new NodeIO().registerExtensions([KHRMeshQuantization, KHRTextureTransform]);
-
-/* Figuren: Team ROT und Team BLAU */
-const FIG = ['cat', 'ninja', 'chicken', 'pigeon', 'orc', 'alien', 'yeti', 'wizard'];
-const KEEP = { Idle: 'idle', Walk: 'walk', Jump: 'jump', Death: 'death', HitRecieve: 'hit', Dance: 'dance', Bite_Front: 'throw', Yes: 'yes', No: 'no' };
-for (const id of FIG) {
-  const doc = await io.read(path.join(ROOT, 'taschi/tools/modelle', id + '.glb'));
-  for (const a of doc.getRoot().listAnimations()) {
-    const k = KEEP[a.getName().split('|').pop()];
-    if (k) a.setName(k); else a.dispose();
-  }
-  // Positionen bleiben float: quantisierte Positionen verschieben bei Skin-Netzen die Hüllbox (Größe im Spiel wäre falsch)
-  await doc.transform(resample({ tolerance: 2e-3 }), dedup(), prune(), quantize({ pattern: /^(NORMAL|TEXCOORD|JOINTS|WEIGHTS)/, quantizeNormal: 8 }));
-  await io.write(path.join(OUT, id + '.glb'), doc);
-}
 
 /* Requisiten: Farbtextur → Vertexfarben */
 const PROPS = { tree: 'town/tree.glb', pine: 'town/tree-high.glb', round: 'town/tree-high-round.glb', crooked: 'town/tree-crooked.glb', rock: 'town/rock-large.glb',

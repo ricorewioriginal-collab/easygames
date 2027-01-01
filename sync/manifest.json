@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "80f2221e56e6",
- "generated": "2027-01-01T01:04:57+00:00",
+ "version": "f558e3da7640",
+ "generated": "2027-01-01T11:09:01+00:00",
  "commit": null,
  "pinned": false,
  "entry": "index.html",
@@ -25964,8 +25964,8 @@
   },
   {
    "p": "guides.js",
-   "s": 166389,
-   "h": "1d4d3d4bb38e2227474cabffc222ce1d1bb2abdd831d01e8e6269659db94fdd1"
+   "s": 166406,
+   "h": "98d71381dd329f619491cc27d8634d02382433168a27205e041c262af9495dda"
   },
   {
    "p": "guides/FunkhausReality.json",
@@ -26214,8 +26214,8 @@
   },
   {
    "p": "guides/kraterkommando.json",
-   "s": 25586,
-   "h": "4610d6f00b9c703252ea8f0dcdb1883224e0b4a1d94a37e999b4a67e5c8fd122"
+   "s": 27819,
+   "h": "5d54f701b1cc5cf5627eb58bdf35ac3af1da3c27c76ee489ab7916886d4171f6"
   },
   {
    "p": "guides/krawallvoegel.json",
@@ -27263,19 +27263,9 @@
    "h": "7aca651cbade7b6554b11377b5191a2196c93c806a081226daf2b5da57bbee86"
   },
   {
-   "p": "kraterkommando/console.css",
-   "s": 13322,
-   "h": "69909e82033127cdbb19f6de5b3393e73f0e7db27c840bb4a437a2ebb801c9dd"
-  },
-  {
-   "p": "kraterkommando/controls.css",
-   "s": 6723,
-   "h": "a461fc35744f3f51521adb31c23854331e9747d96c92fb497e5d89a8e4b7e17e"
-  },
-  {
    "p": "kraterkommando/game.js",
-   "s": 199067,
-   "h": "fea6ccb2ddede5af7089814401c063252704fd473b16b2056148251f9475f6d4"
+   "s": 218218,
+   "h": "b9a9acb7f7da031fcd366d5af1d6835ed07cc65d77053357ca3a4b6736899126"
   },
   {
    "p": "kraterkommando/icon.svg",
@@ -27284,13 +27274,58 @@
   },
   {
    "p": "kraterkommando/index.html",
-   "s": 12287,
-   "h": "076b9da79c8d3c4d8000f40567040889e6ef822600d8986c9cbae21806426591"
+   "s": 12299,
+   "h": "590faae474863afa255d3fedf5a9cd308ce8502d6f89714bd3f2933e6cdfe573"
   },
   {
-   "p": "kraterkommando/konsole.css",
-   "s": 11257,
-   "h": "7e2ced69b93f15faff8b495efa331833fd0eb5e9b6ec8401d4a044292f5680cc"
+   "p": "kraterkommando/karten/desert.webp",
+   "s": 14770,
+   "h": "baa432d21678797beeffdbc43253591f7fab03ca1135151d636829c884f6cc05"
+  },
+  {
+   "p": "kraterkommando/karten/island.webp",
+   "s": 25776,
+   "h": "8abd1d8532c7350e1d753702fe342a39894f2442207251037c4cdc712693c9a8"
+  },
+  {
+   "p": "kraterkommando/karten/moon.webp",
+   "s": 14634,
+   "h": "700c371c8ff38ba077a21f078461475fd2b98c17b8e113ad5e245dc7ffa2cd1c"
+  },
+  {
+   "p": "kraterkommando/karten/neon.webp",
+   "s": 27278,
+   "h": "e1ed2bee61b86c37498779be2143b2b40ab99fb8436fbaddab8d1711a012421a"
+  },
+  {
+   "p": "kraterkommando/karten/reef.webp",
+   "s": 20178,
+   "h": "14cc8a2a4323181cafde00be0511c922537aa8b8d98513a24a73e581932ca0cf"
+  },
+  {
+   "p": "kraterkommando/karten/snow.webp",
+   "s": 16634,
+   "h": "2e471d529b2af01fa8641dcfa43e08c51e0c50940fbfe3c828b547d2e43efae5"
+  },
+  {
+   "p": "kraterkommando/karten/swamp.webp",
+   "s": 21224,
+   "h": "4fad47c8e5eaa670bd16fa84e476fcf29d86424671702b4e4195065473c88f0b"
+  },
+  {
+   "p": "kraterkommando/karten/temple.webp",
+   "s": 29198,
+   "h": "0fca8bc2a03e3e8a1dcf16e074b6ca4d4ca9e40d39507c31900e543c9ef4503e"
+  },
+  {
+   "p": "kraterkommando/karten/volcano.webp",
+   "s": 13848,
+   "h": "781f26f7048d9bcc01aaa494b7da005e5ce03fe2b1fd5a9cb03f6d98a7357dab"
+  },
+  {
+   "p": "kraterkommando/karten/wreck.webp",
+   "s": 17574,
+   "h": "288448f5ce8e6f48ab150680f1e02d7f12ec45f9bbadc05421368f95b98277a9"
   },
   {
    "p": "kraterkommando/logo.svg",
@@ -27300,22 +27335,92 @@
   {
    "p": "kraterkommando/manifest.webmanifest",
    "s": 539,
-   "h": "c470e3c7756a70576a53047064578d739852ca8a6b766bbfcccb5193c74f8137"
+   "h": "72bf2a021e1fff143bc857b18d0e9159ec647cab86541a015c2f8f3877c6e4a4"
   },
   {
-   "p": "kraterkommando/models/alien.glb",
-   "s": 70244,
-   "h": "88a3661bb48e82aa9a6bd40f1abbf80d8b848dfc652486c32bac97e92bf81388"
+   "p": "kraterkommando/models/fig/anubis.glb",
+   "s": 312544,
+   "h": "36bdb823634ede148735d807296dced431477ad7188abd485ccc5b6fcecf489b"
   },
   {
-   "p": "kraterkommando/models/cat.glb",
-   "s": 62220,
-   "h": "20fbb85ebf3ab576511fa5f5bea6fbfc52c245d053e5964dfe96778e187e9c9f"
+   "p": "kraterkommando/models/fig/artus.glb",
+   "s": 334588,
+   "h": "1e59aa2f3bc020698e9d8516c73787fb68b4fdc05ca93cf06e69fe7bdf75f4c7"
   },
   {
-   "p": "kraterkommando/models/chicken.glb",
-   "s": 78168,
-   "h": "6bd7876195bd96ab20edd3a1d76e71afc7f2994d32964a909ba40432d4648bd4"
+   "p": "kraterkommando/models/fig/beowulf.glb",
+   "s": 521156,
+   "h": "d2c116547bb71e3d26ba1bb3d186906b7f2117918dad27605b3a8666ffca9440"
+  },
+  {
+   "p": "kraterkommando/models/fig/bewegung.glb",
+   "s": 346016,
+   "h": "8defcbac947377e0cf0d620ff1288a6cf2c19fa4a4a270703597e2bb2bd012b6"
+  },
+  {
+   "p": "kraterkommando/models/fig/dracula.glb",
+   "s": 336780,
+   "h": "12a005850dec43616288564d2b2486818ceafd8388716488b1c0b256a4993b27"
+  },
+  {
+   "p": "kraterkommando/models/fig/minotaurus.glb",
+   "s": 273516,
+   "h": "97763dca661b50549be9cf5c6561f06c0befdcff1f955a77f778216b3774d891"
+  },
+  {
+   "p": "kraterkommando/models/fig/neonlaeufer.glb",
+   "s": 370832,
+   "h": "b30851293836dd651826c9e8f38f729d0881e6ef72a6d5fcfe3b0e8bec58324d"
+  },
+  {
+   "p": "kraterkommando/models/fig/ork.glb",
+   "s": 288908,
+   "h": "c30dabdc27efbb2ebc193a578d296c246b1b758fea0e40f230f0d6263e95d883"
+  },
+  {
+   "p": "kraterkommando/models/fig/raumfahrerin.glb",
+   "s": 292656,
+   "h": "92749c0e5fb47afa00c116f6dad3e9fd4ccec0c0cbd563b2faa5d87e1c228c11"
+  },
+  {
+   "p": "kraterkommando/models/fig/robin.glb",
+   "s": 654020,
+   "h": "2f2a02d6f1b699936da5ba21f203cff3af11e3866c74dfad39bf774e9feea7b9"
+  },
+  {
+   "p": "kraterkommando/models/fig/samurai.glb",
+   "s": 972724,
+   "h": "7d2e04b0a62e87f663577b3a1b3f76729e3f3b009c4228a31daa257b183a211f"
+  },
+  {
+   "p": "kraterkommando/models/fig/schattenmagier.glb",
+   "s": 398756,
+   "h": "93ad6816527027103e3a0ae6da6b18a7974a5fb138ec4c9a409a705f8103ff09"
+  },
+  {
+   "p": "kraterkommando/models/fig/speerwache.glb",
+   "s": 334000,
+   "h": "0316e64ece26875f4939ba07185cf2b88830b89a3e1baa2ded1894812a60293e"
+  },
+  {
+   "p": "kraterkommando/models/fig/supersoldier.glb",
+   "s": 303300,
+   "h": "1c7fa6617c2b9df1f370b7a70edca386f97a6a96918354700b15e440e2de4858"
+  },
+  {
+   "p": "kraterkommando/models/fig/technikerin.glb",
+   "s": 344660,
+   "h": "f901043a8c8e90018ecb8f61aa3348aaea21c24dc24cc5516f166e26569b68ba"
+  },
+  {
+   "p": "kraterkommando/models/fig/wukong.glb",
+   "s": 431316,
+   "h": "585d69d5d1da17877df2b2099117b4abc91e84a9748d5107dbb3251436eda269"
+  },
+  {
+   "p": "kraterkommando/models/fig/zugriff.glb",
+   "s": 886316,
+   "h": "c2c3e6eea968929cb112de51a109f4b69abef8bd1295c1bbbef351af0286685b"
   },
   {
    "p": "kraterkommando/models/natur.glb",
@@ -27323,44 +27428,29 @@
    "h": "d19749a25b16ad1f745d3c6a35a55a744d11102265ccc16fc04c097cf8f47d5b"
   },
   {
-   "p": "kraterkommando/models/ninja.glb",
-   "s": 66028,
-   "h": "116a91234adf95ebd2ad4090c02b35e190b97d88ac43d852cbf3921c91b4a7da"
-  },
-  {
-   "p": "kraterkommando/models/orc.glb",
-   "s": 79484,
-   "h": "1173905a46a909fbaf973529daa543297ef3b90131db10e16a5eb0c83b30c56d"
-  },
-  {
-   "p": "kraterkommando/models/pigeon.glb",
-   "s": 62680,
-   "h": "234512f79858f42aa85bafc1c98deaad6d523108bb951aa7631da36c5759436a"
-  },
-  {
    "p": "kraterkommando/models/props.glb",
    "s": 62780,
    "h": "c7b7b1e4b8a00ca458b2853fb8b9530f4e3d291fa4c2c37ecbfbc74c3462f8e1"
   },
   {
-   "p": "kraterkommando/models/wizard.glb",
-   "s": 56188,
-   "h": "6bd42db69c194cebbf2de605ab417f447a9767f1a82e260e00fc0bdbf29d0cfb"
+   "p": "kraterkommando/schrift/cond.woff2",
+   "s": 21352,
+   "h": "0b281bf2f4179c06ba68f0a427f2341287c41eacc2ce9d534c6f5c513ac633fb"
   },
   {
-   "p": "kraterkommando/models/yeti.glb",
-   "s": 68804,
-   "h": "68a3cf60c24c3b8428bb7576d5accc1afcf847e56af4081082124c64b1a9dbdc"
+   "p": "kraterkommando/schrift/display.woff2",
+   "s": 22816,
+   "h": "32f1f20a0581659cb453205948c8826a28819723130d3466729597ab06ba1037"
   },
   {
-   "p": "kraterkommando/style.css",
-   "s": 11774,
-   "h": "14d299d4c7cae2f6803c74576927c647f283910af0c62a767158a63306560f6f"
+   "p": "kraterkommando/schrift/text.woff2",
+   "s": 20960,
+   "h": "7c0597b1b0c771139c958982210f05b275993037f0f3ba20d7a9300a0741dc80"
   },
   {
    "p": "kraterkommando/sw.js",
-   "s": 1800,
-   "h": "dfd2920f88e2939fd4dcdf79857e5e533aa5ecbe69ffea1e6169206a410e22a7"
+   "s": 2374,
+   "h": "b003eba420f339c8c531501e1b65e2be87a2f03675749529172e97276f2f3f13"
   },
   {
    "p": "kraterkommando/tex/brick_d.jpg",
@@ -27461,6 +27551,11 @@
    "p": "kraterkommando/tex/stone_n.jpg",
    "s": 77539,
    "h": "06f0032051705f02dfb276f135797485f1d238804ac1b66d83b8b000fc1ab8c1"
+  },
+  {
+   "p": "kraterkommando/ui.css",
+   "s": 28060,
+   "h": "a2f7750a4adf559f5b14cba2172f25746ba3e73c283f9caf51021ac5f00a25a6"
   },
   {
    "p": "krawallvoegel/audio.js",
@@ -45304,8 +45399,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 244817,
-   "h": "3a9d77cabc852c276d4371176e3031313c9ea0f6cb590a44bf157be812d8235e"
+   "s": 244835,
+   "h": "5b7ee5f64cafb4309700951d7fe7bc9c818c636fff66cff9bb0b07a7960c61d3"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",

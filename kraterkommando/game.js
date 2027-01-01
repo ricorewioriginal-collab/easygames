@@ -12,7 +12,7 @@
   const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
   const smoothstep = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
   const names = [['Nova', 'Keks', 'Pixel', 'Bolt', 'Rübe', 'Zappa', 'Krümel', 'Wumme'], ['Funk', 'Momo', 'Komet', 'Blitz', 'Boris', 'Fussel', 'Tango', 'Wanze']];
-  const teamNames = ['ROT', 'BLAU'], teamColors = ['#ff6f61', '#4cc3ff'];
+  const teamNames = ['Rot', 'Blau'], teamColors = ['#ff6f61', '#4cc3ff'];
   const worlds = {
     island: { name: 'Smaragdinsel', sky: 0x8fd3f0, water: 0x2f86b8, sand: 0xe9d8a0, low: 0x58b04a, high: 0x9cc65e, rock: 0x8b8172, dirt: 0x5e4430, bed: 0xc7b884, trunk: 0x745340, leaf: 0x3f9a4f },
     desert: { name: 'Staub-Canyon', sky: 0xf2c38f, water: 0x3c8da0, sand: 0xedcb8f, low: 0xdcaa68, high: 0xc58049, rock: 0xa0603c, dirt: 0x5d3c28, bed: 0xb88f5e, trunk: 0x6e8f4c, leaf: 0x6e8f4c },
@@ -64,6 +64,19 @@
     ['teleport', '🌀', 'Teleporter', 'Ziel antippen']
   ];
   const LABEL = Object.fromEntries(WEAPONS.map(w => [w[0], w]));
+  // Waffenrad: drei Ringe mit höchstens acht Plätzen
+  const WHEEL = [['Waffen', ['rocket', 'grenade', 'shotgun', 'cluster', 'homing', 'drill', 'napalm', 'rivet']], ['Schwer', ['airstrike', 'dynamite', 'mine', 'crawler', 'hammer', 'meteor', 'graviton', 'quake']], ['Werkzeuge', ['rope', 'jetpack', 'glider', 'wall', 'swap', 'teleport']]];
+  // Eigene Liniensymbole (24 × 24), auf allen Geräten gleich
+  const ICON = {
+    rocket: 'M4 15 14 5l5 5L9 20zM14 5l4-2 3 3-2 4M7 12l5 5M4 15l-1 6 6-1', grenade: 'M8 11a6 6 0 1 0 8 0zM9 11V7h6v4M9 7h8l3 5M12 7V4h5', shotgun: 'M2 9h19v3H11l-2 3H6l-3 5M2 9v5M13 12v3h5v-3', cluster: 'M12 8a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM5 4h.1M19 4h.1M4 17h.1M20 17h.1M12 20h.1M9 9 6 6M15 9l3-3M9.500 13 6 16M14.500 13l3.500 3',
+    homing: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 1v6M12 17v6M1 12h6M17 12h6M12 11.500v1', airstrike: 'M2 10l20-5-6 6H9zM8 15v4M13 14v6M18 13v4M7 18l1 2 1-2M12 19l1 2 1-2M17 16l1 2 1-2', hammer: 'M5 4h11v6H5zM16 5l4 2-4 2M10 10v11M13 10v11M10 21h3', dynamite: 'M5 9h4v12H5zM10 9h4v12h-4zM15 9h4v12h-4zM4 14h16M12 9c0-4 3-2 4-6',
+    mine: 'M4 17a8 6 0 0 1 16 0zM2 17h20v3H2zM12 11V6M9.500 6h5M6 12 4 9M18 12l2-3', crawler: 'M7 10h10v7H7zM9 10V7h6v3M10 13h.1M14 13h.1M7 12 3 9M7 15H3M7 17l-3 3M17 12l4-3M17 15h4M17 17l3 3M12 7V3', napalm: 'M12 2c1 5 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 2 3 4 1-2 2-5 1-9zM12 20c-3-2-1-4 0-6 1 2 3 4 0 6', meteor: 'M9 11a5 5 0 1 0 5 5 5 5 0 0 0-5-5zM12 11l8-9M14 14l7-6M9 11l5-8M8 15h.1M11 18h.1',
+    graviton: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 5c6 0 10 3 10 7s-4 7-10 7S2 16 2 12s4-7 10-7zM12 2c3 0 5 4 5 10s-2 10-5 10-5-4-5-10 2-10 5-10', drill: 'M4 4h8v6H4zM12 5l4 2-4 2M6 10l2 11 2-11M6.500 14l3-1M7 18l2.500-1M16 7h5', rivet: 'M3 8h12v5H9l-1 7H4zM15 10.500h3M20 10.500h2M18 6l2-1M18 15l2 1M6 8V5h5v3', quake: 'M2 9h6l2 4 3-8 3 9 2-5h4M3 19h5l2-3 3 4 3-4 2 3h3',
+    rope: 'M12 3v10M12 3a2 2 0 1 0 .1 0M5 12c0 5 3 8 7 9 4-1 7-4 7-9M5 12l-2 3M5 12l3 2M19 12l2 3M19 12l-3 2M12 13v8', jetpack: 'M6 4h4v11H6zM14 4h4v11h-4zM10 7h4M10 12h4M6 15l-1 3h6l-1-3M14 15l-1 3h6l-1-3M8 20v2M16 20v2', glider: 'M2 10c3-8 17-8 20 0-3-2-5-2-7 0-2-2-4-2-6 0-2-2-4-2-7 0zM2 10l10 11L22 10M9 10l3 11 3-11', wall: 'M3 6h18v14H3zM3 11h18M3 15.500h18M9 6v5M15 6v5M6 11v4.500M12 11v4.500M18 11v4.500M9 15.500V20M15 15.500V20',
+    swap: 'M8 4a3 3 0 1 0 .1 0M3 17c0-4 2-6 5-6M17 11a3 3 0 1 0 .1 0M12 22c0-3 2-5 5-5s5 2 5 5M14 4h6v4M20 4l-4 4M9 21H4v-3', teleport: 'M12 3v6M9 6l3 3 3-3M5 14c0-2 3-3 7-3s7 1 7 3-3 3-7 3-7-1-7-3zM3 18c1 3 5 4 9 4s8-1 9-4M12 14h.1',
+    jump: 'M5 20h14M12 16V4M6 10l6-6 6 6', flip: 'M19 19a8 8 0 1 0-13-6M2 9l4 4 4-4', skip: 'M5 5l7 7-7 7M12 5l7 7-7 7', view: 'M2 12c4-8 16-8 20 0-4 8-16 8-20 0zM12 9a3 3 0 1 0 .1 0', pause: 'M8 5v14M16 5v14', close: 'M5 5l14 14M19 5 5 19', lock: 'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4', run: 'M14 4a2 2 0 1 0 .1 0M6 11l4-3 4 2 1 4 4 1M12 12l-2 4 3 2v4M9 17l-4 3', boom: 'M12 2l2 6 6-3-3 6 5 3-6 1 1 7-5-5-5 5 1-7-6-1 5-3-3-6 6 3z'
+  };
+  const ico = n => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[n] || ''}"/></svg>`;
   const CHARGE = new Set(['rocket', 'grenade', 'cluster', 'homing', 'meteor', 'graviton', 'drill', 'napalm']);
   const NEEDS_TARGET = new Set(['airstrike', 'teleport', 'homing', 'wall']);
   // Hilfsmittel beenden den Zug nicht, danach kann noch geschossen werden.
@@ -103,13 +116,15 @@
   let S = null, H = null, scar = null, active = false, paused = false, charging = false, overview = false;
   let gameTime = 0, last = 0, acc = 0, shake = 0, camDistance = 13, cameraFocus = null, cameraAz = 0, overviewAz = .6, lastBlast = null;
   let strikeFocus = null, projectiles = [], particles = [], events = [], crawler = null, bot = null, holdUntil = 0, waitStart = 0, retreatLeft = 0, shotsLeft = 0, pausedFrames = 0;
+  let sens = 'mid', invert = false, hand = 'right', vib = true, menuTab = 'campaign', wheelPage = 0, moveHeading = null, fireDrag = null;
+  const SENS = { low: ['Ruhig', .6], mid: ['Normal', 1], high: ['Schnell', 1.6] };
   let thrustHeld = false, ropeLine = null, padReel = 0, touchReel = 0;
   let stickX = 0, stickY = 0, actionDamage = 0, actionFired = false, hurtActive = false, hudDirty = true, timerShown = -1, matchId = 0;
   let audioContext = null, soundEnabled = true, musicAcc = 0, musicStep = 0, lastFlash = 0, menuWorld = 'island', menuLevel = 1, progress = 1, messageTimer = 0;
   let transient = [], bodies = [], deco = [], itemMeshes = new Map();
-  // Freie 3D-Modelle (CC0, siehe models/LIZENZ.md): Figuren je Team, Requisiten mit Vertexfarben
-  const FIG_TEAM = [['cat', 'ninja', 'chicken', 'pigeon'], ['orc', 'alien', 'yeti', 'wizard']];
-  const ASSET = { fig: {}, props: {}, nature: {}, ready: false };
+  // Freie 3D-Modelle (siehe models/LIZENZ.md): acht Figuren je Team, gemeinsames Skelett und gemeinsame Bewegungen
+  const FIG_TEAM = [['raumfahrerin', 'wukong', 'technikerin', 'beowulf', 'supersoldier', 'artus', 'neonlaeufer', 'robin'], ['ork', 'minotaurus', 'samurai', 'zugriff', 'anubis', 'schattenmagier', 'dracula', 'speerwache']];
+  const ASSET = { fig: {}, clips: {}, props: {}, nature: {}, ready: false };
   let attract = null, celebrate = null, inputMode = 'touch', padKind = 'xbox';
   const pressed = new Set(), speeches = [], lastQuip = new Map(), GEO = {}, MAT = {};
   let UP, TMP, hemi, flashLight, sky, skyScene, pmrem, envTarget, heightTex, quality = 'auto';
@@ -157,7 +172,7 @@
   }
   function setSound(enabled) {
     soundEnabled = enabled;
-    $('pauseSoundBtn').textContent = enabled ? '🔊 Spielsound an' : '🔇 Spielsound aus';
+    $('pauseSoundBtn').textContent = 'Spielsound: ' + (enabled ? 'An' : 'Aus');
     if ($('soundVal')) $('soundVal').textContent = enabled ? 'An' : 'Aus';
     try { localStorage.setItem('easygames.kraterkommando.sound', enabled ? '1' : '0'); } catch (_) {}
     if (enabled) sound(520, .1, 'triangle', .03);
@@ -586,6 +601,7 @@
     MAT.prop = new Map();
     MAT.white = new THREE.MeshBasicMaterial({ color: 0xffffff });
     MAT.black = new THREE.MeshBasicMaterial({ color: 0x15202b });
+    MAT.gunmetal = new THREE.MeshStandardMaterial({ color: 0x3a434a, metalness: .55, roughness: .42, side: THREE.DoubleSide }); MAT.wood = new THREE.MeshStandardMaterial({ color: 0x7a4a26, roughness: .6 });
     MAT.metal = new THREE.MeshStandardMaterial({ color: 0x55646f, metalness: .8, roughness: .35 });
     MAT.stone = new THREE.MeshStandardMaterial({ color: 0x9aa0a6 });
     MAT.barrel = new THREE.MeshStandardMaterial({ color: 0xc8372d, metalness: .4, roughness: .45 });
@@ -621,7 +637,10 @@
     GEO.eye = new THREE.SphereGeometry(.14, 8, 6);
     GEO.pupil = new THREE.SphereGeometry(.065, 6, 5);
     GEO.band = new THREE.TorusGeometry(.42, .07, 6, 18);
-    GEO.gun = new THREE.CylinderGeometry(.12, .15, .9, 8); GEO.gun.rotateX(-Math.PI / 2); GEO.gun.translate(0, 0, -.25);
+    const LX = [[.105, .2], [.11, 0], [.1, -.1], [.1, -.62], [.13, -.66], [.14, -.95], [.12, -.96], [.085, -.9], [.085, .1], [.105, .2]].map(([r, z]) => new THREE.Vector2(r, z));
+    GEO.tube = new THREE.LatheGeometry(LX, 24); GEO.tube.rotateX(Math.PI / 2);
+    GEO.warhead = new THREE.ConeGeometry(.085, .2, 20); GEO.warhead.rotateX(-Math.PI / 2);
+    GEO.pipe = new THREE.CylinderGeometry(.1, .1, 1, 20); GEO.pipe.rotateX(Math.PI / 2); GEO.slab = new THREE.BoxGeometry(1, 1, 1);
     GEO.grave = new THREE.BoxGeometry(.7, 1.1, .25); GEO.grave.translate(0, .55, 0);
     GEO.cross = new THREE.BoxGeometry(.18, .5, .27); GEO.cross.translate(0, 1.3, 0);
     GEO.barrel = new THREE.LatheGeometry([[0, 0], [.4, 0], [.43, .03], [.43, .07], [.4, .1], [.4, .34], [.43, .37], [.43, .41], [.4, .44], [.4, .68], [.43, .71], [.43, .75], [.4, .78], [.4, 1.02], [.43, 1.05], [.43, 1.09], [.4, 1.1], [.38, 1.06], [0, 1.06]].map(p => new THREE.Vector2(...p)), 32);
@@ -645,8 +664,8 @@
     GEO.dynamite = new THREE.CylinderGeometry(.14, .14, .7, 8); GEO.dynamite.translate(0, .35, 0);
     GEO.ring = new THREE.RingGeometry(.75, 1, 28); GEO.ring.rotateX(-Math.PI / 2);
     arrow = new THREE.Mesh(new THREE.ConeGeometry(.24, .55, 24), MAT.arrow); arrow.rotation.x = Math.PI; scene.add(arrow);
-    crosshair = new THREE.Sprite(new THREE.SpriteMaterial({ map: ringTexture('#ff3b30'), depthTest: false, transparent: true }));
-    crosshair.scale.set(.75, .75, 1); crosshair.renderOrder = 30; scene.add(crosshair);
+    crosshair = new THREE.Sprite(new THREE.SpriteMaterial({ map: ringTexture('#ffffff'), depthTest: false, transparent: true }));
+    crosshair.scale.set(.5, .5, 1); crosshair.renderOrder = 30; scene.add(crosshair);
     targetMarker = new THREE.Mesh(GEO.ring, new THREE.MeshBasicMaterial({ color: 0xfff27a, transparent: true, opacity: .9, depthWrite: false }));
     targetMarker.scale.setScalar(1.4); targetMarker.visible = false; scene.add(targetMarker);
     aimPositions = new Float32Array(240 * 3);
@@ -956,11 +975,11 @@
     return m;
   }
   function nameTag(u) {
-    const c = document.createElement('canvas'); c.width = 160; c.height = 72;
+    const c = document.createElement('canvas'); c.width = 320; c.height = 144;
     const tex = srgbTex(new THREE.CanvasTexture(c));
     // Konstante Bildschirmgröße, damit Namen und Lebenspunkte auch aus der Ferne lesbar bleiben.
     const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true, sizeAttenuation: false }));
-    sprite.scale.set(.1, .045, 1); sprite.position.y = 2.25; sprite.renderOrder = 25;
+    sprite.scale.set(.12, .054, 1); sprite.position.y = 2.5; sprite.renderOrder = 25;
     sprite.userData = { c, tex, hp: null };
     return sprite;
   }
@@ -968,22 +987,25 @@
     const d = sprite.userData;
     if (d.hp === u.hp) return;
     d.hp = u.hp;
-    const g = d.c.getContext('2d'), col = teamColors[u.team];
-    g.clearRect(0, 0, 160, 72);
-    g.font = '900 25px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.lineWidth = 6; g.strokeStyle = '#0d1b26'; const nm = (u.boss ? '♛ ' : '') + u.name; g.strokeText(nm, 80, 18); g.fillStyle = col; g.fillText(nm, 80, 18);
-    g.fillStyle = '#0d1b26'; g.fillRect(48, 39, 64, 30); g.fillStyle = col; g.fillRect(51, 42, 58, 24);
-    g.fillStyle = '#ffffff'; g.font = '900 21px system-ui,sans-serif'; g.fillText(String(Math.max(0, Math.ceil(u.hp))), 80, 55);
+    const g = d.c.getContext('2d'), col = teamColors[u.team], nm = (u.boss ? '♛ ' : '') + u.name, f = clamp(u.hp / u.maxHp, 0, 1);
+    g.clearRect(0, 0, 320, 144); g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = 11; g.strokeStyle = '#0b0e0f';
+    g.font = '700 54px KK,system-ui,sans-serif'; g.textAlign = 'left'; const hp = String(Math.max(0, Math.ceil(u.hp))), w = g.measureText(nm + ' ').width, x = 160 - (w + g.measureText(hp).width) / 2;
+    g.strokeText(nm, x, 62); g.fillStyle = '#ffffff'; g.fillText(nm, x, 62); g.strokeText(hp, x + w, 62); g.fillStyle = col; g.fillText(hp, x + w, 62);
+    g.fillStyle = '#0b0e0f'; g.fillRect(70, 98, 180, 24); g.fillStyle = col; g.fillRect(75, 103, 170 * f, 14);
     d.tex.needsUpdate = true;
   }
   // ---------- 3D-Modelle ----------
   function loadAssets(onProgress) {
     if (!THREE.GLTFLoader) return Promise.resolve(false);
-    const loader = new THREE.GLTFLoader(), names = FIG_TEAM[0].concat(FIG_TEAM[1]);
+    const loader = new THREE.GLTFLoader(), names = FIG_TEAM[0].slice(0, 4).concat(FIG_TEAM[1].slice(0, 4)), rest = FIG_TEAM[0].slice(4).concat(FIG_TEAM[1].slice(4));
     let done = 0;
-    const total = names.length + 2, step = () => onProgress && onProgress(++done / total);
+    const total = names.length + 3, step = () => onProgress && onProgress(++done / total);
     const load = url => new Promise((res, rej) => loader.load(url, g => { step(); res(g); }, undefined, rej));
-    const jobs = names.map(n => load('models/' + n + '.glb').then(g => { ASSET.fig[n] = prepFigure(g); }));
+    const fig = n => load('models/fig/' + n + '.glb').then(g => { ASSET.fig[n] = prepFigure(g, n); });
+    const jobs = names.map(fig);
+    jobs.push(load('models/fig/bewegung.glb').then(g => { ASSET.clips = Object.fromEntries(g.animations.map(c => [c.name, c])); }));
+    // Die Figuren 5 bis 8 laden nach; bis dahin springen die vorderen ein
+    Promise.all(jobs).then(() => { onProgress = null; return Promise.all(rest.map(fig)); }).catch(e => console.warn('Figuren fehlen', e));
     jobs.push(load('models/props.glb').then(g => {
       g.scene.updateMatrixWorld(true);
       g.scene.traverse(o => { if (o.geometry) { o.geometry.userData.shared = true; linearVertexColors(o.geometry); } const m = /^p:?(tree|pine|round|crooked|rocks?|barrel|chest|pinefall)$/.exec(o.name || ''); if (m) ASSET.props[m[1]] = o; });   // GLTFLoader entfernt den Doppelpunkt aus „p:<name>“
@@ -997,7 +1019,7 @@
       }
     }).catch(e => { console.warn('Natur-Modelle fehlen', e); step(); }));
     const timeout = new Promise(res => setTimeout(() => res('timeout'), 15000));
-    return Promise.race([Promise.all(jobs).then(() => true), timeout]).then(ok => { ASSET.ready = ok === true && Object.keys(ASSET.fig).length === names.length; return ASSET.ready; }).catch(() => false);
+    return Promise.race([Promise.all(jobs).then(() => true), timeout]).then(ok => { ASSET.ready = ok === true && names.every(n => ASSET.fig[n]); return ASSET.ready; }).catch(() => false);
   }
   function leafShader(sh) { sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', 'vec3 normal = normalize(vNormal); vec3 geometryNormal = normal;'); }
   // Blattkarten wie eine runde Krone beleuchten, sonst wirken abgewandte Karten schwarz
@@ -1015,17 +1037,24 @@
     for (let i = 0; i < a.count; i++) { c.setRGB(a.getX(i) * q, a.getY(i) * q, a.getZ(i) * q).convertSRGBToLinear(); out[i * 3] = c.r; out[i * 3 + 1] = c.g; out[i * 3 + 2] = c.b; }
     geo.setAttribute('color', new THREE.BufferAttribute(out, 3)); geo.userData.lin = true;
   }
-  const matCache = new Map();
-  function lambertOf(m, skinned) {
-    const key = m.uuid + (skinned ? 's' : '');
-    if (!matCache.has(key)) matCache.set(key, new THREE.MeshStandardMaterial({ color: m.color ? m.color.clone() : 0xffffff, skinning: skinned, vertexColors: !!m.vertexColors, side: m.side, roughness: .62, metalness: 0, envMapIntensity: .9 }));
-    return matCache.get(key);
+  const FIG_SIZE = { technikerin: 1.12, raumfahrerin: 1.12, neonlaeufer: 1.1, robin: 1.06, samurai: 1.14, zugriff: 1.1, schattenmagier: 1.08 };
+  const FIG_H = 1.85, HEAD = 1.28;   // etwas größerer Kopf: aus der Spielkamera besser zu erkennen
+  // Lichtkante an der Silhouette: hebt die Figuren vom Gelände ab, auch im Gegenlicht
+  function figRim(sh) {
+    sh.fragmentShader = sh.fragmentShader.replace('gl_FragColor = vec4( outgoingLight', 'float rim = pow(1. - saturate(dot(normal, normalize(vViewPosition))), 2.6);\n\toutgoingLight += (diffuseColor.rgb * .7 + .1) * rim * (.45 + .55 * saturate(normal.y + .4)) + diffuseColor.rgb * .1;\n\tgl_FragColor = vec4( outgoingLight');
   }
-  function prepFigure(g) {
+  function prepFigure(g, id) {
     const root = g.scene;
-    root.traverse(o => { if (o.isMesh) { o.material = lambertOf(o.material, !!o.isSkinnedMesh); o.castShadow = true; o.frustumCulled = false; } });
-    const box = new THREE.Box3().setFromObject(root), h = box.max.y - box.min.y || 1;
-    return { root, clips: Object.fromEntries(g.animations.map(c => [c.name, c])), scale: 1.55 / h, base: -box.min.y };
+    root.traverse(o => {
+      if (!o.isMesh) return;
+      o.castShadow = true; o.frustumCulled = false; o.geometry.userData.shared = true;
+      const m = o.material; m.skinning = true; m.envMapIntensity = 1; if (m.map) m.map.anisotropy = 4;
+      if (id === 'raumfahrerin') { m.metalness = .05; m.roughness = .6; m.metalnessMap = null; m.color.setRGB(2.3, .95, .32); }   // Raumanzug in Signalorange
+      if (m.transparent) { m.transparent = false; m.alphaTest = .5; }
+      if (!m.map && m.color.r + m.color.g + m.color.b < .08) m.color.setRGB(.045, .055, .065);
+      m.onBeforeCompile = figRim;
+    });
+    return { root, size: FIG_SIZE[id] || 1 };
   }
   // Wie SkeletonUtils.clone: Kopie mit eigenem Skelett, damit jede Figur eigene Bewegungen hat.
   function cloneSkinned(src) {
@@ -1037,17 +1066,30 @@
   function figureFor(u) {
     if (!ASSET.ready) return null;
     const list = FIG_TEAM[u.team], idx = S.units.filter(v => v.team === u.team).indexOf(u);
-    const f = ASSET.fig[list[(idx < 0 ? 0 : idx) % list.length]];
+    const i = idx < 0 ? 0 : idx, f = ASSET.fig[list[i % list.length]] || ASSET.fig[list[i % 4]];
     if (!f) return null;
-    const model = cloneSkinned(f.root);
-    model.scale.setScalar(f.scale); model.position.y = f.base * f.scale; model.rotation.y = Math.PI;
+    const model = cloneSkinned(f.root), bones = {};
+    model.traverse(o => { if (o.isBone) bones[o.name] = o; });
+    model.scale.setScalar(FIG_H / 1.8 * f.size); model.rotation.y = Math.PI;
+    if (bones.Head) bones.Head.scale.setScalar(HEAD);
     const mixer = new THREE.AnimationMixer(model), actions = {};
-    for (const [n, c] of Object.entries(f.clips)) {
+    for (const [n, c] of Object.entries(ASSET.clips)) {
       const a = mixer.clipAction(c);
-      if (['death', 'jump', 'hit', 'throw', 'yes', 'no'].includes(n)) { a.setLoop(THREE.LoopOnce, 1); a.clampWhenFinished = true; }
+      if (['death', 'jump', 'hit', 'throw', 'yes'].includes(n)) { a.setLoop(THREE.LoopOnce, 1); a.clampWhenFinished = true; }
       actions[n] = a;
     }
-    return { model, mixer, actions, cur: null };
+    return { model, mixer, actions, bones, cur: null };
+  }
+  // Arm nach der Bewegung auf eine Weltrichtung ausrichten (Knochen zeigt zum nächsten Gelenk)
+  const Q1 = new THREE.Quaternion(), Q2 = new THREE.Quaternion(), V1 = new THREE.Vector3(), V2 = new THREE.Vector3();
+  function pointBone(bone, child, dir) {
+    if (!bone || !child) return;
+    bone.updateWorldMatrix(true, false); child.updateWorldMatrix(false, false);
+    V1.setFromMatrixPosition(bone.matrixWorld); V2.setFromMatrixPosition(child.matrixWorld).sub(V1).normalize();
+    Q1.setFromUnitVectors(V2, dir); bone.parent.getWorldQuaternion(Q2);
+    const inv = Q2.clone().invert();
+    bone.quaternion.premultiply(Q2).premultiply(Q1).premultiply(inv);
+    bone.updateMatrixWorld(true);
   }
   function playAnim(an, name, fade = .18, speed = 1) {
     const next = an.actions[name] || an.actions.idle; if (!next) return;
@@ -1057,6 +1099,51 @@
     next.reset(); next.enabled = true; next.setEffectiveWeight(1); next.play();
     if (prev) prev.crossFadeTo(next, fade, false);
     an.cur = name;
+  }
+  // Waffen in der Hand: [Griff rechts, Griff links] im Raum der Waffe, Blickrichtung −z
+  const HOLD = { launcher: [[.02, -.16, -.3], [-.06, -.14, -.68]], rifle: [[0, -.3, -.34], [-.04, -.26, -.78]], throw: [[.12, .12, -.3], null], hammer: [[.06, -.3, -.42], [-.06, -.42, -.34]], carry: [[.06, -.42, -.42], [-.42, -.42, -.42]] };
+  const HELD = { rocket: 'launcher', homing: 'launcher', drill: 'launcher', meteor: 'launcher', napalm: 'launcher', rope: 'rifle', shotgun: 'rifle', rivet: 'rifle', grenade: 'throw', cluster: 'throw', graviton: 'throw', hammer: 'hammer', dynamite: 'carry', mine: 'carry', crawler: 'carry' };
+  function heldMesh(kind) {
+    const g = new THREE.Group(), type = HELD[kind]; if (!type) return g;
+    const add = (geo, mat, x = 0, y = 0, z = 0, sx = 1, sy = sx, sz = sx, rx = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.scale.set(sx, sy, sz); m.rotation.x = rx; m.castShadow = true; g.add(m); return m; };
+    const accent = { homing: MAT.yellow, drill: MAT.metal, meteor: MAT.ember, napalm: MAT.ember, rivet: MAT.yellow, rope: MAT.yellow }[kind] || MAT.projTip;
+    if (type === 'launcher') {
+      add(GEO.tube, MAT.gunmetal); add(GEO.pipe, accent, 0, 0, -.62, 1.18, 1.18, .12); add(GEO.pipe, accent, 0, 0, .12, 1.15, 1.15, .08);
+      add(GEO.slab, MAT.gunmetal, .02, -.15, -.3, .05, .17, .07, .25); add(GEO.slab, MAT.gunmetal, -.04, -.13, -.66, .05, .13, .06); add(GEO.slab, MAT.gunmetal, -.13, .07, -.4, .05, .07, .2); add(GEO.warhead, accent, 0, 0, -.95);
+    } else if (type === 'rifle') {
+      const two = kind === 'shotgun'; g.userData.low = true;
+      for (const x of two ? [-.032, .032] : [0]) add(GEO.pipe, MAT.gunmetal, x, -.19, -.78, two ? .3 : .5, two ? .3 : .5, .7);
+      add(GEO.slab, MAT.gunmetal, 0, -.21, -.36, .09, .13, .36); add(GEO.slab, two ? MAT.wood : accent, 0, -.24, -.8, .1, .07, .26); add(GEO.slab, two ? MAT.wood : MAT.gunmetal, 0, -.25, -.06, .07, .14, .28, -.15); add(GEO.slab, MAT.gunmetal, 0, -.32, -.34, .05, .14, .06, .25);
+    } else if (type === 'throw') {
+      const c = projMesh(kind); scene.remove(c); c.scale.multiplyScalar(.75); c.position.set(.12, .22, -.3); g.add(c);
+    } else if (type === 'hammer') {
+      add(GEO.pipe, MAT.wood, 0, -.05, -.5, .3, .3, 1.3, 1.1); add(GEO.slab, MAT.gunmetal, 0, .46, -.76, .24, .26, .5, 0); add(GEO.slab, MAT.yellow, 0, .46, -.76, .25, .27, .1, 0);
+    } else if (kind === 'dynamite') add(GEO.dynamite, MAT.dynamite, -.18, -.62, -.5, .7);
+    else if (kind === 'mine') add(GEO.mine, MAT.mine, -.18, -.45, -.5, .9);
+    else { add(GEO.ball, MAT.metal, -.18, -.38, -.5, 1.3, .6, 1.5); add(GEO.ball, MAT.yellow, -.18, -.34, -.72, .5); }
+    return g;
+  }
+  // Arme greifen die Waffe: Schulter → Ellbogen → Hand, Ellbogen nach unten
+  const IKT = new THREE.Vector3(), IKS = new THREE.Vector3(), IKD = new THREE.Vector3(), IKE = new THREE.Vector3(), IKP = new THREE.Vector3();
+  function reach(b, side, target) {
+    const up = b['upperarm_' + side], lo = b['lowerarm_' + side], ha = b['hand_' + side]; if (!up || !lo || !ha) return;
+    up.updateWorldMatrix(true, false); lo.updateWorldMatrix(false, false); ha.updateWorldMatrix(false, false);
+    IKS.setFromMatrixPosition(up.matrixWorld); IKE.setFromMatrixPosition(lo.matrixWorld); IKP.setFromMatrixPosition(ha.matrixWorld);
+    const a = IKS.distanceTo(IKE), c = IKE.distanceTo(IKP);
+    IKD.subVectors(target, IKS); const d = clamp(IKD.length(), Math.abs(a - c) + .02, (a + c) * .995); IKD.normalize();
+    const along = (a * a - c * c + d * d) / (2 * d), off = Math.sqrt(Math.max(0, a * a - along * along));
+    IKP.set(0, -1, 0).addScaledVector(IKD, IKD.y).normalize();
+    IKE.copy(IKD).multiplyScalar(along).addScaledVector(IKP, off);
+    const hand = IKD.clone().multiplyScalar(d).sub(IKE).normalize();
+    pointBone(up, lo, IKE.clone().normalize()); pointBone(lo, ha, hand);
+  }
+  function holdWeapon(b, an) {
+    const d = b.userData, g = d.gun, type = HELD[S.weapon];
+    if (d.held !== S.weapon) { while (g.children.length) g.remove(g.children[0]); g.add(heldMesh(S.weapon)); d.held = S.weapon; }
+    g.rotation.x = type === 'carry' ? 0 : S.angle * Math.PI / 180;
+    if (!type || !an) return;
+    g.updateWorldMatrix(true, false);
+    HOLD[type].forEach((p, i) => { if (p) reach(an.bones, i ? 'l' : 'r', IKT.set(p[0], p[1], p[2]).applyMatrix4(g.matrixWorld)); });
   }
   function makeUnit(u) {
     const g = new THREE.Group(), body = new THREE.Group(), fig = figureFor(u);
@@ -1073,8 +1160,7 @@
       }
     }
     const ring = new THREE.Mesh(GEO.ring, MAT.teamRing[u.team]); ring.position.y = .06; ring.scale.setScalar(.78); ring.renderOrder = 2;
-    const gun = new THREE.Group(); gun.position.set(.46, fig ? .78 : 1.0, -.22);
-    const tube = new THREE.Mesh(GEO.gun, MAT.metal); tube.castShadow = true; gun.add(tube); body.add(gun);
+    const gun = new THREE.Group(); gun.position.set(.2, 1.42, -.06); body.add(gun);
     const grave = new THREE.Group();
     grave.add(new THREE.Mesh(GEO.grave, MAT.stone), new THREE.Mesh(GEO.cross, MAT.stone)); grave.visible = false;
     const tag = nameTag(u);
@@ -1095,7 +1181,7 @@
       if (u.dead && !d.deadAt) d.deadAt = time;
       if (!u.dead) d.deadAt = 0;
       const showBody = !u.dead || (an && time - d.deadAt < 750);
-      d.body.visible = showBody; d.grave.visible = u.dead && !u.drowned && !showBody; d.tag.visible = !u.dead;
+      d.body.visible = showBody; d.grave.visible = u.dead && !u.drowned && !showBody; d.tag.visible = !u.dead && S.phase !== 'menu';
       b.position.set(u.x, u.y, u.z);
       d.body.rotation.y = -u.face * Math.PI / 180;
       const isActive = i === S.current && active;
@@ -1103,7 +1189,6 @@
       d.ring.material = isActive ? MAT.activeRing : MAT.teamRing[u.team];
       if (isActive) d.ring.scale.setScalar(.78 + Math.sin(time * .008) * .08); else d.ring.scale.setScalar(.7);
       d.gun.visible = isActive && !u.dead && (S.phase === 'aim') && !u.air;
-      if (d.gun.visible) d.gun.rotation.x = S.angle * Math.PI / 180;
       if (!an) { d.body.scale.y = isActive && !u.air ? 1 + Math.sin(time * .006) * .03 : 1; }
       else {
         const moved = Math.hypot(u.x - d.lx, u.z - d.lz) / Math.max(dt, 1e-3); d.lx = u.x; d.lz = u.z;
@@ -1117,6 +1202,7 @@
         playAnim(an, want, want === 'hit' ? .08 : .18, speed);
         if (dt > 0 && (b.visible && d.body.visible)) an.mixer.update(dt);
       }
+      if (d.gun.visible) holdWeapon(b, an);
       if (!u.dead) drawTag(u, d.tag);
     });
   }
@@ -1466,8 +1552,8 @@
     if (wasAlive) { say(u, 'drown'); announce(u.name + ' ist ertrunken!'); }
     if (u === S.units[S.current]) hurtActive = true;
   }
-  function walk(u, amount) {
-    const yaw = S.yaw * Math.PI / 180, dx = Math.sin(yaw) * amount, dz = -Math.cos(yaw) * amount;
+  function walk(u, amount, heading = S.yaw) {
+    const yaw = heading * Math.PI / 180, dx = Math.sin(yaw) * amount, dz = -Math.cos(yaw) * amount;
     const nx = u.x + dx, nz = u.z + dz;
     if (Math.abs(nx) > HALF - .5 || Math.abs(nz) > HALF - .5) return;
     const g = height(nx, nz), rise = g - u.y;
@@ -1481,7 +1567,7 @@
     const u = S.units[S.current];
     if (canMove() && u && u.rope) { releaseRope(true); return; }
     if (!canMove() || !u || u.air) return;
-    const yaw = S.yaw * Math.PI / 180, h = back ? -1.6 : 3.6;
+    const yaw = (moveHeading ?? S.yaw) * Math.PI / 180, h = back ? -1.6 : 3.6;   // Sprung in Laufrichtung, im Stand in Blickrichtung
     u.vx = Math.sin(yaw) * h; u.vz = -Math.cos(yaw) * h; u.vy = back ? 9.6 : 6.8; u.air = true; u.y += .05;
     sound(back ? 520 : 420, .12, 'triangle', .03);
   }
@@ -1579,9 +1665,9 @@
     if (it.kind === 'health') { u.hp = Math.min(u.hp + 25, u.maxHp + 50); announce(u.name + ': +25 Lebenspunkte'); }
     else if (BONUS[it.kind]) {
       if (it.kind === 'x2') S.dmgMul = 2; else if (it.kind === 'lowgrav') S.grav = .45; else if (S.phase === 'aim') S.seconds += 15;
-      announce(u.name + ': ' + BONUS[it.kind][0] + ' ' + BONUS[it.kind][1]);
+      announce(u.name + ': ' + BONUS[it.kind][1]);
     }
-    else { const a = S.ammo[u.team]; if (a[it.kind] >= 0) a[it.kind]++; else if (a[it.kind] == null) a[it.kind] = 1; announce(u.name + ' findet: ' + LABEL[it.kind][1] + ' ' + LABEL[it.kind][2]); }
+    else { const a = S.ammo[u.team]; if (a[it.kind] >= 0) a[it.kind]++; else if (a[it.kind] == null) a[it.kind] = 1; announce(u.name + ' findet: ' + LABEL[it.kind][2]); }
     say(u, 'crate'); cue(u, 'yes', 1000); hudDirty = true;
   }
   function dropCrate() {
@@ -1675,7 +1761,7 @@
     targetMarker.visible = false; cameraAz = u.face;
     if (S.round > 1 || team === 1) for (let i = ruleOf('crates') === 'rain' ? 3 : 1; i--;) dropCrate();
     save(); hudDirty = true;
-    turnBanner(S.mode === 'local' ? 'TEAM ' + (team ? 'BLAU' : 'ROT') + ' IST DRAN' : team ? 'COMPUTER IST DRAN' : 'DU BIST DRAN', u.name, team);
+    turnBanner(S.mode === 'local' ? 'Team ' + (team ? 'Blau' : 'Rot') + ' ist dran' : team ? 'Der Computer ist dran' : 'Du bist dran', u.name, team);
     if (!isBotTurn()) rumble(.1, .35, 120);
     say(u, 'turn');
     bot = isBotTurn() ? { stage: 'think', at: gameTime + 1.1 } : null;
@@ -1692,10 +1778,10 @@
     const victory = quips.victory[Math.floor(Math.random() * quips.victory.length)];
     const hp = t => S.units.filter(u => u.team === t).reduce((n, u) => n + Math.max(0, Math.ceil(u.hp)), 0);
     if (campaign) {
-      $('resultTitle').textContent = won ? `Level ${S.level} geschafft!` : winner === -1 ? 'Unentschieden!' : 'Niederlage!';
-      $('resultText').textContent = won ? `${champion?.name || 'Dein Trupp'}: „${victory}“ Level ${S.level + 1} wartet mit ${levelConfig(S.level + 1).enemy} gegnerischen Kommandos.` : 'Der Computer hat diesmal die Oberhand. Versuch es nochmal!';
+      $('resultTitle').textContent = won ? `Mission ${S.level} geschafft!` : winner === -1 ? 'Unentschieden!' : 'Niederlage!';
+      $('resultText').textContent = won ? `${champion?.name || 'Dein Trupp'}: „${victory}“ Mission ${S.level + 1} wartet mit ${levelConfig(S.level + 1).enemy} gegnerischen Kommandos.` : 'Der Computer hat diesmal die Oberhand. Versuch es nochmal!';
       $('nextLevelBtn').hidden = !won;
-      $('againBtn').textContent = won ? 'Level wiederholen' : 'Nochmal versuchen';
+      $('againBtn').textContent = won ? 'Mission wiederholen' : 'Nochmal versuchen';
       $('againBtn').classList.toggle('primary', !won);
     } else {
       $('resultTitle').textContent = winner === -1 ? 'Unentschieden!' : `Team ${winner ? 'Blau' : 'Rot'} gewinnt!`;
@@ -1895,9 +1981,9 @@
     return true;
   }
   // Steuerung in der Luft: Seil schwingen/einholen, Rucksack lenken, Schirm steuern
-  function airControl(u, dt, fwd, turn, reel) {
-    if (Math.abs(turn) > .12) { S.yaw += turn * 110 * dt; u.face = S.yaw; }
-    const a = S.yaw * Math.PI / 180, fx = Math.sin(a), fz = -Math.cos(a);
+  function airControl(u, dt, fwd, reel) {
+    const a = (moveHeading ?? S.yaw) * Math.PI / 180, fx = Math.sin(a), fz = -Math.cos(a);
+    if (moveHeading != null) u.face = moveHeading;
     if (u.rope) {
       if (Math.abs(fwd) > .15) { u.vx += fx * fwd * 9 * dt; u.vz += fz * fwd * 9 * dt; }
       if (Math.abs(reel) > .15) u.rope.len = clamp(u.rope.len - reel * 7 * dt, 1.2, 22);
@@ -1906,6 +1992,15 @@
     } else if (u.glide && u.glide.open) {
       if (Math.abs(fwd) > .15) { u.vx += fx * fwd * 3 * dt; u.vz += fz * fwd * 3 * dt; }
     }
+  }
+  function aimTilt(d) { S.angle = clamp(S.angle + (invert ? -d : d), -80, 85); }
+  function aimDrag(dx, dy) {
+    const u = activeUnit(), k = SENS[sens][1]; S.yaw += dx * .2 * k;
+    if (u.rope) touchReel -= dy * .12; else aimTilt(-dy * .22 * k);
+  }
+  function cancelCharge() {
+    if (!charging) return false;
+    charging = false; S.power = 0; setCharge(false); announce('Schuss abgebrochen', 1200); sound(260, .08, 'triangle', .02); return true;
   }
   function pressFire() {
     if (!active || paused || isBotTurn()) return;
@@ -1922,7 +2017,7 @@
     if (charging) { charging = false; setCharge(false); useWeapon(); }
     else if (canAct() && !CHARGE.has(S.weapon)) useWeapon();
   }
-  function setCharge(on) { $('fireBtn').classList.toggle('charging', on); }
+  function setCharge(on) { $('game').classList.toggle('charging', on); }
 
   // ---------- Computergegner ----------
   function simulate(kind, yaw, angle, power, u) {
@@ -2053,32 +2148,25 @@
     const total = t => S.units.filter(v => v.team === t).reduce((n, v) => n + Math.max(0, v.hp), 0);
     const full = t => S.units.filter(v => v.team === t).reduce((n, v) => n + v.maxHp, 0);
     $('teamHud').innerHTML = [0, 1].map(t => {
-      const label = S.mode === 'local' ? 'TEAM ' + teamNames[t] : t ? 'COMPUTER' : 'DEIN TRUPP';
-      return `<div class="team-card ${t ? 'blue' : 'red'}${S.team === t ? ' turn' : ''}"><strong>${label}</strong><span>${S.units.filter(v => v.team === t && alive(v)).length} Kommandos · ${Math.ceil(total(t))} LP</span><i style="--hp:${Math.round(clamp(total(t) / full(t), 0, 1) * 100)}%"></i></div>`;
+      const label = S.mode === 'local' ? 'Team ' + teamNames[t] : t ? 'Computer' : 'Dein Trupp', pips = S.units.filter(v => v.team === t).map(v => `<i class="${alive(v) ? '' : 'x'}"></i>`).join('');
+      const row = [`<span>${label}</span>`, `<span class="pips">${pips}</span>`];
+      return `<div class="team-card ${t ? 'blue' : 'red'}"><span class="bar"><i style="--hp:${Math.round(clamp(total(t) / full(t), 0, 1) * 100)}%"></i></span><span class="row">${(t ? row.reverse() : row).join('')}</span></div>`;
     }).join('');
     $('game').classList.toggle('blue-turn', S.team === 1);
     $('game').classList.toggle('bot-turn', bot && active);
     $('game').classList.toggle('retreat', S.phase === 'retreat');
-    $('turnInfo').textContent = (S.mode === 'campaign' ? 'LEVEL ' + S.level + ' · ' : '') + 'RUNDE ' + Math.max(1, S.round) + (S.round >= S.suddenDeath ? ' · SUDDEN DEATH' : '');
-    $('worldHud').textContent = worlds[S.world].name;
-    $('unitName').textContent = u.name; $('unitHp').textContent = Math.ceil(u.hp) + ' LP';
-    const wpct = Math.round(Math.abs(S.wind) / 3.2 * 50);
-    $('wind').innerHTML = `<b class="${S.wind < 0 ? 'left' : 'right'}" style="--w:${wpct}%"></b>`;
-    const [id, icon, name] = LABEL[S.weapon], ammo = ammoOf(S.team, id);
-    $('weaponIcon').textContent = icon; $('weaponName').textContent = name + (ammo < 0 ? '' : ' · ' + ammo);
-    const tool = u.rope ? ['🪝', 'LÖSEN'] : u.jet > 0 && u.air ? ['🔥', 'SCHUB'] : null;
-    $('fireIcon').textContent = tool ? tool[0] : S.phase === 'retreat' ? (crawler ? '💥' : '🏃') : icon;
-    $('fireLabel').textContent = tool ? tool[1] : S.phase === 'retreat' ? (crawler ? 'BUMM' : 'LAUF!') : shotsLeft ? '2. SCHUSS' : TOOLS.has(id) ? 'EINSETZEN' : 'FEUER';
-    $('padWeaponIcon').textContent = icon; $('padWeaponName').textContent = name; $('padWeaponAmmo').textContent = (ammo < 0 ? '∞ Schuss' : ammo + '× übrig') + (NEEDS_TARGET.has(id) ? ' · Ziel mit Stick' : '');
-    if (inputMode === 'pad') renderPadLegend();
-    const focusedWeapon = document.querySelector('#weaponGrid .nav-focus')?.dataset.weapon;
-    $('weaponGrid').innerHTML = WEAPONS.map(([k, ic, nm, hint], i) => {
-      const a = ammoOf(S.team, k);
-      return `<button data-weapon="${k}" class="${S.weapon === k ? 'chosen' : ''}" ${a === 0 ? 'disabled' : ''}><span>${ic}</span><div>${nm}<small>${a < 0 ? '∞' : a + '×'} · ${hint}</small></div>${i < 10 ? `<kbd>${(i + 1) % 10}</kbd>` : ''}</button>`;
-    }).join('');
-    if (focusedWeapon) { const fb = $('weaponGrid').querySelector(`[data-weapon="${focusedWeapon}"]`); if (fb) navFocus(fb); }
+    $('turnInfo').textContent = (S.mode === 'campaign' ? 'Mission ' + S.level + ', ' : '') + 'Runde ' + Math.max(1, S.round) + (S.round >= S.suddenDeath ? ', Sudden Death' : '');
+    $('unitName').textContent = u.name; $('unitHp').textContent = Math.ceil(u.hp) + ' LP'; $('unitBar').style.setProperty('--hp', clamp(u.hp / u.maxHp * 100, 0, 100) + '%');
+    $('wind').textContent = Math.abs(S.wind) < .15 ? 'windstill' : Math.abs(S.wind).toFixed(1); $('windBox').classList.toggle('calm', Math.abs(S.wind) < .15);
+    const [id, , name] = LABEL[S.weapon], ammo = ammoOf(S.team, id);
+    $('weaponIcon').innerHTML = ico(id); $('weaponName').textContent = name; $('weaponAmmo').textContent = ammo < 0 ? 'unbegrenzt' : ammo + ' übrig';
+    const tool = u.rope ? ['rope', 'Lösen'] : u.jet > 0 && u.air ? ['jetpack', 'Schub'] : null;
+    $('fireIcon').innerHTML = ico(tool ? tool[0] : S.phase === 'retreat' ? (crawler ? 'boom' : 'run') : id);
+    $('fireLabel').textContent = tool ? tool[1] : S.phase === 'retreat' ? (crawler ? 'Bumm' : 'Lauf!') : shotsLeft ? '2. Schuss' : TOOLS.has(id) ? 'Einsetzen' : 'Feuer';
+    renderPadLegend();
+    if (!$('weaponPanel').hidden) renderWheel();
     const lock = bot || !active;
-    for (const id2 of ['weaponBtn', 'skipBtn']) $(id2).disabled = lock || S.phase !== 'aim' || shotsLeft > 0;
+    for (const id2 of ['weaponBtn', 'prevWeapon', 'nextWeapon', 'skipBtn']) $(id2).disabled = lock || S.phase !== 'aim' || shotsLeft > 0;
     for (const id2 of ['jumpBtn', 'flipBtn']) $(id2).disabled = lock || !(S.phase === 'aim' || S.phase === 'retreat');
     $('fireBtn').disabled = lock || !(S.phase === 'aim' || (S.phase === 'retreat' && (crawler || u.rope || u.jet > 0)));
   }
@@ -2086,16 +2174,18 @@
     const v = S.phase === 'retreat' ? Math.ceil(retreatLeft) : S.phase === 'aim' ? Math.ceil(S.seconds) : '…';
     if (v !== timerShown) { timerShown = v; $('timer').textContent = v; $('timer').classList.toggle('urgent', S.phase === 'retreat' || (S.phase === 'aim' && S.seconds <= 10)); }
     $('angleVal').textContent = Math.round(S.angle) + '°';
-    $('powerVal').textContent = Math.round(S.power) + '%';
+    $('powerVal').textContent = Math.round(S.power);
     $('padPower').style.width = (charging ? Math.round(S.power) : 0) + '%';
-    document.querySelector('.charge-ring').style.setProperty('--charge', (charging || (bot && bot.stage === 'charge') ? Math.round(S.power) : 0) + '%');
+    $('chargeArc').style.setProperty('--charge', charging ? Math.round(S.power) : 0);
+    // Windpfeil zeigt im Bild dorthin, wohin der Wind weht (Wind läuft entlang der x-Achse)
+    $('windBox').style.setProperty('--dir', Math.round((S.wind < 0 ? 180 : 0) - cameraAz) + 'deg');
   }
   function updateAim() {
     const u = activeUnit(), show = active && S.phase === 'aim' && alive(u) && !u.air;
     const d = dirOf(S.yaw, S.angle);
     crosshair.visible = show && !['airstrike', 'teleport', 'dynamite', 'mine', 'crawler', 'jetpack', 'glider', 'swap', 'wall', 'quake'].includes(S.weapon);
     if (crosshair.visible) crosshair.position.set(u.x + d.x * 3.4, u.y + 1.1 + d.y * 3.4, u.z + d.z * 3.4);
-    arrow.visible = active && alive(u) && S.phase !== 'wait';
+    arrow.visible = active && alive(u) && S.phase !== 'wait' && (overview || isBotTurn());
     if (arrow.visible) arrow.position.set(u.x, u.y + 3.3 + Math.sin(gameTime * 5) * .2, u.z);
     // Zielhilfe: Locker = ganze Flugbahn, Normal = Anfang der Flugbahn, Knifflig = nur Fadenkreuz.
     let n = 0;
@@ -2127,20 +2217,20 @@
     else if (crawler) { focus = { x: crawler.x, y: crawler.y + 1, z: crawler.z }; }
     else if (lastBlast && gameTime - lastBlast.at < 1.4 && S.phase !== 'aim') { focus = lastBlast; dist = Math.max(camDistance, 14); }
     else if (overview) { focus = { x: 0, y: 2, z: 0 }; dist = innerWidth < innerHeight ? 70 : 52; az = overviewAz * 180 / Math.PI; }
-    else if (u) { const a = S.yaw * Math.PI / 180, ahead = S.phase === 'aim' ? 2.5 : 0; focus = { x: u.x + Math.sin(a) * ahead, y: u.y + 1.4, z: u.z - Math.cos(a) * ahead }; }
+    else if (u) { const a = S.yaw * Math.PI / 180, ahead = S.phase === 'aim' ? 2.5 : 0; const side = S.phase === 'aim' && !isBotTurn() ? dist * .085 : 0; focus = { x: u.x + Math.sin(a) * ahead + Math.cos(a) * side, y: u.y + 1.7, z: u.z - Math.cos(a) * ahead + Math.sin(a) * side }; }
     else focus = { x: 0, y: 2, z: 0 };
-    if (!overview && u && S.phase !== 'wait' && S.phase !== 'over') cameraAz += (((S.yaw - cameraAz + 540) % 360) - 180) * Math.min(1, dt * 3);
+    if (!overview && u && S.phase !== 'wait' && S.phase !== 'over') cameraAz += (((S.yaw - cameraAz + 540) % 360) - 180) * Math.min(1, dt * (isBotTurn() ? 3 : 14));
     if (!cameraFocus) cameraFocus = new THREE.Vector3(focus.x, focus.y, focus.z);
-    cameraFocus.lerp(new THREE.Vector3(focus.x, focus.y, focus.z), Math.min(1, dt * (p ? 5 : 3.5)));
-    const a = (overview ? az : cameraAz) * Math.PI / 180, elev = overview ? .9 : p ? .5 : .42;
+    cameraFocus.lerp(new THREE.Vector3(focus.x, focus.y, focus.z), Math.min(1, dt * (p ? 5 : isBotTurn() ? 3.5 : 9)));
+    const a = (overview ? az : cameraAz) * Math.PI / 180, elev = overview ? .9 : p ? .5 : isBotTurn() ? .36 : .27;
     const tx = cameraFocus.x - Math.sin(a) * Math.cos(elev) * dist, tz = cameraFocus.z + Math.cos(a) * Math.cos(elev) * dist;
     let ty = cameraFocus.y + Math.sin(elev) * dist;
     ty = Math.max(ty, height(tx, tz) + 1.5, S.water + 1);
     // Sicht frei halten: bei Hügeln, Mauern oder Häusern im Weg höher steigen
     if (!overview) for (let k = .25; k < 1; k += .125) { const need = height(cameraFocus.x + (tx - cameraFocus.x) * k, cameraFocus.z + (tz - cameraFocus.z) * k) + .9; ty = Math.max(ty, Math.min(cameraFocus.y + dist * 1.5, cameraFocus.y + (need - cameraFocus.y) / k)); }
-    camera.position.lerp(new THREE.Vector3(tx, ty, tz), Math.min(1, dt * 6));
+    camera.position.lerp(new THREE.Vector3(tx, ty, tz), Math.min(1, dt * (p || isBotTurn() ? 6 : 12)));
     if (shake > 0) { camera.position.x += rand(-shake, shake); camera.position.y += rand(-shake, shake); shake = Math.max(0, shake - dt * 1.6); }
-    camera.lookAt(cameraFocus.x, cameraFocus.y + (overview ? 0 : .8), cameraFocus.z);
+    camera.lookAt(cameraFocus.x, cameraFocus.y + (overview ? 0 : .35), cameraFocus.z);
     if (S.phase === 'over' && celebrate && celebrate.unit) camera.setViewOffset(innerWidth, innerHeight, 0, innerHeight * .22, innerWidth, innerHeight);   // Sieger über dem Ergebnisfenster
     // Bäume und Felsen direkt vor der Kamera ausblenden, damit sie nicht die Sicht verdecken.
     const cx = camera.position.x, cz = camera.position.z, vx = cameraFocus.x - cx, vz = cameraFocus.z - cz, vl = vx * vx + vz * vz || 1;
@@ -2158,30 +2248,31 @@
   function resize() {
     if (!renderer) return;
     renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
-    camDistance = innerWidth < innerHeight ? 15 : 12.5;
+    camDistance = camBase();
   }
+  const camBase = () => innerWidth < innerHeight ? 11.5 : 9;
 
   // ---------- Schleife ----------
   function update(dt) {
     gameTime += dt;
     runEvents();
     const u = activeUnit();
+    // Laufen wie in aktuellen Konsolenspielen: Stick/WASD relativ zur Kamera, Zielen bleibt davon unberührt
+    const mx = stickX + padX + (pressed.has('d') ? 1 : 0) - (pressed.has('a') ? 1 : 0), mz = -stickY - padY + (pressed.has('w') ? 1 : 0) - (pressed.has('s') ? 1 : 0), mag = Math.min(1, Math.hypot(mx, mz));
+    moveHeading = canMove() && mag > .2 ? S.yaw + Math.atan2(mx, mz) * 180 / Math.PI : null;
+    const toward = (from, to, k) => from + (((to - from + 540) % 360 + 360) % 360 - 180) * Math.min(1, k);
     if (canMove() && !u.air) {
-      const fwd = -stickY - padY + (pressed.has('w') ? 1 : 0) - (pressed.has('s') ? 1 : 0);
-      const turn = stickX + padX * Math.abs(padX) + (pressed.has('d') ? 1 : 0) - (pressed.has('a') ? 1 : 0) + ((pressed.has('arrowright') ? 1 : 0) - (pressed.has('arrowleft') ? 1 : 0)) * .45;
-      if (Math.abs(turn) > .12) S.yaw += turn * 120 * dt;
-      if (Math.abs(fwd) > .2) walk(u, Math.sign(fwd) * Math.min(1, Math.abs(fwd)) * dt * (fwd > 0 ? 2.6 : 1.6));
-      u.face = S.yaw;
+      if (moveHeading != null) { walk(u, mag * dt * 3.1, moveHeading); u.face = toward(u.face, moveHeading, dt * 14); } else if (S.phase === 'aim') u.face = toward(u.face, S.yaw, dt * 12);
     }
     if (canMove() && u.air && (u.rope || u.jet > 0 || u.glide)) {
-      const fwd = -stickY - padY + (pressed.has('w') ? 1 : 0) - (pressed.has('s') ? 1 : 0);
-      const turn = stickX + padX * Math.abs(padX) + (pressed.has('d') ? 1 : 0) - (pressed.has('a') ? 1 : 0);
       const reel = (pressed.has('arrowup') ? 1 : 0) - (pressed.has('arrowdown') ? 1 : 0) + padReel + touchReel;
       touchReel = 0;
-      airControl(u, dt, fwd, turn, reel);
-    } else if (canAct() && !isBotTurn()) {
-      const tilt = (pressed.has('arrowup') ? 1 : 0) - (pressed.has('arrowdown') ? 1 : 0);
-      if (tilt) S.angle = clamp(S.angle + tilt * 55 * dt, -80, 85);
+      airControl(u, dt, moveHeading != null ? mag : 0, reel);
+    }
+    if (canAct() && !isBotTurn()) {
+      const turn = (pressed.has('arrowright') ? 1 : 0) - (pressed.has('arrowleft') ? 1 : 0), tilt = (pressed.has('arrowup') ? 1 : 0) - (pressed.has('arrowdown') ? 1 : 0);
+      if (turn) S.yaw += turn * 75 * SENS[sens][1] * dt;
+      if (tilt && !u.rope) aimTilt(tilt * 55 * SENS[sens][1] * dt);
     }
     if (thrustHeld && !(u && u.jet > 0 && u.air)) thrustHeld = false;
     if (charging) { S.power = Math.min(100, S.power + dt * 62); if (S.power >= 100) releaseFire(); }
@@ -2266,7 +2357,7 @@
     if (!target || Math.hypot(target.x - u.x, target.z - u.z) < 1) return;
     S.yaw = Math.atan2(target.x - u.x, -(target.z - u.z)) * 180 / Math.PI; u.face = S.yaw;
     if (overview) { overview = false; $('viewBtn').classList.remove('selected'); }
-    if (nearest && target === nearest) announce('Blick auf ' + nearest.name + ' · Ziehen = Winkel', 1500);
+    if (nearest && target === nearest) announce('Blick auf ' + nearest.name, 1200);
   }
   const capture = (el, e) => { try { el.setPointerCapture(e.pointerId); } catch (_) {} };
   function addInput() {
@@ -2279,7 +2370,6 @@
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (pointers.size === 2) { const [a, b] = [...pointers.values()]; pinch = Math.hypot(a.x - b.x, a.y - b.y); drag = null; return; }
       drag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: 0 };
-      $('aimHint').classList.add('faded');
     });
     el.addEventListener('pointermove', e => {
       const p = pointers.get(e.pointerId); if (!p) return;
@@ -2294,10 +2384,7 @@
       if (drag.moved < 8) return;
       if (overview) { overviewAz -= dx * .006; return; }
       if (!canAct() || isBotTurn()) return;
-      const u = activeUnit();
-      S.yaw += dx * .28; u.face = S.yaw;
-      if (u.rope) { touchReel -= dy * .12; return; }
-      S.angle = clamp(S.angle - dy * .3, -80, 85);
+      aimDrag(dx, dy);
     });
     const up = e => {
       if (!pointers.has(e.pointerId)) return;
@@ -2310,18 +2397,30 @@
     };
     el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
     el.addEventListener('wheel', e => { e.preventDefault(); camDistance = clamp(camDistance + Math.sign(e.deltaY) * 1.5, 7, 34); }, { passive: false });
-    const stick = $('stick'), thumb = $('stickThumb');
-    let stickId = null;
+    // Schwebender Stick: entsteht dort, wo der Daumen aufsetzt. Kurzes Antippen zählt als Tippen auf die Karte.
+    const zone = $('stickZone'), stick = $('stick'), thumb = $('stickThumb');
+    let st = null;
     const stickMove = e => {
-      if (stickId !== e.pointerId) return;
-      const r = stick.getBoundingClientRect(), max = r.width * .31, dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2, l = Math.max(max, Math.hypot(dx, dy));
-      stickX = dx / l; stickY = dy / l;
-      thumb.style.transform = `translate(${stickX * max}px,${stickY * max}px)`;
+      if (!st || st.id !== e.pointerId) return;
+      const r = st.r, dx = e.clientX - st.x, dy = e.clientY - st.y, l = Math.max(r, Math.hypot(dx, dy));
+      st.moved = Math.max(st.moved, Math.hypot(dx, dy)); stickX = dx / l; stickY = dy / l;
+      thumb.style.transform = `translate(${stickX * r}px,${stickY * r}px)`;
     };
-    stick.addEventListener('pointerdown', e => { if (!active || paused) return; e.preventDefault(); stickId = e.pointerId; capture(stick, e); stickMove(e); });
-    stick.addEventListener('pointermove', stickMove);
-    const stopStick = e => { if (stickId === e.pointerId) { stickId = null; stickX = stickY = 0; thumb.style.transform = ''; } };
-    stick.addEventListener('pointerup', stopStick); stick.addEventListener('pointercancel', stopStick);
+    zone.addEventListener('pointerdown', e => {
+      if (!active || paused || st) return;
+      e.preventDefault(); capture(zone, e);
+      const b = stick.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height / 2, onStick = Math.hypot(e.clientX - cx, e.clientY - cy) < b.width / 2;
+      st = { id: e.pointerId, x: onStick ? cx : e.clientX, y: onStick ? cy : e.clientY, r: b.width * .36, moved: 0, at: performance.now(), onStick };
+      if (!onStick) stick.style.transform = `translate(${e.clientX - cx}px,${e.clientY - cy}px)`;
+      stickMove(e);
+    });
+    zone.addEventListener('pointermove', stickMove);
+    const stopStick = e => {
+      if (!st || st.id !== e.pointerId) return;
+      const tap = e.type === 'pointerup' && !st.onStick && st.moved < 8 && performance.now() - st.at < 260;
+      st = null; stickX = stickY = 0; thumb.style.transform = stick.style.transform = ''; if (tap) tapTarget(e.clientX, e.clientY);
+    };
+    zone.addEventListener('pointerup', stopStick); zone.addEventListener('pointercancel', stopStick);
     document.addEventListener('keydown', e => {
       const scope = navScope();
       if (scope) { if (navKey(e, scope)) e.preventDefault(); return; }
@@ -2329,6 +2428,7 @@
       if (e.isTrusted && !e.repeat) setInputMode('kbd');
       const k = e.key.toLowerCase();
       if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' ', 'tab', 'backspace'].includes(k) && $('game').classList.contains('active')) e.preventDefault();
+      if ((k === 'escape' || k === 'backspace') && cancelCharge()) return;
       if (k === 'escape') { if (!$('weaponPanel').hidden) $('weaponPanel').hidden = true; else togglePause(); return; }
       if (!active || paused) return;
       pressed.add(k);
@@ -2348,9 +2448,17 @@
     document.addEventListener('pointerdown', e => { if (e.isTrusted) setInputMode(e.pointerType === 'touch' || e.pointerType === 'pen' ? 'touch' : 'mouse'); }, true);
     const fb = $('fireBtn');
     let fireId = null;
-    fb.addEventListener('pointerdown', e => { if (!active || paused || isBotTurn()) return; e.preventDefault(); fireId = e.pointerId; capture(fb, e); pressFire(); });
-    fb.addEventListener('pointerup', e => { if (fireId !== e.pointerId) return; e.preventDefault(); fireId = null; releaseFire(); });
-    fb.addEventListener('pointercancel', e => { if (fireId === e.pointerId) { fireId = null; releaseFire(); } });
+    // Feuer halten lädt, dabei mit demselben Finger nachzielen; auf „Abbrechen“ loslassen verwirft den Schuss
+    const overCancel = e => { const r = $('cancelBtn').getBoundingClientRect(); return charging && r.width > 0 && e.clientX > r.left - 12 && e.clientX < r.right + 12 && e.clientY > r.top - 12 && e.clientY < r.bottom + 12; };
+    fb.addEventListener('pointerdown', e => { if (!active || paused || isBotTurn()) return; e.preventDefault(); fireId = e.pointerId; fireDrag = { x: e.clientX, y: e.clientY, moved: 0 }; capture(fb, e); pressFire(); });
+    fb.addEventListener('pointermove', e => {
+      if (fireId !== e.pointerId || !fireDrag) return;
+      const dx = e.clientX - fireDrag.x, dy = e.clientY - fireDrag.y; fireDrag.x = e.clientX; fireDrag.y = e.clientY; fireDrag.moved += Math.hypot(dx, dy);
+      const over = overCancel(e); $('cancelBtn').classList.toggle('over', over);
+      if (charging && !over && fireDrag.moved > 10 && canAct()) aimDrag(dx * .6, dy * .6);
+    });
+    fb.addEventListener('pointerup', e => { if (fireId !== e.pointerId) return; e.preventDefault(); fireId = null; $('cancelBtn').classList.remove('over'); if (overCancel(e)) cancelCharge(); else releaseFire(); });
+    fb.addEventListener('pointercancel', e => { if (fireId === e.pointerId) { fireId = null; if (!cancelCharge()) releaseFire(); } });
   }
   function togglePause(force) {
     if (!active || !S) return;
@@ -2358,7 +2466,7 @@
     if (paused && charging) { charging = false; setCharge(false); }
     if (paused) $('weaponPanel').hidden = true;
     $('pause').hidden = !paused;
-    $('pauseSoundBtn').textContent = soundEnabled ? '🔊 Spielsound an' : '🔇 Spielsound aus';
+    $('pauseSoundBtn').textContent = 'Spielsound: ' + (soundEnabled ? 'An' : 'Aus');
     afterOverlay();
   }
 
@@ -2389,7 +2497,7 @@
     document.body.classList.add('input-' + mode);
     if (mode === 'touch' || mode === 'mouse') for (const el of document.querySelectorAll('.nav-focus')) el.classList.remove('nav-focus');
     else { const sc = navScope(); if (sc) ensureFocus(sc); }
-    promptsDirty = true; hudDirty = true; padInfo();
+    promptsDirty = true; hudDirty = true; PAD.legendKey = ''; padInfo();
     return true;
   }
   let promptsDirty = true, promptScope = null;
@@ -2400,7 +2508,7 @@
     PAD.idx = -1; return null;
   }
   function rumble(strong, weak, ms) {
-    if (inputMode !== 'pad') return;
+    if (inputMode !== 'pad' || !vib) return;
     const gp = firstPad(), va = gp && gp.vibrationActuator;
     if (va && va.playEffect) try { va.playEffect('dual-rumble', { duration: ms, strongMagnitude: strong, weakMagnitude: weak }).catch(() => {}); } catch (_) {}
   }
@@ -2426,14 +2534,16 @@
     if (scope) {
       padX = padY = 0;
       if (charging) releaseFire();
-      if (dir !== PAD.dir) { PAD.dir = dir; PAD.dirNext = time + 380; if (dir) navDir(dir); }
+      const wheel = scope.id === 'weaponPanel';
+      if (wheel && Math.hypot(ax[0], ax[1]) > .5) { wheelPoint(ax[0], ax[1]); PAD.dir = dir; }
+      else if (dir !== PAD.dir) { PAD.dir = dir; PAD.dirNext = time + 380; if (dir) navDir(dir); }
       else if (dir && time > PAD.dirNext) { PAD.dirNext = time + 110; navDir(dir); }
       if (hit(0)) navActivate();
       else if (hit(1)) navBack();
       else if (hit(9)) { if (scope.id === 'pause') togglePause(false); else if (scope.id === 'weaponPanel') $('weaponPanel').hidden = true; }
       else if (scope.id === 'weaponPanel' && (hit(2) || hit(3))) $('weaponPanel').hidden = true;
-      else if (scope.id === 'help' && (hit(4) || hit(5))) helpTab(hit(4) ? -1 : 1);
-      if (rs(ax[3])) scope.querySelector('.dialog.wide, .sheet-card')?.scrollBy(0, ax[3] * dt * 600);
+      else if (hit(4) || hit(5)) stepTab(scope, hit(4) ? -1 : 1);
+      if (rs(ax[3])) scope.querySelector('.dialog.wide')?.scrollBy(0, ax[3] * dt * 600);
       PAD.prev = now; PAD.selectAt = 0; return;
     }
     PAD.dir = dir;
@@ -2453,21 +2563,20 @@
         moveTarget((rx + (now[6] ? ax[0] : 0)) * dt * 16, (ry + (now[6] ? ax[1] : 0)) * dt * 16);
         if (now[6]) padX = padY = 0;
       } else if (overview) overviewAz -= rx * dt * 1.8;
-      else if (canAct() && activeUnit().rope) { padReel = -ry; if (rx) { S.yaw += rx * Math.abs(rx) * 110 * dt; activeUnit().face = S.yaw; } }
+      else if (canAct() && activeUnit().rope) { padReel = -ry; if (rx) S.yaw += rx * Math.abs(rx) * 110 * dt; }
       else if (canAct()) {
         const u = activeUnit();
         // Kurve: kleiner Ausschlag = feines Zielen, voller Ausschlag = schnelles Drehen
-        if (rx) { S.yaw += rx * Math.abs(rx) * (charging ? 45 : 110) * dt; u.face = S.yaw; PAD.lock = -1; }
-        if (ry) S.angle = clamp(S.angle - ry * Math.abs(ry) * (charging ? 30 : 60) * dt, -80, 85);
+        if (rx) { S.yaw += rx * Math.abs(rx) * (charging ? 45 : 120) * SENS[sens][1] * dt; PAD.lock = -1; }
+        if (ry) aimTilt(-ry * Math.abs(ry) * (charging ? 30 : 64) * SENS[sens][1] * dt);
       }
       if (canAct()) {
-        const u = activeUnit();
         if (now[12] || now[13]) S.angle = clamp(S.angle + (now[12] ? 1 : -1) * 22 * dt, -80, 85);
-        if (now[14] || now[15]) { S.yaw += (now[15] ? 1 : -1) * 30 * dt; u.face = S.yaw; }
+        if (now[14] || now[15]) { S.yaw += (now[15] ? 1 : -1) * 30 * dt; }
       }
       if (hit(6) && !NEEDS_TARGET.has(S.weapon) && canAct()) lockNext();
       if (hit(0)) jump(false);
-      if (hit(1)) jump(true);
+      if (hit(1) && !cancelCharge()) jump(true);
       if (hit(2) && canAct() && shotsLeft === 0) openWeapons();
       if (hit(3)) { overview = !overview; PAD.ltOverview = false; $('viewBtn').classList.toggle('selected', overview); }
       if (hit(4)) cycleWeapon(-1);
@@ -2475,7 +2584,7 @@
       if (hit(7)) pressFire();
       if (charging) padX = padY = 0;
       if (rel(7)) releaseFire();
-      if (hit(11)) { PAD.zoom = (PAD.zoom + 1) % 3; camDistance = [9, innerWidth < innerHeight ? 15 : 12.5, 20][PAD.zoom]; }
+      if (hit(11)) { PAD.zoom = (PAD.zoom + 1) % 3; camDistance = [6.5, camBase(), 16][PAD.zoom]; }
       if (hit(10)) { overview = false; $('viewBtn').classList.remove('selected'); cameraAz = S.yaw; }
       // Select halten: Zug beenden
       if (now[8] && !now[9] && canAct() && shotsLeft === 0) {
@@ -2497,7 +2606,7 @@
     const v = foes[PAD.lock], d = Math.hypot(v.x - u.x, v.z - u.z);
     S.yaw = Math.atan2(v.x - u.x, -(v.z - u.z)) * 180 / Math.PI; u.face = S.yaw;
     if (overview) { overview = false; $('viewBtn').classList.remove('selected'); }
-    announce('🎯 ' + v.name + ' · ' + Math.round(d) + ' m · ' + GLYPH[padKind].rs + '-Stick = Winkel', 1500);
+    announce(v.name + ', ' + Math.round(d) + ' m entfernt', 1300);
     sound(760, .05, 'triangle', .02); rumble(.05, .2, 40);
   }
   function defaultTarget() {
@@ -2528,12 +2637,39 @@
       if (ammoOf(S.team, WEAPONS[i][0]) !== 0) { selectWeapon(WEAPONS[i][0]); break; }
     }
     sound(560 + d * 40, .05, 'triangle', .02);
-    const el = document.querySelector('.pad-weapon'); el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap');
+    const el = document.querySelector('.h-weapon'); el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap');
   }
   function openWeapons() {
     if (!canAct() || isBotTurn() || shotsLeft > 0) return;
-    $('weaponPanel').hidden = false;
+    wheelPage = Math.max(0, WHEEL.findIndex(w => w[1].includes(S.weapon))); $('weaponPanel').hidden = false; renderWheel();
     if (inputMode === 'pad' || inputMode === 'kbd') { const b = $('weaponGrid').querySelector('.chosen') || $('weaponGrid').querySelector('button:not(:disabled)'); if (b) navFocus(b); }
+  }
+  function renderWheel() {
+    const keep = document.querySelector('#weaponGrid .nav-focus')?.dataset.weapon, list = WHEEL[wheelPage][1];
+    $('wheelTabs').innerHTML = WHEEL.map((w, i) => `<button data-wheel="${i}" tabindex="-1" class="${i === wheelPage ? 'on' : ''}">${w[0]}</button>`).join('');
+    $('wheelL').innerHTML = g('lb'); $('wheelR').innerHTML = g('rb');
+    $('weaponGrid').innerHTML = list.map((k, i) => {
+      const a = ammoOf(S.team, k), t = i / list.length * Math.PI * 2;
+      return `<button data-weapon="${k}" style="--x:${Math.sin(t).toFixed(3)};--y:${(-Math.cos(t)).toFixed(3)}" class="${S.weapon === k ? 'chosen' : ''}" aria-label="${LABEL[k][2]}" ${a === 0 ? 'disabled' : ''}>${ico(k)}<small>${a < 0 ? '∞' : a + '×'}</small></button>`;
+    }).join('');
+    const f = keep && $('weaponGrid').querySelector(`[data-weapon="${keep}"]:not(:disabled)`); if (f) navFocus(f);
+    wheelInfo(f ? keep : list.includes(S.weapon) ? S.weapon : list[0]);
+  }
+  function wheelInfo(k) { const w = LABEL[k]; if (w) $('wheelMid').innerHTML = `<strong>${w[2]}</strong><p>${w[3]}</p>`; }
+  function wheelTurn(d) {
+    wheelPage = (wheelPage + d + WHEEL.length) % WHEEL.length; renderWheel(); sound(620, .04, 'triangle', .015);
+    const b = $('weaponGrid').querySelector('.chosen') || $('weaponGrid').querySelector('button:not(:disabled)');
+    if (b) { if (inputMode === 'pad' || inputMode === 'kbd') navFocus(b); wheelInfo(b.dataset.weapon); }
+  }
+  // Stick zeigt direkt auf das Feld im Rad
+  function wheelPoint(x, y) {
+    let best = null, top = -2;
+    for (const b of $('weaponGrid').children) { if (b.disabled) continue; const v = (+b.style.getPropertyValue('--x') * x + +b.style.getPropertyValue('--y') * y) / Math.hypot(x, y); if (v > top) { top = v; best = b; } }
+    if (best && !best.classList.contains('nav-focus')) { navFocus(best); sound(720, .03, 'triangle', .012); }
+  }
+  function stepTab(scope, d) {
+    if (scope.id === 'help') helpTab(d); else if (scope.id === 'weaponPanel') wheelTurn(d);
+    else if (scope.id === 'menu') { const t = ['campaign', 'cpu', 'local', 'options']; setTab(t[(t.indexOf(menuTab) + d + 4) % 4]); sound(620, .04, 'triangle', .015); }
   }
   function passTurn() {
     if (canAct() && !isBotTurn() && shotsLeft === 0) { announce('Zug beendet'); say(activeUnit(), 'pass'); endTurn(); }
@@ -2544,11 +2680,13 @@
     el.classList.toggle('blue', team === 1); el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
   }
   function renderPadLegend() {
-    const tgt = S && NEEDS_TARGET.has(S.weapon);
-    const key = padKind + (tgt ? 't' : '') + (S && S.weapon);
+    if (!S || inputMode === 'touch') return;
+    const tgt = NEEDS_TARGET.has(S.weapon), pad = inputMode === 'pad', key = inputMode + padKind + S.weapon + charging;
     if (key === PAD.legendKey) return; PAD.legendKey = key;
-    const items = [[g('rt'), 'Feuer (halten)'], [g('rs'), tgt && S.weapon !== 'homing' ? 'Ziel bewegen' : 'Zielen'], [g('lt'), tgt ? 'Ziel setzen' : 'Zielhilfe'], [g('a'), 'Sprung'], [g('b'), 'Salto'], [g('x'), 'Waffen'], [g('y'), 'Übersicht']];
-    $('padLegend').innerHTML = items.map(([a, b]) => `<span>${a}${b}</span>`).join('') + `<span class="hold">${g('select')}Zug beenden <i><b></b></i></span><span>${g('start')}Pause</span>`;
+    const items = pad ? [[g('rt'), TOOLS.has(S.weapon) ? 'Einsetzen' : 'Feuer'], [g(tgt ? 'rs' : 'lt'), tgt ? 'Ziel bewegen' : 'Nächster Gegner'], [g('x'), 'Waffenrad'], [g('a'), 'Sprung']]
+      : [[k('Leertaste'), TOOLS.has(S.weapon) ? 'Einsetzen' : 'Feuer'], [inputMode === 'mouse' ? 'Ziehen' : k('← ↑ → ↓'), 'Zielen'], [k('Tab'), 'Waffenrad'], [k('Enter'), 'Sprung']];
+    if (charging) items.splice(1, 3, [pad ? g('b') : k('Esc'), 'Abbrechen']);
+    $('padLegend').innerHTML = items.map(([a, b]) => `<span>${b}${a}</span>`).join('') + (pad && !charging ? `<span class="hold"><i><b></b></i>Zug beenden${g('select')}</span>` : '');
   }
   // Fokus-Navigation (Controller, Tastatur, TV-Fernbedienung)
   const OVERLAYS = ['confirm', 'rules', 'help', 'cloud', 'pause', 'result'];
@@ -2565,7 +2703,8 @@
     for (const o of document.querySelectorAll('.nav-focus')) if (o !== el) o.classList.remove('nav-focus');
     el.classList.add('nav-focus');
     try { el.focus({ preventScroll: true }); } catch (_) {}
-    el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    if (el.dataset.weapon) wheelInfo(el.dataset.weapon);
+    if (el.classList.contains('card')) { showCard(el); pickCard(el); } else el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     promptsDirty = true;
   }
   function current(scope) {
@@ -2583,6 +2722,9 @@
     const cur = current(scope);
     if (!cur) { ensureFocus(scope); return; }
     if ((dir === 'left' || dir === 'right') && cur.classList.contains('cycler')) { cycleOpt(cur, dir === 'left' ? -1 : 1); return; }
+    // Regelzeilen: links/rechts ändern den Wert, hoch/runter gehen deshalb der Reihe nach durch (auch zweispaltig)
+    const group = cur.classList.contains('opt') && (dir === 'up' || dir === 'down') && cur.closest('#setup, #rulesList, #optionsPage');
+    if (group) { const row = focusables(scope).filter(e => group.contains(e)), next = row[row.indexOf(cur) + (dir === 'up' ? -1 : 1)]; if (next) { navFocus(next); sound(720, .03, 'triangle', .012); return; } }
     const r0 = cur.getBoundingClientRect(), cx = r0.left + r0.width / 2, cy = r0.top + r0.height / 2;
     const v = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[dir];
     let best = null, bestScore = Infinity;
@@ -2607,7 +2749,7 @@
     const scope = navScope(); if (!scope) return;
     const cur = current(scope) || ensureFocus(scope); if (!cur) return;
     sound(880, .05, 'triangle', .018);
-    cur.click();
+    if (cur.classList.contains('card')) $('newGame').click(); else cur.click();
   }
   function navBack() {
     const scope = navScope(); if (!scope) return;
@@ -2626,8 +2768,10 @@
     if (key === 'Escape' || key === 'Backspace' || key === 'GoBack' || key === 'BrowserBack') { navBack(); return true; }
     if (scope.id === 'weaponPanel') {
       if (key === 'Tab') { $('weaponPanel').hidden = true; return true; }
+      if (/^[qe]$/i.test(key)) { wheelTurn(/q/i.test(key) ? -1 : 1); return true; }
       if (/^[0-9]$/.test(key)) { const w = WEAPONS[(+key + 9) % 10]; if (w) { selectWeapon(w[0]); $('weaponPanel').hidden = true; } return true; }
     }
+    if (/^[qe]$/i.test(key)) { setInputMode('kbd'); stepTab(scope, /q/i.test(key) ? -1 : 1); return true; }
     if (key === 'Tab') { navDir(e.shiftKey ? 'up' : 'down'); return true; }
     return false;
   }
@@ -2637,10 +2781,11 @@
     if (!show || (!promptsDirty && promptScope === scope)) return;
     promptsDirty = false; promptScope = scope;
     const pad = inputMode === 'pad', cur = current(scope);
-    const parts = [[pad ? g('a') : k('Enter'), 'Auswählen']];
+    const parts = [[pad ? g('a') : k('Enter'), cur && cur.classList.contains('card') ? 'Starten' : 'Auswählen']];
     if (cur && cur.classList.contains('cycler')) parts.unshift([pad ? g('dpad') : k('← →'), 'Ändern']);
     if (scope.id !== 'menu' && scope.id !== 'result') parts.push([pad ? g('b') : k('Esc'), scope.id === 'pause' ? 'Weiter' : 'Zurück']);
-    if (scope.id === 'help') parts.push([pad ? g('lb') + g('rb') : '', 'Reiter']);
+    if (['help', 'menu', 'weaponPanel'].includes(scope.id)) parts.push([pad ? g('lb') + g('rb') : k('Q') + k('E'), scope.id === 'weaponPanel' ? 'Nächstes Rad' : 'Bereich']);
+    $('menuL').innerHTML = g('lb'); $('menuR').innerHTML = g('rb');
     $('promptBar').innerHTML = parts.map(([a, b]) => `<span>${a}${b}</span>`).join('');
   }
   // Bestätigung ohne Browser-Dialog (Controller-tauglich)
@@ -2661,12 +2806,11 @@
     for (const b of document.querySelectorAll('[data-help]')) b.classList.toggle('on', b.dataset.help === helpMode);
     $('tabL').innerHTML = g('lb'); $('tabR').innerHTML = g('rb');
     const rows = {
-      pad: [[g('ls'), 'Laufen & drehen'], [g('rs'), 'Zielen: Richtung & Winkel (fein bei wenig Ausschlag)'], [g('rt'), 'Feuer – halten = Kraft, loslassen = Schuss'], [g('lt'), 'Zielhilfe: zum nächsten Gegner drehen · bei Luftangriff & Co. Ziel setzen'],
-        [g('a'), 'Sprung nach vorn'], [g('b'), 'Salto rückwärts'], [g('x'), 'Waffenliste'], [g('y'), 'Übersicht der Karte'], [g('lb') + g('rb'), 'Waffe wechseln'], [g('dpad'), 'Feinzielen (Winkel ↕, Richtung ↔)'],
-        [g('l3'), 'Kamera hinter das Kommando'], [g('r3'), 'Zoom'], [g('select'), 'Halten: Zug beenden'], [g('start'), 'Pause'], [g('ls') + g('rs'), 'Am Seil: schwingen / Seil kürzer, länger'], [g('rt'), 'Rucksack: Schub · Seil: loslassen'], [g('a') + g('b'), 'Menü: Bestätigen / Zurück'], [g('lb') + g('rb'), 'Menü: Reiter wechseln']],
-      kbd: [[k('W') + k('S'), 'Laufen'], [k('A') + k('D'), 'Drehen'], [k('↑') + k('↓'), 'Winkel'], [k('Leertaste'), 'Feuer – halten für mehr Kraft'], [k('Enter'), 'Sprung'], [k('⌫'), 'Salto'], [k('Tab'), 'Waffenliste'],
-        [k('1') + '–' + k('0'), 'Waffe direkt'], [k('V'), 'Übersicht'], [k('Esc'), 'Pause'], [k('W') + k('S') + k('↑') + k('↓'), 'Am Seil: schwingen / einholen'], [k('Leertaste'), 'Rucksack: Schub · Seil: loslassen'], ['🖱️', 'Ziehen = zielen, Klick = Ziel, Rad = Zoom'], [k('↑↓') + k('Enter'), 'Menüs & TV-Fernbedienung']],
-      touch: [['🕹️', 'Stick: laufen & drehen'], ['👆', 'Bildschirm ziehen: drehen & Winkel'], ['🎯', 'Gegner/Boden antippen: hindrehen oder Ziel setzen'], ['🔴', 'FEUER halten = Kraft'], ['↗ ⤺', 'Sprung / Salto'], ['»', 'Zug beenden'], ['🤏', 'Zwei Finger: Zoom'], ['👁', 'Übersicht'], ['🪝', 'Am Seil: Stick schwingt, Ziehen ↕ holt ein, Feuer löst'], ['🎒', 'Rucksack: Feuer halten = Schub']]
+      pad: [[g('ls'), 'Laufen, unabhängig vom Zielen'], [g('rs'), 'Zielen: Richtung und Winkel'], [g('rt'), 'Halten lädt, Loslassen feuert'], [g('b'), 'Salto rückwärts, beim Laden: Schuss abbrechen'], [g('a'), 'Sprung in Laufrichtung'], [g('lt'), 'Zum nächsten Gegner drehen, bei Luftangriff und Co. Ziel setzen'],
+        [g('x'), 'Waffenrad: Stick zeigt auf die Waffe'], [g('lb') + g('rb'), 'Waffe oder Bereich wechseln'], [g('y'), 'Übersicht der Karte'], [g('dpad'), 'Feinzielen'], [g('l3') + g('r3'), 'Kamera zurücksetzen, Zoom'], [g('select'), 'Halten: Zug beenden'], [g('start'), 'Pause'], [g('ls') + g('rs'), 'Am Seil: schwingen, Seil kürzen']],
+      kbd: [[k('W') + k('A') + k('S') + k('D'), 'Laufen, unabhängig vom Zielen'], [k('← ↑ → ↓'), 'Zielen'], ['Maus', 'Ziehen zielt, Klick dreht zum Gegner oder setzt das Ziel, Rad zoomt'], [k('Leertaste'), 'Halten lädt, Loslassen feuert'], [k('Esc') + k('⌫'), 'Beim Laden: Schuss abbrechen'], [k('Enter'), 'Sprung in Laufrichtung'], [k('⌫'), 'Salto rückwärts'],
+        [k('Tab'), 'Waffenrad'], [k('1') + k('0'), 'Waffe direkt'], [k('V'), 'Übersicht'], [k('Esc'), 'Pause'], [k('Q') + k('E'), 'Menübereich wechseln'], [k('↑') + k('↓'), 'Am Seil: kürzen, verlängern'], [k('← ↑ → ↓') + k('Enter'), 'TV-Fernbedienung: Menüs']],
+      touch: [['Links', 'Daumen auflegen und laufen, der Stick kommt zum Finger'], ['Wischen', 'Überall sonst: zielen'], ['Feuer', 'Halten lädt, mit demselben Finger nachzielen, Loslassen feuert'], ['Abbrechen', 'Finger beim Laden auf „Abbrechen“ ziehen'], ['Antippen', 'Gegner: hindrehen. Karte: Ziel setzen'], ['Waffe', 'Antippen öffnet das Waffenrad, die Pfeile wechseln direkt'], ['Zwei Finger', 'Zoom'], ['Am Seil', 'Stick schwingt, Wischen hoch/runter kürzt das Seil, Feuer löst']]
     }[helpMode];
     $('helpBody').innerHTML = rows.map(([a, b]) => `<div><span>${a}</span><span>${b}</span></div>`).join('');
   }
@@ -2675,7 +2819,7 @@
   const PAD_NAMES = { xbox: 'Xbox-Controller', ps: 'PlayStation-Controller', nin: 'Switch-Controller' };
   function padInfo() {
     const el = $('sysPad'); if (!el) return;
-    const t = { pad: '🎮 ' + PAD_NAMES[padKind], kbd: '⌨️ Tastatur', mouse: '🖱️ Maus', touch: '👆 Touch' }[inputMode] || '';
+    const t = { pad: PAD_NAMES[padKind], kbd: 'Tastatur', mouse: 'Maus', touch: 'Touch' }[inputMode] || '';
     if (el.textContent !== t) el.textContent = t;
     document.body.dataset.pad = padKind;
   }
@@ -2683,49 +2827,75 @@
   function openHelp() { helpMode = inputMode === 'pad' ? 'pad' : inputMode === 'touch' ? 'touch' : 'kbd'; renderHelp(); $('help').hidden = false; afterOverlay(); }
 
   // ---------- Menü & Start ----------
-  const WORLD_INFO = { island: ['🌴', 'Inselgruppe & Brücken'], desert: ['🏜️', 'Tafelberge & Fluss'], snow: ['❄️', 'Zwei Burgen mit Mauern'], volcano: ['🌋', 'Ringinsel im Lavasee'], temple: ['🛕', 'Stufentempel im Wassergraben'], wreck: ['⚓', 'Docks, Kräne & Schiffswrack'], reef: ['🪸', 'Ringatoll mit Lagune & Felsnadeln'], swamp: ['🍄', 'Kleine Moorinseln & Riesenpilze'], moon: ['🌙', 'Krater & halbe Schwerkraft'], neon: ['🌃', 'Dächer & Straßenschluchten bei Nacht'] };
-  const MODE_NAMES = { campaign: 'Feldzug', cpu: 'Schnelles Gefecht', local: 'Zu zweit' };
+  const WORLD_INFO = { island: ['', 'Inselgruppe & Brücken'], desert: ['', 'Tafelberge & Fluss'], snow: ['', 'Zwei Burgen mit Mauern'], volcano: ['', 'Ringinsel im Lavasee'], temple: ['', 'Stufentempel im Wassergraben'], wreck: ['', 'Docks, Kräne & Schiffswrack'], reef: ['', 'Ringatoll mit Lagune & Felsnadeln'], swamp: ['', 'Kleine Moorinseln & Riesenpilze'], moon: ['', 'Krater & halbe Schwerkraft'], neon: ['', 'Dächer & Straßenschluchten bei Nacht'] };
   const QUALITY = { auto: 'Automatisch', high: 'Hoch', mid: 'Ausgewogen', low: 'Leistung' };
   function readSettings() { try { return JSON.parse(localStorage.getItem(SETTINGS) || '{}'); } catch (_) { return {}; } }
   function writeSettings() {
-    try { localStorage.setItem(SETTINGS, JSON.stringify({ mode: $('mode').value, difficulty: $('difficulty').value, world: menuWorld, worms: $('worms').value, level: menuLevel, quality, rules })); } catch (_) {}
+    try { localStorage.setItem(SETTINGS, JSON.stringify({ mode: $('mode').value, difficulty: $('difficulty').value, world: menuWorld, worms: $('worms').value, level: menuLevel, quality, rules, sens, invert, hand, vib })); } catch (_) {}
   }
   function stepSelect(sel, d) { const n = sel.options.length; sel.selectedIndex = (sel.selectedIndex + d + n) % n; }
   function cycleOpt(el, d) {
     const opt = el.dataset.opt;
     if (opt.startsWith('rule:')) cycleRule(opt.slice(5), d);
-    if (opt === 'mode') stepSelect($('mode'), d);
-    else if (opt === 'difficulty') stepSelect($('difficulty'), d);
+    if (opt === 'difficulty') stepSelect($('difficulty'), d);
     else if (opt === 'worms') stepSelect($('worms'), d);
-    else if (opt === 'level') { if (progress <= 1) { announceMenu('Weitere Level schaltest du im Feldzug frei'); return; } menuLevel = (menuLevel - 1 + d + progress) % progress + 1; }
-    else if (opt === 'world') { const i = WORLD_ORDER.indexOf(menuWorld); menuWorld = WORLD_ORDER[(i + d + WORLD_ORDER.length) % WORLD_ORDER.length]; }
+    else if (opt === 'sens') { const q = Object.keys(SENS); sens = q[(q.indexOf(sens) + d + 3) % 3]; }
+    else if (opt === 'invert') invert = !invert;
+    else if (opt === 'hand') hand = hand === 'right' ? 'left' : 'right';
+    else if (opt === 'vib') { vib = !vib; if (vib) rumble(.4, .6, 180); }
     else if (opt === 'sound') setSound(!soundEnabled);
     else if (opt === 'quality') { const q = Object.keys(QUALITY); quality = q[(q.indexOf(quality) + d + q.length) % q.length]; applyQuality(); }
     sound(d > 0 ? 620 : 540, .06, 'triangle', .02);
     refreshMenu(); writeSettings();
     el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
   }
-  function announceMenu(t) { $('infoText').textContent = t; }
-  function previewWorld() { return $('mode').value === 'campaign' ? levelConfig(menuLevel).world : menuWorld; }
+  const previewWorld = () => $('mode').value === 'campaign' ? levelConfig(menuLevel).world : menuWorld;
+  let cardsKey = '';
+  // Karten: im Feldzug die Missionen, sonst die Welten
+  function renderCards() {
+    const campaign = $('mode').value === 'campaign', key = (campaign ? 'c' + progress : 'w');
+    if (key !== cardsKey) {
+      cardsKey = key;
+      const list = campaign ? LEVELS.map((l, i) => [i + 1, l[2]]) : WORLD_ORDER.map(w => [0, w]);
+      if (campaign && progress > LEVELS.length) list.push([progress, levelConfig(progress).world]);
+      $('cards').innerHTML = list.map(([lv, w]) => `<button class="card${lv && lv < progress ? ' done' : ''}" role="option" data-${lv ? 'level="' + lv + '"' : 'world="' + w + '"'} style="background-image:url(karten/${w}.webp)" ${lv > progress ? 'disabled' : ''}>${lv ? `<em>${lv > LEVELS.length ? '∞' : lv}</em>` : ''}${lv > progress ? ico('lock') : ''}<span>${worlds[w].name}</span></button>`).join('');
+    }
+    for (const c of $('cards').children) { const on = campaign ? +c.dataset.level === menuLevel : c.dataset.world === menuWorld; c.classList.toggle('on', on); c.setAttribute('aria-selected', on); }
+  }
+  function showCard(el, smooth = true) { const b = $('cards'); b.scrollTo({ left: el.offsetLeft - (b.clientWidth - el.offsetWidth) / 2, behavior: smooth ? 'smooth' : 'auto' }); }
+  function pickCard(el) {
+    if (el.disabled || el.classList.contains('on')) return;
+    if (el.dataset.level) menuLevel = +el.dataset.level; else menuWorld = el.dataset.world;
+    refreshMenu(); writeSettings();
+  }
+  function setTab(t) {
+    menuTab = t; const opts = t === 'options';
+    if (!opts) $('mode').value = t;
+    $('playPage').hidden = opts; $('optionsPage').hidden = !opts;
+    refreshMenu(); writeSettings();
+    if (!opts) { const on = $('cards').querySelector('.on'); if (on) showCard(on, false); }
+    const had = document.querySelector('.nav-focus'); if (had && !had.getClientRects().length) had.classList.remove('nav-focus');
+    afterOverlay();
+  }
+  const rulesChanged = () => Object.keys(RULES).filter(k => rules[k] !== RULES[k][2]).length;
   function refreshMenu() {
     const mode = $('mode').value, campaign = mode === 'campaign';
     menuLevel = clamp(menuLevel, 1, progress);
-    $('levelRow').hidden = !campaign; $('worldRow').hidden = campaign; $('wormsRow').hidden = campaign; $('rulesBtn').hidden = campaign;
+    for (const b of document.querySelectorAll('[data-tab]')) { b.classList.toggle('on', b.dataset.tab === menuTab); b.setAttribute('aria-current', b.dataset.tab === menuTab ? 'page' : 'false'); }
+    $('wormsRow').hidden = campaign; $('rulesBtn').hidden = campaign;
     const c = levelConfig(menuLevel), world = previewWorld(), w = +$('worms').value || 4;
-    $('modeVal').textContent = MODE_NAMES[mode];
-    $('levelVal').textContent = menuLevel + (menuLevel === progress ? ' · NEU' : ' ✓');
-    $('worldVal').textContent = WORLD_INFO[menuWorld][0] + ' ' + worlds[menuWorld].name;
-    $('wormsVal').textContent = w;
-    $('difficultyVal').textContent = $('difficulty').selectedOptions[0].textContent;
-    $('soundVal').textContent = soundEnabled ? 'An' : 'Aus';
-    $('qualityVal').textContent = QUALITY[quality];
-    $('startInfo').textContent = campaign ? `Feldzug · Level ${menuLevel}` : `${MODE_NAMES[mode]} · ${worlds[menuWorld].name}`;
-    $('infoEyebrow').textContent = campaign ? 'FELDZUG · LEVEL ' + menuLevel : mode === 'local' ? 'ZU ZWEIT AN EINEM GERÄT' : 'SCHNELLES GEFECHT';
-    $('infoTitle').textContent = WORLD_INFO[world][0] + ' ' + worlds[world].name;
-    $('infoText').textContent = WORLD_INFO[world][1] + (campaign ? ` · ${c.mines} Minen · Wind bis ${c.windMax.toFixed(1)}` : ` · ${rules.time} s Zugzeit · ${rules.hp} LP · ${rules.mines} Minen`);
-    $('infoRed').textContent = (campaign ? c.player : w) + ' Kommandos'; $('infoBlue').textContent = (campaign ? c.enemy : w) + ' Kommandos';
-    $('infoBlueName').textContent = mode === 'local' ? 'TEAM BLAU' : 'COMPUTER';
-    document.querySelector('.squad.red b').textContent = mode === 'local' ? 'TEAM ROT' : 'DEIN TRUPP';
+    renderCards();
+    $('wormsVal').textContent = w; $('difficultyVal').textContent = $('difficulty').selectedOptions[0].textContent;
+    const n = rulesChanged(); $('rulesVal').textContent = n ? n + ' geändert' : 'Standard';
+    $('soundVal').textContent = soundEnabled ? 'An' : 'Aus'; $('qualityVal').textContent = QUALITY[quality];
+    $('sensVal').textContent = SENS[sens][0]; $('invertVal').textContent = invert ? 'An' : 'Aus'; $('handVal').textContent = hand === 'left' ? 'Links' : 'Rechts'; $('vibVal').textContent = vib ? 'An' : 'Aus';
+    $('game').classList.toggle('left-hand', hand === 'left');
+    $('infoEyebrow').textContent = campaign ? (menuLevel > LEVELS.length ? 'Endlosmodus, Mission ' : 'Mission ') + menuLevel : mode === 'local' ? 'Zu zweit an einem Gerät' : 'Gegen den Computer';
+    $('infoTitle').textContent = worlds[world].name;
+    $('infoText').textContent = WORLD_INFO[world][1] + '. ' + (campaign ? `${c.mines} Minen, Sudden Death ab Runde ${c.suddenDeath}.` : `${rules.time} Sekunden je Zug, ${rules.hp} Lebenspunkte.`);
+    $('infoRed').textContent = campaign ? c.player : w; $('infoBlue').textContent = campaign ? c.enemy : w;
+    $('infoRedName').textContent = mode === 'local' ? 'Team Rot' : 'Dein Trupp'; $('infoBlueName').textContent = mode === 'local' ? 'Team Blau' : 'Computer';
+    $('startLabel').textContent = campaign ? 'Mission starten' : 'Gefecht starten';
     promptsDirty = true;
     if ($('menu').classList.contains('active')) scheduleAttract();
   }
@@ -2755,9 +2925,10 @@
     }
     updateParticles(dt); updateBodies(time, dt);
     const a = attract.t * .07, wide = innerWidth > innerHeight;
-    camera.position.set(Math.sin(a) * 27, 13.5, Math.cos(a) * 27);
-    camera.lookAt(0, wide ? 1 : -3, 0);
-    if (wide) { const off = innerWidth * .16; camera.setViewOffset(innerWidth, innerHeight, -off, 0, innerWidth, innerHeight); } else camera.clearViewOffset();
+    const d = wide ? 21 : 27, cx = Math.sin(a) * d, cz = Math.cos(a) * d;
+    camera.position.set(cx, Math.max(wide ? 10 : 15, height(cx, cz) + 4, height(cx * .7, cz * .7) + 4), cz);
+    camera.lookAt(0, 1.5, 0);
+    camera.setViewOffset(innerWidth, innerHeight, wide ? -innerWidth * .13 : 0, innerHeight * (wide ? .06 : .17), innerWidth, innerHeight);
     worldFx(time, dt);
     for (const d of deco) d.visible = true;
     sky.position.copy(camera.position);
@@ -2779,7 +2950,7 @@
   let rules = Object.fromEntries(Object.entries(RULES).map(([k, v]) => [k, v[2]]));
   const ruleText = k => RULES[k][1].find(o => o[0] === rules[k])[1];
   function buildRules() {
-    $('rulesList').innerHTML = Object.keys(RULES).map((k, i) => `<button class="tile cycler" data-opt="rule:${k}" ${i ? '' : 'data-autofocus'} aria-label="${RULES[k][0]}"><span class="opt-label">${RULES[k][0]}</span><span class="opt-value"><i>◀</i><b>${ruleText(k)}</b><i>▶</i></span></button>`).join('');
+    $('rulesList').innerHTML = Object.keys(RULES).map((k, i) => `<button class="opt cycler" data-opt="rule:${k}" ${i ? '' : 'data-autofocus'} aria-label="${RULES[k][0]}"><span class="opt-label">${RULES[k][0]}</span><span class="opt-value"><i>‹</i><b>${ruleText(k)}</b><i>›</i></span></button>`).join('');
   }
   function cycleRule(k, d) {
     const o = RULES[k][1], i = o.findIndex(v => v[0] === rules[k]); rules[k] = o[(i + d + o.length) % o.length][0];
@@ -2817,13 +2988,13 @@
       bot = isBotTurn() ? { stage: 'think', at: 1.2 } : null;
     } else {
       S.phase = 'wait'; holdUntil = .3;
-      announce((S.mode === 'campaign' ? 'Level ' + S.level + ' · ' : '') + worlds[S.world].name + ' · ' + S.units.filter(u => u.team === 0).length + ' gegen ' + S.units.filter(u => u.team === 1).length, 2600);
+      announce((S.mode === 'campaign' ? 'Mission ' + S.level + ' · ' : '') + worlds[S.world].name + ' · ' + S.units.filter(u => u.team === 0).length + ' gegen ' + S.units.filter(u => u.team === 1).length, 2600);
       nextTurn();
     }
   }
   function show(which) {
     for (const el of document.querySelectorAll('.screen')) el.classList.toggle('active', el.id === which);
-    if (which === 'menu') { buildAttract(); $('continueGame').hidden = !read(); refreshMenu(); }
+    if (which === 'menu') { buildAttract(); $('continueGame').hidden = !read(); setTab($('mode').value); }
     for (const el of document.querySelectorAll('.nav-focus')) el.classList.remove('nav-focus');
     afterOverlay();
   }
@@ -2838,7 +3009,14 @@
     try { setSound(localStorage.getItem('easygames.kraterkommando.sound') !== '0'); } catch (_) {}
     try { progress = Math.max(1, +JSON.parse(localStorage.getItem(PROGRESS) || '{}').unlocked || 1); } catch (_) {}
     const st = readSettings();
-    $('mode').value = st.mode || (st.opponent === 'local' ? 'local' : 'campaign');
+    $('mode').value = ['campaign', 'cpu', 'local'].includes(st.mode) ? st.mode : 'campaign'; menuTab = $('mode').value;
+    if (SENS[st.sens]) sens = st.sens; invert = !!st.invert; hand = st.hand === 'left' ? 'left' : 'right'; vib = st.vib !== false;
+    for (const [id, n] of [['viewBtn', 'view'], ['pauseBtn', 'pause'], ['jumpBtn', 'jump'], ['flipBtn', 'flip'], ['skipBtn', 'skip'], ['closeWeapon', 'close'], ['helpClose', 'close'], ['rulesClose', 'close'], ['cloudClose', 'close']]) $(id).innerHTML = ico(n);
+    for (const b of document.querySelectorAll('[data-tab]')) b.onclick = () => setTab(b.dataset.tab);
+    $('cards').onclick = e => { const c = e.target.closest('.card'); if (c) { pickCard(c); showCard(c); } };
+    $('wheelTabs').onclick = e => { const b = e.target.closest('[data-wheel]'); if (b) wheelTurn(+b.dataset.wheel - wheelPage); };
+    $('weaponGrid').addEventListener('pointerover', e => { const b = e.target.closest('[data-weapon]'); if (b) wheelInfo(b.dataset.weapon); });
+    $('prevWeapon').onclick = () => cycleWeapon(-1); $('nextWeapon').onclick = () => cycleWeapon(1);
     if (st.difficulty) $('difficulty').value = st.difficulty;
     if (st.worms) $('worms').value = st.worms;
     if (worlds[st.world]) menuWorld = st.world;
@@ -2850,7 +3028,7 @@
       const arrows = el.querySelectorAll('.opt-value i');
       cycleOpt(el, e.target === arrows[0] ? -1 : 1);
     });
-    $('pauseSoundBtn').onclick = () => { setSound(!soundEnabled); $('pauseSoundBtn').textContent = soundEnabled ? '🔊 Spielsound an' : '🔇 Spielsound aus'; };
+    $('pauseSoundBtn').onclick = () => { setSound(!soundEnabled); $('pauseSoundBtn').textContent = 'Spielsound: ' + (soundEnabled ? 'An' : 'Aus'); };
     init3D(); applyQuality();
     updateLoad(35, 'Lade 3D-Figuren');
     const ready = () => {
@@ -2898,7 +3076,7 @@
     // Eigene Hilfe statt der allgemeinen Belegungs-Einblendung von gamepad.js
     addEventListener('easygames:pad', e => { if (e.detail && e.detail.on) setTimeout(() => { try { window.EasyGamesPad && EasyGamesPad.showLegend(0); } catch (_) {} }, 0); });
     if (/[?&]test\b/.test(location.search)) window.KK = { get S() { return S; }, get parts() { return { scene, sky, water, terrain, grass, deco, sun, renderer, bodies }; }, startGame, useWeapon, selectWeapon, endTurn, explode, height, get phase() { return S && S.phase; }, set yaw(v) { S.yaw = v; }, setTime: v => { S.seconds = v; }, set autoplay(v) { autoplay = v; },
-      get fx() { return { thrustHeld, crawler: !!crawler, err: renderer.info.programs.filter(p => p.diagnostics && !p.diagnostics.runnable).length, calls: renderer.info.render.calls, tris: renderer.info.render.triangles }; }, pressFire, releaseFire, collect, spreadFire, world(w) { menuWorld = w; $('mode').value = 'cpu'; startGame(false); }, get rules() { return rules; }, cam(d) { camDistance = d; }, unit: () => activeUnit(), quality(q) { quality = q; applyQuality(); }, serialize, tick(n, dt = 1 / 30) { for (let i = 0; i < n && active; i++) { update(dt); updateParticles(dt); if (hudDirty) updateHud(); } return S.phase; },
+      get fx() { return { thrustHeld, crawler: !!crawler, err: renderer.info.programs.filter(p => p.diagnostics && !p.diagnostics.runnable).length, calls: renderer.info.render.calls, tris: renderer.info.render.triangles }; }, pressFire, releaseFire, collect, spreadFire, world(w) { menuWorld = w; $('mode').value = 'cpu'; startGame(false); }, get rules() { return rules; }, cam(d) { camDistance = d; }, unit: () => activeUnit(), quality(q) { quality = q; applyQuality(); }, serialize, preview(w) { menuWorld = w; $('mode').value = 'cpu'; buildAttract(true); attract.t = 9; }, render() { camera.clearViewOffset(); camera.position.set(19, Math.max(12, height(17, 17) + 5), 19); camera.lookAt(0, .5, 0); sky.position.copy(camera.position); renderer.render(scene, camera); }, setTab, cancelCharge, tick(n, dt = 1 / 30) { for (let i = 0; i < n && active; i++) { update(dt); updateParticles(dt); if (hudDirty) updateHud(); } return S.phase; },
       stats: () => ({ projectiles: projectiles.length, particles: particles.length, events: events.length, scene: scene.children.length, bot: bot && bot.stage }),
       get assets() { return ASSET.ready; }, get input() { return inputMode; }, get focus() { const f = document.querySelector('.nav-focus'); return f && (f.id || f.dataset.opt || f.dataset.weapon || f.textContent.trim().slice(0, 30)); },
       anim: i => bodies[i] && bodies[i].userData.anim && bodies[i].userData.anim.cur, get target() { return S.target; }, get overview() { return overview; } };
