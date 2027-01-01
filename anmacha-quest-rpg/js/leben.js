@@ -36,7 +36,7 @@ export class Leben {
   platz(r0, r1, pruef) { const X = this.X, c = X.look; for (let i = 0; i < 9; i++) { const a = ra(0, PI * 2), r = ra(r0, r1), x = c.x + Math.sin(a) * r, z = c.z + Math.cos(a) * r; if (pruef ? pruef(x, z) : X.monFrei(x, z)) return [x, z]; } return null; }
   lauf(dt) {
     const X = this.X; if (!this.g) return; const p = X.p, hi = X.hi, z = hi.z, hell = 1 - z.n, trocken = z.r < 0.25 && z.s < 0.4 && z.sa < 0.4, oben = X.kind === 'welt' && (X.flug || X.getaucht); uHeld.value.set(p.x, p.y, p.z, X.flug ? 0 : 1); this.spuren(dt); if (!this.zug) return; this.g.visible = !X.getaucht && !(X.flug && X.stufe() > 2); if (!this.g.visible) return;
-    this.zugvoegel(dt, hell, trocken); this.spatzen(dt, hell, trocken && !oben); this.faltern(dt, hell > 0.6 && trocken && !oben && !['schnee', 'asche'].includes(this.kl())); this.springer(dt); this.kriechen(dt, oben); if (!X.regie) this.gehen(dt);
+    this.zugvoegel(dt, hell, trocken); this.spatzen(dt, hell, trocken && !oben); this.faltern(dt, hell > 0.6 && trocken && !oben && !['schnee', 'asche'].includes(this.kl())); this.springer(dt); this.kriechen(dt, oben); if (!X.regie) this.gehen(dt); else for (const g of this.gaenger) if (g.f.an === 'gehen') g.f.play('stehen', { fade: 0.2 });
     if (this.gluh) { const n = clamp(z.n * 1.4 - 0.3) * (trocken && !['schnee', 'asche'].includes(this.kl()) ? 1 : 0); this.gluh.visible = n > 0.02; const u = this.gluh.material.uniforms; u.sz.value = 0.15 * n; u.o.value.set(X.look.x - 15, p.y + 0.1, X.look.z - 14); }
   }
   kl() { if (this.klima !== 'welt') return this.klima; const q = biom(this.X.p.x / WC, this.X.p.z / WC); return q.s > 0.5 ? 'schnee' : q.a > 0.5 ? 'asche' : q.r > 0.5 ? 'rosen' : q.g > 0.5 ? 'gold' : 'mild'; }
