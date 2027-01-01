@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "version": "caae4de4b80b",
- "generated": "2027-01-01T23:39:06+00:00",
- "commit": "6bf1c7fce95abc9ab777f306387f53459047429c",
- "pinned": true,
+ "version": "62fe6f790a21",
+ "generated": "2027-01-01T23:36:05+00:00",
+ "commit": null,
+ "pinned": false,
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -18529,8 +18529,8 @@
   },
   {
    "p": "bunte-insel/index.html",
-   "s": 127446,
-   "h": "80b027d97e4ce39462b8212ecbb5d91f02a427d73cebb8db5ba3a6e5aa3b0138"
+   "s": 127957,
+   "h": "c9e299f142e3af2b26cb52db45e757ab2b17b923e09bf0bececdfc63761c02c6"
   },
   {
    "p": "bunte-insel/js/accessoires.js",
@@ -45970,7 +45970,7 @@
   {
    "p": "sync/catalog.json",
    "s": 245043,
-   "h": "7e82ded0e6228b74581dc59b1ff36bdea683252d1518c0cf8710360220ff8599"
+   "h": "b8e033c700a44b41cbb029d00e3ec332d8365f4afe92e152c64b218a21ef9c26"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
