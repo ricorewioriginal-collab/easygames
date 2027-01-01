@@ -28,9 +28,22 @@
     "Feueratem: J, F oder Linksklick, B/◯ oder Feuer.",
     "Ansturm: Umschalt, K oder Rechtsklick halten, X/▢ oder Ansturm halten. Aeru rennt mit den Hörnern voran.",
     "Kopfstoß: in der Luft Ansturm drücken. Aeru stößt senkrecht hinunter.",
-    "Kamera: Maus, Q und E, rechter Stick, LB und RB, auf dem Handy rechts wischen. Sonst folgt sie Aeru von allein.",
+    "Kamera: Maus, Q und E, rechter Stick, LT und RT, auf dem Handy rechts wischen. Sonst folgt sie Aeru von allein.",
     "Funkel zeigt den Weg: R, Y/△ oder ✦ – Funkel fliegt kurz zum nächsten Edelstein.",
+    "Aeru oder Nadim spielen: C, LB/L1 oder der Knopf mit Stift oder Drache.",
     "Reiseführer: Tab oder M, Select oder 🗺."
+   ]
+  },
+  {
+   "t": "Nadim Al-Najm, der Weltenzeichner",
+   "p": [
+    "Nadim hat AERU und seine Welt erfunden: Jede Insel war zuerst eine Zeichnung in seinem Skizzenbuch. Er ist von Anfang an dabei, läuft und gleitet neben dir her, gibt zu jedem Gebiet einen Hinweis und wirft Sterne auf Gegner in der Nähe. Gepanzerte Gegner überlässt er deinem Ansturm.",
+    "Du kannst auch selbst Nadim spielen, dann begleitet dich Aeru. Beim neuen Abenteuer wählst du, wer beginnt. Gewechselt wird jederzeit mit C, LB/L1, dem Knopf oben rechts oder im Pausenmenü."
+   ],
+   "list": [
+    "Aeru: Feueratem aus der Nähe, Flügel, Ansturm mit den Hörnern.",
+    "Nadim: Sternenstift mit größerer Reichweite, gezeichneter Gleiter, Sternensprint.",
+    "Nadims Staffeleien in den drei Heimatwelten starten seine eigenen Aufgaben."
    ]
   },
   {
@@ -169,7 +182,7 @@
     "Portale: Mühlenhang, Glimmerschlucht, Abendflug, Brams’ Turnierplatz, Perlhafen.",
     "Drachen: Großvater Sonnfried, Tante Moosgrün, Glutbart, Baumvater Linde.",
     "Eier: Sonnenei.",
-    "Aufgaben: Bäckerin Semmel (6 × Goldäpfel) → Kuchenei."
+    "Aufgaben: Bäckerin Semmel (6 × Goldäpfel) → Kuchenei; Nadim Al-Najm (7 × Skizzenblätter) → Weltenei."
    ]
   },
   {
@@ -233,7 +246,7 @@
     "Portale: Pilzmoor, Wurzelfeste, Glühwürmchenflug, Knollenkuhle, Wipfeldorf.",
     "Drachen: Urgroßmutter Eichgunde, Fährmann Nebelbart, Ausguck Federleicht, Nussknackerin Hasel.",
     "Eier: Bernsteinei.",
-    "Aufgaben: Marktfrau Rübe (6 × Kürbisse) → Kürbisei."
+    "Aufgaben: Marktfrau Rübe (6 × Kürbisse) → Kürbisei; Nadim Al-Najm (5 Feuerschalen entzünden) → Bernsteinskizze."
    ]
   },
   {
@@ -297,7 +310,7 @@
     "Portale: Frostgipfel, Sternwarte, Sturmflug, Graue Zitadelle, Himmelsgärten.",
     "Drachen: Wolkenfürstin Cirra, Gärtner Tau, Turmfalke Zinnober, Horstwache Kralle.",
     "Eier: Wolkenei.",
-    "Aufgaben: Wolkenweberin Flausch (6 × Wolkenknäuel) → Flauschei."
+    "Aufgaben: Wolkenweberin Flausch (6 × Wolkenknäuel) → Flauschei; Nadim Al-Najm (5 × Sternenstifte) → Himmelsskizze."
    ]
   },
   {

@@ -2,15 +2,18 @@
    Ansturm (halten), Ansturmsprung, Kopfstoß (Ansturm in der Luft), Superansturm (Leuchtpfeile), Feueratem. Alles bildratenunabhängig. */
 import * as T from 'three';
 import { Creature } from './mon.js';
+import { FIG, gleiter, haltGleiter } from './gefaehrten.js';
 const { sin, cos, abs, min, max, atan2, hypot, PI, sign } = Math, clamp = (x, a = 0, b = 1) => min(b, max(a, x)), wrap = a => atan2(sin(a), cos(a)), damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
 export const P = { run: 7.8, acc: 46, dec: 34, turn: 15, charge: 14.2, cTurn: 3.4, superV: 23, jump: 7.4, grav: 27, holdG: 0.5, holdT: 0.26, air: 7.6, airAcc: 16, glide: 9.2, sink: 2.35, gTurn: 2.7, hover: 4.6, bash: 24, coyote: 0.13, buf: 0.14, step: 0.6, rad: 0.38 };
 const V = new T.Vector3(), V2 = new T.Vector3();
 
 export class Hero {
   constructor(scene, fx) {
-    this.rig = new Creature('aeru'); this.g = this.rig.g; scene.add(this.g); this.fx = fx; this.b = this.rig.b; this.rig.mesh.castShadow = true;
+    this.sc = scene; this.fx = fx; this.rigs = {}; this.figur('aeru');
     this.pos = new T.Vector3(); this.vel = new T.Vector3(); this.yaw = 0; this.st = 'ground'; this.on = true; this.t = 0; this.air = 0; this.coy = 0; this.buf = 0; this.hold = 0; this.flame = 0; this.fcd = 0; this.charging = 0; this.superT = 0; this.inv = 0; this.hurtT = 0; this.ph = 0; this.lean = 0; this.land = 0; this.idleT = 0; this.safe = new T.Vector3(); this.frozen = false; this.speed = 0; this.bashT = 0; this.glided = false; this.wind = 0; this.bonk = 0; this.mouth = new T.Vector3(); this.headF = new T.Vector3();
   }
+  // Spielfigur wechseln (gleiche Steuerung, eigene Bewegungen und Angriffe)
+  figur(id) { if (this.fig === id) return; if (this.g) this.g.visible = false; this.fig = id; this.F = FIG[id]; let R = this.rigs[id]; if (!R) { R = this.rigs[id] = new Creature(id, { scale: this.F.s }); this.sc.add(R.g); if (id === 'nadim') { R.segel = gleiter(); R.segel.position.set(0, 1.98, 0.1); R.b.root.add(R.segel); } } this.rig = R; this.g = R.g; this.b = R.b; this.g.visible = true; if (this.pos) { this.g.position.copy(this.pos); this.g.rotation.y = this.yaw; } }
   place(x, y, z, yaw = 0) { this.pos.set(x, y, z); this.vel.set(0, 0, 0); this.yaw = yaw; this.st = 'ground'; this.on = true; this.safe.copy(this.pos); this.charging = 0; this.superT = 0; this.flame = 0; this.g.position.copy(this.pos); this.g.rotation.y = yaw; }
   get moving() { return this.speed > 0.5; }
   // inp: { x, y } (Stick), camYaw, held: { jump, fire, charge }, press(a) → true einmal je Druck
@@ -21,7 +24,7 @@ export class Hero {
     const want = mag > 0.08 ? atan2(mx, mz) : this.yaw;
     if (press('jump')) this.buf = P.buf; else this.buf -= dt; this.coy -= dt; this.inv -= dt; this.fcd -= dt; this.bonk -= dt; this.superT -= dt;
     // Feuer
-    if (!this.frozen && (press('fire') || (held.fire && this.flame > 0)) && this.fcd <= 0 && this.st !== 'bash') { if (this.flame <= 0) { this.flame = 0.001; G.sfx('feuer'); } }
+    if (!this.frozen && (press('fire') || (held.fire && this.flame > 0)) && this.fcd <= 0 && this.st !== 'bash') { if (this.flame <= 0) { this.flame = 0.001; G.sfx(this.fig === 'nadim' ? 'stern' : 'feuer'); } }
     if (this.flame > 0) { this.flame += dt; if (!held.fire && this.flame > 0.42 || this.flame > 1.05) { this.flame = 0; this.fcd = 0.28; } }
     const chargeHeld = held.charge && !this.frozen && this.bonk <= 0;
     // ---------- Zustände
@@ -62,11 +65,11 @@ export class Hero {
     // ---------- Darstellung
     this.g.position.copy(this.pos); this.g.rotation.y = this.yaw; this.pose(dt, wasOn); this.effects(dt, G);
     // Maul (Feuer) und Hornspitze (Ansturm) in Weltkoordinaten
-    this.mouth.set(0, 0.62, 0.72).applyMatrix4(this.g.matrixWorld); this.headF.set(sin(this.yaw), 0, cos(this.yaw));
+    this.mouth.set(...this.F.mund).applyMatrix4(this.g.matrixWorld); this.headF.set(sin(this.yaw), 0, cos(this.yaw));
   }
   // Flugstufe: fliegt immer vorwärts, Stick lenkt (links/rechts) und steigt/sinkt, Ansturm = Schub, Feuer wie am Boden
   fly(dt, inp, held, press, W, G) {
-    this.fcd -= dt; if ((press('fire') || (held.fire && this.flame > 0)) && this.fcd <= 0) { if (this.flame <= 0) { this.flame = 0.001; G.sfx('feuer'); } } if (this.flame > 0) { this.flame += dt; if (!held.fire && this.flame > 0.42 || this.flame > 1.05) { this.flame = 0; this.fcd = 0.25; } }
+    this.fcd -= dt; if ((press('fire') || (held.fire && this.flame > 0)) && this.fcd <= 0) { if (this.flame <= 0) { this.flame = 0.001; G.sfx(this.fig === 'nadim' ? 'stern' : 'feuer'); } } if (this.flame > 0) { this.flame += dt; if (!held.fire && this.flame > 0.42 || this.flame > 1.05) { this.flame = 0; this.fcd = 0.25; } }
     const boost = held.charge; if (boost && !this.boosting) G.sfx('ansturm'); this.boosting = boost; this.fs = damp(this.fs ?? 15, boost ? 26 : 15, 2.5, dt);
     const R = W.S / 2 - 14, out = hypot(this.pos.x, this.pos.z) > R; let turn = -inp.x * 1.9; if (out) turn = clamp(wrap(atan2(-this.pos.x, -this.pos.z) - this.yaw) * 2, -2, 2);
     this.yaw += turn * dt; this.bank = damp(this.bank ?? 0, -turn * 0.3, 5, dt); const up = -inp.y * (G.cfg?.inv ? -1 : 1); this.fp = damp(this.fp ?? 0, clamp(up * 0.75, -0.7, 0.7), 3, dt);
@@ -74,9 +77,11 @@ export class Hero {
     this.vel.set(sin(this.yaw) * cos(this.fp) * this.fs, sin(this.fp) * this.fs, cos(this.yaw) * cos(this.fp) * this.fs); this.pos.addScaledVector(this.vel, dt); if (this.pos.y < g + 1.2) this.pos.y = g + 1.2; for (const c of W.nah(this.pos.x, this.pos.z)) if (this.pos.y < c.top && this.pos.y > c.top - (c.th || 3) - 1 && W.inside(c, this.pos.x, this.pos.z, 0.5)) this.pos.y = c.top + 0.2;
     this.speed = this.fs; this.st = 'fly'; this.on = false; this.g.position.copy(this.pos); this.g.rotation.set(0, this.yaw, 0);
     const R2 = this.rig, b = this.b, t = this.t; R2.t += dt; for (const k of R2.list) { k.position.copy(k.userData.r); k.rotation.set(0, 0, 0); k.scale.set(1, 1, 1); } const r = (n, x = 0, y = 0, z = 0) => { const q = b[n]; if (q) { q.rotation.x += x; q.rotation.y += y; q.rotation.z += z; } };
-    for (const n of ['fl', 'fr']) { r(n + '1', -1.2); r(n + '2', 1.1); } for (const n of ['bl', 'br']) { r(n + '1', 1.2); r(n + '2', -0.3); } r('neck', 0.1); r('tail1', 0.05, sin(t * 2) * 0.1); r('tail2', 0.05, sin(t * 2 - 1) * 0.12);
+    if (this.fig === 'nadim') { R2.segel.visible = true; haltGleiter(r, t, 1); if (this.flame > 0) r('ar1', 1.2); }
+    else { for (const n of ['fl', 'fr']) { r(n + '1', -1.2); r(n + '2', 1.1); } for (const n of ['bl', 'br']) { r(n + '1', 1.2); r(n + '2', -0.3); } r('neck', 0.1); r('tail1', 0.05, sin(t * 2) * 0.1); r('tail2', 0.05, sin(t * 2 - 1) * 0.12);
     const fl = sin(t * (boost ? 9 : 6)) * (boost ? 0.35 : 0.55); this.wings(0.1 + fl, -0.05, 0.1); if (this.flame > 0) { r('jaw', 0.5); r('head', -0.15); }
-    b.root.rotation.set(-this.fp * 0.8, 0, this.bank * 1.6); this.mouth.set(0, 0.62, 0.72).applyMatrix4(this.g.matrixWorld); this.headF.set(sin(this.yaw) * cos(this.fp), sin(this.fp), cos(this.yaw) * cos(this.fp)); this.effects(dt, G);
+    }
+    b.root.rotation.set(-this.fp * 0.8 + (this.fig === 'nadim' ? 0.9 : 0), 0, this.bank * 1.6); this.mouth.set(...this.F.mund).applyMatrix4(this.g.matrixWorld); this.headF.set(sin(this.yaw) * cos(this.fp), sin(this.fp), cos(this.yaw) * cos(this.fp)); this.effects(dt, G);
     if (boost && Math.random() < 0.6) this.fx.p(0, this.pos.x, this.pos.y + 0.4, this.pos.z, -this.vel.x * 0.2, -this.vel.y * 0.2, -this.vel.z * 0.2, 0.4, 0.3, '#bfe8ff', 0.6, 0, 0.5);
   }
   jump(G) { const ch = this.charging; this.buf = 0; this.coy = 0; this.st = 'air'; this.on = false; this.air = 0; this.glided = false; this.vel.y = P.jump * (ch ? 0.92 : 1); this.hold = P.holdT; if (!ch) { const sp = hypot(this.vel.x, this.vel.z); if (sp > P.air) { this.vel.x *= P.air / sp; this.vel.z *= P.air / sp; } } this.charging = 0; G.sfx('sprung'); this.fx.dust(this.pos.x, this.pos.y, this.pos.z, 3, 0.5); }
@@ -87,6 +92,7 @@ export class Hero {
   pose(dt, wasOn) {
     const R = this.rig, b = this.b, t = this.t, sp = this.speed, st = this.st; R.t += dt; for (const k of R.list) { k.position.copy(k.userData.r); k.rotation.set(0, 0, 0); k.scale.set(1, 1, 1); }
     const r = (n, x = 0, y = 0, z = 0) => { const q = b[n]; if (q) { q.rotation.x += x; q.rotation.y += y; q.rotation.z += z; } };
+    if (this.fig === 'nadim') return this.poseN(dt, r);
     const run = st === 'ground' ? clamp(sp / P.run, 0, 1.6) : 0, ch = this.charging && st === 'ground' ? 1 : 0; this.ph += dt * (st === 'ground' ? 5 + sp * 1.55 : 0);
     const ph = this.ph, br = sin(t * 2.4); let py = 0, pitch = 0, roll = 0;
     // Lehnen in Kurven
@@ -111,10 +117,25 @@ export class Hero {
     const Rr = b.root; Rr.position.set(0, py, 0); Rr.rotation.set(pitch, 0, roll);
     const fl = R.mat.userData.u.uFlash; if (fl.value > 0) fl.value = max(0, fl.value - dt * 4); this.g.visible = this.inv <= 0 || (this.t * 14 % 2) > 0.6 || this.st === 'hurt';
   }
+  // Nadim: läuft auf zwei Beinen, gleitet am gemalten Gleiter, Ansturm = Sternensprint, Feuer = Sterne aus dem Stift
+  poseN(dt, r) {
+    const R = this.rig, b = this.b, t = this.t, sp = this.speed, st = this.st, br = sin(t * 2.2); let py = 0, pitch = 0, roll = 0; const ch = this.charging && st === 'ground' ? 1 : 0, run = st === 'ground' ? clamp(sp / P.run, 0, 1.5) : 0, m = min(1, run); this.ph += dt * (st === 'ground' ? 3 + sp * 1.25 : 0); const ph = this.ph;
+    this.lean = damp(this.lean, clamp(wrap(this.yaw - (this.ly ?? this.yaw)) / dt * (st === 'glide' ? -0.12 : -0.03 * min(1, sp / 6)), -0.5, 0.5), 8, dt); this.ly = this.yaw; roll += this.lean; R.segel.visible = false;
+    if (st === 'ground') {
+      const A = 0.85 * m; r('ll1', sin(ph) * A); r('ll2', max(0, cos(ph)) * A * 1.3); r('lr1', -sin(ph) * A); r('lr2', max(0, -cos(ph)) * A * 1.3); py += abs(cos(ph)) * 0.06 * m;
+      if (ch) { pitch += 0.42; for (const [n, s] of [['l', 1], ['r', -1]]) { r('a' + n + '1', 1.25, 0, s * 0.35); r('a' + n + '2', 0.5); } r('head', -0.35); } else { r('al1', -sin(ph) * A * 0.8 + br * 0.03, 0, 0.05); r('ar1', sin(ph) * A * 0.8 - br * 0.03, 0, -0.05); pitch += 0.1 * m; r('body', br * 0.015, sin(ph) * 0.1 * m, 0); r('head', -0.06 * m - br * 0.02, this.idleT > 2 ? sin(t * 0.6) * 0.4 : 0); }
+      if (this.idleT > 4) { const w = min(1, (this.idleT - 4) * 2); r('ar1', -0.4 * w + sin(t * 5) * 0.06, 0.35 * w); r('ar2', -0.5 * w + sin(t * 8) * 0.1); r('head', 0.22 * w); } if (this.land > 0.05) { py -= this.land * 0.14; r('ll2', this.land); r('lr2', this.land); this.land = damp(this.land, 0, 9, dt); }
+    } else if (st === 'glide' || this.hover > 0) { R.segel.visible = true; haltGleiter(r, t, 0.3); pitch += st === 'glide' ? 0.32 : -0.1; const k = this.hover > 0 ? 0.75 + sin(t * 26) * 0.2 : 1 + sin(t * 3) * 0.03; R.segel.scale.set(1, k, 1); }
+    else if (st === 'air' || st === 'hurt') { const up = clamp(this.vel.y / 6, -1, 1); r('ll1', -0.7 - up * 0.3); r('ll2', 1); r('lr1', 0.35 + up * 0.2); r('lr2', 0.6); r('al1', -1 - up * 0.6, 0, 0.5); r('ar1', -1 - up * 0.6, 0, -0.5); pitch -= up * 0.12; }
+    else if (st === 'bash') { const u = clamp(this.bashT / 0.18); pitch += u * PI * 2; for (const n of ['l', 'r']) { r('l' + n + '1', -1.5); r('l' + n + '2', 1.8); r('a' + n + '1', -1.3); } r('body', 0.5); }
+    if (this.flame > 0) { const o = min(1, this.flame * 9), w = sin(this.flame * 16); r('ar1', -1.35 * o, 0, w * 0.35 * o); r('ar2', 0.7 * o); r('body', 0, 0.2 * w * o); }
+    b.root.position.set(0, py, 0); b.root.rotation.set(pitch, 0, roll); const fl = R.mat.userData.u.uFlash; if (fl.value > 0) fl.value = max(0, fl.value - dt * 4); this.g.visible = this.inv <= 0 || (t * 14 % 2) > 0.6 || st === 'hurt';
+  }
   wings(lift, back, flap) { for (const [n, s] of [['wl', 1], ['wr', -1]]) { const q = this.b[n]; if (!q) continue; q.rotation.z += s * lift; q.rotation.y += s * back; q.rotation.x += flap; } }
   effects(dt, G) {
     const f = this.fx, p = this.pos;
-    if (this.flame > 0) { const m = this.mouth; for (let i = 0; i < 4; i++) { const a = this.yaw + (Math.random() - 0.5) * 0.5, e = (Math.random() - 0.4) * 0.35, s = 9 + Math.random() * 5; f.p(0, m.x, m.y, m.z, sin(a) * s * cos(e) + this.vel.x, sin(e) * s + 0.6, cos(a) * s * cos(e) + this.vel.z, 0.26 + Math.random() * 0.12, 0.35 + Math.random() * 0.3, Math.random() < 0.5 ? '#ff7a1a' : Math.random() < 0.5 ? '#ffd060' : '#ff4a10', 0.9, -1.5, 2.4); } if (Math.random() < 0.3) f.p(1, m.x + sin(this.yaw) * 2.5, m.y + 0.3, m.z + cos(this.yaw) * 2.5, 0, 1.2, 0, 0.8, 0.6, '#6a6a6a', 0.18, -0.5, 1.5); f.flash(m.x, m.y - 1, m.z, '#ff8a30', 18); }
+    if (this.flame > 0 && this.fig === 'nadim') { const m = this.mouth, F = this.F.farben; for (let i = 0; i < 3; i++) { const a = this.yaw + (Math.random() - 0.5) * 0.55, e = (Math.random() - 0.4) * 0.35, s = 12 + Math.random() * 6; f.p(0, m.x, m.y, m.z, sin(a) * s * cos(e) + this.vel.x, sin(e) * s + 0.5, cos(a) * s * cos(e) + this.vel.z, 0.3 + Math.random() * 0.14, 0.2 + Math.random() * 0.26, F[Math.random() * 3 | 0], 1, 1, 0.6); } f.flash(m.x, m.y - 1, m.z, this.F.licht, 18); }
+    else if (this.flame > 0) { const m = this.mouth; for (let i = 0; i < 4; i++) { const a = this.yaw + (Math.random() - 0.5) * 0.5, e = (Math.random() - 0.4) * 0.35, s = 9 + Math.random() * 5; f.p(0, m.x, m.y, m.z, sin(a) * s * cos(e) + this.vel.x, sin(e) * s + 0.6, cos(a) * s * cos(e) + this.vel.z, 0.26 + Math.random() * 0.12, 0.35 + Math.random() * 0.3, Math.random() < 0.5 ? '#ff7a1a' : Math.random() < 0.5 ? '#ffd060' : '#ff4a10', 0.9, -1.5, 2.4); } if (Math.random() < 0.3) f.p(1, m.x + sin(this.yaw) * 2.5, m.y + 0.3, m.z + cos(this.yaw) * 2.5, 0, 1.2, 0, 0.8, 0.6, '#6a6a6a', 0.18, -0.5, 1.5); f.flash(m.x, m.y - 1, m.z, '#ff8a30', 18); }
     if (this.charging && this.on && Math.random() < 0.7) f.dust(p.x - sin(this.yaw) * 0.4, p.y, p.z - cos(this.yaw) * 0.4, 1, 0.6);
     if (this.superT > 0 && this.charging) for (let i = 0; i < 3; i++) f.p(0, p.x + (Math.random() - 0.5) * 0.5, p.y + 0.3 + Math.random() * 0.5, p.z + (Math.random() - 0.5) * 0.5, -sin(this.yaw) * 4, 1, -cos(this.yaw) * 4, 0.35, 0.4, Math.random() < 0.5 ? '#ffb040' : '#ff5a20', 0.9, 0, 0.8);
     if (this.st === 'glide' && Math.random() < 0.5) for (const s of [-1, 1]) { V.set(s * 0.55, 0.55, -0.15).applyMatrix4(this.g.matrixWorld); f.p(0, V.x, V.y, V.z, 0, 0, 0, 0.45, 0.07, '#ffffff', 0.55, 0, 0); }
