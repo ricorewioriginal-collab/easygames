@@ -3,7 +3,7 @@
 import * as T from 'three';
 import { Creature } from './mon.js';
 import { Arch, uTime } from './kit.js';
-import { glowTex } from './ents.js'; import { staffelei } from './gefaehrten.js';
+import { glowTex } from './ents.js'; import { zahnGeo } from './uhr.js'; import { staffelei } from './gefaehrten.js';
 import * as SV from './save.js';
 const { sin, cos, PI, hypot, abs, atan2, max, min } = Math, TAU = PI * 2, damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
 const zeichen = {}; function schild(z, col) { const k = z + col; if (zeichen[k]) return zeichen[k]; const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); x.fillStyle = col; x.strokeStyle = '#fff'; x.lineWidth = 8; x.beginPath(); x.roundRect(20, 10, 88, 84, 28); x.fill(); x.stroke(); x.beginPath(); x.moveTo(50, 92); x.lineTo(64, 120); x.lineTo(78, 92); x.fill(); x.fillStyle = '#fff'; x.font = '900 72px system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(z, 64, 55); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return (zeichen[k] = t); }
@@ -18,6 +18,7 @@ const DING = {
   skizze: A => { A.box('matt', 0.66, 0.03, 0.86, 0, 0.4, 0, '#fff6e0', 0.2); A.box('matt', 0.5, 0.035, 0.05, 0, 0.405, -0.26, '#5a4ab8', 0.2); A.ball('matt', 0.15, 0, 0.42, 0.02, '#3a9ae8', 1.2, 0.2, 1); A.ball('matt', 0.09, 0.14, 0.42, -0.1, '#ff9a3a', 1, 0.25, 1); A.box('matt', 0.4, 0.035, 0.04, 0, 0.405, 0.28, '#e0603a', 0.2); },
   blume: A => { A.cyl('matt', 0.03, 0.03, 0.5, 0, 0.25, 0, '#4a9a3a', 5); for (let k = 0; k < 3; k++) for (let i = 0; i < 6 - k; i++) { const a = i / (6 - k) * TAU + k; A.ball('matt', 0.17 - k * 0.03, sin(a) * (0.2 - k * 0.06), 0.58 + k * 0.08, cos(a) * (0.2 - k * 0.06), ['#ff5a9a', '#ff7ab0', '#ffb0d0'][k], 1, 0.7, 1, 1, 8); } },
   wolle: A => { for (let i = 0; i < 9; i++) { const a = i * 2.4; A.ball('matt', 0.2 + (i % 3) * 0.04, sin(a) * 0.22, 0.34 + cos(i) * 0.14, cos(a) * 0.22, i % 2 ? '#ffffff' : '#e4f0ff', 1, 0.9, 1, 1.05, 9); } },
+  zahnrad: A => { A.add('gold', zahnGeo(0.42, 9, 0.14, 4).rotateX(PI / 2).translate(0, 0.45, -0.07), '#ffc040'); A.ball('gold', 0.12, 0, 0.45, 0, '#fff0b0'); },
   stern: A => { const s = new T.Shape(); for (let i = 0; i < 10; i++) { const a = i / 10 * TAU, r = i % 2 ? 0.2 : 0.46; i ? s.lineTo(sin(a) * r, cos(a) * r) : s.moveTo(sin(a) * r, cos(a) * r); } const g = new T.ExtrudeGeometry(s, { depth: 0.1, bevelSize: 0.05, bevelThickness: 0.06, bevelSegments: 2 }); A.add('glatt', g, '#aef0ff', new T.Matrix4().makeTranslation(0, 0.5, -0.05), 1.1); },
   muschel: A => { for (const q of [-1, 1]) for (let i = 0; i < 7; i++) { const a = (i / 6 - 0.5) * 2; A.ball('glatt', 0.12, sin(a) * 0.26, q > 0 ? 0.16 + cos(a) * 0.3 : 0.06, q > 0 ? -0.16 : cos(a) * 0.3 - 0.12, i % 2 ? '#ffb8c8' : '#ff9ab0', 1, q > 0 ? 2 : 0.5, q > 0 ? 0.6 : 2, 1, 8); } A.ball('gold', 0.13, 0, 0.2, 0.04, '#fffaff'); },
 };

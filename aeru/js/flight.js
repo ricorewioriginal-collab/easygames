@@ -4,7 +4,7 @@ import * as T from 'three';
 import { Creature } from './mon.js';
 import * as SV from './save.js';
 const { sin, cos, hypot, atan2, PI, min, max } = Math, $ = s => document.querySelector(s), V = new T.Vector3();
-const NAME = { ring: 'Ringe', lamp: 'Laternen', get schaf() { return window.AERU?.L?.manta ? 'Blasenwollis' : 'Wolkenschafe'; } }, COL = { ring: '#ffd060', lamp: '#ff9a40', schaf: '#ffffff' };
+const NAME = { ring: 'Ringe', lamp: 'Laternen', get schaf() { return window.AERU?.L?.post ? 'Briefe' : window.AERU?.L?.manta ? 'Blasenwollis' : 'Wolkenschafe'; } }, COL = { ring: '#ffd060', lamp: '#ff9a40', schaf: '#ffffff' };
 function glow(col) { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, '#fff'); g.addColorStop(0.25, col); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return new T.SpriteMaterial({ map: t, blending: T.AdditiveBlending, depthWrite: false, transparent: true }); }
 export class Flight {
   constructor(G, L, lv) { this.G = G; this.L = L; this.lv = lv; this.pr = SV.lv(G.id); this.list = []; this.sets = {}; this.won = this.pr.x.includes('reward'); this.g = new T.Group(); lv.add(this.g);
@@ -15,7 +15,7 @@ export class Flight {
       arr.forEach(([x, z, h], i) => { const y = W.terrain(x, z) + h, o = new T.Group(); o.position.set(x, y, z); let c = null;
         if (k === 'ring') { const m = new T.Mesh(ringG, ringM); o.add(m); o.rotation.y = atan2(-x, -z) + PI / 2 * 0; }
         else if (k === 'lamp') { const cage = new T.Mesh(new T.CylinderGeometry(0.55, 0.7, 1.4, 6, 1, true), lampM); cage.material.side = T.DoubleSide; o.add(cage); const gls = new T.Mesh(new T.CylinderGeometry(0.48, 0.6, 1.3, 6), glassM.clone()); o.add(gls); const cap = new T.Mesh(new T.ConeGeometry(0.85, 0.7, 6), lampM); cap.position.y = 1.05; o.add(cap); const ch = new T.Mesh(new T.CylinderGeometry(0.04, 0.04, 6), lampM); ch.position.y = 4.4; o.add(ch); o.userData.glass = gls; }
-        else { c = new Creature('wolli', { scale: 1.1 }); o.add(c.g); for (let j = 0; j < 6; j++) { const p = new T.Mesh(puff, cloudM); const a = j / 6 * PI * 2; p.position.set(cos(a) * 1.3, -0.3 + (j % 2) * 0.2, sin(a) * 1.3); p.scale.setScalar(0.8 + (j % 3) * 0.2); o.add(p); } }
+        else { c = new Creature(L.post ? 'briefchen' : 'wolli', { scale: 1.1 }); o.add(c.g); for (let j = 0; j < (L.post ? 0 : 6); j++) { const p = new T.Mesh(puff, cloudM); const a = j / 6 * PI * 2; p.position.set(cos(a) * 1.3, -0.3 + (j % 2) * 0.2, sin(a) * 1.3); p.scale.setScalar(0.8 + (j % 3) * 0.2); o.add(p); } }
         const s = new T.Sprite(gl[k]); s.scale.setScalar(k === 'ring' ? 9 : 4); s.material.opacity = 0.5; o.add(s);
         this.g.add(o); this.list.push({ k, o, c, s, p: o.position, home: o.position.clone(), i, done: false, ph: Math.random() * 9 }); }); }
     if (this.won) this.list.forEach(t => this.take(t, true)); this.left = L.time; this.on = false; this.hud = $('#flight'); }
