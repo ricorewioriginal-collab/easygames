@@ -18,7 +18,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
 <script src="../device.js"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#123a4a">
 <meta name="description" content="AERU – Die Sterneninseln: 3D-Drachen-Plattformer. Befreie die Kristalldrachen, sammle Edelsteine, jage Eierdiebe, meistere Flugprüfungen und Bosse. Für Handy, PC, TV und Controller.">
-<title>AERU · Die Sterneninseln</title><link rel="icon" href="card.png" type="image/png"><link rel="stylesheet" href="style.css?v=r7">
+<title>AERU · Die Sterneninseln</title><link rel="icon" href="card.png" type="image/png"><link rel="stylesheet" href="style.css?v=r8">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <script src="../cloud/anmacha-cloud.js" data-game="aeru" data-prefix="aeru-save-v4" defer></script>
 </head>
@@ -41,13 +41,19 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="card" aria-live="polite"></div>
 <div id="prompt" hidden></div>
+<div id="kraft" aria-hidden="true"><i></i><i></i><i></i></div>
 <div id="dlg" hidden aria-live="polite"></div>
 <div id="menu" hidden></div>
+<div id="magie" aria-hidden="true"></div>
+<div id="kampf" hidden><div class="kf"></div><div class="kt"></div><div class="kb"></div><div class="kg"></div><div class="km" hidden></div><div class="kr" hidden><i></i><u></u></div></div>
 <div id="touch" hidden>
   <div class="tz"></div>
   <div class="stick"><i></i></div>
   <div class="tb">
     <button type="button" data-a="hint" class="k hint" aria-label="Funkel zeigt Edelsteine">✦</button>
+    <button type="button" data-a="zauber" class="k zauber" aria-label="Gewählter Zauber"><span>❄️</span></button>
+    <button type="button" data-a="kommando" class="k kommando" aria-label="Kommandomenü: Zauber, Items, Tasche">☰</button>
+    <button type="button" data-a="rolle" class="k rolle" aria-label="Ausweichrolle">⟲</button>
     <button type="button" data-a="charge" class="k charge" aria-label="Ansturm (halten), in der Luft: Kopfstoß">➶<small>Ansturm</small></button>
     <button type="button" data-a="fire" class="k fire" aria-label="Feueratem">🔥<small>Feuer</small></button>
     <button type="button" data-a="jump" class="k jump" aria-label="Springen, in der Luft: Gleiten">⤒<small>Sprung</small></button>
@@ -59,7 +65,7 @@ var t=['Halte Sprung gedrückt – Aeru springt höher. Drück in der Luft nochm
 var w=setInterval(function(){if(window.__aeruReady){clearInterval(w);var b=document.getElementById('boot');b.classList.add('weg');setTimeout(function(){b.remove()},900)}},120);
 addEventListener('error',function(e){var b=document.getElementById('bootErr');if(b&&!window.__aeruReady){b.hidden=false;b.textContent='AERU konnte nicht starten: '+(e.message||'Datei fehlt')+'. Bitte neu laden.'}});})();
 </script>
-<script type="module" src="js/main.js?v=r7"></script>
+<script type="module" src="js/main.js?v=r8"></script>
 <script src="../gamepad.js" data-pad="info nonav hud=off dlg=off" data-pad-labels="ls=Laufen / Auswählen; dpad=Laufen / Auswählen; rs=Kamera; a=Springen · halten: höher · in der Luft: Gleiten / Bestätigen; b=Feueratem / Zurück; x=Ansturm (halten) · in der Luft: Kopfstoß; y=Funkel zeigt Edelsteine; lb=Kamera links; rb=Kamera rechts; start=Pause; select=Reiseführer" defer></script>
 <script src="../egstat.js" defer></script>
 <script src="../bunte-insel/rueckweg.js" defer></script>

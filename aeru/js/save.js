@@ -6,9 +6,9 @@ export function saveCfg() { write(KC, cfg); }
 function read(k) { try { return JSON.parse(localStorage.getItem(k) || 'null') || {}; } catch (e) { return {}; } }
 function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* voll oder gesperrt */ } }
 // Fortschritt je Level: g = gesammelte Edelsteine (Ids), d = befreite Drachen, e = Eier, x = Sonderziele (Flug, Boss)
-export const fresh = () => ({ v: 4, intro: false, at: 'sonnhof', lv: {}, seen: {}, realm: 1, fig: 'aeru', end: false, t: 0, made: Date.now() });
+export const fresh = () => ({ v: 4, intro: false, at: 'sonnhof', lv: {}, seen: {}, realm: 1, fig: 'aeru', geld: 0, end: false, t: 0, made: Date.now() });
 export let S = load();
-function load() { const s = read(KS); return s && s.v === 4 ? Object.assign(fresh(), s) : null; }
+function load() { const s = read(KS); if (!s || s.v !== 4) return null; if (s.geld == null) { s.geld = 0; for (const k in s.lv || {}) s.geld += s.lv[k].v || 0; } return Object.assign(fresh(), s); }
 export function has() { return !!S; }
 export function neu() { S = fresh(); store(); return S; }
 export function store() { if (S) write(KS, S); }

@@ -360,5 +360,144 @@ def nadim():
         if q[3] in ('head', 'jaw'): q = list(q); q[0] = up(q[0]); m.ex[i] = tuple(q)
     m.build()
 
+def drache(id, sk, dk, be, hn, wg, ey, dick=1.0, hoerner='hoch', schwanz='quaste', fluff=None, rumpf=None, size=.9, sp=1.0, punkte=None):
+    """Junge Gefährtendrachen im Bau von Aeru (Art hero → wird als quad bewegt), aber mit eigener Gestalt: Hörner, Schwanz, Fell, Panzer."""
+    m = Mon(id, 'quad', .0135, .045, rough=.001); m.meta['size'] = size; m.meta['uv'] = 2.6; Y = .36; D = dick; Lc = dict(L='scale', m=.04, ro=.42)
+    m.bone('root', None, (0, 0, 0)); m.bone('body', 'root', (0, Y, 0)); m.bone('neck', 'body', (0, Y + .08, .2)); m.bone('head', 'neck', (0, Y + .3, .36)); m.bone('jaw', 'head', (0, Y + .25, .47))
+    m.bone('tail1', 'body', (0, Y, -.24)); m.bone('tail2', 'tail1', (0, Y - .07, -.52)); m.bone('tail3', 'tail2', (0, Y - .1, -.8)); m.bone('wl', 'body', (.1 * D, Y + .13, .04)); m.bone('wr', 'body', (-.1 * D, Y + .13, .04))
+    m.ell((0, Y + .04, .07), (.165 * D, .155 * D, .25), sk, 'body', **Lc); m.ell((0, Y + .01, -.13), (.145 * D, .145 * D, .2), sk, 'body', **Lc); m.ell((0, Y - .05 * D, .03), (.12 * D, .09 * D, .27), be, 'body', L='plain', ro=.55)
+    m.cap((0, Y + .08, .17), (0, Y + .27, .33), .1 * D, .082 * D, sk, 'neck', **Lc); m.cap((0, Y + .04, .19), (0, Y + .22, .37), .07 * D, .056 * D, be, 'neck', L='plain', ro=.55)
+    H = Y + .35; W = 1 + (D - 1) * .5
+    m.ell((0, H, .38), (.16 * W, .145, .15), sk, 'head', **Lc); m.cap((0, H - .035, .46), (0, H - .065, .585), .105 * W, .084 * W, sk, 'head', k=.05, **Lc); m.ell((0, H - .125, .5), (.084 * W, .035, .095), be, 'jaw', k=.02, L='plain', ro=.55); m.ell((0, H - .095, .515), (.074 * W, .02, .077), '#5a1a30', 'head', cut=True, k=-.01)
+    for g, s in ((1, 'l'), (-1, 'r')):
+        m.ell((g * .105 * W, H - .05, .43), (.064, .06, .062), sk, 'head', L='scale'); m.eye((g * .078 * W, H + .028, .49), .054, ey, 'head', (g * .46, .1, 1))
+        m.horn([(g * .065 * W, H + .076, .5), (g * .094 * W, H + .088, .49), (g * .124 * W, H + .074, .462)], .02, dk, 'head', .01, 6, 'scale', flat=.45); m.horn([(g * .03, H - .035, .622), (g * .035, H - .031, .637)], .012, dk, 'head', .006, 5)
+        if hoerner == 'widder': m.horn([(g * .08, H + .1, .36), (g * .18, H + .16, .26), (g * .25, H + .06, .2), (g * .23, H - .05, .28), (g * .17, H - .02, .34)], .05, hn, 'head', .008, 10, ridge=.1)
+        elif hoerner == 'kurz': m.horn([(g * .11, H + .09, .4), (g * .17, H + .18, .4), (g * .15, H + .26, .44)], .055, hn, 'head', .003, 9, ridge=.08); m.horn([(0, H + .0, .59), (0, H + .05, .64), (0, H + .11, .66)], .034, hn, 'head', .006, 8)
+        elif hoerner == 'mond': m.horn([(g * .07, H + .1, .34), (g * .12, H + .25, .2), (g * .09, H + .36, .02), (g * .03, H + .36, -.12)], .034, hn, 'head', .003, 9, m=-.2)
+        if fluff:
+            for i in range(5): a = i * .55; m.ell((g * (.14 + .03 * S(a * 2)) * W, H - .1 + .045 * i * .5, .34 - .035 * i), (.05, .055, .05), fluff, 'head', L='hair', ro=.9, k=.02)
+            m.cap((g * .12, H + .05, .3), (g * .27, H + .0, .2), .035, .05, fluff, 'head', L='hair', ro=.9, k=.02); m.ell((g * .3, H - .03, .18), (.045, .07, .045), fluff, 'head', L='hair', ro=.9, k=.02)
+        else: m.wing((g * .12, H - .01, .33), [(g * .2, H + .09, .26), (g * .28, H + .0, .2), (g * .22, H - .09, .25)], wg, 'head', sk, .12)
+        m.wing((g * .1 * D, Y + .14, .04), [(g * .22 * D, Y + .33 * sp, .03), (g * .5 * sp * D, Y + .38 * sp, -.08), (g * .58 * sp * D, Y + .18, -.24), (g * .4 * sp * D, Y + .05, -.26), (g * .16 * D, Y + .06, -.15)], wg, 'w' + s, hn, .16)
+        if punkte:
+            for i in range(9): z = .26 - i * .055; m.ball((g * (.13 + .02 * S(i * 2)) * D, Y + .1 + .035 * S(i * 1.9), z), .011 + .006 * ((i * .618) % 1), punkte, 'body', m=-.8, n=6)
+            for i in range(4): m.ball((g * (.06 + .03 * i), H + .1 - .02 * i, .43 - .03 * i), .009, punkte, 'head', m=-.8, n=6)
+    if fluff:
+        for i in range(16): a = i / 16 * 2 * PI; m.ell((S(a) * .13 * D, Y + .12 + Co(a) * .1, .2 + .03 * Co(a * 2)), (.062, .062, .055), fluff, 'neck' if Co(a) > 0 else 'body', L='hair', ro=.9, k=.025)
+        for i in range(3): m.ell((.03 * (i - 1), H + .14 + .03 * (i == 1), .38 - .02 * i), (.045, .06, .045), fluff, 'head', L='hair', ro=.9, k=.02)
+    if rumpf:
+        for i in range(5):
+            z = .2 - i * .115; r = (.15 + .03 * S((i + .6) / 5 * PI)) * D; m.ell((0, Y + .1 * D, z), (r * .96, .115 * D, .085), rumpf, 'body', L='leather', ro=.6, k=.012)
+            for x in (-.09, 0, .09): m.horn([(x * D, Y + .16 * D, z), (x * 1.15 * D, Y + .25 * D - abs(x) * .5, z - .02), (x * 1.2 * D, Y + .28 * D - abs(x) * .6, z - .05)], .03, hn, 'body', .005, 7)
+    else:
+        for i in range(10):
+            t = i / 9; z = .3 - t * 1.05; y = H + .13 - t * .3 if z > .2 else Y + .17 * D - (.2 - z) * .2; b = 'head' if z > .27 else 'neck' if z > .16 else 'body' if z > -.24 else 'tail1' if z > -.52 else 'tail2'
+            if fluff: m.ell((0, y + .01, z), (.035, .045, .05), fluff, b, L='hair', ro=.9, k=.02)
+            else: m.horn([(0, y - .03, z + .02), (0, y + .07 * (1 - t * .5), z - .04), (0, y + .075 * (1 - t * .5), z - .1)], .026 * (1 - t * .4), hn, b, .003, 6, 'plain', flat=.35)
+    m.cap((0, Y, -.24), (0, Y - .07, -.52), .11 * D, .07 * D, sk, 'tail1', **Lc); m.cap((0, Y - .07, -.52), (0, Y - .1, -.8), .07 * D, .043 * D, sk, 'tail2', **Lc); m.cap((0, Y - .1, -.8), (0, Y - .08, -1.0), .042 * D, .024 * D, sk, 'tail3', L='scale')
+    if schwanz == 'wolke':
+        for i in range(9): a = i * 2.4; m.ell((S(a) * .07, Y - .05 + Co(a) * .07, -1.02 - .012 * i), (.07, .07, .07), fluff, 'tail3', L='hair', ro=.9, k=.02)
+    elif schwanz == 'keule':
+        m.ell((0, Y - .07, -1.05), (.12, .11, .13), rumpf, 'tail3', L='leather', ro=.6, k=.02)
+        for i in range(8): a = i / 8 * 2 * PI; m.horn([(S(a) * .09, Y - .07 + Co(a) * .08, -1.05), (S(a) * .16, Y - .07 + Co(a) * .15, -1.07), (S(a) * .2, Y - .07 + Co(a) * .19, -1.09)], .035, hn, 'tail3', .005, 7)
+    elif schwanz == 'mond':
+        m.horn([(.0, Y - .2, -1.1), (.0, Y - .14, -.97), (0, Y - .02, -.97), (0, Y + .1, -1.13)], .06, hn, 'tail3', .004, 9, m=-.5, flat=.35); m.ball((0, Y - .03, -1.13), .035, punkte, 'tail3', m=-.9, n=8)
+    legs(m, Y - .04, .17, .1 * D, sk, .047 * D, '#fff3dc', dk); m.build()
+
+@mon
+def mira(): """Mira: Wolkendrachin mit Widderhörnern und Wattefell. Heilt die Gruppe."""; drache('mira', '#f28cb4', '#c8568c', '#fff0e2', '#ffe2a0', '#c8a0ff', '#3a9ae0', 1.04, 'widder', 'wolke', fluff='#fff6fa', size=.9, sp=.92)
+@mon
+def borka(): """Borka: kugelrunder Erddrache mit Rückenpanzer und Keulenschwanz. Schützt alle."""; drache('borka', '#8ab83e', '#4f7a24', '#f6e2a8', '#f0a23a', '#e0702a', '#b8621a', 1.34, 'kurz', 'keule', rumpf='#a8683a', size=1.0, sp=.72)
+@mon
+def sirrah(): """Sirrah: nachtblauer Sternendrache mit Mondhörnern und leuchtenden Sternsprossen. Blitzschnell."""; drache('sirrah', '#4a52c8', '#2a2c82', '#c8d4ff', '#ffe88a', '#7a4ae0', '#ffc83a', .9, 'mond', 'mond', size=.9, sp=1.2, punkte='#fff2a8')
+
+def tier(id, f, fb, kl, kl2, ohr, schnauze, schw, kopf=None, ey='#5a3a1a', dick=1.0, maske=None, nase='#2a1a1e', size=1.1, extra=None, H=.98, L='hair'):
+    """Tierische Freunde auf zwei Beinen: großer Kopf, große Augen, Kleidung, eigener Schweif. extra(m, H) setzt das Besondere drauf."""
+    m = Mon(id, 'biped', .0115, .022, rough=.0015); m.meta['size'] = size; m.meta['uv'] = 2.4; D = dick; hx = dict(L=L, ro=.75)
+    m.bone('root', None, (0, 0, 0)); m.bone('body', 'root', (0, .45, 0)); m.bone('head', 'body', (0, .8, .03)); m.bone('jaw', 'head', (0, H - .09, .14)); m.bone('tail1', 'body', (0, .36, -.12 * D)); m.bone('tail2', 'tail1', (0, .34, -.36)); m.bone('tail3', 'tail2', (0, .46, -.56))
+    m.ell((0, .58, 0), (.16 * D, .2, .14 * D), kl, 'body', L='cloth', ro=.85); m.ell((0, .42, .01), (.175 * D, .09, .155 * D), kl, 'body', L='cloth', k=.03); m.ell((0, .6, .09 * D), (.085 * D, .14, .06), fb, 'body', k=.02, **hx)
+    for i in range(9): a = i / 9 * 2 * PI; m.ell((S(a) * .165 * D, .355, Co(a) * .145 * D + .01), (.05, .035, .04), kl2, 'body', L='cloth', k=.02)
+    m.cap((-.16 * D, .47, .02), (.16 * D, .47, .02), .035, .035, '#6a4228', 'body', L='leather', k=.01); m.box((0, .47, .16 * D), (.036, .032, .01), .006, '#ffcf5a', 'body', L='plain', m=.9, ro=.25)
+    m.ell((0, H, .05), (.2, .18, .175), f, 'head', **hx); m.ell((0, H - .06, .14), (.13, .09, .09), fb, 'head', k=.03, **hx); m.cap((0, H - .03, .17), (0, H - .05, .17 + schnauze), .085, .05, f if schnauze > .1 else fb, 'head', k=.035, **hx); m.ell((0, H - .085, .15 + schnauze * .7), (.055, .03, .05), fb, 'jaw', k=.02, **hx)
+    m.cap((0, .7, 0), (0, H - .1, .03), .085, .08, f, 'body', k=.03, **hx)
+    if nase: m.ball((0, H - .022, .222 + schnauze), (.032, .024, .022), nase, 'head', ro=.12); m.ell((0, H - .092, .175 + schnauze * .7), (.035, .01, .025), '#6a2030', 'head', cut=True, k=-.005)
+    for g, sd in ((1, 'l'), (-1, 'r')):
+        if maske: m.ell((g * .08, H + .025, .165), (.068, .06, .05), maske, 'head', k=.012, **hx)
+        m.eye((g * .078, H + .035, .195), .05, ey, 'head', (g * .32, .05, 1)); m.horn([(g * .04, H + .105, .2), (g * .085, H + .122, .19), (g * .125, H + .1, .165)], .014, kopf or f, 'head', .006, 6, 'hair', flat=.5)
+        if ohr == 'riesig': m.cap((g * .12, H + .12, .02), (g * .27, H + .4, -.02), .085, .018, f, 'head', k=.02, **hx); m.cap((g * .13, H + .15, .055), (g * .255, H + .35, .02), .05, .01, '#ffc8b8', 'head', L='plain', k=.01)
+        elif ohr == 'rund': m.ell((g * .165, H + .15, .0), (.065, .065, .035), f, 'head', k=.015, **hx); m.ell((g * .165, H + .15, .028), (.04, .042, .02), fb, 'head', k=.008, **hx)
+        elif ohr == 'klein': m.ell((g * .17, H + .1, .0), (.04, .04, .028), f, 'head', k=.015, **hx)
+        elif ohr == 'feder': m.horn([(g * .1, H + .13, .08), (g * .18, H + .25, .04), (g * .25, H + .34, -.02)], .05, kopf or f, 'head', .005, 8, 'hair', flat=.5)
+        m.bone('a' + sd + '1', 'body', (g * .15 * D, .7, .02)); m.bone('a' + sd + '2', 'a' + sd + '1', (g * .25 * D, .53, .07)); A = (g * .15 * D, .7, .02); B = (g * .25 * D, .53, .07); C = (g * .24 * D, .42, .17)
+        m.cap(A, B, .052, .046, kl, 'a' + sd + '1', L='cloth'); m.ell(B, (.055, .05, .055), kl2, 'a' + sd + '1', L='cloth', k=.02); m.cap(B, C, .038, .034, f, 'a' + sd + '2', **hx); m.ell(C, (.045, .042, .047), fb if schnauze else f, 'a' + sd + '2', k=.02, **hx)
+        for k in (-1, 0, 1): m.cap((C[0] + k * .022, C[1] - .015, C[2] + .03), (C[0] + k * .026, C[1] - .035, C[2] + .05), .013, .01, fb, 'a' + sd + '2', k=.006, **hx)
+        m.bone('l' + sd + '1', 'body', (g * .085 * D, .36, 0)); m.bone('l' + sd + '2', 'l' + sd + '1', (g * .1 * D, .2, .03)); m.cap((g * .085 * D, .4, 0), (g * .1 * D, .2, .03), .068, .05, kl2, 'l' + sd + '1', L='cloth'); m.cap((g * .1 * D, .2, .03), (g * .1 * D, .06, 0), .044, .04, f, 'l' + sd + '2', **hx); m.ell((g * .1 * D, .045, .05), (.058, .042, .1), '#5a3a26' if ohr != 'feder' else '#f0a030', 'l' + sd + '2', L='leather', ro=.6)
+    if schw:
+        r, c1, c2, n = schw; P = lambda t: (S(t * 2.4) * .05, .36 - .12 * t + .42 * t * t, -.12 * D - .55 * t)
+        for i in range(n): t0, t1 = i / n, (i + 1) / n; m.cap(P(t0), P(t1), r * (.5 + .7 * S(t0 * PI * .8)), r * (.5 + .7 * S(t1 * PI * .8)), c2 if i % 2 or (c1 == c2) else c1, 'tail1' if t0 < .35 else 'tail2' if t0 < .7 else 'tail3', k=.02, **hx)
+    if extra: extra(m, H)
+    hz, K, hb = np.array((0, .8, .03)), 1.34, {m.bi['head'], m.bi['jaw']}; up = lambda p: hz + (np.array(p) - hz) * K  # großer Trickfilm-Kopf
+    for i, q in enumerate(m.pr):
+        if q[5] in hb: q = list(q); q[1] = up(q[1]); q[2] = up(q[2]) if q[0] == 'c' else q[2] * K; q[3] = tuple(x * K for x in q[3]) if q[0] == 'c' else q[3]; m.pr[i] = tuple(q)
+    for i, q in enumerate(m.ex):
+        if q[3] in ('head', 'jaw'): q = list(q); q[0] = up(q[0]); m.ex[i] = tuple(q)
+    m.build()
+
+@mon
+def safra():
+    """Safra: Wüstenfüchsin und reisende Händlerin mit Turban, Edelsteinbrosche und riesigen Ohren."""
+    def ex(m, H):
+        for i in range(4): m.cap((-.15, H + .13 + i * .035, .07 - i * .01), (.15, H + .15 + i * .03, .07 - i * .01), .045, .045, '#8a3ac0' if i % 2 else '#a85ae0', 'head', L='cloth', k=.014)
+        m.ell((0, H + .18, -.03), (.16, .1, .14), '#8a3ac0', 'head', L='cloth', k=.02); m.ball((0, H + .2, .125), .032, '#ffcf3a', 'head', m=.8, ro=.2); m.crystal((0, H + .2, .145), (0, .3, 1), .035, .026, '#4af0ff', 'head', m=-.7, n=6)
+        m.cap((.1, H + .1, -.14), (.16, H - .2, -.2), .045, .025, '#a85ae0', 'head', L='cloth', k=.02); m.cap((-.13, .74, .03), (.13, .74, .03), .05, .05, '#ffb52e', 'body', L='cloth', k=.02); m.box((-.17, .46, .1), (.05, .07, .05), .02, '#b8703a', 'body', L='leather', k=.01)
+        for i in range(5): a = (i - 2) * .32; m.ball((S(a) * .165, .7 - abs(i - 2) * -.012, Co(a) * .15 + .01), .018, ['#ff5a6a', '#ffd23a', '#4af0a0', '#4ab0ff', '#d06aff'][i], 'body', m=.2, ro=.15, n=8)
+    tier('safra', '#f2b866', '#fff3dc', '#2a9aa8', '#ffc23a', 'riesig', .1, (.095, '#f2b866', '#f2b866', 6), ey='#3a8a4a', size=1.1, extra=ex)
+@mon
+def ulara():
+    """Ulara: Schneeeule und Sternenlehrerin mit Brille, Sternenumhang und Federohren."""
+    def ex(m, H):
+        m.horn([(0, H + .03, .24), (0, H - .01, .3), (0, H - .06, .29)], .038, '#ffb52e', 'head', .006, 8)
+        for g in (1, -1):
+            m.ell((g * .085, H + .03, .15), (.1, .1, .055), '#fffdf6', 'head', L='hair', k=.01); m.cap((g * .085 - .07, H + .035, .235), (g * .085 - .05, H + .09, .23), .008, .008, '#ffc83a', 'head', L='plain', m=.9, ro=.2, k=0)
+            n = 14
+            for i in range(n): a, b = i / n * 2 * PI, (i + 1) / n * 2 * PI; m.cap((g * .083 + S(a) * .068, H + .035 + Co(a) * .068, .238), (g * .083 + S(b) * .068, H + .035 + Co(b) * .068, .238), .008, .008, '#ffc83a', 'head', L='plain', m=.9, ro=.2, k=0)
+            for i in range(5): m.horn([(g * (.17 + .012 * i), .68 - i * .05, .0), (g * (.27 + .01 * i), .55 - i * .06, -.02), (g * .29, .44 - i * .05, -.04)], .04, '#e8e4f4' if i % 2 else '#c8c0e8', 'a' + ('l' if g > 0 else 'r') + '1', .008, 7, 'hair', flat=.35)
+        m.cap((-.02, H + .035, .24), (.02, H + .035, .24), .008, .008, '#ffc83a', 'head', L='plain', m=.9, ro=.2, k=0)
+        for i in range(11): a = PI * .5 + (i / 10) * PI; m.cap((S(a) * .13, .76, Co(a) * .12), (S(a) * .25, .3, Co(a) * .24), .055, .07, '#4a3ab0' if i % 2 else '#3a2c96', 'body', L='cloth', k=.03)
+        for i in range(8): a = PI * .62 + (i / 7) * PI * .76; m.ball((S(a) * .295, .38 + .1 * (i % 3), Co(a) * .285), .016, '#ffe88a', 'body', m=-.8, n=6)
+        m.ball((0, .76, .15), .035, '#ffe27a', 'body', m=-.6, n=8)
+    tier('ulara', '#f2f0fa', '#ffffff', '#5a4ac0', '#3a2c96', 'feder', 0, None, kopf='#b8b0dc', ey='#ffb020', dick=1.12, nase=None, size=1.1, extra=ex)
+@mon
+def plitsch():
+    """Plitsch: Otter mit Taucherbrille, Ringelhemd und Muschelkette."""
+    def ex(m, H):
+        m.cap((-.19, H + .14, .05), (.19, H + .14, .05), .028, .028, '#3a3a44', 'head', L='leather', k=.008)
+        for g in (1, -1): m.ell((g * .075, H + .16, .15), (.068, .05, .03), '#ffb52e', 'head', L='plain', ro=.3, k=.006); m.ell((g * .075, H + .162, .172), (.05, .036, .02), '#7ae0ff', 'head', L='plain', m=-.25, ro=.05, k=.003)
+        for g in (1, -1):
+            for k in (-1, 0, 1): m.horn([(g * .06, H - .05, .24), (g * .15, H - .045 + k * .02, .24), (g * .22, H - .04 + k * .035, .2)], .004, '#fff8e8', 'head', .001, 4)
+        for i in range(3): m.ell((0, .66 - i * .08, .0), (.166 + .008 * i, .016, .146 + .008 * i), '#ffffff', 'body', L='cloth', k=.004)
+        for i in range(5): a = (i - 2) * .34; m.ell((S(a) * .17, .735 - .012 * (2 - abs(i - 2)), Co(a) * .15 + .01), (.024, .022, .012), '#fff0d8' if i % 2 else '#ff9ab0', 'body', L='plain', ro=.25, k=.003)
+    tier('plitsch', '#8a5a3a', '#f0dcb8', '#2a8ad0', '#1a5a98', 'klein', .06, (.085, '#8a5a3a', '#7a4c30', 7), ey='#3a2418', size=1.0, extra=ex)
+@mon
+def gero():
+    """Gero: stämmiger Dachs, Schmied mit Lederschürze, Schweißerbrille und Hammer am Gürtel."""
+    def ex(m, H):
+        m.ell((0, H + .09, .07), (.045, .1, .15), '#fffaf0', 'head', L='hair', k=.015); m.box((0, .5, .17), (.13, .19, .016), .02, '#a8683a', 'body', L='leather', k=.01); m.box((0, .5, .188), (.06, .05, .008), .01, '#7a4626', 'body', L='leather', k=.004)
+        m.cap((.24, .5, .05), (.26, .3, .08), .016, .016, '#8a5a34', 'body', L='leather', k=0); m.box((.24, .52, .05), (.05, .034, .09), .01, '#a8b0bc', 'body', L='plain', m=.85, ro=.3, k=0)
+        for g in (1, -1): m.ell((g * .07, H + .18, .11), (.052, .05, .03), '#c8a050', 'head', L='plain', m=.8, ro=.25, k=.006); m.ell((g * .07, H + .185, .132), (.036, .034, .018), '#ff9a3a', 'head', L='plain', m=-.3, ro=.1, k=.002)
+        m.cap((-.19, H + .15, .02), (.19, H + .15, .02), .022, .022, '#4a3020', 'head', L='leather', k=.006); m.ell((0, H - .13, .13), (.1, .05, .06), '#fffaf0', 'jaw', L='hair', k=.02)
+    tier('gero', '#5a5e6a', '#fffaf0', '#c8502a', '#4a4a58', 'klein', .1, (.075, '#5a5e6a', '#fffaf0', 4), ey='#4a7ac0', dick=1.25, maske='#2a2c36', size=1.1, extra=ex)
+@mon
+def wimbel():
+    """Kapitänin Wimbel: Roter Panda mit Kapitänsmütze, Uniformjacke und geringeltem Schweif."""
+    def ex(m, H):
+        m.ell((0, H + .17, .02), (.19, .05, .17), '#fff8ee', 'head', L='cloth', k=.02); m.ell((0, H + .2, .0), (.2, .045, .18), '#fff8ee', 'head', L='cloth', k=.03); m.cap((-.16, H + .145, .07), (.16, H + .145, .07), .03, .03, '#1e3a78', 'head', L='cloth', k=.015); m.ell((0, H + .13, .19), (.13, .015, .07), '#16223e', 'head', L='leather', ro=.25, k=.01); m.ball((0, H + .165, .185), .026, '#ffcf3a', 'head', m=.9, ro=.2, n=8)
+        for g in (1, -1):
+            m.ell((g * .13, H - .03, .14), (.055, .05, .045), '#fff8ee', 'head', L='hair', k=.015); m.ell((g * .17, .72, .0), (.06, .025, .06), '#ffcf3a', 'body', L='cloth', k=.01)
+            for i in range(3): m.ball((g * .06, .66 - i * .075, .145 + .006 * i), .014, '#ffcf3a', 'body', m=.9, ro=.2, n=8)
+        m.cap((-.1, .76, .06), (.1, .76, .06), .045, .045, '#ff5a4a', 'body', L='cloth', k=.02)
+    tier('wimbel', '#d8602a', '#fff0dc', '#2a4a9a', '#1e3470', 'rund', .07, (.1, '#d8602a', '#f8c890', 8), ey='#4a2a18', size=1.1, extra=ex)
+
 if __name__ == '__main__':
     for n in (sys.argv[1:] or list(REG)): REG[n]()

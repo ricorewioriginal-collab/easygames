@@ -1,8 +1,8 @@
 /* AERU – Eingabe: Tastatur/Maus, Touch, Controller und Fernbedienung liefern dieselben Aktionen.
    Aktionen: jump · fire · charge (gehalten) · hint (Funkel zeigt) · pause · atlas · Menü: up/down/left/right/ok/back */
 import { cfg } from './save.js';
-const KEY = { Space: 'jump', KeyJ: 'fire', KeyF: 'fire', KeyK: 'charge', ShiftLeft: 'charge', ShiftRight: 'charge', KeyL: 'charge', KeyR: 'hint', KeyC: 'wechsel', Escape: 'pause', KeyP: 'pause', Tab: 'atlas', KeyM: 'atlas', Enter: 'ok', NumpadEnter: 'ok', Backspace: 'back', ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right' };
-const PAD = { 0: 'jump', 1: 'fire', 2: 'charge', 3: 'hint', 4: 'wechsel', 8: 'atlas', 9: 'pause', 12: 'up', 13: 'down', 14: 'left', 15: 'right' };
+const KEY = { Space: 'jump', KeyJ: 'fire', KeyF: 'fire', KeyK: 'charge', ShiftLeft: 'charge', ShiftRight: 'charge', KeyL: 'charge', KeyR: 'hint', KeyC: 'wechsel', KeyX: 'rolle', KeyT: 'kommando', KeyG: 'zauber', Escape: 'pause', KeyP: 'pause', Tab: 'atlas', KeyM: 'atlas', Enter: 'ok', NumpadEnter: 'ok', Backspace: 'back', ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right' };
+const PAD = { 0: 'jump', 1: 'fire', 2: 'charge', 3: 'hint', 4: 'wechsel', 5: 'rolle', 8: 'atlas', 10: 'zauber', 11: 'kommando', 9: 'pause', 12: 'up', 13: 'down', 14: 'left', 15: 'right' };
 export class Input {
   constructor(cv) {
     this.cv = cv; this.keys = {}; this.held = { jump: 0, fire: 0, charge: 0 }; this.q = []; this.on = null; this.dx = 0; this.dy = 0; this.dev = 'kb'; this.prev = {}; this.rep = {}; this.t = { id: null, x: 0, y: 0, cam: null }; this.btn = {}; this.lock = false; this.camT = 0;

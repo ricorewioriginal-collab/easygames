@@ -13,6 +13,7 @@ export class UI {
   peek(what) { this.hud.classList.add('zeigen'); this.hudT = 4; if (what) { const e = { gem: '#hGem', drache: '#hDr', ei: '#hEi' }[what]; if (e) { const q = $(e); q.classList.remove('pop'); void q.offsetWidth; q.classList.add('pop'); } } }
   health(n) { this.fk.dataset.n = n; this.fk.title = ['Funkel ist fort – noch ein Treffer und Aeru ist erschöpft', 'Funkel leuchtet grün – zwei Treffer', 'Funkel leuchtet blau – drei Treffer', 'Funkel leuchtet golden – volle Kraft'][n] || ''; }
   tick(dt, paused) { if (this.hudT > 0 && !paused) { this.hudT -= dt; if (this.hudT <= 0) this.hud.classList.remove('zeigen'); } if (paused) this.hud.classList.add('zeigen'); }
+  kraft(h) { const e = $('#kraft'), v = h.flying || (h.on && h.kraft >= h.kraftMax); e.classList.toggle('an', !v && h.st !== 'ground' || (!v && h.kraft < h.kraftMax)); const n = Math.round(h.kraftMax); if (e.childElementCount !== n) e.innerHTML = '<i></i>'.repeat(n); [...e.children].forEach((c, i) => c.style.setProperty('--v', Math.min(1, Math.max(0, h.kraft - i)).toFixed(2))); }
   toast(t, ms = 3400) { const e = this.toastE; e.textContent = t; e.classList.add('an'); clearTimeout(this.tt); this.tt = setTimeout(() => e.classList.remove('an'), ms); }
   card(title, sub, ms = 3200) { const e = this.cardE; e.innerHTML = `<small>${sub || ''}</small><strong>${title}</strong>`; e.classList.remove('an'); void e.offsetWidth; e.classList.add('an'); clearTimeout(this.ct); this.ct = setTimeout(() => e.classList.remove('an'), ms); }
   promptOn(html) { if (!html) { this.prompt.hidden = true; return; } this.prompt.innerHTML = html; this.prompt.hidden = false; }
@@ -45,10 +46,15 @@ export class UI {
     <tr><td>Laufen</td><td>WASD / Pfeile</td><td>linker Stick</td><td>linke Hälfte ziehen</td></tr>
     <tr><td>Springen · halten = höher</td><td>Leertaste</td><td>A / ✕</td><td>Sprung</td></tr>
     <tr><td>Gleiten (in der Luft)</td><td>Leertaste</td><td>A / ✕</td><td>Sprung</td></tr>
-    <tr><td>Schweben (im Gleiten)</td><td>Leertaste</td><td>A / ✕</td><td>Sprung</td></tr>
+    <tr><td>Schweben (ohne Flugkraft)</td><td>Leertaste</td><td>A / ✕</td><td>Sprung</td></tr>
     <tr><td>Feueratem · Nadim: Sternenstift</td><td>J, F oder Linksklick</td><td>B / ◯</td><td>Feuer</td></tr>
     <tr><td>Ansturm (halten)</td><td>Umschalt, K oder Rechtsklick</td><td>X / ▢</td><td>Ansturm</td></tr>
+    <tr><td>Flügelschlag (im Gleiten, kostet Flugkraft)</td><td>Leertaste</td><td>A / ✕</td><td>Sprung</td></tr>
+    <tr><td>Sturzflug (im Gleiten halten)</td><td>Umschalt / K</td><td>X / ▢</td><td>Ansturm</td></tr>
+    <tr><td>Ausweichrolle</td><td>X</td><td>RB / R1</td><td>⟲</td></tr>
     <tr><td>Kopfstoß (in der Luft)</td><td>Umschalt / K</td><td>X / ▢</td><td>Ansturm</td></tr>
+    <tr><td>Kommandomenü (Verwandlung, Zauber, Items, Tasche)</td><td>T</td><td>rechter Stick drücken</td><td>☰</td></tr>
+    <tr><td>Gewählter Zauber</td><td>G</td><td>linker Stick drücken</td><td>❄️</td></tr>
     <tr><td>Kamera</td><td>Maus, Q / E</td><td>rechter Stick, LT / RT</td><td>rechte Hälfte wischen</td></tr>
     <tr><td>Aeru / Nadim wechseln</td><td>C</td><td>LB / L1</td><td>✏️ 🐲</td></tr>
     <tr><td>Funkel zeigt Edelsteine</td><td>R</td><td>Y / △</td><td>✦</td></tr>
