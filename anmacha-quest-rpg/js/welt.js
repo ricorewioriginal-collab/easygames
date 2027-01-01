@@ -1,12 +1,12 @@
 /* Aetherion – sichtbare Weltkarte: Gelände, Meer, Wälder nach Landschaft, Orte als Modelle, Tore, Luftschiff */
 import { bauten as inselBauten } from './insel.js'; import * as T from 'three';
-import { Arch, V3, PI, clamp, sm, lerp, rng, noise2, fbm, tex, plant, tufts, fluid, sky, motes, dispose, uTime, nass } from './kit.js';
+import { Arch, V3, PI, clamp, sm, lerp, rng, noise2, fbm, tex, plant, tufts, fluid, sky, motes, dispose, uTime, nass, ufer } from './kit.js';
 import { haus, P } from './bau.js';
 import { WW, WH, WC, PUNKT, HAFEN, TORE, WEGE, INSELN, feld, hoeheAt, biom, region, begehbar, torNah } from './weltdaten.js';
 const TH = { sky: ['#3a7cc8', '#c4e4f4', '#fff0d0'], az: 0.8, el: 0.8, sun: ['#fff0d8', 3.2], hemi: ['#d0e8ff', '#7a8058', 1.15], fog: ['#c0dcec', 60, 190], gnd: '#6a8a4a' };
 export class World {
   constructor(Q, renderer, flags) {
-    this.Q = Q; this.flags = flags; this.g = new T.Group(); this.r = rng(77); const s = sky(renderer, TH); this.env = s.env; this.dir = s.dir; this.dome = s.dome; this.g.add(s.dome); this.F = feld(); this.ground(); const f = fluid('meer', 900, 900, WW * WC / 2, -0.55, WH * WC / 2); this.meer = f; this.g.add(f); this.nature(); this.places(); this.gates(); const n = this.sun = new T.DirectionalLight(TH.sun[0], TH.sun[1]); this.g.add(n, n.target, new T.HemisphereLight(...TH.hemi)); if (Q.shadow) { n.castShadow = true; n.shadow.mapSize.set(Q.shadow, Q.shadow); const c = n.shadow.camera; c.left = c.bottom = -36; c.right = c.top = 36; c.near = 5; c.far = 160; n.shadow.bias = -0.0006; n.shadow.normalBias = 0.08; } if (Q.motes) { this.mote = motes('licht', Q.motes, [44, 14, 40]); this.snow = motes('schnee', Q.motes * 2, [44, 16, 40]); this.g.add(this.mote, this.snow); }
+    this.Q = Q; this.flags = flags; this.g = new T.Group(); this.r = rng(77); const s = sky(renderer, TH); this.env = s.env; this.dir = s.dir; this.dome = s.dome; this.g.add(s.dome); this.F = feld(); this.ground(); const f = fluid('meer', 900, 900, WW * WC / 2, -0.55, WH * WC / 2); this.meer = f; this.ufT = ufer(f, WW, WH, (x, y) => sm(-2.3, -0.62, hoeheAt(x, y)), WC); this.g.add(f); this.nature(); this.places(); this.gates(); const n = this.sun = new T.DirectionalLight(TH.sun[0], TH.sun[1]); this.g.add(n, n.target, new T.HemisphereLight(...TH.hemi)); if (Q.shadow) { n.castShadow = true; n.shadow.mapSize.set(Q.shadow, Q.shadow); const c = n.shadow.camera; c.left = c.bottom = -36; c.right = c.top = 36; c.near = 5; c.far = 160; n.shadow.bias = -0.0006; n.shadow.normalBias = 0.08; } if (Q.motes) { this.mote = motes('licht', Q.motes, [44, 14, 40]); this.snow = motes('schnee', Q.motes * 2, [44, 16, 40]); this.g.add(this.mote, this.snow); }
   }
   attach(scene) { scene.add(this.g); scene.environment = this.env.texture; scene.environmentIntensity = 0.55; scene.fog = this.fog = new T.Fog(...TH.fog); this.fb = this.fb || new T.Color(TH.fog[0]); this.fn = TH.fog[1]; this.ff = TH.fog[2]; this.scene = scene; }
   /* Unter Wasser: Wasserfläche weg, blaues Licht */
@@ -45,7 +45,7 @@ export class World {
   // Baumstämme abstoßen
   push(p, r) { const kx = p.x / 6 | 0, kz = p.z / 6 | 0; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (const s of this.sg[(kx + a) + '_' + (kz + b)] || []) { const dx = p.x - s[0], dz = p.z - s[1], l = Math.hypot(dx, dz), q = r + 0.35; if (l < q && l > 1e-4) { p.x = s[0] + dx / l * q; p.z = s[1] + dz / l * q; } } }
   update(dt, t, x, z, fly) { if (this.tief) { this.sun.target.position.set(x, 0, z); this.sun.position.set(x + this.dir.x * 70, this.dir.y * 70, z + this.dir.z * 70); if (this.mote) this.mote.visible = this.snow.visible = false; return; } const s = this.sun; s.target.position.set(x, 0, z); s.position.set(x + this.dir.x * 70, this.dir.y * 70 + (fly || 0), z + this.dir.z * 70); const q = biom(x / WC, z / WC); if (this.mote) { this.mote.material.uniforms.o.value.set(x - 22, this.y(x, z) + (fly || 0), z - 20); this.snow.material.uniforms.o.value.copy(this.mote.material.uniforms.o.value); this.snow.visible = q.s > 0.4 && !fly; this.mote.visible = !this.snow.visible; } const c = this.fb, w = Math.min(1, dt * 1.5); c.lerp(World.c.set(q.s > 0.5 ? '#c4d8ea' : q.a > 0.5 ? '#e0a880' : q.r > 0.5 ? '#e8c4d0' : q.g > 0.5 ? '#ecd8b8' : TH.fog[0]), w); this.fn += ((fly ? 110 : 60) - this.fn) * w; this.ff += ((fly ? 330 : 190) - this.ff) * w; this.fog.color.copy(c); this.fog.near = this.fn; this.fog.far = this.ff; }
-  dispose() { this.env.dispose(); dispose(this.g); }
+  dispose() { this.ufT?.dispose(); this.sun?.dispose(); this.env.dispose(); dispose(this.g); }
 }
 World.c = new T.Color();
 /* Ein Feld Meeresgrund (n × n) für die Tauchfahrt; hoch(x, z) liefert die Tiefe oder null */
