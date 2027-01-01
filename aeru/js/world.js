@@ -88,6 +88,8 @@ export class World {
   // Sprungpilz unter den Füßen? → Absprungtempo
   padAt(x, z, y) { for (const c of this.nah(x, z)) if (c.bounce && abs(y - c.top) < 0.5 && this.inside(c, x, z, 0)) return c.bounce; return 0; }
   verdeckt(x, y, z) { for (const c of this.nah(x, z)) { if (c.baum || c.bridge || (c.r || min(c.hw, c.hd)) < 0.5) continue; const t = c.da ? this.oben(c, x, z) : c.top; if (y < t + 0.2 && y > (c.fest ? c.top - 30 : c.top - (c.th || 0.6)) - 0.2 && this.inside(c, x, z, 0.25)) return true; } return false; }
+  raus(p, rad, step, dt) { // steckt jemand in einem festen Körper (von oben hineingefallen), gleitet er seitlich heraus
+    if (!this.blocked(p.x, p.z, p.y, rad, step)) return false; for (const c of this.nah(p.x, p.z)) { const t = c.da ? this.oben(c, p.x, p.z) : c.top; if (t <= p.y + step || (c.fest ? c.bot ?? -1e9 : c.top - (c.th || 0.6)) >= p.y + 1.1 || !this.inside(c, p.x, p.z, rad)) continue; let x = p.x - c.x, z = p.z - c.z; const l = hypot(x, z); if (l < 0.05) { x = 1; z = 0; } else { x /= l; z /= l; } const k = min(0.12, 7 * dt), nx = p.x + x * k, nz = p.z + z * k; if (this.terrain(nx, nz) < p.y + 1.2) { p.x = nx; p.z = nz; p.y = max(p.y, this.terrain(nx, nz)); return true; } } return false; }
   addBox(x, z, hw, hd, top, rot = 0, o = {}) { const c = { x, z, hw, hd, top, rot, ...o }; if (o.solid) c.fest = 1; (o.solid ? this.solids : this.col).push(c); return this.merken(c); }
   addCyl(x, z, r, top, o = {}) { const c = { x, z, r, top, ...o }; if (o.solid !== false) c.fest = 1; (c.fest ? this.solids : this.col).push(c); return this.merken(c); }
   /* ---------- Netz */

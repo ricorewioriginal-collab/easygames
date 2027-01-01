@@ -4,7 +4,7 @@ import * as T from 'three';
 import { Creature } from './mon.js';
 import * as SV from './save.js';
 const { sin, cos, hypot, atan2, PI, min, max } = Math, $ = s => document.querySelector(s), V = new T.Vector3();
-const NAME = { ring: 'Ringe', lamp: 'Laternen', schaf: 'Wolkenschafe' }, COL = { ring: '#ffd060', lamp: '#ff9a40', schaf: '#ffffff' };
+const NAME = { ring: 'Ringe', lamp: 'Laternen', get schaf() { return window.AERU?.L?.manta ? 'Blasenwollis' : 'Wolkenschafe'; } }, COL = { ring: '#ffd060', lamp: '#ff9a40', schaf: '#ffffff' };
 function glow(col) { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, '#fff'); g.addColorStop(0.25, col); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return new T.SpriteMaterial({ map: t, blending: T.AdditiveBlending, depthWrite: false, transparent: true }); }
 export class Flight {
   constructor(G, L, lv) { this.G = G; this.L = L; this.lv = lv; this.pr = SV.lv(G.id); this.list = []; this.sets = {}; this.won = this.pr.x.includes('reward'); this.g = new T.Group(); lv.add(this.g);
@@ -19,7 +19,7 @@ export class Flight {
         const s = new T.Sprite(gl[k]); s.scale.setScalar(k === 'ring' ? 9 : 4); s.material.opacity = 0.5; o.add(s);
         this.g.add(o); this.list.push({ k, o, c, s, p: o.position, home: o.position.clone(), i, done: false, ph: Math.random() * 9 }); }); }
     if (this.won) this.list.forEach(t => this.take(t, true)); this.left = L.time; this.on = false; this.hud = $('#flight'); }
-  start() { const G = this.G; this.on = !this.won; this.hud.hidden = false; this.draw(); if (this.won) { G.toast('Flug gemeistert – genieß die Aussicht. Pause → Zurück zur Heimatwelt.'); return; } G.toast('Ringe, Laternen und Wolkenschafe – alle, bevor die Zeit abläuft! Sprung halten: Turbo.', 'tip-flug'); }
+  start() { const G = this.G; this.on = !this.won; this.hud.hidden = false; this.draw(); if (this.won) { G.toast('Flug gemeistert – genieß die Aussicht. Pause → Zurück zur Heimatwelt.'); return; } G.toast('Ringe, Laternen und ' + NAME.schaf + ' – alle, bevor die Zeit abläuft! Sprung halten: Turbo.', 'tip-flug'); }
   take(t, quiet) { t.done = true; if (t.k === 'lamp') { t.o.userData.glass.material.emissiveIntensity = 2.4; t.s.material = t.s.material.clone(); t.s.material.opacity = 1; t.s.scale.setScalar(7); return quiet || this.got(t); } t.o.visible = false; if (!quiet) this.got(t); }
   got(t) { const G = this.G, S = this.sets[t.k]; S.got++; G.sfx(t.k === 'ring' ? 'ring' : t.k === 'lamp' ? 'lampe' : 'puff'); G.fx.spark(t.p.x, t.p.y, t.p.z, COL[t.k], 22, 7); if (t.k === 'schaf') G.fx.dust(t.p.x, t.p.y - 0.5, t.p.z, 10, 1.6, '#ffffff');
     G.E.spill(t.p.x, t.p.y, t.p.z, t.k === 'ring' ? 2 : 5, 'fl-' + t.k + t.i);
