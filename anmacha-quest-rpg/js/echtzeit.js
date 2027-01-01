@@ -52,7 +52,7 @@ export class Echtzeit extends BattleView {
     this.dran = null; this.weit(); return B.over;
   }
   update(dt0, inp) {
-    if (this.lauf && !this.pause) { const d = Math.min(dt0, 0.05) * (this.zeitlupe > 0 ? 0.35 : 1) * (this.schnell ? 0.22 : 1); this.sim(d, this.schnell || !inp ? { x: 0, y: 0 } : inp); }
+    if (this.lauf && !this.pause) { const d = Math.min(dt0, 0.05) * this.takte() * (this.schnell ? 0.22 : 1); this.sim(d, this.schnell || !inp ? { x: 0, y: 0 } : inp); }
     super.update(dt0);
     if (this.lauf && !this.pause && this.held) { const p = this.held.v.pos; this.cam.updateMatrixWorld(); const h = this.v.set(p.x, p.y + 0.9, p.z).applyMatrix4(this.cam.matrixWorldInverse), z = -h.z; h.applyMatrix4(this.cam.projectionMatrix); uHide.value.set(h.x, h.y, z, 0.4); }
     if (this.lauf && (this.B.over || this.ende)) { this.lauf = false; this.fertig?.(); }
@@ -64,7 +64,7 @@ export class Echtzeit extends BattleView {
     for (const u of B.units) { if (u.dead) continue; const r = u.rt; r.busy -= d; r.inv -= d; r.stun -= d; r.wache -= d; r.cd -= d; r.tk -= d; if (r.wache <= 0 && u.guard && u.side === 0) u.guard = false; if (r.tk <= 0) { r.tk = this.zugzeit(u); this.zug(u); if (u.dead) continue; } }
     for (const u of B.alive(0)) { if (u === this.held && !this.auto) this.spieler(u, d, inp); else this.helfer(u, d); }
     for (const u of B.alive(1)) this.feind(u, d);
-    this.abstand(); if (this.vorOrt) for (const u of B.units) if (!u.dead && !u.mv) u.v.pos.y = this.boden(u.v.pos.x, u.v.pos.z);
+    for (const u of B.units) this.rutscht(u, d); this.abstand(); if (this.vorOrt) for (const u of B.units) if (!u.dead && !u.mv) u.v.pos.y = this.boden(u.v.pos.x, u.v.pos.z);
     for (const w of [...this.warn]) { w.t += d; const k = clamp(w.t / w.d); w.i.scale.setScalar(0.05 + k * 0.95); w.g.position.set(w.p.x, this.boden(w.p.x, w.p.z) + 0.06, w.p.z); w.r.material.opacity = 0.5 + Math.sin(this.rz * 18) * 0.2; if (w.t > w.d + 0.1) this.warnAus(w); }
     this.folgen(); if (this.lock) { this.zm = this.lock; this.zme.style.display = ''; for (const f of B.foes) f.e_.classList.toggle('gew', f === this.lock); }
   }
@@ -85,6 +85,9 @@ export class Echtzeit extends BattleView {
   radius(u) { return u.side ? Math.max(0.55, u.r || 0.6) : 0.5; }
   abstand() { const L = this.B.units.filter(u => !u.dead && !u.mv); for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const a = L[i].v.pos, b = L[j].v.pos, m = this.radius(L[i]) + this.radius(L[j]), dx = b.x - a.x, dz = b.z - a.z, l = Math.hypot(dx, dz) || 0.01; if (l < m) { const k = (m - l) / l * 0.5, wa = L[i].side && L[i].e.boss ? 0.2 : 1, wb = L[j].side && L[j].e.boss ? 0.2 : 1, [x1, z1, x2, z2] = [a.x, a.z, b.x, b.z]; a.x -= dx * k * wa; a.z -= dz * k * wa; b.x += dx * k * wb; b.z += dz * k * wb; this.rand(a, x1, z1); this.rand(b, x2, z2); } } }
   reich(u, z) { return (u.side ? 0.7 + u.r * 0.85 : 1.05 + (HEROES[u.id]?.cls === 'spear' ? 0.6 : 0)) + this.radius(z) * 0.8; }
+  // Rückstoß: schiebt über wenige Bilder weg, nie durch Wände; der Kombo-Abschluss stößt weit
+  stoss(u, dx, dz, k, e) { const w = (e.u?.rt?.schluss ? 1.5 : 0.5) * k; if (w > 0.05) u.rt.stz = { dx, dz, w, t: 0 }; }
+  rutscht(u, d) { const s = u.rt.stz; if (!s) return; if (u.dead || u.mv) { u.rt.stz = null; return; } const a = Math.min(1, s.t / 0.16); s.t += d; const b = Math.min(1, s.t / 0.16), p = u.v.pos, ax = p.x, az = p.z, q = s.w * ((1 - (1 - b) ** 2) - (1 - (1 - a) ** 2)); p.x += s.dx * q; p.z += s.dz * q; this.rand(p, ax, az); if (b >= 1) u.rt.stz = null; }
   /* ---------- Spielerfigur */
   spieler(u, d, inp) {
     const r = u.rt; if (this.steht(u)) { this.halt(u); return; } if (r.busy > 0 || u.mv) return;
@@ -102,7 +105,7 @@ export class Echtzeit extends BattleView {
     this.nach(r.busy, () => { if (r.puffer && !u.dead && u === this.held) { r.puffer = 0; this.hau(u); } });
   }
   // ein Kombo-Treffer: Rundenschaden mal Kombo-Faktor
-  treffer(u, z, i, q) { const B = this.B; if (z.dead || B.over) return; const P = B.plan(u, { a: 'attacke', to: z }); P.s = { ...P.s, m: KOMBO[i] * (u === this.held && !this.auto ? 1 : HILFE) }; const ev = B.apply(P, P.hits[0], q); if (ev.some(x => x.k === 'schaden')) { u.ip = Math.min(100, u.ip + 1.6); const sn = hieb(this.ku, u, z, P, i, ev.some(x => x.crit)); if (sn) this.snd(sn); if (i === 3) this.sk = Math.max(this.sk, 0.6); } this.zeig(ev); }
+  treffer(u, z, i, q) { const B = this.B; if (z.dead || B.over) return; const P = B.plan(u, { a: 'attacke', to: z }); P.s = { ...P.s, m: KOMBO[i] * (u === this.held && !this.auto ? 1 : HILFE) }; const ev = B.apply(P, P.hits[0], q); u.rt.schluss = i === 3; if (ev.some(x => x.k === 'schaden')) { u.ip = Math.min(100, u.ip + 1.6); const sn = hieb(this.ku, u, z, P, i, ev.some(x => x.crit)); if (sn) this.snd(sn); if (i === 3) this.sk = Math.max(this.sk, 0.6); } this.zeig(ev); }
   rolle(u, weg) {
     const r = u.rt; if (this.rz - r.roll < 0.5 || u.mv || this.steht(u)) return; r.roll = this.rz; r.busy = 0.42; r.inv = 0.42; r.puffer = 0;
     const f = this.cl.clone().sub(this.cp).setY(0).normalize(), I = u === this.held && this.inp || { x: 0, y: 0 }; let x = -f.z * I.x + f.x * -I.y, z = f.x * I.x + f.z * -I.y; if (weg) { x = u.v.pos.x - weg.x; z = u.v.pos.z - weg.z; } if (Math.hypot(x, z) < 0.1) { const q = this.lock?.v.pos || new V3(u.v.pos.x + 1, 0, u.v.pos.z); x = u.v.pos.x - q.x; z = u.v.pos.z - q.z; } const l = Math.hypot(x, z) || 1, p = u.v.pos.clone(); let w = 3.3; while (w > 0.4 && !this.frei(u.v.pos.x + x / l * w, u.v.pos.z + z / l * w)) w -= 0.4; p.x += x / l * w; p.z += z / l * w; this.rand(p);
