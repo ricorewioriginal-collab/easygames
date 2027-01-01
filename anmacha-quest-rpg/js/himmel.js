@@ -2,7 +2,7 @@
    S.uhr zählt Spielstunden seit Beginn (24 Stunden = 20 Minuten). In Szenen und Menüs steht die Uhr still, und Szenen spielen nie im Stockdunkeln.
    Das Wetter hängt nur von Landschaft und Uhrzeit ab: wer neu lädt, trifft dasselbe Wetter an. */
 import * as T from 'three';
-import { V3, clamp, sm, lerp, rng, uTime, uNass, uWind, uSpiegel, uLaub, uHell } from './kit.js'; import { biom, WC } from './weltdaten.js'; import { cfg } from './save.js';
+import { V3, clamp, sm, lerp, rng, uTime, uNass, uWind, uSpiegel, uLaub, uHell, uSonne, uSonF, uAussen, uRegen } from './kit.js'; import { biom, WC } from './weltdaten.js'; import { cfg } from './save.js';
 const C = c => new T.Color(c), TAG = 24 / 1200, FEST = 3;
 const DAEMM = { sun: C('#ffa060'), hemi: C('#d0a0b0'), a: C('#3c4c90'), b: C('#f09a70'), c: C('#ffc488'), fog: C('#d8a088') }, NACHT = { sun: C('#9ab4ff'), hemi: C('#5a7cd0'), a: C('#060b24'), b: C('#1b2c5c'), c: C('#a8bcf0'), fog: C('#1a2850') };
 const GRAU = C('#8794a4'), SAND = C('#d09a68'), WEISS = C('#ccd8e6');
@@ -18,7 +18,7 @@ export class Himmel {
   constructor(X) { this.X = X; this.z = { ...LEER }; this.o = null; this.blitz = 0; this.q = X.G.Q; this.c = new T.Color(); }
   /* Ziel setzen: Weltkarte, Ort oder Kampfplatz. Ohne Himmel (Höhle, Haus, Bühne) ruht alles. */
   setze(o, scene, klima) {
-    this.basis(); this.o = null; this.klima = klima; if (!o || !klima || cfg.himmel === false) { uNass.value = 0; uWind.value = uLaub.value = uHell.value = 1; this.still(); if (this.tropf) this.tropf.visible = false; return; }
+    this.basis(); this.o = null; this.klima = klima; if (!o || !klima || cfg.himmel === false) { uNass.value = uAussen.value = uRegen.value = 0; uWind.value = uLaub.value = uHell.value = 1; uSonne.value.set(0.35, 0.8, 0.45).normalize(); uSonF.value.setRGB(0.5, 0.5, 0.5); this.still(); if (this.tropf) this.tropf.visible = false; return; }
     this.o = o; this.scene = scene; const u = o.dome.material.uniforms, h = o.g.children.find(q => q.isHemisphereLight);
     o.hb ||= { sun: o.sun.color.clone(), si: o.sun.intensity, h, hc: h.color.clone(), hi: h.intensity, a: u.a.value.clone(), b: u.b.value.clone(), c: u.c.value.clone(), cl: u.cl.value, dir: o.dir.clone(), az: Math.atan2(o.dir.x, o.dir.z), el: Math.asin(clamp(o.dir.y, -1, 1)), fog: o.fb || scene.fog.color.clone(), near: scene.fog.near, far: scene.fog.far };
     if (!this.tropf) this.tropf = tropfen(this.q); this.tropf.removeFromParent(); scene.add(this.tropf); this.lauf(0, true);
@@ -37,6 +37,7 @@ export class Himmel {
     this.blitz = Math.max(0, this.blitz - dt * 4.5); if (dt && z.b > 0.5 && z.r > 0.5 && Math.random() < dt * 0.11 && !X.regie) { this.blitz = 1; this.X.G.audio.play('k_beben', 0.28, 0.62); } const fl = this.blitz * (0.6 + 0.4 * Math.sin(X.t * 70)) * (cfg.shake ? 1 : 0.25);
     mix(o.sun.color, b.sun, 'sun', 0.35); mix(b.h.color, b.hc, 'hemi', 0.4); mix(u.a.value, b.a, 'a', 0.72); mix(u.b.value, b.b, 'b', 0.72); mix(u.c.value, b.c, 'c', 0.8); o.sun.intensity = b.si * (1 - z.n * 0.66 - z.d * 0.1) * (1 - z.w * 0.68) * kreuz + fl * 3; b.h.intensity = b.hi * (1 - z.n * 0.16) * (1 + z.w * 0.14) + fl * 1.6; u.st.value = sm(0.5, 1, z.n) * (1 - z.w); u.cl.value = b.cl ? lerp(b.cl, 1.5, z.w) : z.w;
     const f = this.scene.fog; if (f) { mix(f.color, o.fb || b.fog, 'fog', 0.6); const g = Math.max(z.ne, z.s * 0.55, z.sa * 0.8, z.r * 0.22), fn = o.fb ? o.fn : b.near, ff = o.fb ? o.ff : b.far; f.near = fn * (1 - g * 0.72); f.far = ff * (1 - g * 0.5); } this.scene.environmentIntensity = 0.55 * (1 - z.n * 0.62) * (1 - z.w * 0.15) + fl * 0.5; o.nf = 0.6 + z.n * 0.65 + z.d * 0.3 + z.w * 0.15;
+    uSonne.value.copy(o.dir); uSonF.value.copy(o.sun.color).multiplyScalar(o.sun.intensity / b.si * (1 - z.w * 0.8)); uAussen.value = 1; uRegen.value = z.r;
     // Nässe: wächst im Regen, trocknet langsam
     this.nass = hart ? z.r : clamp((this.nass || 0) + dt * (z.r > 0.2 ? 0.07 : -0.018)); uNass.value = this.nass * (kl === 'schnee' || kl === 'asche' ? 0 : 1); uWind.value = z.v; uLaub.value = 1 - z.n * 0.22 - z.w * (0.2 - z.n * 0.14) - this.nass * 0.1; uHell.value = (1 - z.n * 0.62 - z.d * 0.12) * (1 - z.w * 0.28); uSpiegel.value.copy(u.b.value).multiplyScalar(0.9);
     const t = this.tropf, a = Math.max(z.r, z.s, z.sa), M = t.material.uniforms; t.visible = a > 0.02; if (t.visible) { const sand = z.sa > z.s && z.sa > z.r, sn = !sand && z.s > z.r; M.a.value = a; M.v.value.set(...(sand ? [15, 0.6, 3] : sn ? [3 + z.s * 6, 3.2, 1.5] : [2 + z.b * 3.5, 17, 0.6])); M.l.value = sand ? 0.07 : sn ? 0.022 : 0.045; M.c.value.set(sand ? '#f0c898' : sn ? '#ffffff' : '#c4d8ec').multiplyScalar(1 - z.n * 0.5); M.op.value = sand ? 0.4 : sn ? 0.85 : 0.42; const p = X.G.mode === 'kampf' && X.G.V && !X.G.V.o.vorOrt ? this.mitte : X.look; M.o.value.set(p.x - 20, p.y - 3, p.z - 18); if (dt && z.r > 0.15) this.spritzer(p, z.r, dt); }
@@ -44,7 +45,7 @@ export class Himmel {
   }
   spritzer(p, r, dt) { const X = this.X, B = X.G.mode === 'kampf' && X.G.V, fx = (B ? B.fx : X.fx); let n = r * (this.q.motes / 120) * 46 * dt; for (n = (n | 0) + (Math.random() < n % 1 ? 1 : 0); n > 0; n--) { const x = p.x + (Math.random() - 0.5) * 20, z = p.z + (Math.random() - 0.5) * 15; let y = 0; if (!B || B.o.vorOrt) { if (X.flug) return; y = X.boden(x, z); } fx.p(0, x, y + 0.06, z, 0, 0.7, 0, 0.16, 0.09, '#d8e8f8', 0.55, -4, 0.5); } }
   still() { const s = this.X.G.audio; s.dauer('rain', 0); s.dauer('wind', 0); }
-  dispose() { this.still(); uNass.value = 0; uWind.value = uLaub.value = uHell.value = 1; if (this.tropf) { this.tropf.removeFromParent(); this.tropf.geometry.dispose(); this.tropf.material.dispose(); } this.o = null; }
+  dispose() { this.still(); uNass.value = uAussen.value = uRegen.value = 0; uWind.value = uLaub.value = uHell.value = 1; if (this.tropf) { this.tropf.removeFromParent(); this.tropf.geometry.dispose(); this.tropf.material.dispose(); } this.o = null; }
 }
 export const klimaVon = (X, thn) => X.kind === 'welt' ? 'welt' : X.kind === 'ort' && X.L?.th.ort ? ORTKLIMA[thn] || 'mild' : null;
 /* Regen, Schneetreiben und Sand sind dieselben Striche, nur mit anderem Wind */
