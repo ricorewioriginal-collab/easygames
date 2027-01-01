@@ -27,7 +27,12 @@
 - **Aufgaben** (`js/aufgaben.js`): Bewohner mit Sammeln, Feuerschalen, Ringflug (Flügelkraft: Sprung im Gleiten steigt) und Gegnern; Lohn ist ein Drachenei `q<i>` in `pr.e`. `play.cjs … aufgaben` spielt alle durch.
 - Erreichbarkeit aller Orte, Drachen, Bewohner und Sammelstücke rechnerisch geprüft (Laufen, Springen, Gleiten, Pilze, Aufwind); Ringflüge mit echter Steuerung geflogen, 16–24 s Reserve.
 
+## Januar 2027: Nadim und neue Optik
+- **Nadim Al-Najm** (`js/gefaehrten.js`, Modell `tools/aeru/drachen.py nadim`): Begleiter von Anfang an und spielbar (`S.fig`, `Hero.figur()`), eigene Bewegungen (`Hero.poseN`), Gleiter, Sternenstift. Seine drei Aufgaben starten an Staffeleien (`erfinder: 1`).
+- **Optik**: Kamera näher und tiefer, violettes Umgebungslicht, sattere Farben, Quellwolken, gestapelte Felsen, Gras über Klippenkanten, Efeu, Goldschmuck, Bordsteine an Wegen.
+
 ## Offen / nicht getestet
+- Einzelne Edelsteine auf Baumkronen (Wipfeldorf, Sternwarte, Himmelsgärten) sind laut Wegprüfung nur sehr schwer erreichbar; der freie Flug im nächsten Schritt löst das.
 - Echte Geräte (Handy, TV, Controller) – nur im Headless-Browser geprüft.
 - Spielbalance (Sprungweiten an jeder Stelle, Zeitlimits der Flüge, Boss-Schwierigkeit) ist nach Gefühl gesetzt, nicht von Hand durchgespielt.
 - Keine Sprachaufnahmen: Dialoge nutzen die Sprachausgabe des Geräts bzw. der einbindenden Seite.
