@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "e152d24bd692",
- "generated": "2027-01-01T13:20:22Z",
- "commit": "61c226480ebafe6b5ace0387a7798e32423eecd8",
+ "version": "db265bb0d169",
+ "generated": "2027-01-01T13:34:55Z",
+ "commit": "c24f9a2c3305da934340ea0f904c98dd47e07775",
  "pinned": true,
  "entry": "index.html",
  "catalog": "sync/catalog.json",
@@ -2099,8 +2099,8 @@
   },
   {
    "p": "aeru/js/main.js",
-   "s": 25171,
-   "h": "6b0e457946f649ecf8b133671fde6f2f19fe5a03b810521e1e4ca1b86a5f9847"
+   "s": 25336,
+   "h": "3729eeed0de472b7b95e44080f69bc9d50845e80848987466f0196bae56190e1"
   },
   {
    "p": "aeru/js/mat.js",
@@ -45415,7 +45415,7 @@
   {
    "p": "sync/catalog.json",
    "s": 244836,
-   "h": "6540b5ad79b90538c191a523b43e9cdd4a0b06abe1ef2a78cce629d5ff6dd221"
+   "h": "f27c0c6edc3becd74029b3ef94cadc898712996d1260be5f5036243ae7afc023"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
