@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "version": "4258fc4dc54c",
- "generated": "2027-01-01T15:51:22+00:00",
- "commit": null,
- "pinned": false,
+ "version": "eb61c3766295",
+ "generated": "2027-01-01T16:31:39Z",
+ "commit": "cfa7289069218f383763ec4eb51495d8df7d6425",
+ "pinned": true,
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -25734,13 +25734,13 @@
   },
   {
    "p": "groove-arena/index.html",
-   "s": 27338,
-   "h": "5a73fd51c61c33063205149dd9a8f82adf6c3625f8612a31d65b2a2d3d4c51f7"
+   "s": 27995,
+   "h": "a92ce5dd1ac654a3318d340c8f58e95feb862f56fbaadcce2ddf5a171b22d75a"
   },
   {
    "p": "groove-arena/js/app.js",
-   "s": 111217,
-   "h": "a7c0c3cc180945ff50afefb50e05f3b6b229fda381094c12126eb69454a480e7"
+   "s": 119053,
+   "h": "5086e41b9572f6e26cd3d0b9d1ef673219006474fd839ecd5bef671b28d54434"
   },
   {
    "p": "groove-arena/js/arena3d.js",
@@ -25789,13 +25789,13 @@
   },
   {
    "p": "groove-arena/js/remote.js",
-   "s": 4883,
-   "h": "ae22214840b95c26a873b1136b053b2358ea0945264697885af8de77c46ab9e8"
+   "s": 9268,
+   "h": "4c4b9745162c15c01e92fbcdfd9669675415e67d3b59193187ab2f4caeebafbf"
   },
   {
    "p": "groove-arena/js/sense.js",
-   "s": 7074,
-   "h": "e0d41ae3098bd9c2052a45a1a97ec10741e2f8a4c45eba7ef3119bf3ba32cc7f"
+   "s": 9459,
+   "h": "3d7a0a71a34f51fa3ee6e9229a27076c2a3849747a2a8b087bd4fdae23fc67e1"
   },
   {
    "p": "groove-arena/js/songs-data.js",
@@ -25889,8 +25889,8 @@
   },
   {
    "p": "groove-arena/style.css",
-   "s": 40347,
-   "h": "35f8c33745cfe775e361a7f34e9394415835805c4bf29dd644fa1bc674fc4257"
+   "s": 40957,
+   "h": "9739bd439f3a9b89b17cc28c406c2b5c32ef4f59c3eb0872ce2856c273b8922a"
   },
   {
    "p": "groove-arena/sw.js",
@@ -26214,8 +26214,8 @@
   },
   {
    "p": "guides/groove-arena.json",
-   "s": 20673,
-   "h": "0d53e9b2035a4b9baa235d4ba758b8d7a8b61e022b3ae522d12d3f783fb4b3c0"
+   "s": 22255,
+   "h": "eeb78c14e385d5f8219c34a1bd4b31f688f9e89f245bd58470306e7b63fd44a3"
   },
   {
    "p": "guides/huepfstrasse.json",
@@ -45440,7 +45440,7 @@
   {
    "p": "sync/catalog.json",
    "s": 244891,
-   "h": "9304725623698aca9e9b0ea842878a3a7a6fc80dcd0e9904beaaf70feecd299b"
+   "h": "438191f41c4435503fd6d2a7eccac3280b11bf0fe39d1aa915669954378f04e5"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",

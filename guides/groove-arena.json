@@ -276,12 +276,20 @@
       "a": "Ja. Öffne das Spiel im Browser des Fernsehers oder schließ einen PC an, wähle „TV & Handys“ und scanne den QR-Code. Dein Handy ist dann Controller in der Hand oder steht als Kamera unter dem Fernseher."
     },
     {
-      "q": "Kann ich mit Wii-Remote oder Joy-Con tanzen?",
-      "a": "Ja, am PC in Chrome oder Edge und in easygames für Windows: In der Vorbereitung „🎮 Wii-Remote / Joy-Con“ wählen und „Controller verbinden“. Die Wii-Remote verbindest du am einfachsten über die Mayflash DolphinBar im Modus 4 (an der Remote 1 + 2 drücken) oder per Bluetooth; Joy-Con und Pro Controller per Bluetooth. Den Controller in die rechte Hand nehmen und die Arm-Bewegungen nachmachen – gewertet wird wie mit dem Handy in der Hand. Auf Handys und in der Android-App geht das nicht (dort Kamera oder Handy)."
+      "q": "Wie nehme ich mein Handy als Controller, wenn ich am PC oder TV allein tanze?",
+      "a": "Wähle in der Vorbereitung „📱 Handy in der Hand“. Am PC oder Fernseher erscheint ein QR-Code: mit dem Handy scannen, „🎮 Handy als Controller“ ist schon gewählt, auf „Beitreten“ tippen und Bewegung erlauben. Das Handy bleibt in deiner rechten Hand und schickt nur die Bewegung, gewertet wird am Bildschirm. Die Pfeiltasten auf dem Handy bedienen die Menüs."
+    },
+    {
+      "q": "Kann ich mit Wii-Remote, PlayStation Move oder Controller tanzen?",
+      "a": "Ja, am PC in Chrome oder Edge und in easygames für Windows: In der Vorbereitung „🎮 Wii / Move / Controller“ wählen und „Controller verbinden“. Die Wii-Remote verbindest du am einfachsten über die Mayflash DolphinBar im Modus 4 (an der Remote 1 + 2 drücken) oder per Bluetooth. PlayStation Move einmal per Bluetooth mit dem PC koppeln, DualShock 4 und DualSense per USB-Kabel oder Bluetooth, Joy-Con und Pro Controller per Bluetooth. Den Controller in die rechte Hand nehmen und die Arm-Bewegungen nachmachen – gewertet wird wie mit dem Handy in der Hand. Steuerkreuz und A (Wii) bzw. ✕/○ (Move) bedienen auch die Menüs. Auf Handys und in der Android-App geht das nicht (dort Kamera oder Handy)."
+    },
+    {
+      "q": "Welche Kamera kann ich nehmen – auch EyeToy oder PlayStation Eye?",
+      "a": "Jede Kamera, die der Browser als Webcam sieht: eingebaute Kamera, USB-Webcam, Handy vorn oder hinten. Hat das Gerät mehrere, wählst du sie in der Vorbereitung unter „📷 Kamera“ aus. PlayStation Eye (PS3) und EyeToy (PS2) gehen am PC, wenn ein Treiber installiert ist (unter Linux ist er schon dabei, unter Windows braucht es einen Treiber für die PS3 Eye); dann erkennt das Spiel sie und zeigt „🎮 PlayStation-Kamera erkannt“. Die PS4/PS5-Kamera braucht am PC einen Adapter und eigene Software. Stell dich so hin, dass du von Kopf bis Knie im Bild bist."
     },
     {
       "q": "Die Moves sind nicht im Takt.",
-      "a": "Schieb die Choreo mit [ und ] (oder ◀ ▶) früher oder später, oder wähle in der Pause „🎤 Takt neu erkennen“. Ohne Mikrofon klopfst du 8× im Takt mit der Leertaste oder 👆."
+      "a": "Das Spiel holt sich das Tempo aus der Hörprobe des Songs und hört dann mit dem Mikrofon auf den Schlag – auch während des Tanzens, so wird der Takt laufend nachgezogen. Passt es trotzdem nicht, schieb die Choreo mit [ und ] (oder ◀ ▶) früher oder später, oder wähle in der Pause „🎤 Takt neu erkennen“. Ohne Mikrofon klopfst du 4–8× im Takt mit der Leertaste oder 👆."
     },
     {
       "q": "Es wird kein Video gefunden.",
