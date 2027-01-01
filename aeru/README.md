@@ -6,7 +6,7 @@ Morbel der Graumacher hat alle Drachen in Kristall verwandelt, seine Krümeldieb
 
 ## Inhalt
 
-- **3 Reiche, 15 Gebiete** (`js/levels.js`): je Reich eine Heimatwelt mit Portalen, zwei Abenteuer, eine Flugprüfung, ein Boss.
+- **3 Reiche, 18 Gebiete** (`js/levels.js` Grunddaten, `js/welten.js` Ausbau und neue Level, `js/aufgaben.js` Bewohner-Aufgaben): je Reich eine Heimatwelt mit Portalen, drei Abenteuer, eine Flugprüfung, ein Boss.
   Sonnwiesen (Sonnhof, Mühlenhang, Glimmerschlucht, Abendflug, Brams), Bernsteinhain (Eichenrast, Pilzmoor, Wurzelfeste, Glühwürmchenflug, Knollenkönigin), Wolkenzinnen (Zinnenhof, Frostgipfel, Sternwarte, Sturmflug, Morbel).
 - **Bewegung** (`js/hero.js`): Laufen, Sprung (halten = höher), Gleiten, Schweben, Ansturm, Superansturm (Pfeilstreifen), Kopfstoß, Feueratem, freier Flug.
 - **Sammeln** (`js/ents.js`): Edelsteine 1/2/5/10/25, Kristalldrachen (Kontrollpunkte mit Tipps), Eierdiebe, Körbe/Krüge/Truhen/Eisentruhen, Eisentore, Aufwinde, Pilzhüte, Lichtfalter für Funkel (Lebensanzeige Gold/Blau/Grün).
@@ -23,7 +23,7 @@ Morbel der Graumacher hat alle Drachen in Kristall verwandelt, seine Krümeldieb
 
 ## Tests
 
-`NODE_PATH=$(npm root -g) node aeru/tests/play.cjs` – Playwright (SwiftShader): Start, Laufen, Sprung, Gleiten, Ansturm, Feuer, Sammeln, Drache, alle 15 Gebiete, alle Bosse bis zum Abspann, Flugprüfung, keine Laufzeitfehler.
+`NODE_PATH=$(npm root -g) node aeru/tests/play.cjs` – Playwright (SwiftShader): Start, Laufen, Sprung, Gleiten, Ansturm, Feuer, Sammeln, Drache, alle 18 Gebiete, alle Bosse bis zum Abspann, Flugprüfung, keine Laufzeitfehler.
 Figurenansicht: `aeru/tests/view.html?id=aeru,funkel`.
 
 Herkunft aller Dateien: [LIZENZEN.md](LIZENZEN.md). Stand und offene Punkte: [PROGRESS.md](PROGRESS.md).

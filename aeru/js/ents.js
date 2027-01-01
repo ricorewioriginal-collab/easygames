@@ -40,7 +40,11 @@ export class Ents {
     this.gemG = gemGeo(); this.gemM = {}; for (const [v, [c]] of Object.entries(GEM)) { const m = new T.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.45, roughness: 0.12, metalness: 0.35, envMapIntensity: 1.6, flatShading: true }); this.gemM[v] = m; }
   }
   pos(p, dy = 0) { // [x, z] oder ['knoten', dx, dz]; Höhe vom Boden
-    if (typeof p === 'string') p = [p]; let x, z; if (typeof p[0] === 'string') { const n = this.W.nodes[p[0]]; if (!n) throw new Error('Knoten fehlt: ' + p[0]); x = n.x + (p[1] || 0); z = n.z + (p[2] || 0); } else { x = p[0]; z = p[1]; } const y = p.y ?? this.W.ground(x, z, 1e9); return new T.Vector3(x, y + dy, z);
+    if (typeof p === 'string') p = [p]; let x, z; if (typeof p[0] === 'string') { const n = this.W.nodes[p[0]]; if (!n) throw new Error('Knoten fehlt: ' + p[0]); x = n.x + (p[1] || 0); z = n.z + (p[2] || 0); } else { x = p[0]; z = p[1]; } const y = p.y ?? this.W.ground(x, z, 1e9); if (p.y == null) { const q = this.neben(x, z, y); if (q) return q.setY(q.y + dy); } return new T.Vector3(x, y + dy, z);
+  }
+  neben(x, z, y) { // liegt der Punkt auf einem hohen Haus oder Turm? → nächster freier Fleck am Boden daneben
+    const W = this.W, t = W.terrain(x, z); if (y - t < 2.2 || !W.nah(x, z).some(c => !c.fest && !c.bounce && (c.da || c.top - t > 4) && (c.bot ?? c.top - (c.th || 0.6)) < t + 1 && W.inside(c, x, z, 0))) return null;
+    for (let d = 0.8; d < 14; d += 0.7) for (let i = 0; i < 14; i++) { const a = i / 14 * PI * 2 + atan2(x, z), nx = x + sin(a) * d, nz = z + cos(a) * d, h = W.terrain(nx, nz); if (abs(h - t) < 1.6 && W.ground(nx, nz, 1e9) - h < 0.8 && !W.blocked(nx, nz, h, 1, 0.3)) return new T.Vector3(nx, h, nz); } return null;
   }
   /* ---------- Edelsteine */
   gem(x, y, z, v = 1, o = {}) { const id = o.id ?? this.gems.length; const g = { id, x, y, z, v, taken: false, fly: 0, vy: 0, by: y, ph: Math.random() * 6, loose: o.loose, home: o.home }; this.gems.push(g); return g; }
@@ -58,10 +62,10 @@ export class Ents {
     // Edelsteine: einzeln, Spur, Ring, Bogen
     let n = 0; const id = () => n++;
     for (const q of L.gems || []) { const k = q[0];
-      if (k === 'at') { const p = this.pos(q[1]), v = q[2] || 1; this.gem(p.x, (q[3] ?? p.y) + 0.75, p.z, v, { id: id() }); }
-      else if (k === 'line') { const a = this.pos(q[1]), b = this.pos(q[2]), c = q[3] || 6, v = q[4] || 1; for (let i = 0; i < c; i++) { const u = (i + 0.5) / c, x = a.x + (b.x - a.x) * u, z = a.z + (b.z - a.z) * u; let y = q[5] === 'air' ? a.y + (b.y - a.y) * u + 1.2 : W.ground(x, z, 1e9); this.gem(x, y + 0.75, z, v, { id: id() }); } }
-      else if (k === 'ring') { const c = this.pos(q[1]), r = q[2] || 3, cnt = q[3] || 6, v = q[4] || 1; for (let i = 0; i < cnt; i++) { const a = i / cnt * PI * 2, x = c.x + cos(a) * r, z = c.z + sin(a) * r; this.gem(x, (q[5] ?? W.ground(x, z, c.y + 1)) + 0.75, z, v, { id: id() }); } }
-      else if (k === 'arc') { const a = this.pos(q[1]), b = this.pos(q[2]), c = q[3] || 6, v = q[4] || 1, h = q[5] || 4; for (let i = 0; i < c; i++) { const u = (i + 0.5) / c; this.gem(a.x + (b.x - a.x) * u, a.y + (b.y - a.y) * u + sin(u * PI) * h + 0.8, a.z + (b.z - a.z) * u, v, { id: id() }); } } }
+      if (k === 'at') { const p = this.pos(q[1]), v = q[2] || 1, t = q[3] != null && p.y - W.terrain(p.x, p.z) > 0.9 ? q[3] : -1e9; this.gem(p.x, max(t, p.y) + 0.75, p.z, v, { id: id() }); }
+      else if (k === 'line') { const a = this.pos(q[1]), b = this.pos(q[2]), c = q[3] || 6, v = q[4] || 1; for (let i = 0; i < c; i++) { const u = (i + 0.5) / c, x = a.x + (b.x - a.x) * u, z = a.z + (b.z - a.z) * u; let y = q[5] === 'air' ? a.y + (b.y - a.y) * u + 1.2 : W.ground(x, z, max(W.terrain(x, z), q[5] === 'weg' ? a.y + (b.y - a.y) * u + 2.4 : 0) + 0.6); const f = q[5] !== 'air' && this.neben(x, z, W.ground(x, z, 1e9)); if (f) this.gem(f.x, f.y + 0.75, f.z, v, { id: id() }); else this.gem(x, y + 0.75, z, v, { id: id() }); } }
+      else if (k === 'ring') { const c = this.pos(q[1]), r = q[2] || 3, cnt = q[3] || 6, v = q[4] || 1; for (let i = 0; i < cnt; i++) { const a = i / cnt * PI * 2, x = c.x + cos(a) * r, z = c.z + sin(a) * r, f = q[5] == null && this.neben(x, z, W.ground(x, z, 1e9)); if (f) this.gem(f.x, f.y + 0.75, f.z, v, { id: id() }); else this.gem(x, (q[5] ?? W.ground(x, z, c.y + 1)) + 0.75, z, v, { id: id() }); } }
+      else if (k === 'arc') { const a = this.pos(q[1]), b = this.pos(q[2]), c = q[3] || 6, v = q[4] || 1, h = q[5] || 4, D = hypot(b.x - a.x, b.z - a.z), rk = (W.nodes[(a.y > b.y ? q[1] : q[2])]?.r || 0) * 0.8; for (let i = 0; i < c; i++) { const u = (i + 0.5) / c; if (D > 14) { /* lange Bögen folgen dem Gleitflug vom höheren Ort hinab */ const x = a.x + (b.x - a.x) * u, z = a.z + (b.z - a.z) * u, d = max(0, (a.y > b.y ? u : 1 - u) * D - rk); this.gem(x, max(max(a.y, b.y) + 2 - d * 0.262, min(a.y, b.y) + 1.4, W.ground(x, z, 1e9) + 0.75), z, v, { id: id() }); continue; } this.gem(a.x + (b.x - a.x) * u, a.y + (b.y - a.y) * u + sin(u * PI) * h + 0.8, a.z + (b.z - a.z) * u, v, { id: id() }); } } }
     // Gegner tragen ihren Stein (erster Sieg)
     // Körbe (Feuer/Ansturm), Krüge (Ansturm), Truhen (3 Ansturm), Eisentruhen (Kopfstoß)
     for (const [i, q] of (L.breaks || []).entries()) { const p = this.pos(q[1]), k = q[0], val = q[2] || (k === 'korb' ? 6 : k === 'krug' ? 8 : k === 'truhe' ? 25 : 50); let o;
@@ -104,7 +108,7 @@ export class Ents {
     // Edelsteine
     const fkR = G.health > 0 ? 3.4 : 1.6;
     for (const v in this.gemI) { const { I, list } = this.gemI[v]; let k = 0;
-      for (const g of list) { if (g.taken) continue;
+      for (const g of list) { if (g.taken) continue; if (abs(g.x - hp.x) + abs(g.z - hp.z) > 150) continue;
         if (g.drop) { g.vy -= 22 * dt; g.x += g.vx * dt; g.z += g.vz * dt; g.y += g.vy * dt; const gy = this.W.ground(g.x, g.z, g.y + 1) + 0.6; if (g.y < gy) { g.y = gy; g.vy *= -0.35; g.vx *= 0.6; g.vz *= 0.6; if (abs(g.vy) < 1) { g.drop = 0; g.by = gy + 0.15; } } }
         const dx = hp.x - g.x, dy = hp.y + 0.5 - g.y, dz = hp.z - g.z, d = sqrt(dx * dx + dy * dy + dz * dz);
         if (!g.drop && (d < fkR || g.fly)) { g.fly = min(1, (g.fly || 0) + dt * 3.5); const s = 6 + g.fly * 14; g.x += dx / (d || 1) * s * dt; g.y += dy / (d || 1) * s * dt; g.z += dz / (d || 1) * s * dt; }
@@ -123,12 +127,12 @@ export class Ents {
     // Körbe wackeln
     for (const b of this.breaks) if (!b.dead && b.wob > 0) { b.wob -= dt; b.o.rotation.z = sin(b.wob * 40) * b.wob * 0.3; }
     // Gegner
-    for (const e of this.foes) this.foe(e, dt, h);
-    for (const w of this.fodder) this.wolli(w, dt, h);
+    const fern = (p, c, r = 72) => { const w = abs(p.x - hp.x) + abs(p.z - hp.z) > r * 1.3; if (w !== c.fern) { c.fern = w; c.g.visible = !w; } return w; }; for (const e of this.foes) if (e.st === 'gone' || !fern(e.p, e.c)) this.foe(e, dt, h);
+    for (const w of this.fodder) if (!w.dead && !fern(w.p, w.c, 60)) this.wolli(w, dt, h);
     for (const s of this.thieves) this.thief(s, dt, h);
     for (const s of this.shots) { if (!s.on) continue; s.t += dt; s.p.addScaledVector(s.v, dt); s.v.y -= s.g * dt; s.o.position.copy(s.p); if (s.p.distanceTo(V.set(hp.x, hp.y + 0.5, hp.z)) < 0.75) { s.on = false; s.o.visible = false; G.hit(s.p); } if (s.t > 4 || s.p.y < this.W.terrain(s.p.x, s.p.z)) { s.on = false; s.o.visible = false; f.dust(s.p.x, s.p.y, s.p.z, 3, 0.5, s.col); } }
     // Drachen: Berührung befreit
-    for (const d of this.dragons) { d.c.update(d.free ? dt : 0); if (!d.free && hypot(hp.x - d.p.x, hp.z - d.p.z) < 2.3 && abs(hp.y - d.p.y) < 2.5) G.freeDragon(d); if (!d.free) d.shell.material.emissiveIntensity = 0.25 + sin(t * 2 + d.p.x) * 0.1; }
+    for (const d of this.dragons) { if (fern(d.p, d.c, 100)) continue; if (d.free) d.c.update(dt); if (!d.free && hypot(hp.x - d.p.x, hp.z - d.p.z) < 2.3 && abs(hp.y - d.p.y) < 2.5) G.freeDragon(d); if (!d.free) d.shell.material.emissiveIntensity = 0.25 + sin(t * 2 + d.p.x) * 0.1; }
     for (const n of this.npcs) { n.c.update(dt); const d = hypot(hp.x - n.p.x, hp.z - n.p.z); if (d < 2.6 && abs(hp.y - n.p.y) < 2) { if (!n.near) { n.near = 1; G.npc(n); } } else if (d > 4) n.near = 0; n.c.g.rotation.y = damp(n.c.g.rotation.y, d < 8 ? atan2(hp.x - n.p.x, hp.z - n.p.z) : n.q.ry ?? 0, 3, dt); }
     // Portale
     for (const p of this.portals) { const d = hypot(hp.x - p.p.x, hp.z - p.p.z); if (d < 2.2 && abs(hp.y - p.p.y) < 2.5) { if (!p.in) { p.in = 1; G.portal(p); } } else if (d > 3.5) p.in = 0; p.near = d < 14; }
@@ -136,7 +140,7 @@ export class Ents {
     for (const s of this.strips) { const [d, u] = segD(hp.x, hp.z, s.a.x, s.a.z, s.b.x, s.b.z); if (d < 1.6 && h.charging && h.on) { if (h.superT <= 0) G.sfx('super'); h.superT = 2.6; } s.I.material.opacity = 0.55 + sin(t * 8) * 0.35; }
     for (const w of this.winds) if (hypot(hp.x - w.p.x, hp.z - w.p.z) < w.r && hp.y < w.p.y + w.h + 4 && hp.y > w.p.y - 1) { if (h.st === 'glide') h.wind = 7; else if (h.st === 'air') h.vel.y = max(h.vel.y, 5); if (Math.random() < 0.4) f.p(0, hp.x + (Math.random() - 0.5) * 2, hp.y, hp.z + (Math.random() - 0.5) * 2, 0, 9, 0, 0.5, 0.1, '#e8fbff', 0.7); }
   }
-  nearestGem(p) { let b = null, bd = 1e9; for (const g of this.gems) { if (g.taken) continue; const d = hypot(g.x - p.x, g.z - p.z) + abs(g.y - p.y) * 0.5; if (d < bd) { bd = d; b = g; } } return b; }
+  nearestGem(p) { const z = this.G.auf?.ziel(p); if (z) return z; let b = null, bd = 1e9; for (const g of this.gems) { if (g.taken) continue; const d = hypot(g.x - p.x, g.z - p.z) + abs(g.y - p.y) * 0.5; if (d < bd) { bd = d; b = g; } } return b; }
   /* ---------- Gegnerverhalten */
   foe(e, dt, h) {
     const c = e.c, d = e.d, G = this.G; if (e.dead) { if (e.st !== 'gone') { e.t += dt; c.update(dt); if (e.t > 1.1) { c.g.visible = false; e.st = 'gone'; } } return; }

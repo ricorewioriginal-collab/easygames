@@ -5,7 +5,7 @@
    "t": "Worum es geht",
    "p": [
     "Morbel der Graumacher hat mit einem grauen Blitz alle Drachen der Sterneninseln in Kristall verwandelt, und seine Krümeldiebe stehlen die Dracheneier. Nur der kleinste Drache ist übrig: Aeru. Zusammen mit dem Glühwürmchen Funkel befreit er die Drachen, sammelt die verstreuten Edelsteine, holt die Eier zurück und besiegt Morbels Helfer.",
-    "Das Spiel ist ein 3D-Plattformer in drei Reichen: Sonnwiesen, Bernsteinhain und Wolkenzinnen. Jedes Reich hat eine Heimatwelt mit Portalen, zwei Abenteuer-Gebiete, eine Flugprüfung und einen Bosskampf."
+    "Das Spiel ist ein 3D-Plattformer in drei Reichen: Sonnwiesen, Bernsteinhain und Wolkenzinnen. Jedes Reich hat eine Heimatwelt mit Portalen, drei große Abenteuer-Gebiete, eine Flugprüfung und einen Bosskampf."
    ]
   },
   {
@@ -63,6 +63,18 @@
    "t": "Krümeldiebe und Dracheneier",
    "p": [
     "Krümeldiebe laufen mit einem Drachenei im Sack auf festen Runden davon. Hol sie ein – am besten mit dem Ansturm – und triff sie mit Feuer oder Hörnern. Dann ist das Ei zurück. Ein Dieb, der entwischt, läuft weiter seine Runde."
+   ]
+  },
+  {
+   "t": "Aufgaben der Bewohner",
+   "p": [
+    "Wer ein Zeichen über dem Kopf trägt, braucht Hilfe: ! heißt neue Aufgabe, ? heißt sie läuft, ein Herz heißt geschafft. Geh einfach hin. Oben im Bild steht, wie viel noch fehlt, Lichtsäulen zeigen die Orte, und Funkel weist den Weg. Der Lohn ist immer ein Drachenei."
+   ],
+   "list": [
+    "Sammeln: verlorene Dinge finden und zurückbringen, sie zählen sofort.",
+    "Feuerschalen: jede Schale mit dem Feueratem entzünden.",
+    "Ringflug: Solange die Ringe leuchten, hat Aeru Flügelkraft: Sprung im Gleiten lässt ihn steigen, so oft du willst. Die Zeit läuft ab dem ersten Ring.",
+    "Gegner vertreiben: alle Störenfriede an dem Ort besiegen."
    ]
   },
   {
@@ -154,9 +166,10 @@
     "Erkunde den Burghof, die Mühle, die Trittsteine im Teich und den Garten; die Klippe erreichst du nur im Gleitflug vom Burghof oder vom Garten."
    ],
    "list": [
-    "Portale: Mühlenhang, Glimmerschlucht, Abendflug, Brams’ Turnierplatz.",
-    "Drachen: Großvater Sonnfried, Tante Moosgrün, Glutbart.",
-    "Eier: Sonnenei."
+    "Portale: Mühlenhang, Glimmerschlucht, Abendflug, Brams’ Turnierplatz, Perlhafen.",
+    "Drachen: Großvater Sonnfried, Tante Moosgrün, Glutbart, Baumvater Linde.",
+    "Eier: Sonnenei.",
+    "Aufgaben: Bäckerin Semmel (6 × Goldäpfel) → Kuchenei."
    ]
   },
   {
@@ -165,8 +178,9 @@
     "Vom Weidenhang über die Mühlen zur Ruine. Der Pfeilstreifen bei den Mühlen lädt den Superansturm für das Eisentor der Ruine; dahinter liegt das Versteck. Den Gipfel erreichst du über den Kamm, von dort gleitest du ins Tal zur Burg."
    ],
    "list": [
-    "Drachen: Hirtin Wollgard, Müller Kornbert, Wetterhahn Bö, Burgvogt Granitz, Funkenfried.",
-    "Eier: Wiesenei, Rosenei."
+    "Drachen: Hirtin Wollgard, Müller Kornbert, Wetterhahn Bö, Burgvogt Granitz, Funkenfried, Falknerin Böe, König Brockenbart.",
+    "Eier: Wiesenei, Rosenei.",
+    "Aufgaben: Imker Summserich (6 × Honigtöpfe) → Honigei; Bäuerin Garbe (Gegner vertreiben) → Adlerei."
    ]
   },
   {
@@ -175,8 +189,20 @@
     "Brücke für Brücke durch die Schlucht. Am großen Felsen in der Mitte geht es links hinauf zum Turm, rechts über die Brücke weiter. Vom hohen Felsen gleitest du zur Hochnadel, die Höhle liegt rechts hinter dem Start."
    ],
    "list": [
-    "Drachen: Brückenwart Eisbert, Steinmetzin Quarza, Leuchtturmwärter Lux, Hauptfrau Funkelzahn, Einsiedler Föhn.",
-    "Eier: Bachei."
+    "Drachen: Brückenwart Eisbert, Steinmetzin Quarza, Leuchtturmwärter Lux, Hauptfrau Funkelzahn, Einsiedler Föhn, Flößerin Welle, Burgfräulein Goldlöckchen.",
+    "Eier: Bachei.",
+    "Aufgaben: Steinmetz Kiesel (6 × Glimmersteine) → Glimmerei; Quellfrosch Plitsch (5 Feuerschalen entzünden) → Quellei."
+   ]
+  },
+  {
+   "t": "Sonnwiesen: Perlhafen",
+   "p": [
+    "Am Kai beginnen, über den Markt zur Oberstadt und zur Glockenburg. Stege, Brücken und Trittsteine verbinden die Inseln, der Leuchtfels hat einen Aufwind bis zur Galerie. Für Möwe Kreischas Ringflug an der Glockenburg starten."
+   ],
+   "list": [
+    "Drachen: Hafenmeister Ebbo, Baumeisterin Kalka, Gärtnerin Liane, Lotse Nordlicht, Perlenkönigin Nerea.",
+    "Eier: Perlenei, Korallenei.",
+    "Aufgaben: Fischhändlerin Quappe (7 × Perlmuscheln) → Muschelei; Leuchtwart Funk (5 Feuerschalen entzünden) → Leuchtei; Möwe Kreischa (7 Ringe in 42 Sekunden) → Möwenei."
    ]
   },
   {
@@ -204,9 +230,10 @@
     "Trittsteine im Teich führen zum Steg, vom Tor gleitest du zur Krone. Wimbel wartet am Hafen."
    ],
    "list": [
-    "Portale: Pilzmoor, Wurzelfeste, Glühwürmchenflug, Knollenkuhle.",
-    "Drachen: Urgroßmutter Eichgunde, Fährmann Nebelbart, Ausguck Federleicht.",
-    "Eier: Bernsteinei."
+    "Portale: Pilzmoor, Wurzelfeste, Glühwürmchenflug, Knollenkuhle, Wipfeldorf.",
+    "Drachen: Urgroßmutter Eichgunde, Fährmann Nebelbart, Ausguck Federleicht, Nussknackerin Hasel.",
+    "Eier: Bernsteinei.",
+    "Aufgaben: Marktfrau Rübe (6 × Kürbisse) → Kürbisei."
    ]
   },
   {
@@ -215,8 +242,9 @@
     "Die Pilzhüte sind Sprungbretter. Die Moorinsel erreichst du über den Hexenkreis oder im Gleitflug von der Anhöhe; der Turm liegt hinter den Trittsteinen beim Sumpf."
    ],
    "list": [
-    "Drachen: Moorwächter Schilf, Kräuterhexe Murmelmoos, Köhler Rußbert, Unke Quakwind, Pilzgraf Lamellus.",
-    "Eier: Moosei, Pilzei."
+    "Drachen: Moorwächter Schilf, Kräuterhexe Murmelmoos, Köhler Rußbert, Unke Quakwind, Pilzgraf Lamellus, Dorfälteste Morchel, Eichhüter Knarz.",
+    "Eier: Moosei, Pilzei.",
+    "Aufgaben: Pilzkind Tupf (6 × Nebelglocken) → Glockenei; Kammersänger Quorax (Gegner vertreiben) → Sängerei."
    ]
   },
   {
@@ -225,8 +253,20 @@
     "Im Hof liegt der Pfeilstreifen: Superansturm laden und in den Keller zum Eisentor. Vom Wehrgang gleitest du zu den Wurzeln, von der Kammer zum Erker."
    ],
    "list": [
-    "Drachen: Torwächter Klotzmann, Schmiedin Esse, Wehrmeister Zinnober, Wurzelweib Knolline, Ritterin Raureif.",
-    "Eier: Glutei."
+    "Drachen: Torwächter Klotzmann, Schmiedin Esse, Wehrmeister Zinnober, Wurzelweib Knolline, Ritterin Raureif, Wirtin Kupferkessel, Gräfin Rosenfrost.",
+    "Eier: Glutei.",
+    "Aufgaben: Schmied Amboss (5 Feuerschalen entzünden) → Schmiedeei; Hauptmann Zapfen (Gegner vertreiben) → Lagerei."
+   ]
+  },
+  {
+   "t": "Bernsteinhain: Wipfeldorf",
+   "p": [
+    "Das Dorf liegt am Boden und in den Kronen: Um jeden Riesenbaum windet sich eine Treppe zur Plattform. Der Horst ist der beste Startpunkt für lange Gleitflüge, die Trittsteine führen vom großen Baum zum Ostbaum."
+   ],
+   "list": [
+    "Drachen: Laternenwirtin Glimm, Urahnin Borka, Köhlerin Aschblüte, Pilzrat Hutmann, Wipfelkönigin Aurora.",
+    "Eier: Laternenei, Blattei.",
+    "Aufgaben: Lehrer Federkiel (7 × Schulhefte) → Sternchenei; Glühwürmchen Lumi (6 Feuerschalen entzünden) → Lichterei; Gleitmeister Milan (7 Ringe in 45 Sekunden) → Wipfelei."
    ]
   },
   {
@@ -254,9 +294,10 @@
     "Fall nicht in die Wolken. Brücken führen zu Hafen und Garten, Trittsteine vom Platz zum Hafen, die Spitze erreichst du im Gleitflug vom Tor."
    ],
    "list": [
-    "Portale: Frostgipfel, Sternwarte, Sturmflug, Graue Zitadelle.",
-    "Drachen: Wolkenfürstin Cirra, Gärtner Tau, Turmfalke Zinnober.",
-    "Eier: Wolkenei."
+    "Portale: Frostgipfel, Sternwarte, Sturmflug, Graue Zitadelle, Himmelsgärten.",
+    "Drachen: Wolkenfürstin Cirra, Gärtner Tau, Turmfalke Zinnober, Horstwache Kralle.",
+    "Eier: Wolkenei.",
+    "Aufgaben: Wolkenweberin Flausch (6 × Wolkenknäuel) → Flauschei."
    ]
   },
   {
@@ -265,8 +306,9 @@
     "Über Senke und Pass zur Eishalle, dann über die Hängebrücke zum Gipfel und weiter zur Eiskrone. Der Hort liegt im Gleitflug vom Grat."
    ],
    "list": [
-    "Drachen: Schneehüterin Flocke, Ofenmeister Brodel, Eishallenwart Gletscher, Bergführer Graupel, Prinz Polaris.",
-    "Eier: Frostei."
+    "Drachen: Schneehüterin Flocke, Ofenmeister Brodel, Eishallenwart Gletscher, Bergführer Graupel, Prinz Polaris, Glühweinwirt Zimt, Sterngucker Boreas.",
+    "Eier: Frostei.",
+    "Aufgaben: Frostkind Zapf (6 × Eissterne) → Eissternei; Hirtin Wollmütze (5 Feuerschalen entzünden) → Wollei."
    ]
   },
   {
@@ -275,8 +317,20 @@
     "Brücken zum Forum, von dort zur Bibliothek und Kuppel. Den Turm erreichst du im Gleitflug oder über den Sternengarten; die schwebenden Steine ab der Kuppel führen ebenfalls hin."
    ],
    "list": [
-    "Drachen: Sterndeuterin Nova, Astronom Fernrohr, Bibliothekar Folio, Kuppelwart Zenit, Sternenkönigin Vega.",
-    "Eier: Sternenei, Kometenei."
+    "Drachen: Sterndeuterin Nova, Astronom Fernrohr, Bibliothekar Folio, Kuppelwart Zenit, Sternenkönigin Vega, Nachtwächter Mondschein, Traumweberin Luna.",
+    "Eier: Sternenei, Kometenei.",
+    "Aufgaben: Sternschnuppe Pling (7 × Sternsplitter) → Schnuppenei; Kometenreiter Schweif (6 Ringe in 45 Sekunden) → Schweifei."
+   ]
+  },
+  {
+   "t": "Wolkenzinnen: Himmelsgärten",
+   "p": [
+    "Über die Steinbrücken von Garten zu Garten, der Kronenpalast liegt in der Mitte. Von seiner Höhe gleitest du zu fast jeder Insel; Aufwinde bringen dich zurück."
+   ],
+   "list": [
+    "Drachen: Obergärtner Löwenzahn, Uhrmacher Pendel, Köchin Zitronella, Blütenfee Sakura, Kaiser Morgenrot.",
+    "Eier: Blütenei, Orangenei.",
+    "Aufgaben: Gärtnerin Rosalie (7 × Himmelsrosen) → Rosenstockei; Schwalbe Sirr (7 Ringe in 45 Sekunden) → Schwalbenei; Zeremonienmeister Goldrand (Gegner vertreiben) → Festei."
    ]
   },
   {
