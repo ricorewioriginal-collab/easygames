@@ -127,7 +127,7 @@ export class Ents {
     // Körbe wackeln
     for (const b of this.breaks) if (!b.dead && b.wob > 0) { b.wob -= dt; b.o.rotation.z = sin(b.wob * 40) * b.wob * 0.3; }
     // Gegner
-    const fern = (p, c, r = 72) => { const w = abs(p.x - hp.x) + abs(p.z - hp.z) > r * 1.3; if (w !== c.fern) { c.fern = w; c.g.visible = !w; } return w; }; for (const e of this.foes) if (e.st === 'gone' || !fern(e.p, e.c)) this.foe(e, dt, h);
+    const fern = (p, c, r = 72) => { const w = abs(p.x - hp.x) + abs(p.z - hp.z) > r * 1.3 * max(0.62, this.G.Q?.weit || 1); if (w !== c.fern) { c.fern = w; c.g.visible = !w; } return w; }; for (const e of this.foes) if (e.st === 'gone' || !fern(e.p, e.c)) this.foe(e, dt, h);
     for (const w of this.fodder) if (!w.dead && !fern(w.p, w.c, 60)) this.wolli(w, dt, h);
     for (const s of this.thieves) this.thief(s, dt, h);
     for (const s of this.shots) { if (!s.on) continue; s.t += dt; s.p.addScaledVector(s.v, dt); s.v.y -= s.g * dt; s.o.position.copy(s.p); if (s.p.distanceTo(V.set(hp.x, hp.y + 0.5, hp.z)) < 0.75) { s.on = false; s.o.visible = false; G.hit(s.p); } if (s.t > 4 || s.p.y < this.W.terrain(s.p.x, s.p.z)) { s.on = false; s.o.visible = false; f.dust(s.p.x, s.p.y, s.p.z, 3, 0.5, s.col); } }
