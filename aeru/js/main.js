@@ -11,7 +11,7 @@ const autoQ = () => { const m = navigator.deviceMemory || 4, c = navigator.hardw
 const cv = $('#gl'); let R, composer, bloom, scene, camera;
 const G = window.AERU = { LEVELS,
   cfg, S: null, Q: QUAL[qname()], L: null, id: null, W: null, E: null, H: null, C: null, fx: null, mode: 'boot', alive: true, health: 3, paused: false, t: 0, pr: null,
-  qName: () => autoQ(), qNeu() { this.Q = QUAL[qname()]; composer = null; R.shadowMap.enabled = !!this.Q.shadow; this.resize(); if (this.id) this.load(this.id, { keep: 1 }); },
+  qName: () => autoQ(), qNeu() { this.Q = QUAL[qname()]; composer = null; R.shadowMap.enabled = !!this.Q.shadow; this.resize(); if (this.id) { const m = this.mode, pz = this.paused; this.load(this.id, { keep: 1, quiet: 1 }).then(() => { if (m === 'title' || m === 'menu') { this.mode = m; this.paused = pz; } }); } },
   sfx(n, v) { this.snd.play(n, v); }, shake(a) { this.C.shake(a); this.inp.rumble(a, 140); },
   toast(t, once) { if (once) { if (this.S?.seen[once]) return; if (this.S) this.S.seen[once] = 1; } this.ui.toast(t); },
   resize() { const w = innerWidth, h = innerHeight; R.setPixelRatio(min(devicePixelRatio || 1, this.Q.dpr)); R.setSize(w, h, false); R.getDrawingBufferSize(uRes.value); camera.aspect = w / h; camera.updateProjectionMatrix(); if (composer) { composer.setPixelRatio(R.getPixelRatio()); composer.setSize(w, h); } document.documentElement.classList.toggle('hoch', w < h); },
@@ -41,7 +41,7 @@ const G = window.AERU = { LEVELS,
     this.check = { x: H.pos.x, y: H.pos.y, z: H.pos.z, yaw: H.yaw }; this.alive = true; if (!o.keep) this.health = 3; this.ui.health(this.health); E.fp.copy(H.pos).y += 1.4;
     if (L.kind === 'flight') { this.flight = new Flight(this, L, lv); H.flying = true; H.pos.y = W.terrain(H.pos.x, H.pos.z) + 14; }
     if (L.kind === 'boss') this.boss = new Boss(this, L, lv);
-    this.C.snap(H); this.stats(); this.S.at = id; SV.store();
+    this.C.override = null; this.C.snap(H); this.stats(); this.S.at = id; SV.store();
     R.compile(scene, camera); await texReady(); this.snd.music(th.music); this.mode = 'play'; this.inp.settle(); await this.fade(0);
     if (!o.quiet) this.ui.card(L.name, { hub: 'Heimatwelt · ' + REALMS[L.realm - 1].name, level: REALMS[L.realm - 1].name, flight: 'Flugprüfung', boss: 'Bosskampf' }[L.kind]);
     if (L.kind === 'flight') this.flight.start(); if (L.kind === 'boss') this.boss.start();
