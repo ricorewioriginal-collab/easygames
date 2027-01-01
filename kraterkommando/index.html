@@ -4,96 +4,120 @@
 <script src="../device.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#0a1726">
+<meta name="theme-color" content="#0b0e0f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Kraterkommando">
 <title>Kraterkommando 3D · easygames</title>
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="style.css?v=34">
-<link rel="stylesheet" href="controls.css?v=34">
-<link rel="stylesheet" href="console.css?v=34">
-<link rel="stylesheet" href="konsole.css?v=34">
+<link rel="stylesheet" href="ui.css?v=35">
 </head>
 <body class="input-touch">
 <div id="viewport"></div>
 <div id="loading" class="screen active" role="status">
-  <div class="boot"><img class="boot-logo" src="logo.svg?v=34" alt="Kraterkommando 3D"><div class="load-track"><i id="progress"></i></div><small id="loadStatus">Initialisiere 3D-Welt</small></div>
-  <p class="load-tip" id="loadTip">Tipp: Wasser ist tödlich – nach dem Schuss bleiben dir 4 Sekunden zum Weglaufen.</p>
-  <div class="boot-foot"><span>EASYGAMES ORIGINAL</span><i class="boot-spin" aria-hidden="true"></i></div>
+  <div class="boot"><img class="boot-logo" src="logo.svg?v=35" alt="Kraterkommando 3D"><div class="load-track"><i id="progress"></i></div><small id="loadStatus">Initialisiere 3D-Welt</small></div>
+  <p class="load-tip" id="loadTip">Wasser ist tödlich. Nach dem Schuss bleiben dir 4 Sekunden zum Weglaufen.</p>
 </div>
+
 <div id="menu" class="screen">
-  <header class="sysbar"><span class="sys-brand"><img src="icon.svg?v=34" alt="">EASYGAMES</span><span class="sys-right"><span id="sysPad">👆 Touch</span><b id="sysClock">--:--</b></span></header>
-  <main class="menu-shell">
-    <header class="menu-logo"><h1 class="sr">Kraterkommando 3D</h1><img class="logo-img" src="logo.svg?v=34" alt=""><p class="lead">Dein Trupp gegen den Rest der Insel. Enterhaken, Raketenrucksack, Krater.</p></header>
-    <nav class="menu-list" id="menuList" aria-label="Hauptmenü">
-      <div class="menu-sec">SPIELEN</div>
-      <button id="continueGame" class="tile primary" hidden><b class="tile-icon">⏵</b><span>Gefecht fortsetzen<small>Weiter beim gespeicherten Zug</small></span></button>
-      <button id="newGame" class="tile primary" data-autofocus><b class="tile-icon">💥</b><span>Gefecht starten<small id="startInfo">Feldzug · Level 1</small></span></button>
-      <div class="menu-sec">GEFECHT EINSTELLEN</div>
-      <button class="tile cycler" data-opt="mode" aria-label="Spielmodus"><span class="opt-label">Spielmodus</span><span class="opt-value"><i>◀</i><b id="modeVal">Feldzug</b><i>▶</i></span></button>
-      <button class="tile cycler" data-opt="level" id="levelRow" aria-label="Level"><span class="opt-label">Level</span><span class="opt-value"><i>◀</i><b id="levelVal">1</b><i>▶</i></span></button>
-      <button class="tile cycler" data-opt="world" id="worldRow" aria-label="Karte"><span class="opt-label">Karte</span><span class="opt-value"><i>◀</i><b id="worldVal">Smaragdinsel</b><i>▶</i></span></button>
-      <button class="tile cycler" data-opt="worms" id="wormsRow" aria-label="Kommandos pro Team"><span class="opt-label">Kommandos pro Team</span><span class="opt-value"><i>◀</i><b id="wormsVal">4</b><i>▶</i></span></button>
-      <button id="rulesBtn" class="tile cycler-link" hidden><span class="opt-label">Gefechtsregeln</span><span class="opt-value"><b>Ändern ▸</b></span></button>
-      <button class="tile cycler" data-opt="difficulty" aria-label="Schwierigkeit"><span class="opt-label">Schwierigkeit</span><span class="opt-value"><i>◀</i><b id="difficultyVal">Normal</b><i>▶</i></span></button>
-      <button class="tile cycler" data-opt="sound" aria-label="Spielsound"><span class="opt-label">Spielsound</span><span class="opt-value"><i>◀</i><b id="soundVal">An</b><i>▶</i></span></button>
-      <button class="tile cycler" data-opt="quality" aria-label="Grafik"><span class="opt-label">Grafik</span><span class="opt-value"><i>◀</i><b id="qualityVal">Automatisch</b><i>▶</i></span></button>
-      <div class="tile-row">
-        <button id="helpBtn" class="tile small"><b class="tile-icon">🎮</b><span>Steuerung</span></button>
-        <button id="cloudBtn" class="tile small"><b class="tile-icon">☁️</b><span>Spielstand</span></button>
-        <a id="backLink" class="tile small" href="../"><b class="tile-icon">←</b><span>Alle Spiele</span></a>
-      </div>
-    </nav>
-    <aside class="menu-info" aria-live="polite"><span class="eyebrow" id="infoEyebrow">FELDZUG</span><h2 id="infoTitle">Level 1 · Smaragdinsel</h2><p id="infoText">2 gegen 2 Kommandos</p><div class="squads"><div class="squad red"><b>DEIN TRUPP</b><span id="infoRed">2 Kommandos</span></div><i>VS</i><div class="squad blue"><b id="infoBlueName">COMPUTER</b><span id="infoBlue">2 Kommandos</span></div></div></aside>
+  <h1 class="sr">Kraterkommando 3D</h1>
+  <header class="m-top">
+    <img class="m-logo" src="logo.svg?v=35" alt="">
+    <nav class="m-tabs" aria-label="Hauptmenü"><span class="tab-hint" id="menuL"></span>
+      <button data-tab="campaign" id="tabCampaign">Feldzug</button><button data-tab="cpu" id="tabCpu">Gefecht</button><button data-tab="local" id="tabLocal">Zu zweit</button><button data-tab="options" id="tabOptions">Optionen</button>
+    <span class="tab-hint" id="menuR"></span></nav>
+    <div class="m-sys"><span id="sysPad">Touch</span><b id="sysClock">--:--</b></div>
+  </header>
+  <main class="m-play" id="playPage">
+    <section class="m-hero" aria-live="polite">
+      <p class="m-kicker" id="infoEyebrow">Mission 1</p>
+      <h2 id="infoTitle">Smaragdinsel</h2>
+      <p class="m-text" id="infoText"></p>
+      <div class="m-vs"><span class="red"><b id="infoRed">2</b><small id="infoRedName">Dein Trupp</small></span><i>gegen</i><span class="blue"><b id="infoBlue">2</b><small id="infoBlueName">Computer</small></span></div>
+    </section>
+    <section class="m-setup" id="setup">
+      <button class="opt cycler" data-opt="worms" id="wormsRow" aria-label="Truppgröße"><span class="opt-label">Truppgröße</span><span class="opt-value"><i>‹</i><b id="wormsVal"></b><i>›</i></span></button>
+      <button class="opt cycler" data-opt="difficulty" aria-label="Schwierigkeit"><span class="opt-label">Schwierigkeit</span><span class="opt-value"><i>‹</i><b id="difficultyVal"></b><i>›</i></span></button>
+      <button id="rulesBtn" class="opt link"><span class="opt-label">Gefechtsregeln</span><span class="opt-value"><b id="rulesVal">Standard</b><i>›</i></span></button>
+    </section>
+    <div class="m-go"><button id="continueGame" class="go second" hidden><span>Fortsetzen</span></button><button id="newGame" class="go" data-autofocus><span id="startLabel">Gefecht starten</span></button></div>
+    <div class="m-cards" id="cards" role="listbox" aria-label="Karten"></div>
   </main>
-  <div class="hidden-state" hidden>
-    <select id="mode"><option value="campaign">Feldzug mit Leveln</option><option value="cpu">Schnelles Gefecht</option><option value="local">Zu zweit an einem Gerät</option></select>
+  <main class="m-options" id="optionsPage" hidden>
+    <section><h3>Spiel</h3>
+      <button class="opt cycler" data-opt="sound" aria-label="Spielsound"><span class="opt-label">Spielsound</span><span class="opt-value"><i>‹</i><b id="soundVal"></b><i>›</i></span></button>
+      <button class="opt cycler" data-opt="quality" aria-label="Grafik"><span class="opt-label">Grafik</span><span class="opt-value"><i>‹</i><b id="qualityVal"></b><i>›</i></span></button>
+      <button id="cloudBtn" class="opt link"><span class="opt-label">Spielstand und Konto</span><span class="opt-value"><i>›</i></span></button>
+      <a id="backLink" class="opt link" href="../"><span class="opt-label">Alle Spiele</span><span class="opt-value"><i>›</i></span></a></section>
+    <section><h3>Steuerung</h3>
+      <button class="opt cycler" data-opt="sens" aria-label="Zielempfindlichkeit"><span class="opt-label">Zielempfindlichkeit</span><span class="opt-value"><i>‹</i><b id="sensVal"></b><i>›</i></span></button>
+      <button class="opt cycler" data-opt="invert" aria-label="Hoch/Runter umkehren"><span class="opt-label">Hoch/Runter umkehren</span><span class="opt-value"><i>‹</i><b id="invertVal"></b><i>›</i></span></button>
+      <button class="opt cycler" data-opt="hand" aria-label="Touch-Feuerknopf"><span class="opt-label">Touch-Feuerknopf</span><span class="opt-value"><i>‹</i><b id="handVal"></b><i>›</i></span></button>
+      <button class="opt cycler" data-opt="vib" aria-label="Vibration"><span class="opt-label">Vibration</span><span class="opt-value"><i>‹</i><b id="vibVal"></b><i>›</i></span></button>
+      <button id="helpBtn" class="opt link"><span class="opt-label">Belegung ansehen</span><span class="opt-value"><i>›</i></span></button></section>
+  </main>
+  <div hidden>
+    <select id="mode"><option value="campaign">Feldzug</option><option value="cpu">Gefecht</option><option value="local">Zu zweit</option></select>
     <select id="difficulty"><option value="easy">Locker</option><option value="normal" selected>Normal</option><option value="hard">Knifflig</option></select>
-    <select id="worms"><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select>
+    <select id="worms"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select>
   </div>
 </div>
+
 <div id="game" class="screen">
-  <header class="topbar"><div class="brand"><span class="brand-icon">✦</span><span>KRATER<br>KOMMANDO<small id="worldHud">Smaragdinsel</small></span></div><div class="turn-pill"><span id="turnInfo">Runde 1</span><strong id="timer">45</strong></div><button id="viewBtn" aria-label="Kameraübersicht umschalten" title="Übersicht (V)">👁</button><button id="pauseBtn" aria-label="Pause">Ⅱ</button></header>
-  <div id="teamHud" class="team-hud"></div>
-  <div id="turnBanner" class="turn-banner" aria-hidden="true"><small id="turnBannerTeam">DU BIST DRAN</small><strong id="turnBannerName">Nova</strong></div>
+  <header class="h-top">
+    <div id="teamHud" class="h-teams"></div>
+    <div class="h-clock"><strong id="timer">45</strong></div>
+    <div class="h-round" id="turnInfo">Runde 1</div>
+    <div class="h-wind" id="windBox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M12 6l6 6-6 6"/></svg><b id="wind">0</b></div>
+  </header>
+  <div class="h-sys"><button id="viewBtn" aria-label="Übersicht umschalten" title="Übersicht (V)"></button><button id="pauseBtn" aria-label="Pause"></button></div>
+  <div id="turnBanner" class="turn-banner" aria-hidden="true"><small id="turnBannerTeam">Du bist dran</small><strong id="turnBannerName">Nova</strong></div>
   <div id="message" class="message" aria-live="polite"></div>
   <div id="impactFlash" class="impact-flash" aria-hidden="true"></div>
-  <div class="aim-hint" id="aimHint">Ziehen = drehen &amp; Winkel · Gegner antippen = hindrehen · 👁 = Übersicht</div>
-  <div class="battle-status"><div class="active-unit"><span id="unitName">—</span><small id="unitHp">100 LP</small></div><div class="aim-readout"><span>∠ <b id="angleVal">30°</b></span><span>⚡ <b id="powerVal">0%</b></span></div><div class="wind"><small>WIND</small><span id="wind" class="wind-bar"></span></div></div>
+  <div class="h-unit"><strong id="unitName">–</strong><span id="unitHp">100</span><i id="unitBar"></i></div>
+  <div class="h-power" id="powerMeter" aria-hidden="true"><i id="padPower"></i><b id="powerVal">0</b></div>
+  <div class="h-aim"><span id="angleVal">30°</span></div>
   <div class="game-dock">
-    <div class="stick-area"><div id="stick" class="stick" aria-label="Laufen und drehen" role="group"><div id="stickThumb" class="stick-thumb"></div></div><small>LAUFEN</small></div>
-    <div class="tool-area"><button id="weaponBtn" class="tool-weapon"><span id="weaponIcon">🚀</span><small id="weaponName">Bazooka</small></button><div class="small-tools"><button id="jumpBtn" aria-label="Sprung nach vorn">↗<small>SPRUNG</small></button><button id="flipBtn" aria-label="Salto rückwärts">⤺<small>SALTO</small></button><button id="skipBtn" aria-label="Zug beenden">»<small>PASS</small></button></div></div>
-    <div class="fire-area"><div class="charge-ring"><button id="fireBtn" aria-label="Feuern, halten für mehr Kraft"><span id="fireIcon">🚀</span><strong id="fireLabel">FEUER</strong></button></div><small>HALTEN = KRAFT</small></div>
+    <div class="stick-zone" id="stickZone"><div id="stick" class="stick" role="group" aria-label="Laufen"><div id="stickThumb" class="stick-thumb"></div></div></div>
+    <div class="acts">
+      <button id="fireBtn" class="a-fire" aria-label="Feuern, halten für mehr Kraft"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><circle id="chargeArc" cx="50" cy="50" r="46" pathLength="100"/></svg><span id="fireIcon"></span><strong id="fireLabel">Feuer</strong></button>
+      <button id="jumpBtn" class="a-jump" aria-label="Sprung"></button>
+      <button id="flipBtn" class="a-flip" aria-label="Salto rückwärts"></button>
+      <button id="skipBtn" class="a-skip" aria-label="Zug beenden"></button>
+      <button id="cancelBtn" class="a-cancel" aria-label="Schuss abbrechen" tabindex="-1">Abbrechen</button>
+    </div>
   </div>
-  <div class="pad-hud" id="padHud" aria-hidden="true">
-    <div class="pad-weapon"><kbd class="g" data-g="lb">LB</kbd><span id="padWeaponIcon">🚀</span><div><strong id="padWeaponName">Bazooka</strong><small id="padWeaponAmmo">∞</small></div><kbd class="g" data-g="rb">RB</kbd></div>
-    <div class="pad-power"><i id="padPower"></i></div>
-    <div class="pad-legend" id="padLegend"></div>
-  </div>
-  <div id="botBanner" class="bot-banner" aria-live="polite"><div class="bot-avatar">🤖</div><div><strong>Computer ist am Zug</strong><span id="botAction">Gegner überlegt …</span></div><i aria-hidden="true">•••</i></div>
-  <div id="weaponPanel" class="sheet" hidden><div class="sheet-card"><div class="sheet-head"><h2>Waffe wählen</h2><button id="closeWeapon" aria-label="Schließen" data-back>✕</button></div><div id="weaponGrid" class="weapon-grid"></div></div></div>
+  <div class="h-weapon"><button id="prevWeapon" aria-label="Vorige Waffe">‹</button><button id="weaponBtn"><span id="weaponIcon"></span><span class="w-txt"><strong id="weaponName">Bazooka</strong><small id="weaponAmmo">∞</small></span></button><button id="nextWeapon" aria-label="Nächste Waffe">›</button></div>
+  <div class="pad-hud" id="padHud" aria-hidden="true"><div class="pad-legend" id="padLegend"></div></div>
+  <div id="botBanner" class="bot-banner" aria-live="polite"><strong>Computer ist am Zug</strong><span id="botAction">Gegner überlegt …</span></div>
+  <div id="weaponPanel" class="wheel" hidden><div class="wheel-card">
+    <div class="wheel-tabs"><span class="tab-hint" id="wheelL"></span><div id="wheelTabs"></div><span class="tab-hint" id="wheelR"></span></div>
+    <div id="weaponGrid" class="wheel-ring"></div>
+    <div class="wheel-mid" id="wheelMid" aria-live="polite"></div>
+    <button id="closeWeapon" class="close" aria-label="Schließen" data-back></button>
+  </div></div>
 </div>
-<div id="pause" class="overlay side" hidden><div class="dialog"><span class="eyebrow">⏸ PAUSE</span><h2>Kurze Atempause?</h2><button id="resumeBtn" class="primary" data-autofocus data-back>Weiter spielen</button><button id="pauseHelpBtn">🎮 Steuerung</button><button id="pauseSoundBtn">🔊 Spielsound an</button><button id="saveQuitBtn">Hauptmenü (Zugbeginn ist gespeichert)</button><button id="restartBtn">Gefecht neu starten</button><button id="surrenderBtn">🏳️ Aufgeben</button></div></div>
-<div id="result" class="overlay result" hidden><div class="dialog"><span class="eyebrow">GEFECHT BEENDET</span><h2 id="resultTitle">Sieg!</h2><p id="resultText"></p><button id="nextLevelBtn" class="primary" hidden data-autofocus>Nächstes Level ▶</button><button id="againBtn" class="primary">Noch ein Gefecht</button><button id="resultMenuBtn" data-back>Hauptmenü</button></div></div>
-<div id="help" class="overlay" hidden><div class="dialog wide"><div class="dialog-head"><span class="eyebrow">STEUERUNG</span><button class="close" data-back aria-label="Schließen" id="helpClose">✕</button></div>
-  <div class="help-tabs" role="tablist"><span class="tab-hint" id="tabL"></span><button data-help="pad" class="on" data-autofocus>🎮 Controller</button><button data-help="kbd">⌨️ Tastatur</button><button data-help="touch">📱 Touch</button><span class="tab-hint" id="tabR"></span></div>
+
+<div id="pause" class="overlay side" hidden><div class="dialog"><h2>Pause</h2><button id="resumeBtn" class="primary" data-autofocus data-back>Weiterspielen</button><button id="pauseHelpBtn">Steuerung</button><button id="pauseSoundBtn">Spielsound: An</button><button id="saveQuitBtn">Hauptmenü<small>Der Zugbeginn ist gespeichert</small></button><button id="restartBtn">Gefecht neu starten</button><button id="surrenderBtn">Aufgeben</button></div></div>
+<div id="result" class="overlay result" hidden><div class="dialog"><h2 id="resultTitle">Sieg!</h2><p id="resultText"></p><div class="row"><button id="nextLevelBtn" class="primary" hidden data-autofocus>Nächste Mission</button><button id="againBtn" class="primary">Noch ein Gefecht</button><button id="resultMenuBtn" data-back>Hauptmenü</button></div></div></div>
+<div id="help" class="overlay" hidden><div class="dialog wide"><div class="dialog-head"><h2>Steuerung</h2><button class="close" data-back aria-label="Schließen" id="helpClose"></button></div>
+  <div class="help-tabs" role="tablist"><span class="tab-hint" id="tabL"></span><button data-help="pad" class="on" data-autofocus>Controller</button><button data-help="kbd">Tastatur &amp; Maus</button><button data-help="touch">Touch</button><span class="tab-hint" id="tabR"></span></div>
   <div class="help-body" id="helpBody"></div>
-  <p class="help-note">Wasser ist tödlich. Nach dem Schuss bleiben dir 4 Sekunden zum Weglaufen. Controller-Belegung ändern: Select + Start.</p>
-  <p class="help-note">3D-Inhalte: Quaternius, Poly Haven, Kenney (CC0) · Next Spring, PlantCatalog, Timothy Hsu (CC BY 4.0, angepasst). Details in der Anleitung.</p>
+  <p class="help-note">Controller-Belegung ändern: Select + Start.</p>
+  <p class="help-note">3D-Inhalte: Quaternius, Poly Haven, Kenney (CC0). Figuren und Pflanzen von Sketchfab (CC BY 4.0, angepasst): SihaGames, Ar3Designer, Flavor, Andy Woodhead, tegnemaskin, Pedro B. Goulart, 3d_Bob, Chenuka Wijesundara, SamThePie, Yury Misiyuk, dark_igorek, SpatialNeglect, Nedd_Nelson, Ferocious Industries, milakpro, DM-913, Next Spring, PlantCatalog, Timothy Hsu. Links in der Anleitung.</p>
 </div></div>
-<div id="rules" class="overlay" hidden><div class="dialog wide"><div class="dialog-head"><span class="eyebrow">GEFECHTSREGELN</span><button class="close" data-back aria-label="Schließen" id="rulesClose">✕</button></div><div id="rulesList" class="rules-list"></div></div></div>
-<div id="cloud" class="overlay" hidden><div class="dialog wide"><div class="dialog-head"><span class="eyebrow">SPIELSTAND &amp; KONTO</span><button class="close" data-back aria-label="Schließen" id="cloudClose">✕</button></div><div id="cloudMount"></div></div></div>
-<div id="confirm" class="overlay" hidden><div class="dialog"><span class="eyebrow">SICHER?</span><h2 id="confirmText">Wirklich?</h2><button id="confirmYes" class="primary">Ja</button><button id="confirmNo" data-back data-autofocus>Abbrechen</button></div></div>
+<div id="rules" class="overlay" hidden><div class="dialog wide"><div class="dialog-head"><h2>Gefechtsregeln</h2><button class="close" data-back aria-label="Schließen" id="rulesClose"></button></div><div id="rulesList" class="rules-list"></div></div></div>
+<div id="cloud" class="overlay" hidden><div class="dialog wide"><div class="dialog-head"><h2>Spielstand &amp; Konto</h2><button class="close" data-back aria-label="Schließen" id="cloudClose">✕</button></div><div id="cloudMount"></div></div></div>
+<div id="confirm" class="overlay" hidden><div class="dialog"><h2 id="confirmText">Wirklich?</h2><button id="confirmYes" class="primary">Ja</button><button id="confirmNo" data-back data-autofocus>Abbrechen</button></div></div>
 <footer class="prompt-bar" id="promptBar" aria-hidden="true"></footer>
 <script src="../cloud/anmacha-cloud.js" data-game="kraterkommando" data-prefix="easygames.kraterkommando." data-mount="#cloudMount" data-hint="Mit Google anmelden und Spielstände geräteübergreifend sichern" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>if(!window.THREE){document.write('<script src="../vendor/three-r128.min.js"><\/script>')}</script>
 <script src="../vendor/three-r128-gltfloader.js"></script>
-<script src="game.js?v=34" defer></script>
+<script src="game.js?v=35" defer></script>
 <script>if('serviceWorker' in navigator && location.protocol==='https:' && location.hostname!=='appassets.local')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
-<script src="../gamepad.js" data-pad="info dlg=off hud=off" data-pad-labels="ls=Laufen &amp; drehen; rs=Zielen (Richtung &amp; Winkel); rt=Feuer (halten = Kraft); a=Sprung / Bestätigen; b=Salto / Zurück; x=Waffenliste; y=Übersicht; lb=Waffe zurück; rb=Waffe vor; lt=Zielhilfe / Ziel setzen; dpad=Feinzielen / Menü; select=Zug beenden (halten); start=Pause; l3=Kamera; r3=Zoom" defer></script>
+<script src="../gamepad.js" data-pad="info dlg=off hud=off" data-pad-labels="ls=Laufen; rs=Zielen (Richtung &amp; Winkel); rt=Feuer (halten = Kraft); a=Sprung / Bestätigen; b=Salto / Abbrechen / Zurück; x=Waffenrad; y=Übersicht; lb=Waffe zurück; rb=Waffe vor; lt=Nächster Gegner / Ziel setzen; dpad=Feinzielen / Menü; select=Zug beenden (halten); start=Pause; l3=Kamera; r3=Zoom" defer></script>
 <script src="../egstat.js" defer></script>
 </body>
 </html>

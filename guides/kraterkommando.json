@@ -11,23 +11,23 @@
   {
    "t": "Hauptmenü und Einstellungen",
    "list": [
-    "Das Hauptmenü liegt über der gewählten Karte in 3D – beide Trupps stehen schon bereit. Bedienen lässt es sich mit Controller (Steuerkreuz/Stick + A, B = zurück), Tastatur oder TV-Fernbedienung (Pfeile + Enter, Esc/Zurück) sowie per Antippen oder Maus.",
-    "Spielmodus: „Feldzug“ (mit Leveln), „Schnelles Gefecht“ (gegen den Computer) oder „Zu zweit“ an einem Gerät. Werte in den Zeilen änderst du mit ◀/▶ (Steuerkreuz links/rechts, Pfeiltasten oder Antippen der Pfeile).",
+    "Oben liegen vier Bereiche: „Feldzug“ (Missionen gegen den Computer), „Gefecht“ (einzelnes Spiel gegen den Computer), „Zu zweit“ an einem Gerät und „Optionen“. Wechseln per Antippen, mit LB/RB (L1/R1, L/R) oder mit Q und E.",
+    "Im Hintergrund siehst du die gewählte Karte in 3D, unten die Kartenleiste. Im Feldzug zeigt sie die Missionen: Geschaffte kannst du noch einmal spielen, gesperrte tragen ein Schloss. In „Gefecht“ und „Zu zweit“ wählst du dort eine der zehn Welten.",
+    "Eine Karte antippen wählt sie aus, der große Knopf „Mission starten“ oder „Gefecht starten“ beginnt. Mit Controller, Tastatur und TV-Fernbedienung genügt es, die Karte anzusteuern; A oder Enter startet sofort.",
     "Schwierigkeit: Locker, Normal oder Knifflig. Sie macht den Computer schwächer oder stärker und bestimmt die Zielhilfe: Bei Locker zeigt eine lange Flugbahn-Linie, wohin der Schuss fliegt, bei Normal nur ein kurzes Stück, bei Knifflig gar keine.",
-    "Im Feldzug: Zeile „Level“. „NEU“ steht am höchsten freigeschalteten Level, „✓“ an geschafften. Die Infotafel zeigt Karte, Truppgrößen, Minen und Wind.",
-    "Im Schnellen Gefecht und zu zweit: „Karte“ (zehn Welten, siehe unten), „Kommandos pro Team“ von 2 bis 8 und „Gefechtsregeln“ zum freien Einstellen. Jede Karte wird jedes Mal neu gebaut.",
-    "„Grafik“: Automatisch, Hoch, Ausgewogen oder Leistung. Automatisch passt sich deinem Gerät an und senkt die Auflösung, wenn es ruckelt. Auf schwächeren Handys und TVs hilft „Leistung“.",
-    "„Gefecht fortsetzen“ erscheint, wenn ein gespeichertes Gefecht vorhanden ist. „Gefecht starten“ beginnt ein neues (ein gespeichertes wird nach Rückfrage ersetzt).",
-    "Spielsound an/aus, „Steuerung“ (Übersicht für Controller, Tastatur und Touch), „Spielstand“ (Google-Sicherung) und „Alle Spiele“."
+    "In „Gefecht“ und „Zu zweit“ stellst du außerdem die „Truppgröße“ von 2 bis 8 und die „Gefechtsregeln“ ein. Werte änderst du mit ‹ und ›, also Steuerkreuz links/rechts, Pfeiltasten oder Antippen; mit hoch und runter geht es zur nächsten Zeile.",
+    "„Fortsetzen“ erscheint, wenn ein gespeichertes Gefecht vorhanden ist. Ein neues Gefecht ersetzt es nach einer Rückfrage.",
+    "Optionen, Spiel: Spielsound, Grafik (Automatisch, Hoch, Ausgewogen, Leistung), „Spielstand und Konto“ (Google-Sicherung) und „Alle Spiele“. Automatisch passt sich deinem Gerät an; auf schwächeren Handys und TVs hilft „Leistung“.",
+    "Optionen, Steuerung: Zielempfindlichkeit (Ruhig, Normal, Schnell), Hoch/Runter umkehren, Touch-Feuerknopf rechts oder links (für Linkshänder), Vibration und „Belegung ansehen“."
    ]
   },
   {
    "t": "Die zehn Welten",
    "list": [
-    "🌴 Smaragdinsel: Inselgruppe mit Brücken.",
-    "🏜️ Staub-Canyon: Tafelberge und ein Fluss.",
-    "❄️ Frostfestung: zwei Burgen mit Mauern.",
-    "🌋 Lava-Krater: Ringinsel mitten im Lavasee.",
+    "Smaragdinsel: Inselgruppe mit Brücken.",
+    "Staub-Canyon: Tafelberge und ein Fluss.",
+    "Frostfestung: zwei Burgen mit Mauern.",
+    "Lava-Krater: Ringinsel mitten im Lavasee.",
     "Dschungeltempel: Stufenpyramide mit Wassergraben.",
     "Rostwerft: Werftgelände mit Schiffswrack und Hafenbecken.",
     "Korallenatoll: Ringinsel um eine Lagune mit Felsnadeln.",
@@ -39,7 +39,7 @@
   {
    "t": "Gefechtsregeln",
    "p": [
-    "Im Schnellen Gefecht und zu zweit stellst du die Regeln über „Gefechtsregeln“ selbst ein. Sie bleiben gespeichert. Im Feldzug gibt das Level die Regeln vor."
+    "In „Gefecht“ und „Zu zweit“ stellst du die Regeln über „Gefechtsregeln“ selbst ein. Sie bleiben gespeichert. Im Feldzug gibt die Mission die Regeln vor."
    ],
    "list": [
     "Zugzeit: 20, 30, 45, 60 oder 90 Sekunden.",
@@ -56,95 +56,107 @@
   {
    "t": "Ablauf eines Zuges",
    "steps": [
-    "Zu Beginn eines Zuges zeigt das Spiel, wer dran ist („Du ist dran: Nova“, „Computer ist dran“ oder „Team Rot/Blau ist dran“). Die Kommandos eines Teams kommen reihum dran. Du beginnst immer.",
+    "Zu Beginn eines Zuges zeigt das Spiel, wer dran ist („Du bist dran“ mit dem Namen, „Computer ist dran“ oder „Team Rot/Blau ist dran“). Die Kommandos eines Teams kommen reihum dran. Du beginnst immer.",
     "Du hast 45 Sekunden (in den Gefechtsregeln einstellbar; Anzeige oben, ab 10 Sekunden rot). Während du die Feuertaste hältst, läuft die Zeit nicht weiter.",
-    "Laufen, drehen, springen und Salto schlagen, um eine gute Position zu finden. Steile Wände kannst du nicht hochlaufen, Ölfässer versperren den Weg.",
-    "Waffe wählen, Richtung und Winkel einstellen (−80° bis 85°) und feuern. Bei Wurfwaffen und Raketen hältst du Feuer gedrückt, um Kraft aufzuladen; bei 100 % geht der Schuss von selbst los.",
-    "Nach dem Schuss beginnt der Rückzug: Du hast 4 Sekunden („LAUF!“), um in Deckung zu gehen. Die Zeit läuft erst, wenn das Geschoss eingeschlagen ist.",
+    "Laufen, springen und Salto schlagen, um eine gute Position zu finden. Steile Wände kannst du nicht hochlaufen, Ölfässer versperren den Weg.",
+    "Waffe wählen, Richtung und Winkel einstellen (−80° bis 85°) und feuern. Bei Wurfwaffen und Raketen hältst du Feuer gedrückt, um Kraft aufzuladen; bei 100 geht der Schuss von selbst los. Hast du dich verschätzt, brich das Aufladen ab: Der Schuss ist dann nicht verbraucht.",
+    "Nach dem Schuss beginnt der Rückzug: Du hast 4 Sekunden (der Feuerknopf zeigt „Lauf!“), um in Deckung zu gehen. Die Zeit läuft erst, wenn das Geschoss eingeschlagen ist.",
     "Danach wartet das Spiel, bis alles zur Ruhe gekommen ist, verteilt den Schaden und gibt den Zug weiter.",
-    "Statt zu schießen kannst du mit » PASS den Zug beenden. Läuft die Zeit ab, ist der Zug ebenfalls vorbei („Zeit abgelaufen!“).",
+    "Statt zu schießen kannst du den Zug beenden (Knopf mit dem Doppelpfeil, mit Controller Select halten). Läuft die Zeit ab, ist der Zug ebenfalls vorbei.",
     "Wird dein Kommando während seines eigenen Zuges verletzt (zum Beispiel durch eine Mine), endet der Zug sofort."
    ]
   },
   {
    "t": "Wind, Gelände und Gefahren",
    "list": [
-    "Wind: Die Anzeige oben zeigt Richtung und Stärke. Er ändert sich jeden Zug und treibt Bazooka, Zielsuchrakete und die Bomben des Luftangriffs ab.",
+    "Wind: Der Pfeil oben zeigt, wohin der Wind aus deiner Blickrichtung weht, die Zahl die Stärke. Er ändert sich jeden Zug und treibt Bazooka, Zielsuchrakete und die Bomben des Luftangriffs ab.",
     "Zerstörbares Gelände: Jede Explosion reißt einen Krater. So entstehen Deckungen oder Abgründe.",
     "Rückstoß: Explosionen schleudern Kommandos weg – auch ins Wasser.",
     "Fallschaden: Wer mit hoher Geschwindigkeit aufprallt, verliert Lebenspunkte. An Steilhängen rutschen Kommandos ab.",
     "Minen: liegen zu Beginn verstreut. Kommt ein Kommando nahe heran, piepen sie und gehen nach gut einer Sekunde hoch (45 Schaden).",
     "Ölfässer: explodieren, wenn eine Explosion sie trifft (40 Schaden, großer Radius) und können Kettenreaktionen auslösen.",
-    "Kisten: Ab Runde 2 fällt manchmal eine Kiste am Fallschirm herab. Erste-Hilfe-Kisten geben +25 LP, Waffenkisten eine Extra-Ladung, Bonus-Kisten wirken sofort: 💢 Doppelschaden, 🌙 Mondschwerkraft (beides für diesen Zug) oder ⏱️ +15 Sekunden. Einsammeln, indem du hinläufst. Explosionen zerstören Kisten.",
-    "Sudden Death: Ab einer festen Runde (Schnelles Gefecht: Runde 12, Feldzug je nach Level) steigt das Wasser bzw. die Lava jede Runde ein Stück an."
+    "Kisten: Ab Runde 2 fällt manchmal eine Kiste am Fallschirm herab. Erste-Hilfe-Kisten geben +25 LP, Waffenkisten eine Extra-Ladung, Bonus-Kisten wirken sofort: Doppelschaden, Mondschwerkraft (beides für diesen Zug) oder +15 Sekunden. Einsammeln, indem du hinläufst. Explosionen zerstören Kisten.",
+    "Sudden Death: Ab einer festen Runde (Gefecht: Runde 12, Feldzug je nach Mission) steigt das Wasser bzw. die Lava jede Runde ein Stück an."
    ]
   },
   {
    "t": "Die 22 Waffen und Werkzeuge",
    "p": [
-    "Bazooka, Granate und Schrotflinte haben unbegrenzte Munition (∞), alles andere eine feste Anzahl pro Team. Mit den Tasten 1 bis 0 wählst du die ersten zehn Waffen direkt (1 = Bazooka … 0 = Krabbelbot), alle 22 findest du in der Waffenliste (Tab oder Waffen-Knopf).",
+    "Bazooka, Granate und Schrotflinte haben unbegrenzte Munition (∞), alles andere eine feste Anzahl pro Team. Alle 22 liegen im Waffenrad mit den drei Seiten „Waffen“, „Schwer“ und „Werkzeuge“. In der Mitte steht, was die Waffe kann. Mit den Tasten 1 bis 0 wählst du die ersten zehn direkt (1 = Bazooka … 0 = Krabbelbot).",
     "Enterhaken, Raketenrucksack, Gleitschirm, Erdwall und Truppwechsel sind Werkzeuge: Sie beenden den Zug nicht, danach kannst du noch schießen."
    ],
    "list": [
-    "1 🚀 Bazooka (∞): fliegt mit dem Wind, explodiert beim Aufprall. 50 Schaden.",
-    "2 💣 Granate (∞): 3 Sekunden Zünder, springt vom Boden ab, kein Windeinfluss. 50 Schaden.",
-    "3 🔫 Schrotflinte (∞): zwei gerade Schüsse pro Zug, je 25 Schaden bei Treffer.",
-    "4 ✨ Streubombe (3×): 3 s Zünder, zerplatzt in 5 kleine Bomben (30 + je 24 Schaden).",
-    "5 🎯 Zielsuchrakete (2×): Ziel antippen (ohne Ziel nimmt sie den nächsten Gegner), lenkt nach kurzer Flugzeit selbst zum Ziel. 50 Schaden.",
-    "6 ✈️ Luftangriff (1×): Ziel auf der Karte antippen, fünf Bomben (je 30) fallen in einer Reihe, sie fliegen mit dem Wind.",
-    "7 🔨 Vorschlaghammer (2×): Nahkampf direkt vor dir, 30 Schaden und ein gewaltiger Schlag, der Gegner weit wegschleudert.",
-    "8 🧨 Dynamit (2×): ablegen und weglaufen, nach 5 Sekunden 75 Schaden mit großem Radius.",
-    "9 ⚙️ Mine (2×): ablegen, nach etwa 2 Sekunden scharf.",
-    "0 🪲 Krabbelbot (2×): läuft los und hüpft über Hindernisse; nochmal Feuer = Bumm, spätestens nach 7 Sekunden. 70 Schaden. Im Wasser schließt er kurz.",
-    "🔥 Brandbombe (2×): wenig Aufprallschaden (15), setzt aber den Boden in Flammen. Wer im Feuer steht, verliert laufend Lebenspunkte.",
-    "☄️ Meteorsplitter (1×): 45 Schaden, zerbirst beim Aufprall in 6 Glutbrocken zu je 30.",
-    "🌌 Gravitonkern (1×): 3 s Zünder, zieht erst alle Kommandos in der Nähe an und entlädt sich dann mit 85 Schaden und dem größten Radius im Spiel.",
-    "⛏️ Bohrrakete (2×): bohrt sich ins Gelände und explodiert dort (42 Schaden), gut gegen eingegrabene Gegner.",
-    "🔩 Nietenschleuder (3×): zwölf schnelle Nieten hintereinander, je 4 Schaden, die den Gegner vor sich hertreiben.",
-    "🌋 Erdstoß (1×): das Beben wirft alle Kommandos durcheinander, auch deine eigenen. Gefährlich für jeden, der am Ufer steht.",
-    "🪝 Enterhaken (5×): hakt sich im Gelände fest, du schwingst am Seil und lässt mit Sprung oder Feuer los. Findet er keinen Halt, wird nichts verbraucht.",
-    "🎒 Raketenrucksack (2×): Feuer halten = Schub, Stick oder Lauftasten = Richtung, etwa 6 Sekunden Treibstoff.",
-    "🪂 Gleitschirm (3×): einsetzen, dann von einer Kante springen. Er bremst den Fall, der Wind trägt dich.",
-    "🧱 Erdwall (2×): Ziel antippen, dort wächst quer zu dir eine etwa 6 m lange Deckung aus dem Boden.",
-    "🔁 Truppwechsel (2×): ein anderes Kommando deines Teams übernimmt den Zug.",
-    "🌀 Teleporter (2×): Ziel antippen, dein Kommando erscheint dort; der Zug endet sofort. Auf Wasser kann man nicht landen."
+    "1 Bazooka (∞): fliegt mit dem Wind, explodiert beim Aufprall. 50 Schaden.",
+    "2 Granate (∞): 3 Sekunden Zünder, springt vom Boden ab, kein Windeinfluss. 50 Schaden.",
+    "3 Schrotflinte (∞): zwei gerade Schüsse pro Zug, je 25 Schaden bei Treffer.",
+    "4 Streubombe (3×): 3 s Zünder, zerplatzt in 5 kleine Bomben (30 + je 24 Schaden).",
+    "5 Zielsuchrakete (2×): Ziel antippen (ohne Ziel nimmt sie den nächsten Gegner), lenkt nach kurzer Flugzeit selbst zum Ziel. 50 Schaden.",
+    "6 Luftangriff (1×): Ziel auf der Karte antippen, fünf Bomben (je 30) fallen in einer Reihe, sie fliegen mit dem Wind.",
+    "7 Vorschlaghammer (2×): Nahkampf direkt vor dir, 30 Schaden und ein gewaltiger Schlag, der Gegner weit wegschleudert.",
+    "8 Dynamit (2×): ablegen und weglaufen, nach 5 Sekunden 75 Schaden mit großem Radius.",
+    "9 Mine (2×): ablegen, nach etwa 2 Sekunden scharf.",
+    "0 Krabbelbot (2×): läuft los und hüpft über Hindernisse; nochmal Feuer = Bumm, spätestens nach 7 Sekunden. 70 Schaden. Im Wasser schließt er kurz.",
+    "Brandbombe (2×): wenig Aufprallschaden (15), setzt aber den Boden in Flammen. Wer im Feuer steht, verliert laufend Lebenspunkte.",
+    "Meteorsplitter (1×): 45 Schaden, zerbirst beim Aufprall in 6 Glutbrocken zu je 30.",
+    "Gravitonkern (1×): 3 s Zünder, zieht erst alle Kommandos in der Nähe an und entlädt sich dann mit 85 Schaden und dem größten Radius im Spiel.",
+    "Bohrrakete (2×): bohrt sich ins Gelände und explodiert dort (42 Schaden), gut gegen eingegrabene Gegner.",
+    "Nietenschleuder (3×): zwölf schnelle Nieten hintereinander, je 4 Schaden, die den Gegner vor sich hertreiben.",
+    "Erdstoß (1×): das Beben wirft alle Kommandos durcheinander, auch deine eigenen. Gefährlich für jeden, der am Ufer steht.",
+    "Enterhaken (5×): hakt sich im Gelände fest, du schwingst am Seil und lässt mit Sprung oder Feuer los. Findet er keinen Halt, wird nichts verbraucht.",
+    "Raketenrucksack (2×): Feuer halten = Schub, Stick oder Lauftasten = Richtung, etwa 6 Sekunden Treibstoff.",
+    "Gleitschirm (3×): einsetzen, dann von einer Kante springen. Er bremst den Fall, der Wind trägt dich.",
+    "Erdwall (2×): Ziel antippen, dort wächst quer zu dir eine etwa 6 m lange Deckung aus dem Boden.",
+    "Truppwechsel (2×): ein anderes Kommando deines Teams übernimmt den Zug.",
+    "Teleporter (2×): Ziel antippen, dein Kommando erscheint dort; der Zug endet sofort. Auf Wasser kann man nicht landen."
+   ]
+  },
+  {
+   "t": "Die 16 Kommandos",
+   "p": [
+    "Jedes Kommando hat eine eigene Figur und hält die gewählte Waffe in der Hand. Die Figuren unterscheiden sich nur im Aussehen, alle laufen, springen und treffen gleich. Größere Trupps bringen mehr Figuren aufs Feld."
+   ],
+   "list": [
+    "Team Rot: Raumfahrerin, Affenkrieger, Technikerin, Wikinger, Panzersoldat, Ritterkönig, Neonläufer, Bogenschütze.",
+    "Team Blau: Ork, Minotaurus, Samurai, Einsatzkraft, Schakalwächter, Schattenmagier, Vampir, Speerwache."
    ]
   },
   {
    "t": "Bedienung",
    "list": [
-    "Gamecontroller (Xbox, PlayStation, Switch und andere): linker Stick = laufen und drehen, rechter Stick = zielen (Richtung und Winkel), RT (PlayStation R2, Switch ZR) halten = Kraft aufladen, loslassen = Feuer – beim Aufladen bleibt das Kommando stehen. LT (L2/ZL) antippen = Zielhilfe: dein Kommando dreht sich zum nächsten Gegner, jedes weitere Antippen zum nächsten. Bestätigen-Knopf (Xbox A, PlayStation ✕, Switch A) = Sprung nach vorn, Zurück-Knopf (B, ○, Switch B) = Salto rückwärts, linker Knopf (X, □, Y) = Waffenliste, LB/RB (L1/R1, L/R) = Waffe wechseln, oberer Knopf (Y, △, X) = Übersicht, Steuerkreuz = feinzielen, L3 = Kamera hinter das Kommando, R3 = Zoom, Select/Create/− halten = Zug beenden, Start/Options/+ = Pause. Die Tasten-Symbole passen sich dem Controller an. Der Controller vibriert bei Schüssen und Explosionen. Belegung ändern: Select + Start.",
-    "Handy und Tablet: Stick unten links = laufen (vor/zurück) und drehen. Über den Bildschirm ziehen = Blickrichtung drehen (waagerecht) und Winkel ändern (senkrecht). Einen Gegner antippen = dein Kommando dreht sich zu ihm. Zwei Finger = zoomen. FEUER halten = Kraft, loslassen = Schuss. Knöpfe: Waffe, ↗ SPRUNG, ⤺ SALTO, » PASS, 👁 Übersicht, Ⅱ Pause.",
-    "PC: W/S = vor und zurück laufen, A/D = drehen (Pfeil links/rechts dreht feiner), Pfeil hoch/runter = Winkel, Leertaste halten = Kraft aufladen, loslassen = Feuer, Enter = Sprung nach vorn, Rücktaste = Salto rückwärts, 1–0 = Waffe, Tab = Waffenliste (Pfeile + Enter wählen), V = Übersicht, Esc = Pause bzw. zurück. Maus ziehen = zielen, Klick auf Gegner = hindrehen, Mausrad = Zoom.",
+    "Laufen und Zielen sind getrennt: Du läufst immer dahin, wohin du den Stick drückst, auch seitwärts und zurück. Die Zielrichtung bleibt dabei stehen. Sprünge gehen in Laufrichtung, im Stand in Blickrichtung.",
+    "Gamecontroller (Xbox, PlayStation, Switch und andere): linker Stick = laufen, rechter Stick = zielen (Richtung und Winkel), RT (PlayStation R2, Switch ZR) halten = Kraft aufladen, loslassen = Feuer. Beim Aufladen bleibt das Kommando stehen, der Zurück-Knopf (B, ○, Switch B) bricht den Schuss ab; sonst schlägt er einen Salto rückwärts. Bestätigen-Knopf (Xbox A, PlayStation ✕, Switch A) = Sprung. LT (L2/ZL) antippen = zum nächsten Gegner drehen. Linker Knopf (X, □, Y) = Waffenrad: Der Stick zeigt direkt auf die Waffe, LB/RB blättert, A wählt. Im Spiel wechselt LB/RB (L1/R1, L/R) die Waffe ohne Rad. Oberer Knopf (Y, △, X) = Übersicht, Steuerkreuz = feinzielen, L3 = Kamera zurücksetzen, R3 = Zoom, Select/Create/− halten = Zug beenden, Start/Options/+ = Pause. Die Tasten-Symbole passen sich dem Controller an. Belegung ändern: Select + Start.",
+    "Handy und Tablet: Daumen links unten auflegen, der Stick kommt zum Finger. Überall sonst wischen = zielen, einen Gegner antippen = hindrehen, zwei Finger = zoomen. Feuer halten = Kraft aufladen, mit demselben Finger dabei nachzielen, loslassen = Schuss. Zum Abbrechen den Finger auf „Abbrechen“ ziehen und loslassen. Neben dem Feuerknopf liegen Sprung (Pfeil nach oben), Salto (gebogener Pfeil) und Zug beenden (Doppelpfeil), oben Übersicht (Auge) und Pause. Der Waffenknopf öffnet das Waffenrad, seine Pfeile wechseln direkt.",
+    "PC: W/A/S/D = laufen, Pfeiltasten oder Maus ziehen = zielen, Leertaste halten = Kraft aufladen, loslassen = Feuer, Esc oder Rücktaste beim Aufladen = abbrechen. Enter = Sprung, Rücktaste = Salto rückwärts, 1–0 = Waffe, Tab = Waffenrad (Q/E blättert), V = Übersicht, Esc = Pause bzw. zurück. Klick auf Gegner = hindrehen, Mausrad = Zoom.",
     "Bei Luftangriff, Teleporter und Zielsuchrakete setzt ein Tippen oder Klick auf die Karte das Ziel. Mit Controller ist das Ziel schon auf den nächsten Gegner gesetzt: Luftangriff und Teleporter verschiebst du mit dem rechten Stick, bei der Zielsuchrakete hältst du LT und bewegst das Ziel mit einem Stick. Für Luftangriff und Teleporter schaltet das Spiel dazu in die Übersicht.",
-    "Am Seil: Stick oder W/S = schwingen; Seil kürzen und verlängern mit rechtem Stick hoch/runter, Pfeil hoch/runter oder Ziehen auf dem Bildschirm; Sprung oder Feuer = loslassen. Raketenrucksack: Feuer (RT, Leertaste, FEUER) halten = Schub.",
-    "Das Spiel erkennt selbst, womit du spielst: Mit Controller verschwinden die Touch-Knöpfe und unten rechts erscheint die Belegung, beim Antippen kommen die Touch-Knöpfe zurück.",
+    "Am Seil: Stick oder W/A/S/D = schwingen; Seil kürzen und verlängern mit rechtem Stick hoch/runter, Pfeil hoch/runter oder Wischen; Sprung oder Feuer = loslassen. Raketenrucksack: Feuer (RT, Leertaste, Feuerknopf) halten = Schub, der Stick lenkt.",
+    "Das Spiel erkennt selbst, womit du spielst: Mit Controller und Tastatur verschwinden die Touch-Knöpfe und unten erscheint die passende Belegung, beim Antippen kommen sie zurück.",
     "Wenn du die App verlässt oder den Tab wechselst, pausiert das Spiel automatisch."
    ]
   },
   {
    "t": "Spielmodi",
    "list": [
-    "Feldzug mit Leveln: Du spielst Level 1, 2, 3 … gegen den Computer. Von Level zu Level wachsen beide Trupps, der Gegner schneller als du, dazu kommen mehr Minen und Fässer, stärkerer Wind, früherer Sudden Death und ein klügerer Computer. Den Meteorsplitter gibt es im Feldzug erst ab Level 3, den Gravitonkern ab Level 6.",
-    "Schnelles Gefecht: du gegen den Computer mit 2 bis 8 Kommandos pro Team, freier Wahl aus zehn Welten und eigenen Gefechtsregeln. Alle 22 Waffen und Werkzeuge sind dabei.",
-    "Zu zweit an einem Gerät: wie das Schnelle Gefecht, nur steuert ein zweiter Mensch Team Blau. Ihr gebt das Gerät nach jedem Zug weiter."
+    "Feldzug: Du spielst Mission 1, 2, 3 … gegen den Computer. Von Mission zu Mission wachsen beide Trupps, der Gegner schneller als du, dazu kommen mehr Minen und Fässer, stärkerer Wind, früherer Sudden Death und ein klügerer Computer. Den Meteorsplitter gibt es im Feldzug erst ab Mission 3, den Gravitonkern ab Mission 6.",
+    "Gefecht: du gegen den Computer mit 2 bis 8 Kommandos pro Team, freier Wahl aus zehn Welten und eigenen Gefechtsregeln. Alle 22 Waffen und Werkzeuge sind dabei.",
+    "Zu zweit an einem Gerät: wie das Gefecht, nur steuert ein zweiter Mensch Team Blau. Ihr gebt das Gerät nach jedem Zug weiter."
    ]
   },
   {
    "t": "Speichern und Fortschritt",
    "p": [
-    "Das laufende Gefecht wird zu Beginn jedes Zuges im Browser gespeichert – samt zerstörtem Gelände, Lebenspunkten, Munition und Kisten. Über Pause und „Hauptmenü (Zugbeginn ist gespeichert)“ kannst du jederzeit aufhören und später mit „Gefecht fortsetzen“ am Anfang des aktuellen Zuges weitermachen.",
+    "Das laufende Gefecht wird zu Beginn jedes Zuges im Browser gespeichert – samt zerstörtem Gelände, Lebenspunkten, Munition und Kisten. Über Pause und „Hauptmenü“ kannst du jederzeit aufhören und später mit „Fortsetzen“ am Anfang des aktuellen Zuges weitermachen.",
     "Mit „Aufgeben“ in der Pause beendest du ein Gefecht sofort als Niederlage.",
-    "Im Feldzug merkt sich das Spiel das höchste freigeschaltete Level. Nach einem Sieg kommst du mit „Nächstes Level ▶“ weiter, kannst das Level wiederholen oder ins Hauptmenü gehen. Nach einer Niederlage heißt es „Nochmal versuchen“.",
-    "Das Endfenster zeigt im Schnellen Gefecht und zu zweit, wer gewonnen hat, nach wie vielen Runden, und die übrigen LP beider Teams.",
-    "Ohne Anmeldung wird nur lokal auf diesem Gerät gespeichert. Mit „Mit Google speichern“ (Bereich im Hauptmenü) sicherst du den Spielstand zusätzlich in deinem Google-Konto, kannst auf anderen Geräten weiterspielen und holst ihn mit „Spielstand mit Google wiederherstellen“ zurück."
+    "Im Feldzug merkt sich das Spiel die höchste freigeschaltete Mission. Nach einem Sieg kommst du mit „Nächste Mission“ weiter, kannst die Mission wiederholen oder ins Hauptmenü gehen. Nach einer Niederlage heißt es „Nochmal versuchen“.",
+    "Das Endfenster zeigt im Gefecht und zu zweit, wer gewonnen hat, nach wie vielen Runden, und die übrigen LP beider Teams.",
+    "Ohne Anmeldung wird nur lokal auf diesem Gerät gespeichert. Mit „Mit Google speichern“ („Optionen“ → „Spielstand und Konto“) sicherst du den Spielstand zusätzlich in deinem Google-Konto, kannst auf anderen Geräten weiterspielen und holst ihn mit „Spielstand mit Google wiederherstellen“ zurück."
    ]
   },
   {
    "t": "Mitwirkende und Lizenzen",
    "p": [
-    "Figuren: Quaternius (CC0). Texturen und Natur: Poly Haven (CC0). Truhe: Kenney (CC0).",
-    "Unter CC BY 4.0, für das Spiel vereinfacht: „Realistic Palm Tree 4 Free“ von Next Spring, „Realistic HD Saguaro cactus“ (28/30 und 9/30) von PlantCatalog, „Fly Agaric Mushroom“ von Timothy Hsu (alle Sketchfab). Alle Links stehen in kraterkommando/models/LIZENZ.md."
+    "Bewegungen: Quaternius (CC0). Texturen und Natur: Poly Haven (CC0). Requisiten: Kenney (CC0). Schrift: Barlow (SIL Open Font License).",
+    "Figuren unter CC BY 4.0, für das Spiel umgebaut und vereinfacht: „Space Engineer F Rigged“ von tegnemaskin; „Rigged Monkey Warrior“ von Ar3Designer; „Sci Fi Labor Worker Woman“ von Flavor; „Viking - rigged for animation“ von Andy Woodhead; „SCI-FI SuperSoldier - Game-ready“ von SihaGames (Helm-Netz von Udon-San); „Old king armor“ von Pedro B. Goulart (Pebegou); „Cyberpunk character“ von 3d_Bob; „Game ready Pirate Hunter / Viking / Medieval man“ von Chenuka Wijesundara (Jacke von Leon.Steiner); „Orc Warrior“ von SamThePie; „Minotaur Berserker - Free Game-Ready Character“ von Yury Misiyuk (Tim0); „Shadowflame Samurai“ von dark_igorek; „S.W.A.T. Operator“ von SpatialNeglect (Ausrüstungsteile von ErhanMatur, Bzovius, SrGeneroso, shedmon, Albin, Mayess); „Anubis“ von Nedd_Nelson; „PBR Shadowkin Mage (Rigged)“ von Ferocious Industries; „The Vampire Aristocrat-male“ von milakpro; „Armored Guard Knight Rig“ von DM-913.",
+    "Pflanzen unter CC BY 4.0, für das Spiel vereinfacht: „Realistic Palm Tree 4 Free“ von Next Spring, „Realistic HD Saguaro cactus“ (28/30 und 9/30) von PlantCatalog, „Fly Agaric Mushroom“ von Timothy Hsu (alle Sketchfab). Alle Links stehen in kraterkommando/models/LIZENZ.md."
    ]
   }
  ],
@@ -199,46 +211,46 @@
  ],
  "loesung": [
   {
-   "t": "Feldzug: alle Level im Überblick",
+   "t": "Feldzug: alle Missionen im Überblick",
    "p": [
-    "Die Zahlen bedeuten: deine Kommandos gegen die des Computers, Karte, Minen, Ölfässer und ab welcher Runde Sudden Death beginnt. Der Computer wird mit jedem Level treffsicherer (bis Level 16)."
+    "Die Zahlen bedeuten: deine Kommandos gegen die des Computers, Karte, Minen, Ölfässer und ab welcher Runde Sudden Death beginnt. Der Computer wird mit jeder Mission treffsicherer (bis Mission 16)."
    ],
    "list": [
-    "Level 1: 2 gegen 2 · Smaragdinsel · 3 Minen · 3 Fässer · Sudden Death ab Runde 15",
-    "Level 2: 2 gegen 3 · Staub-Canyon · 4 Minen · 4 Fässer · ab Runde 14",
-    "Level 3: 3 gegen 3 · Frostfestung · 5 Minen · 4 Fässer · ab Runde 14 · Meteorsplitter frei",
-    "Level 4: 3 gegen 4 · Lava-Krater · 6 Minen · 5 Fässer · ab Runde 13",
-    "Level 5: 3 gegen 4 · Dschungeltempel · 7 Minen · 5 Fässer · ab Runde 13",
-    "Level 6: 4 gegen 5 · Rostwerft · 8 Minen · 6 Fässer · ab Runde 12 · Gravitonkern frei",
-    "Level 7: 4 gegen 5 · Korallenatoll · 9 Minen · 6 Fässer · ab Runde 12",
-    "Level 8: 4 gegen 5 · Pilzmoor · 10 Minen · 7 Fässer · ab Runde 11",
-    "Level 9: 4 gegen 6 · Mondstation · 11 Minen · 7 Fässer · ab Runde 11",
-    "Level 10: 5 gegen 6 · Neonviertel · 12 Minen · 8 Fässer · ab Runde 10",
-    "Level 11: 5 gegen 6 · Dschungeltempel · 13 Minen · 8 Fässer · ab Runde 10",
-    "Level 12: 5 gegen 7 · Rostwerft · 14 Minen · 9 Fässer · ab Runde 9",
-    "Level 13: 6 gegen 7 · Smaragdinsel · 14 Minen · 9 Fässer · ab Runde 9",
-    "Level 14: 6 gegen 7 · Staub-Canyon · 14 Minen · 9 Fässer · ab Runde 8",
-    "Level 15: 6 gegen 8 · Frostfestung · 14 Minen · 9 Fässer · ab Runde 8",
-    "Level 16: 7 gegen 8 · Lava-Krater · 14 Minen · 9 Fässer · ab Runde 7",
-    "Level 17: 7 gegen 8 · Korallenatoll · 14 Minen · 9 Fässer · ab Runde 7",
-    "Level 18: 7 gegen 8 · Pilzmoor · 14 Minen · 9 Fässer · ab Runde 7",
-    "Level 19: 8 gegen 8 · Mondstation · 14 Minen · 9 Fässer · ab Runde 7",
-    "Level 20: 8 gegen 8 · Neonviertel · 14 Minen · 9 Fässer · ab Runde 7",
-    "Ab Level 21 geht es endlos weiter: 8 gegen 8, die zehn Welten wechseln reihum, 14 Minen, 9 Fässer, Sudden Death ab Runde 7. Die gegnerischen Kommandos bekommen pro Level 10 LP mehr (bis 150 LP ab Level 25)."
+    "Mission 1: 2 gegen 2 · Smaragdinsel · 3 Minen · 3 Fässer · Sudden Death ab Runde 15",
+    "Mission 2: 2 gegen 3 · Staub-Canyon · 4 Minen · 4 Fässer · ab Runde 14",
+    "Mission 3: 3 gegen 3 · Frostfestung · 5 Minen · 4 Fässer · ab Runde 14 · Meteorsplitter frei",
+    "Mission 4: 3 gegen 4 · Lava-Krater · 6 Minen · 5 Fässer · ab Runde 13",
+    "Mission 5: 3 gegen 4 · Dschungeltempel · 7 Minen · 5 Fässer · ab Runde 13",
+    "Mission 6: 4 gegen 5 · Rostwerft · 8 Minen · 6 Fässer · ab Runde 12 · Gravitonkern frei",
+    "Mission 7: 4 gegen 5 · Korallenatoll · 9 Minen · 6 Fässer · ab Runde 12",
+    "Mission 8: 4 gegen 5 · Pilzmoor · 10 Minen · 7 Fässer · ab Runde 11",
+    "Mission 9: 4 gegen 6 · Mondstation · 11 Minen · 7 Fässer · ab Runde 11",
+    "Mission 10: 5 gegen 6 · Neonviertel · 12 Minen · 8 Fässer · ab Runde 10",
+    "Mission 11: 5 gegen 6 · Dschungeltempel · 13 Minen · 8 Fässer · ab Runde 10",
+    "Mission 12: 5 gegen 7 · Rostwerft · 14 Minen · 9 Fässer · ab Runde 9",
+    "Mission 13: 6 gegen 7 · Smaragdinsel · 14 Minen · 9 Fässer · ab Runde 9",
+    "Mission 14: 6 gegen 7 · Staub-Canyon · 14 Minen · 9 Fässer · ab Runde 8",
+    "Mission 15: 6 gegen 8 · Frostfestung · 14 Minen · 9 Fässer · ab Runde 8",
+    "Mission 16: 7 gegen 8 · Lava-Krater · 14 Minen · 9 Fässer · ab Runde 7",
+    "Mission 17: 7 gegen 8 · Korallenatoll · 14 Minen · 9 Fässer · ab Runde 7",
+    "Mission 18: 7 gegen 8 · Pilzmoor · 14 Minen · 9 Fässer · ab Runde 7",
+    "Mission 19: 8 gegen 8 · Mondstation · 14 Minen · 9 Fässer · ab Runde 7",
+    "Mission 20: 8 gegen 8 · Neonviertel · 14 Minen · 9 Fässer · ab Runde 7",
+    "Ab Mission 21 geht es endlos weiter: 8 gegen 8, die zehn Welten wechseln reihum, 14 Minen, 9 Fässer, Sudden Death ab Runde 7. Die gegnerischen Kommandos bekommen pro Mission 10 LP mehr (bis 150 LP ab Mission 25)."
    ]
   },
   {
    "t": "Lösungsweg für den Feldzug",
    "steps": [
-    "Level 1 und 2: Lerne Bazooka und Granate. Der Computer zielt noch ungenau; konzentriere dich auf den nächsten Gegner.",
-    "Level 3 (Frostfestung): Gegner hinter Mauern erreichst du mit Granaten und der Bohrrakete. Den Meteorsplitter für Gruppen aufheben.",
-    "Level 4 und 16 (Lava-Krater): Die Ringinsel ist schmal, überall droht Lava. Jeder Rückstoß zählt – bleib selbst weg vom Rand und treib Gegner hinaus.",
-    "Level 5 und 11 (Dschungeltempel): Wer oben auf der Pyramide steht, hat freies Schussfeld. Enterhaken oder Raketenrucksack bringen dich hinauf.",
-    "Level 6 und 12 (Rostwerft), 7 und 17 (Korallenatoll): Viel Wasser direkt neben den Wegen. Vorschlaghammer und Erdstoß sind hier besonders stark.",
-    "Level 8 und 18 (Pilzmoor): Nutze die Hügel als Deckung und die Brandbombe in den Senken.",
-    "Level 9 und 19 (Mondstation): Halbe Schwerkraft. Mit wenig Kraft anfangen und Sprünge nicht unterschätzen.",
-    "Level 10 und 20 (Neonviertel): Auf den Dächern siehst du mehr, ein Treffer wirft dich aber leicht hinunter. Gleitschirm und Teleporter aufsparen.",
-    "Ab Level 13 stehen viele Gegner auf der Karte. Spare den Gravitonkern für mindestens drei Gegner nah beieinander und löse mit Fässern und Minen Kettenreaktionen aus.",
+    "Mission 1 und 2: Lerne Bazooka und Granate. Der Computer zielt noch ungenau; konzentriere dich auf den nächsten Gegner.",
+    "Mission 3 (Frostfestung): Gegner hinter Mauern erreichst du mit Granaten und der Bohrrakete. Den Meteorsplitter für Gruppen aufheben.",
+    "Mission 4 und 16 (Lava-Krater): Die Ringinsel ist schmal, überall droht Lava. Jeder Rückstoß zählt – bleib selbst weg vom Rand und treib Gegner hinaus.",
+    "Mission 5 und 11 (Dschungeltempel): Wer oben auf der Pyramide steht, hat freies Schussfeld. Enterhaken oder Raketenrucksack bringen dich hinauf.",
+    "Mission 6 und 12 (Rostwerft), 7 und 17 (Korallenatoll): Viel Wasser direkt neben den Wegen. Vorschlaghammer und Erdstoß sind hier besonders stark.",
+    "Mission 8 und 18 (Pilzmoor): Nutze die Hügel als Deckung und die Brandbombe in den Senken.",
+    "Mission 9 und 19 (Mondstation): Halbe Schwerkraft. Mit wenig Kraft anfangen und Sprünge nicht unterschätzen.",
+    "Mission 10 und 20 (Neonviertel): Auf den Dächern siehst du mehr, ein Treffer wirft dich aber leicht hinunter. Gleitschirm und Teleporter aufsparen.",
+    "Ab Mission 13 stehen viele Gegner auf der Karte. Spare den Gravitonkern für mindestens drei Gegner nah beieinander und löse mit Fässern und Minen Kettenreaktionen aus.",
     "Kurz vor Sudden Death solltest du in der Überzahl sein und hoch stehen, denn das steigende Wasser trifft beide Seiten."
    ]
   },
@@ -260,7 +272,7 @@
     "Schrotflinte: 2 × 25",
     "Brandbombe: 15 plus Feuer",
     "Ausscheidendes Kommando: kleine Explosion mit 20",
-    "Der volle Schaden gilt nur im Zentrum; je weiter weg, desto weniger. Im Feldzug startet jedes Kommando mit 100 LP (ab Level 21 die Gegner mit mehr), eine Erste-Hilfe-Kiste gibt +25 (höchstens 50 über dem Startwert)."
+    "Der volle Schaden gilt nur im Zentrum; je weiter weg, desto weniger. Im Feldzug startet jedes Kommando mit 100 LP (ab Mission 21 die Gegner mit mehr), eine Erste-Hilfe-Kiste gibt +25 (höchstens 50 über dem Startwert)."
    ]
   },
   {
@@ -270,14 +282,14 @@
     "5×: Enterhaken",
     "3×: Streubombe, Nietenschleuder, Gleitschirm",
     "2×: Zielsuchrakete, Vorschlaghammer, Dynamit, Mine, Krabbelbot, Brandbombe, Bohrrakete, Raketenrucksack, Erdwall, Truppwechsel, Teleporter",
-    "1×: Luftangriff, Erdstoß, Meteorsplitter (Feldzug ab Level 3), Gravitonkern (Feldzug ab Level 6)",
+    "1×: Luftangriff, Erdstoß, Meteorsplitter (Feldzug ab Mission 3), Gravitonkern (Feldzug ab Mission 6)",
     "Waffenkisten können alles außer Grundwaffen und Truppwechsel enthalten."
    ]
   },
   {
    "t": "Kleine Geheimnisse",
    "list": [
-    "Jedas Kommando hat einen Namen – Team Rot: Nova, Keks, Pixel, Bolt, Rübe, Zappa, Krümel, Wumme; Team Blau: Funk, Momo, Komet, Blitz, Boris, Fussel, Tango, Wanze.",
+    "Jedes Kommando hat einen Namen – Team Rot: Nova, Keks, Pixel, Bolt, Rübe, Zappa, Krümel, Wumme; Team Blau: Funk, Momo, Komet, Blitz, Boris, Fussel, Tango, Wanze.",
     "Einige Kommandos haben eigene Sprüche, die sie manchmal zu Beginn ihres Zuges sagen – Pixel etwa: „Ich ziele in 4K. Du weichst in 144p aus.“",
     "Schlägst du mit dem Vorschlaghammer daneben, kommentiert das Spiel: „Der Hammer trifft nur Luft.“",
     "Der Krabbelbot verträgt kein Wasser: „Der Krabbelbot schließt kurz.“"
@@ -287,7 +299,7 @@
  "faq": [
   {
    "q": "Mein gespeichertes Gefecht ist weg.",
-   "a": "Gespeichert wird im Browser zu Beginn jedes Zuges. Ist das Gefecht zu Ende oder startest du ein neues und bestätigst die Rückfrage, wird der Stand gelöscht. Ohne Google-Anmeldung entfernt ihn auch das Löschen der Browserdaten. Hast du dich vorher mit „Mit Google speichern“ (Hauptmenü → „Spielstand“) angemeldet, ist der Spielstand zusätzlich in deinem Google-Konto gesichert: Melde dich wieder an und hol ihn mit „Spielstand mit Google wiederherstellen“ zurück – auch auf einem anderen Gerät."
+   "a": "Gespeichert wird im Browser zu Beginn jedes Zuges. Ist das Gefecht zu Ende oder startest du ein neues und bestätigst die Rückfrage, wird der Stand gelöscht. Ohne Google-Anmeldung entfernt ihn auch das Löschen der Browserdaten. Hast du dich vorher mit „Mit Google speichern“ („Optionen“ → „Spielstand und Konto“) angemeldet, ist der Spielstand zusätzlich in deinem Google-Konto gesichert: Melde dich wieder an und hol ihn mit „Spielstand mit Google wiederherstellen“ zurück – auch auf einem anderen Gerät."
   },
   {
    "q": "Warum endet mein Zug plötzlich?",
@@ -295,23 +307,23 @@
   },
   {
    "q": "Kann ich mit einem Gamecontroller spielen?",
-   "a": "Ja. Jeder gängige Controller funktioniert – im Menü wie im Gefecht: Steuerkreuz und A/B führen durch alle Menüs, im Spiel laufen, zielen und feuern Sticks und Trigger. Die komplette Belegung findest du unter „Steuerung“ im Hauptmenü oder in der Pause."
+   "a": "Ja. Jeder gängige Controller funktioniert – im Menü wie im Gefecht: Steuerkreuz und A/B führen durch alle Menüs, im Spiel laufen, zielen und feuern Sticks und Trigger. Die komplette Belegung findest du unter „Optionen“ → „Belegung ansehen“ oder in der Pause unter „Steuerung“."
   },
   {
    "q": "Gibt es einen Online-Modus?",
    "a": "Nein. Du spielst gegen den Computer oder zu zweit an einem Gerät und gebt es nach jedem Zug weiter."
   },
   {
-   "q": "Wie schalte ich weitere Level frei?",
-   "a": "Gewinne im Feldzug das höchste freigeschaltete Level. Danach kannst du in der Zeile „Level“ mit ◀ und ▶ auch geschaffte Level noch einmal spielen."
+   "q": "Wie schalte ich weitere Missionen frei?",
+   "a": "Gewinne im Feldzug die höchste freigeschaltete Mission. In der Kartenleiste kannst du geschaffte Missionen jederzeit noch einmal spielen."
   },
   {
    "q": "Der Ton nervt.",
-   "a": "Im Hauptmenü die Zeile „Spielsound“ auf „Aus“ stellen oder in der Pause auf „🔊 Spielsound an“ tippen. Die Einstellung bleibt gespeichert."
+   "a": "Unter „Optionen“ den „Spielsound“ auf „Aus“ stellen oder in der Pause auf „Spielsound: An“ tippen. Die Einstellung bleibt gespeichert."
   },
   {
    "q": "Das Spiel ruckelt auf meinem Gerät.",
-   "a": "Stell im Hauptmenü die Zeile „Grafik“ auf „Ausgewogen“ oder „Leistung“. Dann zeichnet das Spiel weniger Gras, Schatten und Oberflächendetails."
+   "a": "Stell unter „Optionen“ die „Grafik“ auf „Ausgewogen“ oder „Leistung“. Dann zeichnet das Spiel weniger Gras, Schatten und Oberflächendetails."
   }
  ]
 }

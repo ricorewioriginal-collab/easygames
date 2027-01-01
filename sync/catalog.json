@@ -462,11 +462,11 @@
    "modes": {},
    "multiplayer": false,
    "guide": {
-    "anleitung": "Kraterkommando 3D ist ein rundenbasiertes Artilleriespiel: Dein Trupp (Rot) kämpft gegen Blau auf zerstörbaren 3D-Karten in zehn Welten. Wer dran ist, läuft, schwingt am Enterhaken oder fliegt mit dem Raketenrucksack in Position und feuert dann eine von 22 Waffen und Hilfen ab. Nach dem Schuss bleiben 4 Sekunden zum Weglaufen. Wasser, Moor und Lava sind tödlich, Stürze kosten Lebenspunkte, und im Sudden Death steigt der Pegel. Im Feldzug warten 20 Missionen und danach ein Endlosmodus; im Schnellen Gefecht und zu zweit an einem Gerät stellst du die Regeln selbst ein.",
+    "anleitung": "Kraterkommando 3D ist ein rundenbasiertes Artilleriespiel: Dein Trupp (Rot) kämpft gegen Blau auf zerstörbaren 3D-Karten in zehn Welten. Wer dran ist, läuft, schwingt am Enterhaken oder fliegt mit dem Raketenrucksack in Position und feuert dann eine von 22 Waffen und Hilfen ab. Nach dem Schuss bleiben 4 Sekunden zum Weglaufen. Wasser, Moor und Lava sind tödlich, Stürze kosten Lebenspunkte, und im Sudden Death steigt der Pegel. Im Feldzug warten 20 Missionen und danach ein Endlosmodus; im Gefecht und zu zweit an einem Gerät stellst du die Regeln selbst ein.",
     "steuerung": [
-     "Touch: Stick links = laufen und drehen, Bildschirm ziehen = drehen und Winkel, Gegner antippen = hindrehen, FEUER halten = Kraft aufladen, loslassen = Schuss; Knöpfe für Waffe, Sprung, Salto, Pass und 👁 Übersicht, zwei Finger = zoomen.",
-     "PC: W/S laufen, A/D drehen, Pfeil hoch/runter = Winkel, Leertaste halten = Kraft, Enter = Sprung, Rücktaste = Salto, 1–0 = Waffe, Tab = Waffenliste, V = Übersicht, Esc = Pause; Maus ziehen = zielen, Klick auf Gegner = hindrehen, Mausrad = Zoom.",
-     "Controller: linker Stick = laufen, rechter Stick = zielen, RT halten = Kraft/Feuer, A = Sprung, B = Salto, X = Waffenliste, LB/RB = Waffe wechseln, Y = Übersicht, Select halten = Zug beenden, Start = Pause; Menüs mit Steuerkreuz, A und B."
+     "Touch: Daumen links = laufen, überall sonst wischen = zielen, Gegner antippen = hindrehen, Feuer halten = Kraft aufladen (dabei nachzielen), loslassen = Schuss, auf „Abbrechen“ ziehen = Schuss verwerfen; Waffenknopf = Waffenrad, zwei Finger = zoomen.",
+     "PC: W/A/S/D laufen, Pfeiltasten oder Maus ziehen = zielen, Leertaste halten = Kraft, Esc beim Aufladen = abbrechen, Enter = Sprung, Rücktaste = Salto, 1–0 = Waffe, Tab = Waffenrad, V = Übersicht, Esc = Pause; Klick auf Gegner = hindrehen, Mausrad = Zoom.",
+     "Controller: linker Stick = laufen, rechter Stick = zielen, RT halten = Kraft/Feuer, B = abbrechen oder Salto, A = Sprung, LT = nächster Gegner, X = Waffenrad, LB/RB = Waffe wechseln, Y = Übersicht, Select halten = Zug beenden, Start = Pause."
     ],
     "tipps": [
      "Achte auf den Wind: Bazooka, Zielsuchrakete und Luftangriff werden abgetrieben, Granaten nicht.",
@@ -474,8 +474,8 @@
      "Nach dem Schuss sofort weglaufen – die eigene Explosion trifft auch dein Kommando."
     ]
    },
-   "size": 4755763,
-   "files": 41,
+   "size": 11884998,
+   "files": 60,
    "offline": true,
    "cloud": {
     "game": "kraterkommando",
