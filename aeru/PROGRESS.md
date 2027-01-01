@@ -79,3 +79,9 @@
 - `js/reich7.js`: Gebiete, Gespräche, Szenen und das Ende der Geschichte. Boss `vergessen` in `js/boss.js`. Figuren: `tools/aeru/blatt.py`.
 - Tests: `play.cjs weissland reich7-stift|reich7-ziele [Gebiet]|reich7-boss`.
 - Nicht geprüft: Bildrate des Skizzenfilters auf echten Handys und Fernsehern.
+
+## Ausbau nach Reich 7 (Januar 2027)
+- `js/abenteuer.js`: Bilderbuch (Seiten `s0`–`s2` in `pr.x`), Sternenlauf (`pr.lauf`), Sternenpokal (`S.pok`), Wege der Kapitel (`such`, `folge`). Texte: `js/hefte.js` (84 Seiten, sieben Hefte, Zeichnungen per Canvas), `js/kapitel2.js` (16 Gefährtenkapitel, Reich 4 bis 7).
+- Turnierregeln stecken in `js/kampf.js` (`o.regel`: wind, haut, hetz, namen, flut, uhr, leer); `o.hp` und `rest` tragen die Kraft in die nächste Runde.
+- Tests: `play.cjs sonnhof abenteuer [Reich]`, `pokal <Reich>`, `kapitel-<figur>`.
+- Spielzeit: aus Laufwegen und geschätzten Zeiten je Kampf und Aufgabe hochgerechnet, nicht mit Menschen gemessen.
