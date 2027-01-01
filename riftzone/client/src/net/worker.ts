@@ -61,7 +61,7 @@ function onHost(msg: HostMsg): void {
 }
 
 self.onmessage = (ev: MessageEvent) => {
-  const msg = ev.data as CreateMsg | HostMsg | { type: 'input'; data: ArrayBuffer } | { type: 'pause'; paused: boolean } | { type: 'leave' };
+  const msg = ev.data as CreateMsg | HostMsg | { type: 'input'; data: ArrayBuffer } | { type: 'pause'; paused: boolean } | { type: 'leave' } | { type: 'test'; amount: number };
   if (msg.type === 'host' || msg.type === 'hopen' || msg.type === 'hdata' || msg.type === 'hgone') return onHost(msg);
   if (msg.type === 'create') {
     if (msg.heights) setTerrain(new Terrain(decodeHeights(new Uint16Array(msg.heights))));
@@ -84,6 +84,10 @@ self.onmessage = (ev: MessageEvent) => {
       const c = [...room.clients.keys()][0];
       if (c !== undefined) room.onBinary(c, msg.data);
     }
+  } else if (msg.type === 'test') {
+    // Nur für Browser-Tests (e2e): eigene Figur treffen, um Tod und Rückkehr zu prüfen
+    const me = room?.playerFor('me');
+    if (me && me.alive) room!.match.damage(me, msg.amount, -1, -1, false, 0, me.body.x, me.body.z, true);
   } else if (msg.type === 'pause') {
     paused = msg.paused;
   } else if (msg.type === 'leave') {

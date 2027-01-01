@@ -885,6 +885,7 @@ export class Match {
           b.mode = Mode.Ground;
           p.hp = 30;
           p.bleed = 0;
+          this.clearControl(p);
           this.events.push({ t: 'revived', pid: p.id, by: p.id });
           return;
         }
@@ -1274,9 +1275,11 @@ export class Match {
       const q = this.byId.get(t.id);
       if (q && q.body.mode === Mode.Downed) {
         q.body.mode = Mode.Ground;
+        q.body.vx = q.body.vz = 0;
         q.hp = 30;
         q.shield = 0;
         q.bleed = 0;
+        this.clearControl(q);
         p.stats.revives++;
         this.events.push({ t: 'revived', pid: q.id, by: p.id });
       }
@@ -1787,8 +1790,38 @@ export class Match {
     p.mats = [0, 0, 0];
     p.lastAttacker = -1;
     p.assistBy.clear();
-    p.queue.length = 0;
+    this.clearControl(p);
     this.startGear(p);
+  }
+
+  /** Nach Tod, Rückkehr oder Wiederbeleben: keine alten Eingaben und Aktionen weiterlaufen lassen.
+   *  Ohne das wiederholte nextInput() die letzte Eingabe vor dem Tod (z. B. Sprint nach vorn), und ein
+   *  laufender Stieransturm schob die Figur nach dem Aufstehen weiter geradeaus. */
+  clearControl(p: Player): void {
+    p.queue.length = 0;
+    const l = p.last;
+    l.mx = l.mz = 0;
+    l.buttons = 0;
+    l.actions = [];
+    p.abilT = 0;
+    p.rammed.length = 0;
+    p.reviveT = 0;
+    p.reviveTarget = -1;
+    p.useT = 0;
+    p.reloadT = 0;
+    p.swapT = 0;
+    p.selfT = 0;
+    p.emote = -1;
+    p.firing = false;
+    p.aiming = false;
+    p.build = false;
+    p.burstLeft = 0;
+    const b = p.body;
+    b.crouch = false;
+    b.prevBtn = 0;
+    b.climbT = 0;
+    b.airTime = 0;
+    b.kicked = false;
   }
 
   /** Versorgungskiste über einem zufälligen Punkt im Zielkreis abwerfen. */
@@ -2176,6 +2209,9 @@ export class Match {
     p.useT = 0;
     p.reloadT = 0;
     p.emote = -1;
+    // Stieransturm endet beim Niederschlagen (sonst kriecht die Figur von selbst geradeaus)
+    p.abilT = 0;
+    p.rammed.length = 0;
     const k = this.byId.get(killer);
     if (k) k.stats.knocks++;
     this.events.push({ t: 'feed', killer, victim: p.id, w: wid, head, knock: true, cause });
@@ -2189,7 +2225,9 @@ export class Match {
     p.shield = 0;
     p.elimTick = this.tick;
     p.body.mode = Mode.Dead;
+    p.body.vx = p.body.vz = 0;
     p.emote = -1;
+    p.abilT = 0;
     const k = killer >= 0 && killer !== p.id ? this.byId.get(killer) : undefined;
     p.over = 0;
     p.deaths++;
