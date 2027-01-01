@@ -1,9 +1,9 @@
 {
  "schema": 1,
  "version": "9ac5ab55b5bb",
- "generated": "2027-01-01T17:43:43+00:00",
- "commit": null,
- "pinned": false,
+ "generated": "2027-01-01T17:55:04Z",
+ "commit": "a2f1f0358b121d33050dbfe4b2195e261b498674",
+ "pinned": true,
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
