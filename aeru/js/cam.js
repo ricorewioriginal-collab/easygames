@@ -13,11 +13,11 @@ export class Cam {
     if (h.flying) { this.yaw += wrap(h.yaw - this.yaw) * min(1, 4 * dt); this.pitch = damp(this.pitch, 0.22 - (h.fp || 0) * 0.45, 3, dt); this.dist = damp(this.dist, h.boosting ? 8.5 : 7.4, 2, dt); this.ty = damp(this.ty, h.pos.y, 6, dt); this.t.x = damp(this.t.x, h.pos.x, 16, dt); this.t.z = damp(this.t.z, h.pos.z, 16, dt); this.t.y = this.ty; return this.place(h, W, dt, false); }
     if (inp) { this.yaw -= inp.cx; this.pitch = clamp(this.pitch + inp.cy, -0.25, 1.05); }
     const vy = h.st === 'glide' || h.st === 'air' ? atan2(h.vel.x, h.vel.z) : h.yaw;
-    if (!manual && (sp > 1.5 || st === 'glide')) { const k = st === 'glide' ? 1.5 : h.charging ? 2.6 : 1.7 * min(1, sp / 7); this.yaw += wrap(vy - this.yaw) * min(1, k * dt * (abs(wrap(vy - this.yaw)) > 2.6 ? 0.25 : 1)); }
-    if (!manual) this.pitch = damp(this.pitch, st === 'glide' ? 0.3 : 0.19, 0.6, dt);
-    const want = st === 'glide' ? 6.2 : h.charging ? 5.9 : 4.9; this.dist = damp(this.dist, want, 2, dt);
+    if (!manual && !(st === 'swim' && sp < 2.5) && (sp > 1.5 || st === 'glide')) { const k = st === 'glide' ? 1.5 : h.charging ? 2.6 : 1.7 * min(1, sp / 7); this.yaw += wrap(vy - this.yaw) * min(1, k * dt * (abs(wrap(vy - this.yaw)) > 2.6 ? 0.25 : 1)); }
+    if (!manual && st !== 'swim') this.pitch = damp(this.pitch, st === 'glide' ? 0.3 : 0.19, 0.6, dt);
+    const sw = st === 'swim'; if (sw && !manual) this.pitch = damp(this.pitch, clamp(0.16 - h.vel.y * 0.035, -0.22, 0.6), 1.2, dt); const want = sw ? 5.8 + (h.dash || 0) * 1.1 : st === 'glide' ? 6.2 : h.charging ? 5.9 : 4.9; this.dist = damp(this.dist, want, 2, dt);
     // Höhe: bei Sprüngen ruhig bleiben, nur am Boden oder weit weg nachziehen
-    if (h.on || abs(h.pos.y - this.ty) > 2.6 || h.pos.y < this.ty - 0.6 || st === 'glide') this.ty = damp(this.ty, h.pos.y, h.on ? 6 : 3, dt);
+    if (h.on || abs(h.pos.y - this.ty) > 2.6 || h.pos.y < this.ty - 0.6 || st === 'glide' || sw) this.ty = damp(this.ty, h.pos.y, h.on ? 6 : sw ? 7 : 3, dt);
     this.t.x = damp(this.t.x, h.pos.x, 14, dt); this.t.z = damp(this.t.z, h.pos.z, 14, dt); this.t.y = this.ty;
     this.place(h, W, dt, false);
   }

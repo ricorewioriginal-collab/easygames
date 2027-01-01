@@ -33,13 +33,13 @@ export class Input {
     let x = 0, y = 0, cx = this.dx, cy = this.dy; this.dx = this.dy = 0; const K = this.keys;
     if (K.ArrowLeft || K.KeyA) x--; if (K.ArrowRight || K.KeyD) x++; if (K.ArrowUp || K.KeyW) y--; if (K.ArrowDown || K.KeyS) y++; if (K.KeyQ) { cx -= dt * 2.4; this.camT = performance.now(); } if (K.KeyE) { cx += dt * 2.4; this.camT = performance.now(); }
     if (this.t.id != null) { x = this.t.x; y = this.t.y; }
-    const h = { jump: K.Space || this.btn.jump, fire: K.KeyJ || K.KeyF || this.btn.fire || performance.now() - (this.btn.mfire || 0) < 120, charge: K.KeyK || K.ShiftLeft || K.ShiftRight || K.KeyL || this.btn.charge || this.btn.mcharge };
+    const h = { jump: K.Space || this.btn.jump, fire: K.KeyJ || K.KeyF || this.btn.fire || performance.now() - (this.btn.mfire || 0) < 120, charge: K.KeyK || K.ShiftLeft || K.ShiftRight || K.KeyL || this.btn.charge || this.btn.mcharge, rolle: K.KeyX || this.btn.rolle };
     const p = this.pads()[0], dz = v => Math.abs(v) < 0.18 ? 0 : (v - Math.sign(v) * 0.18) / 0.82;
     if (p) { const now = performance.now(); p.buttons.forEach((b, i) => { const v = b.pressed || b.value > 0.5, a = PAD[i]; if (v && !this.prev[i]) { this.setDev('pad'); this.rep[i] = now + 380; if (a) { this.fire(a); if (i === 0) this.fire('ok'); if (i === 1) this.fire('back'); } } else if (v && a && ['up', 'down', 'left', 'right'].includes(a) && now > this.rep[i]) { this.rep[i] = now + 110; this.fire(a, true); } this.prev[i] = v; });
       const ax = dz(p.axes[0] || 0), ay = dz(p.axes[1] || 0); if (ax || ay) { x = ax; y = ay; this.setDev('pad'); } if (this.prev[14]) x = -1; if (this.prev[15]) x = 1; if (this.prev[12]) y = -1; if (this.prev[13]) y = 1;
       const big = Math.abs(ax) > 0.6 || Math.abs(ay) > 0.6; if (big && now > (this.sn || 0)) { this.sn = now + (this.sk ? 140 : 380); this.sk = 1; this.on?.(Math.abs(ax) > Math.abs(ay) ? (ax > 0 ? 'right' : 'left') : (ay > 0 ? 'down' : 'up'), 'stick'); } else if (!big) { this.sn = 0; this.sk = 0; }
       const rx = dz(p.axes[2] || 0), ry = dz(p.axes[3] || 0); if (rx || ry) this.camT = now; cx += rx * dt * 2.8 * cfg.camS; cy += ry * dt * 1.5 * cfg.camS * (cfg.inv ? -1 : 1); if (p.buttons[6]?.value > 0.4) { cx -= dt * 2.4; this.camT = now; } if (p.buttons[7]?.value > 0.4) { cx += dt * 2.4; this.camT = now; }
-      h.jump ||= p.buttons[0]?.pressed; h.fire ||= p.buttons[1]?.pressed; h.charge ||= p.buttons[2]?.pressed; }
+      h.jump ||= p.buttons[0]?.pressed; h.fire ||= p.buttons[1]?.pressed; h.charge ||= p.buttons[2]?.pressed; h.rolle ||= p.buttons[5]?.pressed; }
     const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } this.held = h; return { x, y, cx, cy, manual: performance.now() - this.camT < 1600 };
   }
   settle() { const p = this.pads()[0]; p?.buttons.forEach((b, i) => { this.prev[i] = b.pressed; }); this.keys = {}; this.clear(); }

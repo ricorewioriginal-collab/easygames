@@ -22,7 +22,7 @@ export class Himmel {
   constructor(G, L, W, th, lv) {
     this.G = G; this.L = L; this.W = W; this.th = th; this.g = new T.Group(); lv.add(this.g); this.t = 0; this.krist = []; this.baelle = []; this.jagd = null; this.avoid = []; this.r = rng((L.seed || 5) * 97 + 11);
     if (L.kind !== 'hub' && L.kind !== 'level') return; this.belegt = [...Object.values(W.nodes).map(n => [n.x, n.z, n.r]), ...G.E.gems.map(g => [g.x, g.z, 1]), ...G.E.foes.map(e => [e.home.x, e.home.z, 2]), ...(L.aufgaben || []).flatMap(q => (q.wo || []).map(w => { const n = W.nodes[w[0]]; return [n.x + (w[1] || 0), n.z + (w[2] || 0), 3]; }))];
-    this.kristalle(); this.insel(); if (this.ins) this.ballon();
+    this.kristalle(); if (!L.tauch) this.insel(); if (this.ins) this.ballon();
   }
   frei(x, z, r, h = 1.2) { const W = this.W, y = W.terrain(x, z); if (y < W.waterY + 0.5 || (this.L.sea && y < (this.L.seaY ?? -14) + 5)) return false; for (let i = 0; i < 8; i++) { const a = i * PI / 4, px = x + sin(a) * r, pz = z + cos(a) * r, t = W.terrain(px, pz); if (abs(t - y) > h || W.ground(px, pz, 1e9) - t > 0.4 || W.blocked(px, pz, y, 0.5, h)) return false; } return !W.blocked(x, z, y, r, h) && W.ground(x, z, 1e9) - y < 0.3; }
   /* ---------- Riesenkristalle: rammen, Kopfstoß, Sturzflug oder Feuerball → Edelsteinjagd */

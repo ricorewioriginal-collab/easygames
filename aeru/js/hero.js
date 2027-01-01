@@ -18,7 +18,7 @@ export class Hero {
   get moving() { return this.speed > 0.5; }
   // inp: { x, y } (Stick), camYaw, held: { jump, fire, charge }, press(a) → true einmal je Druck
   update(dt, inp, camYaw, held, press, W, G) {
-    this.t += dt; if (this.flying) return this.fly(dt, inp, held, press, W, G); if (this.ritt) return this.ritt.fahre(this, dt, inp, camYaw, held, press); let mx = 0, mz = 0, mag = 0;
+    this.t += dt; if (this.flying) return this.fly(dt, inp, held, press, W, G); if (this.ritt) return this.ritt.fahre(this, dt, inp, camYaw, held, press); if (G.tauch?.drin(this)) return G.tauch.schwimm(this, dt, inp, camYaw, held, press); let mx = 0, mz = 0, mag = 0;
     // Kamera blickt entlang (sin camYaw, cos camYaw): Stick vorne = von der Kamera weg, rechts = rechts im Bild
     if (!this.frozen) { const c = cos(camYaw), s = sin(camYaw); mx = -inp.y * s - inp.x * c; mz = -inp.y * c + inp.x * s; mag = min(1, hypot(mx, mz)); }
     const want = mag > 0.08 ? atan2(mx, mz) : this.yaw;
@@ -100,6 +100,7 @@ export class Hero {
   pose(dt, wasOn) {
     const R = this.rig, b = this.b, t = this.t, sp = this.speed, st = this.st; R.t += dt; for (const k of R.list) { k.position.copy(k.userData.r); k.rotation.set(0, 0, 0); k.scale.set(1, 1, 1); }
     const r = (n, x = 0, y = 0, z = 0) => { const q = b[n]; if (q) { q.rotation.x += x; q.rotation.y += y; q.rotation.z += z; } };
+    if (st === 'swim') { AERU.tauch.pose(this, dt, r); const o = min(1, this.flame * 8); if (o > 0) { r('jaw', 0.55 * o); r('head', -0.2 * o); if (this.fig === 'nadim') r('ar1', -1.2 * o); } const fl = R.mat.userData.u.uFlash; if (fl.value > 0) fl.value = max(0, fl.value - dt * 4); this.g.visible = this.inv <= 0 || (this.t * 14 % 2) > 0.6; return; }
     if (this.fig === 'nadim') return this.poseN(dt, r);
     const run = st === 'ground' ? clamp(sp / P.run, 0, 1.6) : 0, ch = this.charging && st === 'ground' ? 1 : 0; this.ph += dt * (st === 'ground' ? 5 + sp * 1.55 : 0);
     const ph = this.ph, br = sin(t * 2.4); let py = 0, pitch = 0, roll = 0;
