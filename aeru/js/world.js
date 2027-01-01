@@ -71,6 +71,7 @@ export class World {
     const N = this.N, r = this.res, o = this.o, W = this.W, H = this.H, g = this.gras = new Float32Array(N * N), b = this.blum = new Float32Array(N * N);
     for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const k = j * N + i, x = o + i * r, z = o + j * r; if (H[k] < this.waterY + 0.3) continue; g[k] = clamp(1 - W[k * 4] * 1.5) * clamp(1 - W[k * 4 + 1] * 1.6) * clamp(1 - W[k * 4 + 2] * (th.sandig ? 1.2 : 0.35)) * (0.72 + 0.4 * noise2(x * 0.16 + 5, z * 0.16)); b[k] = g[k] * ss(0.42, 0.62, fbm(x * 0.055 + 31, z * 0.055 - 7)) * (th.blumig ?? 1); }
     for (const c of [...this.col, ...this.solids]) { if (c.baum || c.bridge && c.top - this.terrain(c.x, c.z) > 1.2) continue; const R = (c.r || hypot(c.hw, c.hd)) + 0.8; for (let j = floor((c.z - R - o) / r); j <= (c.z + R - o) / r; j++) for (let i = floor((c.x - R - o) / r); i <= (c.x + R - o) / r; i++) if (i >= 0 && j >= 0 && i < N && j < N && this.inside(c, o + i * r, o + j * r, 0.3)) { g[j * N + i] = 0; b[j * N + i] = 0; } }
+    for (const [x, z, R] of this.kahl || []) for (let j = floor((z - R - o) / r); j <= (z + R - o) / r; j++) for (let i = floor((x - R - o) / r); i <= (x + R - o) / r; i++) if (i >= 0 && j >= 0 && i < N && j < N && hypot(o + i * r - x, o + j * r - z) < R) { g[j * N + i] *= 0.12; b[j * N + i] = 0; }
     const w = new Wiese(this, th, Q); this.g.add(w.g); return w;
   }
   // Boden unter (x, z) – mit Plattformen und Dächern, deren Oberkante unter y + Stufe liegt

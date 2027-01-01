@@ -85,3 +85,12 @@
 - Turnierregeln stecken in `js/kampf.js` (`o.regel`: wind, haut, hetz, namen, flut, uhr, leer); `o.hp` und `rest` tragen die Kraft in die nächste Runde.
 - Tests: `play.cjs sonnhof abenteuer [Reich]`, `pokal <Reich>`, `kapitel-<figur>`.
 - Spielzeit: aus Laufwegen und geschätzten Zeiten je Kampf und Aufgabe hochgerechnet, nicht mit Menschen gemessen.
+
+## Januar 2027: Weltleben, Echtzeitduelle, Konsolenmenü
+- **Karte** (`js/karte.js`): runde Mini-Map (Quests, Gegner, Schätze, Bewohner, Portale), große Quest-Karte mit Zielführung.
+- **Mehr** (`js/mehr.js`): Bewohner und Gegner an leeren Orten, Klettertürme, Kraft-Tore, 91 Erfolge. **Rätsel** (`js/raetsel.js`): sieben Arten, eine je Reich.
+- **Echtzeit ist Voreinstellung** (`S.kampf = 'echt'`, alte Stände werden einmal umgestellt, `S.echt1`): Duelle erscheinen in der Welt (`Kampf.arena`). Nur Kämpfe mit `regel` (Sternenpokal) bleiben rundenbasiert.
+- **Ansprechen** (`G.sprich`, Aktion `reden`): Gespräche, Läden, Kapitel und Läufe beginnen nur per Knopf. `G.selbst = true` schaltet für Tests auf Nähe um.
+- **Konsolenmenü** (`js/menu.js`, `G.kons`) und **Gruppe** (`js/gruppe.js`, `G.gruppe`): Werte, Stufen, Erfahrung, Gesichter (`assets/ui`, erzeugt mit `tools/aeru/gesichter.cjs`), Ausrüstung mit Vergleich. `profil()` ist die einzige Stelle, an der Werte gerechnet werden.
+- Tests: `play.cjs sonnhof echt`, `play.cjs sonnhof mehr <Reich>`.
+

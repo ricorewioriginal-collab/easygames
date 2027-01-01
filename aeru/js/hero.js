@@ -18,7 +18,7 @@ export class Hero {
   get moving() { return this.speed > 0.5; }
   // inp: { x, y } (Stick), camYaw, held: { jump, fire, charge }, press(a) → true einmal je Druck
   update(dt, inp, camYaw, held, press, W, G) {
-    this.t += dt; if (this.flying) return this.fly(dt, inp, held, press, W, G); if (this.ritt) return this.ritt.fahre(this, dt, inp, camYaw, held, press); if (G.tauch?.drin(this)) return G.tauch.schwimm(this, dt, inp, camYaw, held, press); let mx = 0, mz = 0, mag = 0;
+    this.t += dt; if (this.flying) return this.fly(dt, inp, held, press, W, G); if (this.wand) return G.mehr.klettere(this, dt, inp, held, press, W); if (this.ritt) return this.ritt.fahre(this, dt, inp, camYaw, held, press); if (G.tauch?.drin(this)) return G.tauch.schwimm(this, dt, inp, camYaw, held, press); let mx = 0, mz = 0, mag = 0;
     // Kamera blickt entlang (sin camYaw, cos camYaw): Stick vorne = von der Kamera weg, rechts = rechts im Bild
     if (!this.frozen) { const c = cos(camYaw), s = sin(camYaw); mx = -inp.y * s - inp.x * c; mz = -inp.y * c + inp.x * s; mag = min(1, hypot(mx, mz)); }
     const want = mag > 0.08 ? atan2(mx, mz) : this.yaw;
@@ -46,6 +46,7 @@ export class Hero {
       this.air += dt; if (mag > 0.08) this.yaw += clamp(wrap(want - this.yaw), -P.gTurn * dt, P.gTurn * dt); // Sturzflug (Ansturm halten) holt Schwung, Loslassen zieht hoch: Tempo wird zu Höhe
       this.sturz = chargeHeld && this.air > 0.2; if (this.sturz) { this.gs = damp(this.gs, 25, 1.1, dt); this.vel.y = damp(this.vel.y, -14, 2.4, dt); } else { this.gs = max(P.glide * 0.9, damp(this.gs, P.glide, 0.38, dt) - max(0, this.vel.y) * 0.5 * dt); this.vel.y = damp(this.vel.y, -P.sink + max(0, this.gs - P.glide) * 0.55, 2, dt); } this.vel.x = sin(this.yaw) * this.gs; this.vel.z = cos(this.yaw) * this.gs; if (this.wind > 0) this.vel.y = damp(this.vel.y, this.wind, 3, dt);
       if (this.buf > 0 && G.auf?.flug()) { this.buf = 0; this.vel.y = min(9, max(this.vel.y, 0) + 7.5); this.gs = min(12.5, this.gs + 1); this.air = 0; G.sfx('gleiten'); this.fx.ring(this.pos.x, this.pos.y + 0.3, this.pos.z, 1.5, '#fff4c8', { d: 0.3 }); } // Flügelkraft beim Ringflug
+      if (this.frei) { this.buf = 0; this.sturz = false; this.vel.y = damp(this.vel.y, held.jump ? 9 : held.charge ? -9 : 0, 4, dt); this.gs = damp(this.gs, 14, 2, dt); this.flap = held.jump ? (this.flap > 0 ? this.flap : 0.34) : this.flap; }
       if (this.buf > 0 && this.kraft >= 1) { this.buf = 0; this.kraft--; this.vel.y = min(8.5, max(this.vel.y, 0) + 6.6); this.gs = min(17, this.gs + 2.4); this.flap = 0.34; G.sfx('gleiten'); this.fx.ring(this.pos.x, this.pos.y + 0.3, this.pos.z, 1.7, this.F.col, { d: 0.3 }); }
       if (this.buf > 0) { this.buf = 0; this.st = 'air'; this.vel.y = P.hover; this.hover = 0.42; G.sfx('schweben'); this.fx.ring(this.pos.x, this.pos.y + 0.3, this.pos.z, 1.8, '#e8f6ff', { d: 0.35, a: 0.5 }); }
     } else if (this.st === 'bash') { this.bashT += dt; this.vel.x = damp(this.vel.x, 0, 10, dt); this.vel.z = damp(this.vel.z, 0, 10, dt); this.vel.y = this.bashT < 0.16 ? 2 : -P.bash; }
@@ -105,7 +106,7 @@ export class Hero {
     const R = this.rig, b = this.b, t = this.t, sp = this.speed, st = this.st; R.t += dt; for (const k of R.list) { k.position.copy(k.userData.r); k.rotation.set(0, 0, 0); k.scale.set(1, 1, 1); }
     const r = (n, x = 0, y = 0, z = 0) => { const q = b[n]; if (q) { q.rotation.x += x; q.rotation.y += y; q.rotation.z += z; } };
     if (st === 'swim') { AERU.tauch.pose(this, dt, r); const o = min(1, this.flame * 8); if (o > 0) { r('jaw', 0.55 * o); r('head', -0.2 * o); if (this.fig === 'nadim') r('ar1', -1.2 * o); } const fl = R.mat.userData.u.uFlash; if (fl.value > 0) fl.value = max(0, fl.value - dt * 4); this.g.visible = this.inv <= 0 || (this.t * 14 % 2) > 0.6; return; }
-    if (this.fig === 'nadim') return this.poseN(dt, r);
+    if (this.fig === 'nadim') return this.poseN(dt, r); if (st === 'klettern') { const k = this.ph, A = 0.5; for (const [n, o] of [['fl', 0], ['br', 0.3], ['fr', PI], ['bl', PI + 0.3]]) { r(n + '1', (n[0] === 'f' ? -0.9 : 0.5) + sin(k + o) * A); r(n + '2', 0.5); } r('neck', -0.5); r('head', -0.3); r('tail1', 0.2, sin(t * 2) * 0.2); r('tail2', 0.1, sin(t * 2 - 0.7) * 0.25); this.wings(-0.7, 0.8, 0); b.root.position.set(0, 0.55 + abs(sin(k)) * 0.05, 0.12); b.root.rotation.set(-1.35, 0, sin(k) * 0.07); this.g.visible = this.inv <= 0 || (t * 14 % 2) > 0.6; return; }
     const run = st === 'ground' ? clamp(sp / P.run, 0, 1.6) : 0, ch = this.charging && st === 'ground' ? 1 : 0; this.ph += dt * (st === 'ground' ? 5 + sp * 1.55 : 0);
     const ph = this.ph, br = sin(t * 2.4); let py = 0, pitch = 0, roll = 0;
     // Lehnen in Kurven
@@ -134,6 +135,7 @@ export class Hero {
   poseN(dt, r) {
     const R = this.rig, b = this.b, t = this.t, sp = this.speed, st = this.st, br = sin(t * 2.2); let py = 0, pitch = 0, roll = 0; const ch = this.charging && st === 'ground' ? 1 : 0, run = st === 'ground' ? clamp(sp / P.run, 0, 1.5) : 0, m = min(1, run); this.ph += dt * (st === 'ground' ? 3 + sp * 1.25 : 0); const ph = this.ph;
     this.lean = damp(this.lean, clamp(wrap(this.yaw - (this.ly ?? this.yaw)) / dt * (st === 'glide' ? -0.12 : -0.03 * min(1, sp / 6)), -0.5, 0.5), 8, dt); this.ly = this.yaw; roll += this.lean; R.segel.visible = false;
+    if (st === 'klettern') { const k = this.ph; r('al1', -2.5 + sin(k) * 0.5); r('ar1', -2.5 - sin(k) * 0.5); r('al2', -0.3); r('ar2', -0.3); r('ll1', -0.7 - sin(k) * 0.5); r('lr1', -0.7 + sin(k) * 0.5); r('ll2', 1.1); r('lr2', 1.1); r('head', -0.35); b.root.position.set(0, 0, 0.08); b.root.rotation.set(-0.06, 0, sin(k) * 0.05); this.g.visible = this.inv <= 0 || (t * 14 % 2) > 0.6; return; }
     if (st === 'ground') {
       const A = 0.85 * m; r('ll1', sin(ph) * A); r('ll2', max(0, cos(ph)) * A * 1.3); r('lr1', -sin(ph) * A); r('lr2', max(0, -cos(ph)) * A * 1.3); py += abs(cos(ph)) * 0.06 * m;
       if (ch) { pitch += 0.42; for (const [n, s] of [['l', 1], ['r', -1]]) { r('a' + n + '1', 1.25, 0, s * 0.35); r('a' + n + '2', 0.5); } r('head', -0.35); } else { r('al1', -sin(ph) * A * 0.8 + br * 0.03, 0, 0.05); r('ar1', sin(ph) * A * 0.8 - br * 0.03, 0, -0.05); pitch += 0.1 * m; r('body', br * 0.015, sin(ph) * 0.1 * m, 0); r('head', -0.06 * m - br * 0.02, this.idleT > 2 ? sin(t * 0.6) * 0.4 : 0); }

@@ -114,7 +114,7 @@ export class Wiese {
   constructor(W, th, Q) {
     this.g = new T.Group(); const N = W.N, D = new Uint16Array(N * N * 4), hf = T.DataUtils.toHalfFloat; for (let i = 0; i < N * N; i++) { D[i * 4] = hf(W.H[i]); D[i * 4 + 1] = hf(W.gras[i]); D[i * 4 + 2] = hf(W.hell[i]); D[i * 4 + 3] = hf(W.blum[i]); }
     const t = this.t = new T.DataTexture(D, N, N, T.RGBAFormat, T.HalfFloatType); t.minFilter = t.magFilter = T.LinearFilter; t.needsUpdate = true; const q = Q.wiese || [5000, 42, 4, 500], sp = new T.Color(th.spitze || th.cG); if (!th.spitze) sp.lerp(new T.Color('#f4ff8a'), 0.3);
-    this.u = { uT: uTime, tK: { value: t }, uO: { value: new V3(W.o, 1 / (W.res * N), 0.5 / N) }, uC: { value: new V3() }, uH: { value: new V3() }, uB: { value: q[1] }, uG: { value: new T.Color(th.cG) }, uS: { value: sp } };
+    this.u = { uT: uTime, tK: { value: t }, uO: { value: new V3(W.o, 1 / (W.res * N), 0.5 / N) }, uC: { value: new V3() }, uH: { value: new V3() }, uB: { value: q[1] }, uG: { value: new T.Color(th.cG) }, uS: { value: sp }, uM: { value: new V3() } };
     if (th.grass) this.feld(halmG(q[2]), q[0], th.grassH || 0.5, false, th); if (th.flowers) this.feld(blumG(), q[3], 0.95, true, th);
   }
   feld(g, n, hoch, blume, th) {
@@ -122,10 +122,10 @@ export class Wiese {
     const P = (th.blumen || ['#ffffff', '#ffd23a', '#ff6a9a', '#a88aff', '#ff7a4a']).map(c => new T.Color(c)); while (P.length < 5) P.push(P[P.length - 2] || P[0]);
     const m = new T.MeshLambertMaterial({ side: T.DoubleSide }), u = { ...this.u, uHo: { value: hoch }, uP: { value: P } };
     m.onBeforeCompile = s => { Object.assign(s.uniforms, u);
-      s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nattribute vec4 aI; attribute float aH; ${blume ? 'attribute float aP; uniform vec3 uP[5];' : ''} uniform sampler2D tK; uniform float uT,uB,uHo; uniform vec3 uO,uC,uH,uG,uS; varying vec3 vF;`)
+      s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nattribute vec4 aI; attribute float aH; ${blume ? 'attribute float aP; uniform vec3 uP[5];' : ''} uniform sampler2D tK; uniform float uT,uB,uHo; uniform vec3 uO,uC,uH,uG,uS,uM; varying vec3 vF;`)
         .replace('#include <beginnormal_vertex>', 'vec3 objectNormal=vec3(0.0,1.0,0.0);')
         .replace('#include <begin_vertex>', `vec2 w=mod(aI.xy-uC.xz+uB*0.5,uB)-uB*0.5+uC.xz; vec2 uvK=(w-uO.x)*uO.y+uO.z; vec4 K=texture2D(tK,uvK); float ds=length(w-uC.xz)/(uB*0.5);
-          float k=smoothstep(0.25,0.6,${blume ? 'K.a-aI.w*0.75+0.2' : 'K.g+(aI.w-0.5)*0.3'})*(1.0-smoothstep(0.72,1.0,ds)); ${blume ? 'k*=step(0.3,K.g);' : ''} float an=aI.z*6.283, ca=cos(an), sa=sin(an); vec3 q=position*k*vec3(1.15,uHo,1.15)*(0.75+aI.w*0.55); q.xz=mat2(ca,sa,-sa,ca)*q.xz;
+          float k=smoothstep(0.25,0.6,${blume ? 'K.a-aI.w*0.75+0.2' : 'K.g+(aI.w-0.5)*0.3'})*(1.0-smoothstep(0.72,1.0,ds)); ${blume ? 'k*=step(0.3,K.g);' : ''} if(uM.z>0.5){ vec2 se=uM.xy-uH.xz, pa=w-uH.xz; k*=mix(0.25,1.0,smoothstep(0.9,2.0,length(pa-se*clamp(dot(pa,se)/max(dot(se,se),0.01),0.0,1.0)))); } float an=aI.z*6.283, ca=cos(an), sa=sin(an); vec3 q=position*k*vec3(1.15,uHo,1.15)*(0.75+aI.w*0.55); q.xz=mat2(ca,sa,-sa,ca)*q.xz;
           float b=aH*aH*k*uHo, g1=sin(w.x*0.11+w.y*0.07-uT*1.4), g2=sin(w.x*0.6+uT*2.6+aI.z*6.0); float wi=(0.22+max(0.0,g1)*0.42+g2*0.1)*b; q.x+=wi; q.z+=wi*0.5; q.y-=wi*0.2;
           vec3 hd=vec3(w.x,K.r,w.y)-uH; float hl=length(hd.xz), dr=(1.0-smoothstep(0.35,1.15,hl))*step(abs(hd.y),1.2)*aH; q.xz+=hd.xz/max(hl,0.1)*dr*0.45*k; q.y*=1.0-dr*0.6;
           vec3 transformed=vec3(w.x,K.r-0.03,w.y)+q; if(k<0.02) transformed=vec3(0.0,-999.0,0.0);

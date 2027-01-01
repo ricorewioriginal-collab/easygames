@@ -6,7 +6,7 @@ export const ICON = { gem: '<svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L
 export class UI {
   constructor(G) { this.G = G; this.hudT = 0; this.toasts = []; this.menu = null; this.dlg = null; this.$ = $;
     this.hud = $('#hud'); this.gemB = $('#hGem b'); this.gemS = $('#hGem small'); this.drB = $('#hDr b'); this.drS = $('#hDr small'); this.egB = $('#hEi b'); this.egS = $('#hEi small'); this.fk = $('#hFunkel'); this.toastE = $('#toast'); this.cardE = $('#card'); this.dlgE = $('#dlg'); this.menuE = $('#menu'); this.prompt = $('#prompt'); this.timer = $('#flight'); this.bossE = $('#bossbar');
-    $('#bPause').onclick = () => G.pause(); $('#bAtlas').onclick = () => G.atlas(); $('#bFig').onclick = () => G.wechsel(); this.dlgE.onclick = () => this.next();
+    $('#bPause').onclick = () => G.pause(); $('#bAtlas').onclick = () => G.karte.oeffnen(); $('#bFig').onclick = () => G.wechsel(); this.dlgE.onclick = () => this.next();
   }
   // ---------- Anzeige
   stats(o, show) { this.gemB.textContent = o.g; this.gemS.textContent = '/' + o.gt; this.drB.textContent = o.d; this.drS.textContent = '/' + o.dt; this.egB.textContent = o.e; this.egS.textContent = '/' + o.et; $('#hEi').hidden = !o.et; $('#hDr').hidden = !o.dt; if (show) this.peek(show); }
@@ -24,16 +24,16 @@ export class UI {
   // ---------- Menüs
   open(o) { // o = { title, sub, items: [{ t, s, go, val, set, dis }], back, cls }
     this.menu = o; o.i = o.i ?? Math.max(0, o.items.findIndex(x => !x.dis)); const M = this.menuE; M.className = 'menu ' + (o.cls || ''); M.hidden = false; M.innerHTML = ''; const box = el('div', 'mbox'); if (o.logo) box.appendChild(el('div', 'logo', o.logo)); if (o.title) box.appendChild(el('h2', '', o.title)); if (o.sub) box.appendChild(el('p', 'sub', o.sub)); if (o.html) box.appendChild(el('div', 'mhtml', o.html));
-    const list = el('div', 'mlist'); o.items.forEach((it, i) => { const b = el('button', 'mi' + (it.dis ? ' dis' : '') + (it.cls ? ' ' + it.cls : ''), `<span>${it.t}</span>${it.val != null ? `<b>${typeof it.val === 'function' ? it.val() : it.val}</b>` : ''}${it.s ? `<small>${it.s}</small>` : ''}`); b.type = 'button'; b.onpointerenter = e => { if (e.pointerType === 'mouse') this.sel(i); }; b.onclick = () => { this.sel(i); this.ok(); }; list.appendChild(b); it.e = b; }); box.appendChild(list); if (o.foot) box.appendChild(el('p', 'foot', o.foot)); M.appendChild(box); this.sel(o.i, true); document.documentElement.classList.add('im-menu');
+    const list = el('div', 'mlist'); o.items.forEach((it, i) => { const b = el('button', 'mi' + (it.dis ? ' dis' : '') + (it.cls ? ' ' + it.cls : ''), `<span>${it.t}</span>${it.val != null ? `<b>${typeof it.val === 'function' ? it.val() : it.val}</b>` : ''}${it.s ? `<small>${it.s}</small>` : ''}`); b.type = 'button'; b.onpointerenter = e => { if (e.pointerType === 'mouse') this.sel(i); }; b.onclick = () => { this.sel(i); this.ok(); }; list.appendChild(b); it.e = b; }); box.appendChild(list); if (o.foot) box.appendChild(el('p', 'foot', o.foot)); M.appendChild(box); this.G.kons?.rahmen(M, box); this.sel(o.i, true); document.documentElement.classList.add('im-menu');
   }
-  close() { this.menu = null; this.menuE.hidden = true; this.menuE.innerHTML = ''; document.documentElement.classList.remove('im-menu'); }
-  sel(i, quiet) { const o = this.menu; if (!o) return; const n = o.items.length; let k = i; if (o.items[k]?.dis) return; o.i = (k + n) % n; o.items.forEach((it, j) => it.e.classList.toggle('an', j === o.i)); if (!quiet) this.G.sfx('wahl'); o.items[o.i].e.scrollIntoView?.({ block: 'nearest' }); }
+  close() { this.G.kons?.zu(); this.menu = null; this.menuE.hidden = true; this.menuE.innerHTML = ''; document.documentElement.classList.remove('im-menu'); }
+  sel(i, quiet) { const o = this.menu; if (!o) return; const n = o.items.length; let k = i; if (o.items[k]?.dis) return; o.i = (k + n) % n; o.items.forEach((it, j) => it.e.classList.toggle('an', j === o.i)); if (!quiet) this.G.sfx('wahl'); o.onsel?.(o.i); o.items[o.i].e.scrollIntoView?.({ block: 'nearest' }); }
   move(d) { const o = this.menu, n = o.items.length; let k = o.i; for (let q = 0; q < n; q++) { k = (k + d + n) % n; if (!o.items[k].dis) break; } this.sel(k); }
   ok() { const it = this.menu?.items[this.menu.i]; if (!it || it.dis) return; this.G.sfx('klick'); if (it.set) { it.set(1); this.refresh(); } else it.go?.(); }
   side(d) { const it = this.menu?.items[this.menu.i]; if (it?.set) { it.set(d); this.refresh(); this.G.sfx('wahl'); } }
   refresh() { const o = this.menu; if (!o) return; o.items.forEach(it => { if (it.val != null) it.e.querySelector('b').innerHTML = typeof it.val === 'function' ? it.val() : it.val; }); }
   // Eingabe in Menüs/Dialogen; true = verbraucht
-  key(a) { if (this.dlg) { if (a === 'ok' || a === 'fire' || a === 'back') { this.next(); return true; } return true; } const o = this.menu; if (!o) return false; if (a === 'up') this.move(-1); else if (a === 'down') this.move(1); else if (a === 'left') this.side(-1); else if (a === 'right') this.side(1); else if (a === 'ok') this.ok(); else if (a === 'back' || a === 'pause') { if (o.back) { this.G.sfx('klick'); o.back(); } } return true; }
+  key(a) { if (this.dlg) { if (a === 'ok' || a === 'fire' || a === 'back') { this.next(); return true; } return true; } const o = this.menu; if (!o) return false; const K = this.G.kons; if (K?.an) { if (a === 'wechsel' || a === 'tab' || (a === 'left' && !o.items[o.i]?.set)) { K.schritt(-1); return true; } if (a === 'rolle' || a === 'reden' && this.G.inp.keys.KeyE || a === 'atlas' || (a === 'right' && !o.items[o.i]?.set)) { K.schritt(1); return true; } } if (a === 'up') this.move(-1); else if (a === 'down') this.move(1); else if (a === 'left') this.side(-1); else if (a === 'right') this.side(1); else if (a === 'ok') this.ok(); else if (a === 'back' || a === 'pause') { if (o.back) { this.G.sfx('klick'); o.back(); } } return true; }
   settings(back) { const G = this.G, pct = v => Math.round(v * 100) + ' %', sl = (k, st = 0.1) => d => { cfg[k] = Math.round(Math.min(1, Math.max(0, cfg[k] + st * d)) * 10) / 10; saveCfg(); G.snd.vol(); }, tg = k => () => { cfg[k] = !cfg[k]; saveCfg(); G.cfgChanged?.(k); }, QN = { auto: 'Automatisch', low: 'Sparsam', mid: 'Ausgewogen', high: 'Hoch', ultra: 'Ultra' }, qs = Object.keys(QN);
     this.open({ title: 'Einstellungen', cls: 'einst', back, items: [
       { t: 'Musik', val: () => pct(cfg.music), set: sl('music') }, { t: 'Effekte', val: () => pct(cfg.sfx), set: sl('sfx') },
@@ -55,8 +55,10 @@ export class UI {
     <tr><td>Kopfstoß (in der Luft)</td><td>Umschalt / K</td><td>X / ▢</td><td>Ansturm</td></tr>
     <tr><td>Kommandomenü (Verwandlung, Zauber, Items, Tasche)</td><td>T</td><td>rechter Stick drücken</td><td>☰</td></tr>
     <tr><td>Gewählter Zauber</td><td>G</td><td>linker Stick drücken</td><td>❄️</td></tr>
+    <tr><td>Ansprechen, Laden, Starten</td><td>E oder Enter</td><td>Y / △</td><td>💬 antippen</td></tr>
     <tr><td>Kamera</td><td>Maus, Q / E</td><td>rechter Stick, LT / RT</td><td>rechte Hälfte wischen</td></tr>
     <tr><td>Aeru / Nadim wechseln</td><td>C</td><td>LB / L1</td><td>✏️ 🐲</td></tr>
     <tr><td>Funkel zeigt Edelsteine</td><td>R</td><td>Y / △</td><td>✦</td></tr>
-    <tr><td>Reiseführer · Pause</td><td>Tab · Esc</td><td>Select · Start</td><td>🗺 · ⏸</td></tr></table>`; this.open({ title: 'Steuerung', html, cls: 'breit', back, items: [{ t: 'Zurück', go: back }] }); }
+    <tr><td>Klettern</td><td>gegen Ranken laufen</td><td>gegen Ranken laufen</td><td>gegen Ranken laufen</td></tr>
+    <tr><td>Karte und Quests · Pause</td><td>Tab · Esc</td><td>Select · Start</td><td>🗺 · ⏸</td></tr></table>`; this.open({ title: 'Steuerung', html, cls: 'breit', back, items: [{ t: 'Zurück', go: back }] }); }
 }
