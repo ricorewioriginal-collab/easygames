@@ -130,7 +130,16 @@ export const enum MoveEv {
   Pad = 16,
   Glide = 32,
   Slide = 64,
+  Ledge = 128,
 }
+
+/** Kantensprung: Prüfabstand vor den Füßen, nötige Fallhöhe, Schub nach oben und vorn */
+const LEDGE_PROBE = 1.7;
+const LEDGE_DROP = 1.6;
+const LEDGE_JUMP_UP = 1.3;
+const LEDGE_JUMP_FWD = 1.35;
+/** Kriechen mit Sprint (niedergeschlagen) */
+const DOWNED_SPRINT_MUL = 1.8;
 
 export interface MoveResult {
   ev: number;
@@ -392,8 +401,10 @@ export function stepBody(b: Body, input: PlayerInput, dt: number, world: World, 
   const wantCrouch = (btn & Btn.Crouch) !== 0;
   const wantSprint = (btn & Btn.Sprint) !== 0 && opts.canSprint && !opts.aiming && input.mz > 0.3 && !downed;
   const sprint = wantSprint && !b.tired;
-  if (sprint && grounded && moving) {
-    b.stam = Math.max(0, b.stam - STAMINA_DRAIN * dt);
+  // Niedergeschlagen: mit Sprint schneller kriechen, kostet aber deutlich mehr Ausdauer
+  const crawlSprint = downed && (btn & Btn.Sprint) !== 0 && !b.tired && moving;
+  if ((sprint && grounded && moving) || crawlSprint) {
+    b.stam = Math.max(0, b.stam - STAMINA_DRAIN * (crawlSprint ? 1.8 : 1) * dt);
     if (b.stam <= 0) b.tired = true;
   } else {
     b.stam = Math.min(STAMINA_MAX, b.stam + STAMINA_REGEN * (moving ? 0.7 : 1.3) * dt);
@@ -438,7 +449,7 @@ export function stepBody(b: Body, input: PlayerInput, dt: number, world: World, 
       b.vz += wz * 3 * dt;
     }
   } else {
-    let speed = downed ? DOWNED_SPEED : b.crouch ? CROUCH_SPEED : sprint ? SPRINT_SPEED : WALK_SPEED;
+    let speed = downed ? DOWNED_SPEED * (crawlSprint ? DOWNED_SPRINT_MUL : 1) : b.crouch ? CROUCH_SPEED : sprint ? SPRINT_SPEED : WALK_SPEED;
     if (opts.aiming && !downed) speed *= AIM_SPEED_MUL;
     speed *= opts.speedMul;
     const accel = grounded ? 55 : 9;
@@ -468,6 +479,18 @@ export function stepBody(b: Body, input: PlayerInput, dt: number, world: World, 
         // kein Platz zum Aufstehen
       } else {
         b.vy = JUMP_VELOCITY;
+        // Kantensprung: im Sprint direkt an einer Kante (Dach, Klippe) abspringen trägt weiter und höher
+        const sp = Math.hypot(b.vx, b.vz);
+        if (sprint && sp > SPRINT_SPEED * 0.85 && b.mode === Mode.Ground) {
+          const ax = b.x + (b.vx / sp) * LEDGE_PROBE,
+            az = b.z + (b.vz / sp) * LEDGE_PROBE;
+          if (world.groundAt(ax, az, 0.3, b.y + 0.4).h < b.y - LEDGE_DROP) {
+            b.vy = JUMP_VELOCITY * LEDGE_JUMP_UP;
+            b.vx *= LEDGE_JUMP_FWD;
+            b.vz *= LEDGE_JUMP_FWD;
+            res.ev |= MoveEv.Ledge;
+          }
+        }
         b.crouch = false;
         if (b.mode === Mode.Slide) b.mode = Mode.Ground;
         grounded = false;

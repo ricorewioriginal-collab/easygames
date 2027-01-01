@@ -4,7 +4,7 @@
 riftzone/
   shared/src/     Simulation – läuft unverändert im Browser-Worker, auf dem Server und für die Vorhersage
     constants, types, math     Grundlagen, deterministischer Zufall, Rauschen
-    mapdef, terrain            Inselentwurf (Orte, Fluss, Straßen) und Höhenkarte (1 cm genau, als Datei vorberechnet)
+    mapdef, terrain            Inselentwürfe (MAPS: Orte, Fluss, Straßen, Thema) und Höhenkarte (1 cm genau, als Datei vorberechnet)
     pieces, world, worldgen    Bauteile, Kollisionsraster, Raycasts, Gebäude-/Naturgenerator (feste IDs)
     movement, vehicle          Figuren- und Fahrzeugphysik
     items, building, zone      Waffen/Beute, Bauraster/Einsturz, Sturm
@@ -54,6 +54,13 @@ Die Insel ist fest entworfen (Koordinaten in `mapdef.ts`) und deterministisch er
 dieselben ~7 000 Bauteile mit identischen IDs. Übertragen werden nur Änderungen (zerstört, beschädigt, gebaut,
 Türen/Kisten). Die Höhenkarte (769² Punkte) liegt vorberechnet in `app/heightmap.bin`, damit Handys sie nicht
 selbst rechnen müssen; der Server rechnet sie beim Start (≈ 1,5 s) mit identischem Ergebnis.
+
+Mehrere Inseln: `mapdef.ts` hält alle Entwürfe in `MAPS`; `useMap(id)` schaltet die aktive Insel um (die Exporte
+`POIS`, `ROADS` … sind Live-Bindungen). Jede Insel hat ihre Höhenkarte (`heightmap.bin` für Aurelia,
+`heightmap-<id>.bin` für die anderen). Im Browser lädt `client/src/core/maps.ts` Höhenkarte, Gelände und Farbkarte je
+Insel einmal; `MatchConfig.map` sagt Worker und Gästen, welche Insel gilt. Der eigene Server rechnet mehrere Matches
+mit einem Gelände und bleibt deshalb auf Aurelia; der Gastgeber im Browser (ein Match zur Zeit) darf wechseln
+(`LobbyConfig.switchMaps`).
 
 ## Darstellung
 

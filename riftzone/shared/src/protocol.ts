@@ -351,6 +351,7 @@ const enum Ev {
   Hero,
   Ping,
   Fx,
+  Anomaly,
 }
 
 function writeBody(w: BinWriter, b: Body): void {
@@ -820,6 +821,10 @@ function writeEvent(w: BinWriter, e: MatchEvent): void {
     case 'zone':
       w.u8(Ev.Zone);
       break;
+    case 'anomaly':
+      w.u8(Ev.Anomaly);
+      w.u8(e.k);
+      break;
     case 'phase':
       w.u8(Ev.Phase);
       w.u8(e.phase);
@@ -888,6 +893,8 @@ function readEvent(r: BinReader): MatchEvent | null {
       return { t: 'fx', k: r.u8(), x: r.f32(), y: r.f32(), z: r.f32() };
     case Ev.Zone:
       return { t: 'zone' };
+    case Ev.Anomaly:
+      return { t: 'anomaly', k: r.u8() };
     case Ev.Phase:
       return { t: 'phase', phase: r.u8() };
     case Ev.End:

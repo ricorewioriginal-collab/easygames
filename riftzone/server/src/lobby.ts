@@ -3,6 +3,8 @@
 import { PROTOCOL_VERSION, TICK_RATE } from '../../shared/src/constants';
 import { OUTFITS } from '../../shared/src/cosmetics';
 import { LIVE_HUMANS, MODES, isLive, type ModeId } from '../../shared/src/modes';
+import { DEFAULT_MAP, mapById, useMap } from '../../shared/src/mapdef';
+import { Terrain, setTerrain } from '../../shared/src/terrain';
 import { MatchRoom, type Human, type RoomClient } from '../../shared/src/room';
 import { defaultConfig, defaultCosmetics, type Cosmetics, type MatchConfig, type PlacementResult, type TeamSize } from '../../shared/src/types';
 
@@ -14,6 +16,9 @@ export interface LobbyConfig {
   snapshotEvery: number;
   botSkill: number;
   minHumans: number;
+  /** Nur der Gastgeber im Browser (ein Match gleichzeitig): jede Runde darf eine eigene Insel haben.
+   *  Der Server rechnet mehrere Matches gleichzeitig mit einer Insel, dort bleibt es Aurelia. */
+  switchMaps?: boolean;
 }
 
 /** Ranglisten-Speicher (StatsStore auf dem Server; im Browser-Gastgeber keiner) */
@@ -42,7 +47,7 @@ interface Priv {
   code: string;
   host: Conn;
   members: Conn[];
-  cfg: { mode: ModeId; teamSize: TeamSize; build: boolean; maxPlayers: number; fillBots: boolean; botSkill: number; zoneScale: number };
+  cfg: { mode: ModeId; teamSize: TeamSize; build: boolean; maxPlayers: number; fillBots: boolean; botSkill: number; zoneScale: number; map: string };
 }
 
 interface QueueGroup {
@@ -455,6 +460,7 @@ export class Lobby {
         fillBots: o.fillBots !== false,
         botSkill: Math.max(0, Math.min(2, Number(o.botSkill) | 0)),
         zoneScale: Math.max(0.3, Math.min(1.5, Number(o.zoneScale) || 1)),
+        map: this.cfg.switchMaps ? mapById(typeof o.map === 'string' ? o.map : undefined).id : DEFAULT_MAP,
       },
     };
     this.privs.set(p.code, p);
@@ -502,7 +508,7 @@ export class Lobby {
     for (const m of members) m.priv = null;
     const max = Math.max(members.length, p.cfg.fillBots ? p.cfg.maxPlayers : members.length);
     this.createRoom(
-      defaultConfig({ seed: (Math.random() * 0xffffffff) >>> 0, mode: p.cfg.mode, teamSize: p.cfg.teamSize, build: p.cfg.build, maxPlayers: Math.min(100, max), fillBots: p.cfg.fillBots, botSkill: p.cfg.botSkill, zoneScale: p.cfg.zoneScale, label: `Privat ${p.code}` }),
+      defaultConfig({ seed: (Math.random() * 0xffffffff) >>> 0, mode: p.cfg.mode, teamSize: p.cfg.teamSize, build: p.cfg.build, maxPlayers: Math.min(100, max), fillBots: p.cfg.fillBots, botSkill: p.cfg.botSkill, zoneScale: p.cfg.zoneScale, map: p.cfg.map, label: `Privat ${p.code}` }),
       // Gruppen bleiben zusammen, sonst jeder für sich (in Teams der Reihe nach aufgefüllt)
       members.map((m) => ({ conns: [m], party: m.party?.code ?? `p${p.code}-${Math.floor(members.indexOf(m) / p.cfg.teamSize)}` })),
     );
@@ -548,6 +554,9 @@ export class Lobby {
     const humans: Human[] = [];
     for (const g of groups) for (const c of g.conns) humans.push({ key: c.id, name: c.name, cos: c.cos, party: g.party });
     const id = `m${this.nextRoom++}-${Date.now().toString(36)}`;
+    if (!this.cfg.switchMaps) cfg.map = DEFAULT_MAP;
+    // Inselwechsel (nur Gastgeber im Browser): Gelände neu berechnen, bevor der Raum die Welt baut
+    if (useMap(cfg.map)) setTerrain(new Terrain());
     const room = new MatchRoom(id, cfg, humans, this.cfg.snapshotEvery);
     this.rooms.add(room);
     room.onEnd = (results) => {

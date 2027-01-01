@@ -101,3 +101,41 @@ test('Vorhersage ist deterministisch (gleiche Eingaben → gleicher Zustand)', (
   }
   assert.deepEqual(a, b);
 });
+
+test('Kantensprung: im Sprint von einer Dachkante weiter als ein normaler Sprung', () => {
+  // Dach 4 m hoch, Kante bei z = 490 (Laufrichtung -z)
+  const mk = (): World => {
+    const w = new World(flatTerrain(10));
+    w.add(makePiece(Kind.Block, 500, 12, 500, 6, 2, 10));
+    return w;
+  };
+  // Weite, bis die Füße wieder auf Dachhöhe sind
+  const jumpFrom = (edge: number): number => {
+    const w = mk();
+    const b = newBody(500, 14, 508);
+    run(w, b, 30, 1, Btn.Sprint);
+    while (b.z > edge) run(w, b, 1, 1, Btn.Sprint);
+    const z0 = b.z;
+    run(w, b, 1, 1, Btn.Sprint | Btn.Jump);
+    let n = 0;
+    while (n++ < 200) {
+      run(w, b, 1, 1, Btn.Sprint);
+      if (b.mode === Mode.Ground || (b.vy < 0 && b.y <= 14)) break;
+    }
+    return z0 - b.z;
+  };
+  const ledge = jumpFrom(491.2); // direkt an der Kante
+  const flat = jumpFrom(499); // mitten auf dem Dach: normaler Sprung
+  assert.ok(ledge > flat * 1.25, `Kantensprung trägt nicht weiter (${ledge.toFixed(1)} m gegen ${flat.toFixed(1)} m)`);
+});
+
+test('Niedergeschlagen: Sprint macht das Kriechen schneller und kostet Ausdauer', () => {
+  const w = new World(flatTerrain(10));
+  const a = newBody(500, 10, 500);
+  const b = newBody(520, 10, 500);
+  a.mode = b.mode = Mode.Downed;
+  run(w, a, 60, 1, 0);
+  run(w, b, 60, 1, Btn.Sprint);
+  assert.ok(500 - b.z > (500 - a.z) * 1.5, 'Kriechen mit Sprint nicht schneller');
+  assert.ok(b.stam < a.stam, 'Kriechen mit Sprint kostet keine Ausdauer');
+});

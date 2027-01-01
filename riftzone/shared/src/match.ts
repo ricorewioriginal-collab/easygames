@@ -26,7 +26,7 @@ import {
 } from './items';
 import { Rng, clamp, dist2 } from './math';
 import { rulesOf, type ModeRules } from './modes';
-import { POIS } from './mapdef';
+import { MAP, POIS } from './mapdef';
 import { Prop } from './props';
 import { Body, bodyHeight, fallDamage, newBody, stepBody, wishDir, MoveEv } from './movement';
 import { Ability, HEROES, SWAP_CALM, SWAP_CD, SWAP_TIME, abilitySpeed, heroOfOutfit } from './heroes';
@@ -177,6 +177,14 @@ export const SUPPLY_STYLE = 2;
 /** Wiedereinstieg: Splitter liegt so lange, Rückkehr nach dieser Zeit, nur bis zu dieser Sturmphase */
 export const CARD_TTL = 90;
 export const REBOOT_DELAY = 5;
+/** Riftanomalien: je Sturmphase ab Phase 2 mit dieser Wahrscheinlichkeit */
+export const ANOMALY_CHANCE = 0.65;
+export const ANOMALIES = [
+  { id: 'loot', name: 'Beuteregen', text: 'Drei Versorgungskisten fallen in die Zone' },
+  { id: 'heal', name: 'Heilnebel', text: '30 s lang erholt sich jeder in der sicheren Zone' },
+  { id: 'shield', name: 'Schildwelle', text: 'Alle bekommen 50 Schild' },
+  { id: 'ammo', name: 'Nachschub', text: 'Munition für deine Waffen und Material für alle' },
+] as const;
 export const REBOOT_MAX_PHASE = 4;
 
 /** Waffen-Kennung im Abschussfeed für Heldenfähigkeiten */
@@ -223,6 +231,8 @@ export type MatchEvent =
   | { t: 'revived'; pid: number; by: number }
   | { t: 'card'; pid: number; by: number }
   | { t: 'zone' }
+  /** Riftanomalie zu Beginn einer Sturmphase (Art siehe ANOMALIES) */
+  | { t: 'anomaly'; k: number }
   | { t: 'phase'; phase: Phase }
   | { t: 'end'; winnerTeam: number }
   | { t: 'ability'; pid: number; ab: number; x: number; y: number; z: number }
@@ -493,12 +503,7 @@ export class Match {
 
   /** Wächter: Boss mit zwei Gefolgsleuten an drei Orten. Zählen nicht als Teilnehmer. */
   private addGuards(): void {
-    const defs = [
-      { poi: 5, name: 'Riftwächter', outfit: 8, w: 2 },
-      { poi: 3, name: 'Neonbaronin', outfit: 5, w: 12 },
-      { poi: 8, name: 'Kapitänin Kobalt', outfit: 6, w: 9 },
-    ];
-    defs.forEach((d, i) => {
+    MAP.bosses.forEach((d, i) => {
       const poi = POIS[d.poi]!;
       if (this.rules.area > 0 && Math.hypot(poi.x - this.areaX, poi.z - this.areaZ) > this.rules.area * 0.7) return;
       for (let k = 0; k < 3; k++) {
@@ -775,8 +780,11 @@ export class Match {
         this.events.push({ t: 'zone' });
         // Beim Schrumpfen der Phasen 1–4 fällt eine Versorgungskiste in den nächsten sicheren Kreis
         if (this.zone.shrinking && this.zone.phase >= 0 && this.zone.phase <= 3) this.dropSupply();
+        // Riftanomalie: ab der zweiten Phase verändert oft ein Ereignis die Runde für alle
+        if (this.zone.shrinking && this.zone.phase >= 1 && this.zone.phase <= 5 && !this.rules.peace && this.rng.next() < ANOMALY_CHANCE) this.anomaly(Math.floor(this.rng.next() * ANOMALIES.length));
       }
       this.zoneDamage();
+      if (this.healFogUntil > this.time) this.healFog();
     }
     this.recordHistory();
     this.compactItems();
@@ -885,6 +893,7 @@ export class Match {
           b.mode = Mode.Ground;
           p.hp = 30;
           p.bleed = 0;
+          this.clearControl(p);
           this.events.push({ t: 'revived', pid: p.id, by: p.id });
           return;
         }
@@ -1274,9 +1283,11 @@ export class Match {
       const q = this.byId.get(t.id);
       if (q && q.body.mode === Mode.Downed) {
         q.body.mode = Mode.Ground;
+        q.body.vx = q.body.vz = 0;
         q.hp = 30;
         q.shield = 0;
         q.bleed = 0;
+        this.clearControl(q);
         p.stats.revives++;
         this.events.push({ t: 'revived', pid: q.id, by: p.id });
       }
@@ -1787,8 +1798,38 @@ export class Match {
     p.mats = [0, 0, 0];
     p.lastAttacker = -1;
     p.assistBy.clear();
-    p.queue.length = 0;
+    this.clearControl(p);
     this.startGear(p);
+  }
+
+  /** Nach Tod, Rückkehr oder Wiederbeleben: keine alten Eingaben und Aktionen weiterlaufen lassen.
+   *  Ohne das wiederholte nextInput() die letzte Eingabe vor dem Tod (z. B. Sprint nach vorn), und ein
+   *  laufender Stieransturm schob die Figur nach dem Aufstehen weiter geradeaus. */
+  clearControl(p: Player): void {
+    p.queue.length = 0;
+    const l = p.last;
+    l.mx = l.mz = 0;
+    l.buttons = 0;
+    l.actions = [];
+    p.abilT = 0;
+    p.rammed.length = 0;
+    p.reviveT = 0;
+    p.reviveTarget = -1;
+    p.useT = 0;
+    p.reloadT = 0;
+    p.swapT = 0;
+    p.selfT = 0;
+    p.emote = -1;
+    p.firing = false;
+    p.aiming = false;
+    p.build = false;
+    p.burstLeft = 0;
+    const b = p.body;
+    b.crouch = false;
+    b.prevBtn = 0;
+    b.climbT = 0;
+    b.airTime = 0;
+    b.kicked = false;
   }
 
   /** Versorgungskiste über einem zufälligen Punkt im Zielkreis abwerfen. */
@@ -2176,6 +2217,9 @@ export class Match {
     p.useT = 0;
     p.reloadT = 0;
     p.emote = -1;
+    // Stieransturm endet beim Niederschlagen (sonst kriecht die Figur von selbst geradeaus)
+    p.abilT = 0;
+    p.rammed.length = 0;
     const k = this.byId.get(killer);
     if (k) k.stats.knocks++;
     this.events.push({ t: 'feed', killer, victim: p.id, w: wid, head, knock: true, cause });
@@ -2189,7 +2233,9 @@ export class Match {
     p.shield = 0;
     p.elimTick = this.tick;
     p.body.mode = Mode.Dead;
+    p.body.vx = p.body.vz = 0;
     p.emote = -1;
+    p.abilT = 0;
     const k = killer >= 0 && killer !== p.id ? this.byId.get(killer) : undefined;
     p.over = 0;
     p.deaths++;
@@ -2462,6 +2508,45 @@ export class Match {
   }
 
   // ---------------- Zone & Ende ----------------
+
+  /** Letzte Riftanomalie (für Frames nicht nötig, nur Ereignis) */
+  healFogUntil = 0;
+
+  /** Riftanomalie auslösen: wirkt nur auf dem Server, die Clients zeigen das Ereignis an. */
+  anomaly(k: number): void {
+    const a = ANOMALIES[k];
+    if (!a) return;
+    this.events.push({ t: 'anomaly', k });
+    const alive = this.players.filter((p) => p.alive && !p.npc && p.body.mode !== Mode.Dead && p.body.mode !== Mode.Bus);
+    switch (a.id) {
+      case 'loot':
+        for (let i = 0; i < 3; i++) this.dropSupply();
+        break;
+      case 'heal':
+        this.healFogUntil = this.time + 30;
+        break;
+      case 'shield':
+        for (const p of alive) if (p.body.mode !== Mode.Downed) p.shield = Math.min(MAX_SHIELD, p.shield + 50);
+        break;
+      case 'ammo':
+        for (const p of alive) {
+          for (let s = 1; s < SLOT_COUNT; s++) {
+            const w = weapon(p.slots[s]!.id);
+            if (w && w.type === 0) p.ammo[w.ammo] = (p.ammo[w.ammo] ?? 0) + 40;
+          }
+          p.mats = p.mats.map((m) => Math.min(MAX_MATERIAL, m + 60));
+        }
+        break;
+    }
+  }
+
+  /** Heilnebel: wer in der sicheren Zone steht, erholt sich langsam */
+  private healFog(): void {
+    for (const p of this.players) {
+      if (!p.alive || p.npc || p.body.mode === Mode.Downed || p.body.mode === Mode.Dead || p.body.mode === Mode.Bus) continue;
+      if (!outsideZone(this.zone, p.body.x, p.body.z)) p.hp = Math.min(MAX_HP, p.hp + 3 * DT);
+    }
+  }
 
   private zoneDamage(): void {
     const z = this.zone;

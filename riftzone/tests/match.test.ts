@@ -120,7 +120,7 @@ test('Kampf: Gegenstand aufheben, zielen, treffen, ernten, bauen, wiederbeleben'
   const { packAct, Act, Btn } = await import('../shared/src/types');
   const { Kind } = await import('../shared/src/pieces');
   const w = new World(flatTerrain(10));
-  const m = new Match(defaultConfig({ seed: 1, teamSize: 2, maxPlayers: 3 }), w, { loot: [], vehicles: [], decor: [], buildings: [] });
+  const m = new Match(defaultConfig({ seed: 1, teamSize: 2, maxPlayers: 3 }), w, { loot: [], vehicles: [], decor: [], buildings: [], trims: [] });
   const me = m.addPlayer('Ich', 0, false, defaultCosmetics());
   const mate = m.addPlayer('Mate', 0, false, defaultCosmetics());
   const foe = m.addPlayer('Feind', 1, false, defaultCosmetics());
@@ -187,7 +187,7 @@ test('Neue Waffen: Armbrust-Bolzen trifft direkt, Rotations-MG läuft an, Granat
   const { Btn } = await import('../shared/src/types');
   const { WEAPONS, fireInterval } = await import('../shared/src/items');
   const w = new World(flatTerrain(10));
-  const m = new Match(defaultConfig({ seed: 3, teamSize: 1, maxPlayers: 3 }), w, { loot: [], vehicles: [], decor: [], buildings: [] });
+  const m = new Match(defaultConfig({ seed: 3, teamSize: 1, maxPlayers: 3 }), w, { loot: [], vehicles: [], decor: [], buildings: [], trims: [] });
   const me = m.addPlayer('Ich', 0, false, defaultCosmetics());
   const foe = m.addPlayer('Feind', 1, false, defaultCosmetics());
   const foe2 = m.addPlayer('Feind2', 2, false, defaultCosmetics());
@@ -251,7 +251,7 @@ test('Automatisch aufheben in freie Plätze, nicht tauschen; Gleiter im Fall öf
   const { DropKind } = await import('../shared/src/items');
   const { Btn } = await import('../shared/src/types');
   const w = new World(flatTerrain(10));
-  const m = new Match(defaultConfig({ seed: 4, teamSize: 1, maxPlayers: 2 }), w, { loot: [], vehicles: [], decor: [], buildings: [] });
+  const m = new Match(defaultConfig({ seed: 4, teamSize: 1, maxPlayers: 2 }), w, { loot: [], vehicles: [], decor: [], buildings: [], trims: [] });
   const me = m.addPlayer('Ich', 0, false, defaultCosmetics());
   m.addPlayer('B', 1, false, defaultCosmetics());
   m.start();
@@ -284,7 +284,7 @@ test('Bearbeiten: Wand → Tür → Fenster → ganz, Boden mit Loch', async () 
   const { packAct, Act, Btn } = await import('../shared/src/types');
   const { Kind } = await import('../shared/src/pieces');
   const w = new World(flatTerrain(10));
-  const m = new Match(defaultConfig({ seed: 5, teamSize: 1, maxPlayers: 2 }), w, { loot: [], vehicles: [], decor: [], buildings: [] });
+  const m = new Match(defaultConfig({ seed: 5, teamSize: 1, maxPlayers: 2 }), w, { loot: [], vehicles: [], decor: [], buildings: [], trims: [] });
   const me = m.addPlayer('Ich', 0, false, defaultCosmetics());
   m.addPlayer('B', 1, false, defaultCosmetics());
   m.start();
@@ -334,7 +334,7 @@ test('Versorgungskiste fällt am Schirm, landet und enthält starke Beute', asyn
   const { Kind } = await import('../shared/src/pieces');
   const { SUPPLY_STYLE } = await import('../shared/src/match');
   const w = new World(flatTerrain(10));
-  const m = new Match(defaultConfig({ seed: 5, teamSize: 1, maxPlayers: 2 }), w, { loot: [], vehicles: [], decor: [], buildings: [] });
+  const m = new Match(defaultConfig({ seed: 5, teamSize: 1, maxPlayers: 2 }), w, { loot: [], vehicles: [], decor: [], buildings: [], trims: [] });
   const me = m.addPlayer('Ich', 0, false, defaultCosmetics());
   const foe = m.addPlayer('Feind', 1, false, defaultCosmetics());
   m.start();
@@ -367,7 +367,7 @@ test('Wiedereinstieg: Teamkamerad holt den Riftsplitter, Ausgeschiedener kehrt p
   const { DropKind } = await import('../shared/src/items');
   const { REBOOT_DELAY } = await import('../shared/src/match');
   const w = new World(flatTerrain(10));
-  const m = new Match(defaultConfig({ seed: 7, teamSize: 2, maxPlayers: 4 }), w, { loot: [], vehicles: [], decor: [], buildings: [] });
+  const m = new Match(defaultConfig({ seed: 7, teamSize: 2, maxPlayers: 4 }), w, { loot: [], vehicles: [], decor: [], buildings: [], trims: [] });
   const me = m.addPlayer('Ich', 0, false, defaultCosmetics());
   const mate = m.addPlayer('Kumpel', 0, false, defaultCosmetics());
   const foe = m.addPlayer('Feind', 1, false, defaultCosmetics());
@@ -427,7 +427,7 @@ test('Crossover-Helden: Fähigkeiten, Abklingzeit, Riftecho mit Ritual und Kampf
   const { encodeFrame } = await import('../shared/src/protocol');
   const { Act, packAct } = await import('../shared/src/types');
   const w = new World(flatTerrain(10));
-  const m = new Match(defaultConfig({ seed: 3, teamSize: 2, maxPlayers: 4 }), w, { loot: [], vehicles: [], decor: [], buildings: [] });
+  const m = new Match(defaultConfig({ seed: 3, teamSize: 2, maxPlayers: 4 }), w, { loot: [], vehicles: [], decor: [], buildings: [], trims: [] });
   const me = m.addPlayer('Ich', 0, false, { ...defaultCosmetics(), outfit: 25 }); // König Artus
   const mate = m.addPlayer('Kumpel', 0, false, defaultCosmetics());
   const foe = m.addPlayer('Feind', 1, false, { ...defaultCosmetics(), outfit: 31 }); // Minotaurus

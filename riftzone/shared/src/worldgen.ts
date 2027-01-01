@@ -1,7 +1,7 @@
 // Baut die feste Inselwelt: Gebäude der Orte, Brücken, Natur, Requisiten, Beute- und Fahrzeugpunkte.
 // Vollständig deterministisch – Server und alle Clients erzeugen identische Bauteil-IDs.
 import { MAP_SIZE, WATER_LEVEL } from './constants';
-import { LAKES, POIS, RIVER, ROADS, TOWN, type Line, type Poi } from './mapdef';
+import { LAKES, MAP, POIS, RIVER, ROADS, TOWN, type Line, type Poi } from './mapdef';
 import { PROP_DEFS, Prop } from './props';
 import { Rng, distToPolyline } from './math';
 import { Kind, Mat, makePiece, type Piece } from './pieces';
@@ -1165,6 +1165,9 @@ function rock(ctx: GenCtx, x: number, z: number, s: number, style: number): void
 }
 
 function tree(ctx: GenCtx, x: number, z: number, h: number, style: number): void {
+  // Winterinsel: verschneite Tannen, Wüsteninsel: Palmen (Aurelia unverändert)
+  if (style <= 2 && MAP.theme === 'frost') style = 3;
+  else if (style <= 2 && MAP.theme === 'desert') style = 4;
   const y = ctx.terrain.height(x, z);
   const b = new Builder(ctx.out, x, y, z, 0, ctx.group++);
   b.span(Kind.Tree, -0.35, -0.5, -0.35, 0.35, h, 0.35, { mat: Mat.Wood, style });
@@ -1252,7 +1255,8 @@ function nature(ctx: GenCtx): void {
     if (distToPolyline(x, z, RIVER as Line) < 12) return true;
     return false;
   };
-  const glim = POIS[4]!;
+  const glim = POIS.find((p) => p.kind === 'forest') ?? POIS[0]!;
+  const theme = MAP.theme;
   for (let gz = 20; gz < MAP_SIZE - 20; gz += step) {
     for (let gx = 20; gx < MAP_SIZE - 20; gx += step) {
       const x = gx + rng.range(-3.5, 3.5),
@@ -1273,7 +1277,27 @@ function nature(ctx: GenCtx): void {
       }
       const fd = forestDensity(x, z);
       const r = rng.next();
-      if (biome === Biome.Snow) {
+      if (theme === 'frost' && biome === Biome.Snow && slope < 0.35) {
+        // Winterinsel: verschneite Tannen, dichter in Wäldern
+        const p = 0.03 + fd * 0.42;
+        if (r < p) tree(ctx, x, z, rng.range(6, 11) * (0.8 + fd * 0.4), 3);
+        else if (r < p + 0.03) rock(ctx, x, z, rng.range(1, 2.6), 2);
+      } else if (theme === 'desert' && biome !== Biome.Desert && biome !== Biome.Rock && slope < 0.35) {
+        // Oase: Palmen und Büsche
+        const p = 0.03 + fd * 0.3;
+        if (r < p) tree(ctx, x, z, rng.range(6, 9), 4);
+        else if (r < p + 0.04) {
+          const b = new Builder(ctx.out, x, h, z, 0, ctx.group++);
+          b.span(Kind.Bush, -0.9, 0, -0.9, 0.9, 1.2, 0.9, { mat: Mat.Wood, style: 0 });
+        }
+      } else if (theme === 'desert' && biome === Biome.Desert) {
+        // Wüste: Felsen und Kakteen
+        if (r < 0.035) rock(ctx, x, z, rng.range(1.5, 3.5), 3);
+        else if (r < 0.06) {
+          const b = new Builder(ctx.out, x, h, z, 0, ctx.group++);
+          b.span(Kind.Bush, -0.3, 0, -0.3, 0.3, rng.range(1.6, 3), 0.3, { mat: Mat.Wood, style: 1 });
+        }
+      } else if (biome === Biome.Snow) {
         if (r < 0.12) tree(ctx, x, z, rng.range(6, 9), 3);
         else if (r < 0.2) rock(ctx, x, z, rng.range(1.2, 2.6), 2);
       } else if (biome === Biome.Desert) {
@@ -1297,21 +1321,7 @@ function nature(ctx: GenCtx): void {
 
 /** Einzelgehöfte und Kisten entlang der Straßen. */
 function countryside(ctx: GenCtx): void {
-  const spots = [
-    [600, 650, 1],
-    [470, 860, 0],
-    [930, 900, 2],
-    [1000, 680, 3],
-    [680, 1080, 0],
-    [1260, 520, 1],
-    [430, 450, 2],
-    [960, 300, 0],
-    [1290, 880, 3],
-    [250, 560, 1],
-    [880, 1120, 0],
-    [1050, 400, 2],
-  ] as const;
-  spots.forEach(([x, z, r], i) =>
+  MAP.homesteads.forEach(([x, z, r], i) =>
     placeHouse(ctx, x, z, r, { w: 9, d: 8, floors: i % 3 === 1 ? 2 : 1, mat: i % 2 ? Mat.Stone : Mat.Wood, style: i % 2 ? Style.Plaster : Style.Timber, roof: 'pitched', roofStyle: i % 2 ? Style.Roof : Style.RoofDark, loot: 2 }),
   );
   // Autowracks und Kisten am Straßenrand, Munitionskisten
@@ -1404,9 +1414,7 @@ export function generateWorld(world: World): WorldContent {
   nature(ctx);
   groundLoot(ctx);
   // Sprungpads an markanten Stellen außerhalb des Kraters
-  pad(ctx, 1150, 470);
-  pad(ctx, 372, 1060);
-  pad(ctx, 700, 1180);
+  for (const [x, z] of MAP.pads) pad(ctx, x, z);
   for (const p of ctx.out) world.add(p);
   world.staticCount = world.pieces.length;
   world.dirty.clear();

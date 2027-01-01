@@ -4,7 +4,7 @@
   {
    "t": "Ziel des Spiels",
    "p": [
-    "RIFTZONE ist ein 3D-Battle-Royale in der Third-Person-Ansicht. Bis zu 100 Teilnehmer springen aus dem Luftschiff über der Insel Aurelia (1,5 × 1,5 km) ab, gleiten zu einem der 14 Orte, plündern Waffen, Heilung, Munition und Material und bauen sich Deckung.",
+    "RIFTZONE ist ein 3D-Battle-Royale in der Third-Person-Ansicht. Bis zu 100 Teilnehmer springen aus dem Luftschiff über einer von drei Inseln (je 1,5 × 1,5 km: Aurelia, Frostmark, Sandmeer) ab, gleiten zu einem der 14 Orte, plündern Waffen, Heilung, Munition und Material und bauen sich Deckung.",
     "Der Riftsturm zieht sich in sieben Phasen zusammen; wer außerhalb steht, verliert Leben. Wer als Letzte·r übrig bleibt – oder als letztes Team in Duo und Squad –, gewinnt das Match („Rift-Sieg!“)."
    ]
   },
@@ -13,7 +13,7 @@
    "list": [
     "Oben liegen die Reiter Spielen, Helden, Spind, Riftpass, Karriere und Optionen. Unten rechts startet „Spielen“ das Match im gewählten Modus.",
     "Live-Insel (roter Balken): Ein Tipp bringt dich online auf die Insel, auf der gerade alle anderen spielen.",
-    "Modus-Kachel („Ändern“): alle Modi mit Bild, dazu „Eigene Regeln“ für Teilnehmer, Bot-Stärke, Sturm-Tempo, Tageszeit und Wetter. Solo, Duo oder Squad wählst du direkt neben „Spielen“.",
+    "Modus-Kachel („Ändern“): oben die Inselwahl mit Kartenbild, darunter alle Modi mit Bild, dazu „Eigene Regeln“ für Teilnehmer, Bot-Stärke, Sturm-Tempo, Tageszeit und Wetter. Solo, Duo oder Squad wählst du direkt neben „Spielen“.",
     "Freunde: Raum eröffnen oder per Code beitreten (mit eigenem Server auch Gruppen und Freundesliste).",
     "Riftpass: alle Belohnungen nach Stufe und deine Aufträge, drei für heute und zwei für die Woche. Antippen zeigt Outfit, Kopfteil, Rückenteil oder Emote gleich an deiner Figur.",
     "Spind: Outfit, Kopf, Rücken, Gleiter, Spitzhacke, Hautton, Emotes, Siegerpose und dein Name.",
@@ -35,6 +35,17 @@
    ]
   },
   {
+   "t": "Die drei Inseln",
+   "p": [
+    "Vor dem Match wählst du unter „Ändern“ die Insel. Alle drei sind gleich groß, haben 14 Orte, Straßen, einen Fluss, einen Krater mit Wächter und Fahrzeuge, spielen sich aber unterschiedlich. Live-Insel und Online-Suche laufen immer auf Aurelia, ein Freundesraum auf der Insel, die der Gastgeber gewählt hat."
+   ],
+   "list": [
+    "Aurelia: grüne Hügel, das Neonviertel, der Riftkrater in der Mitte, ein Schneegipfel im Norden und die Wüstenschlucht im Süden. Ausgewogen, viel Deckung.",
+    "Frostmark: Winterinsel im Nordmeer mit Schneefall. Verschneite Tannenwälder geben Deckung, Polarstadt und Eishafen haben die beste Beute, in der Mitte liegt der Gletscherkrater.",
+    "Sandmeer: Wüsteninsel mit Tafelbergen und weiter Sicht. Wenig Bäume, dafür Felsen und Kakteen. Grün ist es nur am Palmenhain und an der Oase Miramar. Fernkampfwaffen lohnen sich hier besonders."
+   ]
+  },
+  {
    "t": "Ablauf eines Matches",
    "steps": [
     "Luftschiff: Alle starten in 300 m Höhe im Luftschiff, das über die Insel fliegt. Mit Springen (Leertaste, Sprungtaste oder A) springst du ab.",
@@ -45,7 +56,8 @@
     "Bearbeiten: Im Baumodus aufs eigene Bauteil zielen und Nachladen drücken (Handy: ✎ Bearbeiten). Wand: Tür → Fenster → wieder ganz, Boden: Loch zum Durchspringen, Rampe: umdrehen.",
     "Landen und plündern: Am Boden liegt Beute an rund 500 Punkten, dazu goldene Riftkisten und Munitionskisten. Alles wird jedes Match neu ausgewürfelt.",
     "Überleben: Der Sturm bildet sich nach dem Überflug. Karte und Minikarte zeigen den nächsten Zielkreis. Bleib im sicheren Bereich und kämpfe dich bis zum Schluss durch.",
-    "Ergebnis: Platz, Ausschaltungen, Schaden und EP. Danach geht es zurück in die Lobby („Nochmal“ bzw. „Zur Lobby“). Wer ausscheidet, kann weiter zuschauen."
+    "Ergebnis: Platz, Ausschaltungen, Schaden und EP. Danach geht es zurück in die Lobby („Nochmal“ bzw. „Zur Lobby“). Wer ausscheidet, kann weiter zuschauen.",
+    "Riftanomalien: Ab der zweiten Sturmphase verändert oft ein Ereignis die Runde für alle – Beuteregen (drei Versorgungskisten), Heilnebel (30 Sekunden Heilung in der sicheren Zone), Schildwelle (50 Schild für alle) oder Nachschub (Munition und Material). Die Anzeige oben sagt, welche gerade wirkt."
    ],
    "p": [
     "Versorgungskisten: Sobald sich der Sturm in den Phasen 1 bis 4 zusammenzieht, schwebt eine blau leuchtende Kiste am orangefarbenen Schirm in den neuen Kreis. Ein „📦“-Schild zeigt sie mit Entfernung an. Darin liegen zwei starke Waffen (episch oder besser, soweit es die Waffe gibt) mit Munition, ein Verbrauchsgegenstand, ein Schildtank und 60 Material.",
@@ -59,6 +71,8 @@
     "Ausdauer: Der schnelle Sprint verbraucht die gelbe Leiste, sie füllt sich beim Gehen wieder.",
     "Wandtritt: In der Luft gegen eine Wand springen und noch einmal Springen drücken, du stößt dich ab.",
     "Abrollen: Wer kurz vor der Landung duckt, nimmt nur den halben Fallschaden.",
+    "Kantensprung: Springst du im Sprint direkt an einer Kante ab (Dach, Klippe, Mauer), fliegst du deutlich höher und weiter.",
+    "Niedergeschlagen: Du kriechst; mit Sprint kriechst du fast doppelt so schnell, das leert aber die Ausdauer schnell.",
     "Türen: Im Sprint stößt du sie einfach auf.",
     "Rutschen: aus dem Sprint ducken.",
     "Klettern: Kanten bis 2,4 m Höhe werden automatisch erklommen.",
@@ -234,7 +248,9 @@
     "Metall hält mit 420 fast dreimal so viel aus wie Holz (150). Für das Endspiel Metall aufheben.",
     "Rift-Buggys sind ideal, um spät aus dem Sturm zu fliehen; Bots fahren nie selbst.",
     "Mit „Geräusche anzeigen“ (Barrierefreiheit) erscheinen Schüsse, Schritte und Kisten als Richtungsmarken.",
-    "Rauch und Wiederbeleben gehören zusammen: erst die Kapsel, dann aufhelfen."
+    "Rauch und Wiederbeleben gehören zusammen: erst die Kapsel, dann aufhelfen.",
+    "Kantensprung als Flucht: Im Sprint vom Dach oder von der Klippe springen trägt dich weit weg – ideal, um einem Kampf auszuweichen oder eine Lücke zu überqueren.",
+    "Riftanomalien ausnutzen: Bei Schildwelle und Nachschub sofort angreifen, bei Heilnebel in der Zone bleiben und abwarten, bei Beuteregen die nächste Kiste sichern."
    ]
   },
   {
@@ -278,6 +294,44 @@
     "Kobalthafen (Südwesten, Hafen, Beutestufe 3)",
     "Kupfermine (Südosten, Beutestufe 2)",
     "Rostschlucht (Süden, Wüstenschlucht, Beutestufe 2)"
+   ]
+  },
+  {
+   "t": "Die 14 Orte von Frostmark",
+   "list": [
+    "Leuchtfeuer Nord (Nordwesten, Beutestufe 1)",
+    "Weißhorn (Norden, höchster Gipfel, Beutestufe 2)",
+    "Nordlichtwarte (Norden, Funkstation, Beutestufe 1)",
+    "Sturmmühle (Norden, Beutestufe 2)",
+    "Eisdamm (Nordosten, Staudamm am Kaltlauf, Beutestufe 2)",
+    "Polarstadt (Osten, Stadt, Beutestufe 3)",
+    "Tannenhain (Westen, dichter Wald, Beutestufe 2)",
+    "Thermenbucht (Westküste, Ferienanlage, Beutestufe 1)",
+    "Gletscherkrater (Inselmitte, Wächter, Beutestufe 3)",
+    "Rentierhof (Osten, Bauernhof, Beutestufe 2)",
+    "Hütte Sieben (Südwesten, Rastplatz, Beutestufe 1)",
+    "Eishafen (Südwesten, Hafen, Wächter, Beutestufe 3)",
+    "Silberstollen (Südosten, Mine, Beutestufe 2)",
+    "Eisschlucht (Süden, Beutestufe 2)"
+   ]
+  },
+  {
+   "t": "Die 14 Orte von Sandmeer",
+   "list": [
+    "Tafelberg (Nordwesten, Gipfel, Beutestufe 2)",
+    "Sonnenstadt (Norden, Stadt, Wächter, Beutestufe 3)",
+    "Sandmühle (Nordosten, Beutestufe 2)",
+    "Kap Sirocco (Nordostküste, Leuchtturm, Beutestufe 1)",
+    "Wüstendamm (Westen, Staudamm am Goldlauf, Beutestufe 2)",
+    "Oase Miramar (Westen, Ferienanlage am See, Beutestufe 1)",
+    "Motel Fata Morgana (Inselmitte, Beutestufe 1)",
+    "Glutkrater (Osten der Mitte, Wächter, Beutestufe 3)",
+    "Dattelhof (Osten, Bauernhof, Beutestufe 2)",
+    "Palmenhain (Südwesten, Palmenwald, Beutestufe 2)",
+    "Funkmast Süd (Südwesten, Beutestufe 1)",
+    "Schlangenschlucht (Süden, Beutestufe 2)",
+    "Achatmine (Süden, Mine, Beutestufe 2)",
+    "Salzhafen (Südosten, Hafen, Wächter, Beutestufe 3)"
    ]
   },
   {
@@ -390,6 +444,14 @@
   {
    "q": "Wie wechsle ich mitten im Match den Helden?",
    "a": "Mit dem Riftecho: Taste U, „Held wechseln“ im Inventar oder 🌀 am Handy. Im Luftschiff frei, danach nur außer Kampf (5 s ohne Schaden) mit 2 s Ritual und 60 s Abklingzeit."
+  },
+  {
+   "q": "Wie wähle ich eine andere Insel?",
+   "a": "In der Lobby auf die Modus-Kachel („Ändern“) tippen. Oben stehen die drei Inseln Aurelia, Frostmark und Sandmeer mit Kartenbild. Die Wahl bleibt gespeichert. Live-Insel und Online-Suche laufen immer auf Aurelia."
+  },
+  {
+   "q": "Meine Figur lief nach der Rückkehr von selbst weiter.",
+   "a": "Das ist behoben: Nach Tod, Rückkehr oder Wiederbeleben werden alte Eingaben gelöscht, und nach einem Verbindungsabbruch gibt die KI die Figur wieder an dich ab, auch wenn du gerade ausgeschieden warst."
   }
  ]
 }

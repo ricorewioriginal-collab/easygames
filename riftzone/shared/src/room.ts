@@ -164,10 +164,13 @@ export class MatchRoom {
     client.connected = true;
     this.clients.set(p.id, client);
     p.connected = true;
-    if (!p.alive && this.match.phase !== Phase.Ended) {
-      // ausgeschieden → Zuschauer
-    } else if (p.bot) {
+    // Zurück am Gerät: die KI gibt die Figur immer ab, auch wenn sie gerade ausgeschieden ist. Sonst spielte nach der
+    // Rückkehr (Neustart, Live-Insel, Riftsplitter) weiter die KI – die Figur lief von selbst und gehorchte nicht.
+    if (p.bot) {
       p.bot = false;
+      this.match.botBrains.delete(p.id);
+      this.match.clearControl(p);
+      p.lastSeq = 0;
     }
     const start: StartInfo & { t: 'start' } = {
       t: 'start',

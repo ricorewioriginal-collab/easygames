@@ -119,7 +119,7 @@ export class P2PHost {
   private readonly out = new Map<number, { send: (d: string | ArrayBuffer) => void; close: (code: number, reason: string) => void }>();
   private stopped = false;
 
-  constructor(heights: Uint16Array | null) {
+  constructor(heights: Uint16Array | null, map?: string) {
     this.worker = spawnWorker();
     this.worker.onmessage = (ev: MessageEvent) => {
       const m = ev.data as { type: string; id: number; data?: string | ArrayBuffer; code?: number; reason?: string };
@@ -131,7 +131,7 @@ export class P2PHost {
     this.worker.onerror = (e) => this.onError?.('Der Raum-Server ist abgestürzt: ' + (e.message || 'unbekannter Fehler'));
     const copy = heights ? heights.slice().buffer : null;
     // Ein Match gleichzeitig; Matchmaking (öffentlich) nach 20 s mit Bots, sonst wie der Server
-    this.worker.postMessage({ type: 'host', heights: copy, cfg: { publicSize: 100, queueWait: 20, maxMatches: 1, snapshotEvery: 2, botSkill: 1, minHumans: 1 } }, copy ? [copy] : []);
+    this.worker.postMessage({ type: 'host', heights: copy, map, cfg: { publicSize: 100, queueWait: 20, maxMatches: 1, snapshotEvery: 2, botSkill: 1, minHumans: 1 } }, copy ? [copy] : []);
   }
 
   /** Raum im Netz anmelden. Liefert den Code (bei belegtem Code ein neuer). */
