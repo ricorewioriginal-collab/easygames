@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "d844d8fc07c1",
- "generated": "2027-01-01T22:55:32+00:00",
+ "version": "f9c71bec5de6",
+ "generated": "2027-01-01T23:05:49+00:00",
  "commit": null,
  "pinned": false,
  "entry": "index.html",
@@ -16469,18 +16469,23 @@
   },
   {
    "p": "anmacha-quest-rpg/js/audio.js",
-   "s": 7694,
-   "h": "471da25fb283ab884322ad3ed4f75db546faa0975963e75cfc7f8dac2ce1b735"
+   "s": 8437,
+   "h": "7e8b73e14653e39465e99026fd2721f5c3083566b5b8e856e0228edb4e0f937f"
   },
   {
    "p": "anmacha-quest-rpg/js/battleview.js",
-   "s": 43831,
-   "h": "2a692ea6d63d1cc52e2ce4394e1e1f911021d6352501025563d731ebb614d866"
+   "s": 44566,
+   "h": "a613165173d2bbee6449fd6f0fbecf8e037a3c76561b2971fa9ecaead723fde1"
   },
   {
    "p": "anmacha-quest-rpg/js/bau.js",
    "s": 22560,
    "h": "e309adb9b392c637ee8cfc76ccf404c9af689b6be7389c2f723e3624f6714165"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/bild.js",
+   "s": 5269,
+   "h": "441b6c572125db654ca355cea44d09097ccc1ab53ec5f9b68bf38710e5642904"
   },
   {
    "p": "anmacha-quest-rpg/js/casino.js",
@@ -16509,8 +16514,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/explore.js",
-   "s": 125501,
-   "h": "5feb94e8c8710b18c513b662ca1ff2431c425b5a388f92c3d4681690ef8acaf4"
+   "s": 127001,
+   "h": "4cbcc1ee61f0cc4c4681f05fc091c023e79f63c9c4a1ffacf1c82cd6f23796bb"
   },
   {
    "p": "anmacha-quest-rpg/js/figur.js",
@@ -16533,6 +16538,11 @@
    "h": "908d7e77c12e8b9c372d3ee9f1427424025562eb48ad4e0b41653b670ce4c125"
   },
   {
+   "p": "anmacha-quest-rpg/js/himmel.js",
+   "s": 11116,
+   "h": "a57ce1b852e8b425d293a30a745db2df25d988a56b847a913a21dc1d8c14d993"
+  },
+  {
    "p": "anmacha-quest-rpg/js/input.js",
    "s": 6555,
    "h": "cc102caef7df304841ccecc83595200656a02414c95d5ab59362534f4170913e"
@@ -16544,8 +16554,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/kit.js",
-   "s": 25641,
-   "h": "4a17e5a715134b094b13d79b29910499a89548271d2d58a2d3dfa17359e58d5d"
+   "s": 26978,
+   "h": "0e04189302be2ed85a0cfbd1fc43b3d70d8a2a5f4979cad1613c81b635a5bc64"
   },
   {
    "p": "anmacha-quest-rpg/js/kunst.js",
@@ -16554,8 +16564,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/level.js",
-   "s": 53331,
-   "h": "70d6d256f81935a9f2c3d18a41a02589af249a8f502283281306955ac127cae1"
+   "s": 53348,
+   "h": "a017025db0f3f858039dcf72892e6d4339b56ead35439375aab964cc31e3aaab"
   },
   {
    "p": "anmacha-quest-rpg/js/logic.js",
@@ -16564,8 +16574,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/main.js",
-   "s": 34553,
-   "h": "75bbadb49c91d1d1e5cd1416792a4c536a9df0b0b83d69f73698ae62e05b89a1"
+   "s": 33149,
+   "h": "8bed8b7b430700e73c06befed50af6d0903b654278e87e752cb72708dbd1ab84"
   },
   {
    "p": "anmacha-quest-rpg/js/minikarte.js",
@@ -16624,8 +16634,13 @@
   },
   {
    "p": "anmacha-quest-rpg/js/save.js",
-   "s": 1534,
-   "h": "5787d42c6ebdb3df420f193257328cddb0e08e2aa464de944c619da76c7d4132"
+   "s": 1562,
+   "h": "86436e82daca6cd2080d779027074f807e8a01375928c6f565e671ca77df892b"
+  },
+  {
+   "p": "anmacha-quest-rpg/js/schatten.js",
+   "s": 1803,
+   "h": "e24ecd29cc37174f1fe902d4bac5de306d6a3a83f05b91c46d48ed6abf21e652"
   },
   {
    "p": "anmacha-quest-rpg/js/schmuck.js",
@@ -16649,8 +16664,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/ui.js",
-   "s": 53685,
-   "h": "45057d73965adcba4437d3c9d93d99243b5cf726e3429871d9126d9f7daa1f8e"
+   "s": 53908,
+   "h": "a83fea9a9acc8d9907554ff1acb77623c461554e6019902a4b53a4b3bdb85a74"
   },
   {
    "p": "anmacha-quest-rpg/js/unsinn.js",
@@ -16659,8 +16674,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/welt.js",
-   "s": 23310,
-   "h": "9c06269954c0c1686881fc408d34d62ba18b4963a0799ad14d749d7eb0fba2a2"
+   "s": 23544,
+   "h": "e58bdce938ce67725d7507ea6dd0a87f9abbffd50a375ea00d1e8c45aa266aac"
   },
   {
    "p": "anmacha-quest-rpg/js/weltdaten.js",
@@ -26559,8 +26574,8 @@
   },
   {
    "p": "guides/anmacha-quest-rpg.json",
-   "s": 60037,
-   "h": "56fc22f9bba1a7250415223ee267117d854d64cec3bcdd8f471b178a42b10453"
+   "s": 60734,
+   "h": "c40c9da8dceaa73f1dc75f975a4b89ddd76299df0f88df4f881f720d91237627"
   },
   {
    "p": "guides/anmacha-quiz.json",
@@ -45925,7 +45940,7 @@
   {
    "p": "sync/catalog.json",
    "s": 245043,
-   "h": "5a8d39bc87fdfec60e0a33325a314969a7a47af33f737503f272a4794bc720c6"
+   "h": "388e571660c774060915b989ec1c039639c9abd57257863ca03ef30d8e862ac0"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
