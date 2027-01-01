@@ -88,6 +88,8 @@ export class World {
   // Sprungpilz unter den Füßen? → Absprungtempo
   padAt(x, z, y) { for (const c of this.nah(x, z)) if (c.bounce && abs(y - c.top) < 0.5 && this.inside(c, x, z, 0)) return c.bounce; return 0; }
   verdeckt(x, y, z) { for (const c of this.nah(x, z)) { if (c.baum || c.bridge || (c.r || min(c.hw, c.hd)) < 0.5) continue; const t = c.da ? this.oben(c, x, z) : c.top; if (y < t + 0.2 && y > (c.fest ? c.top - 30 : c.top - (c.th || 0.6)) - 0.2 && this.inside(c, x, z, 0.25)) return true; } return false; }
+  raus(p, rad, step, dt) { // steckt jemand in einem festen Körper (von oben hineingefallen), gleitet er seitlich heraus
+    if (!this.blocked(p.x, p.z, p.y, rad, step)) return false; for (const c of this.nah(p.x, p.z)) { const t = c.da ? this.oben(c, p.x, p.z) : c.top; if (t <= p.y + step || (c.fest ? c.bot ?? -1e9 : c.top - (c.th || 0.6)) >= p.y + 1.1 || !this.inside(c, p.x, p.z, rad)) continue; let x = p.x - c.x, z = p.z - c.z; const l = hypot(x, z); if (l < 0.05) { x = 1; z = 0; } else { x /= l; z /= l; } const k = min(0.12, 7 * dt), nx = p.x + x * k, nz = p.z + z * k; if (this.terrain(nx, nz) < p.y + 1.2) { p.x = nx; p.z = nz; p.y = max(p.y, this.terrain(nx, nz)); return true; } } return false; }
   addBox(x, z, hw, hd, top, rot = 0, o = {}) { const c = { x, z, hw, hd, top, rot, ...o }; if (o.solid) c.fest = 1; (o.solid ? this.solids : this.col).push(c); return this.merken(c); }
   addCyl(x, z, r, top, o = {}) { const c = { x, z, r, top, ...o }; if (o.solid !== false) c.fest = 1; (c.fest ? this.solids : this.col).push(c); return this.merken(c); }
   /* ---------- Netz */
@@ -125,7 +127,7 @@ export class World {
       for (let k = 0; k < 14 && !rand; k++) { const q = this.normal(x, z, V); if (q.y > 0.93) break; x += q.x * 1.1; z += q.z * 1.1; } const h = this.terrain(x, z), s = rand ? 2.6 + r() * 4 : 1.1 + r() * 1.5; if (h < this.waterY - 1 || (L.sea && h < (L.seaY ?? -14) + 4) || !free(x, z, s * 1.9) || st.some(q => hypot(q[0] - x, q[1] - z) < (q[3] + s) * 1.7)) continue; n++; st.push([x, z, r(), s, h]); this.addCyl(x, z, s * 0.82, h + s * 0.95, { th: s * 2 }); }
     if (st.length) this.g.add(felsgruppe(st, th, (x, z) => this.terrain(x, z), !!Q.shadow)); if (th.grass) { const k = kanten(this, th, Q.shadow ? 9000 : 3000, r); if (k) this.g.add(k); }
     for (const [k, l] of Object.entries(L.plant || {})) for (const p of l) add(k, [p[0], p[1], r(), p[2] || 1, this.terrain(p[0], p[1])]);
-    for (const [k, l] of Object.entries(lists)) { const sc = { laub1: 1.35, laub3: 1.3, apfel: 1.35, bluete: 1.4, tanne1: 1.25, tanne2: 1.25, busch1: 1.25, fels1: 1.0, palme: 1.35, kaktus: 1.1 }[k] || 1; for (const t of l) t[3] *= sc; this.g.add(baeume(k, l, k === 'busch1' ? (th.bush || th.leaf) : k === 'fels1' ? (th.cR || '#b8ac98') : th.leaf, { snow: th.snow || 0, bluete: th.bluete, beere: th.beere, hell: th.laubHell }));
+    for (const [k, l] of Object.entries(lists)) { const sc = { laub1: 1.35, laub3: 1.3, apfel: 1.35, bluete: 1.4, tanne1: 1.25, tanne2: 1.25, busch1: 1.25, fels1: 1.0, palme: 1.35, kaktus: 1.1, tang: 1.25, tangT: 1.25 }[k] || 1; for (const t of l) t[3] *= sc; this.g.add(baeume(k, l, k === 'busch1' ? (th.bush || th.leaf) : k === 'fels1' ? (th.cR || '#b8ac98') : th.leaf, { snow: th.snow || 0, bluete: th.bluete, beere: th.beere, hell: th.laubHell }));
       if (k === 'fels1') { for (const t of l) if (t[3] > 1.2) this.addCyl(t[0], t[1], 0.75 * t[3], t[4] + t[3] * 0.75, { baum: 1 }); } else if (k !== 'busch1') for (const t of l) this.addCyl(t[0], t[1], 0.32 * t[3], t[4] + 6, { baum: 1 }); }
   }
 }
@@ -135,11 +137,11 @@ const V = new T.Vector3();
 /* Bodenmaterial, gemalt: klare Farbflächen, Foto-Oberflächen nur als feine Struktur; Wege als Steinplatten, Fels in warmen Schichten */
 export function terrainMat(th) {
   const m = new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.94, metalness: 0, envMapIntensity: 0.6 }), tx = th.tex || ['grass', 'rock', 'cobble', 'forest'];
-  const u = { tG: { value: tex(tx[0] + '_d') }, tR: { value: tex(tx[1] + '_d') }, nR: { value: tex(tx[1] + '_n', false) }, tP: { value: tex(tx[2] + '_d') }, kP: { value: tx[2] === 'sand' || tx[2] === 'mud' ? 0 : 1 },
+  const u = { tG: { value: tex(tx[0] + '_d') }, tR: { value: tex(tx[1] + '_d') }, nR: { value: tex(tx[1] + '_n', false) }, tP: { value: tex(tx[2] + '_d') }, uT: uTime, kK: { value: th.kaustik || 0 }, kP: { value: tx[2] === 'sand' || tx[2] === 'mud' ? 0 : 1 },
     cG: { value: new T.Color(th.cG || '#9ac85a') }, cR: { value: new T.Color(th.cR || '#c8b8a0') }, cP: { value: new T.Color(th.cP || '#e8dcc8') }, cA: { value: new T.Color(th.cA || '#b8a060') }, cF: { value: new T.Color(th.cF || th.cA || '#9a8a60') }, uBl: { value: [0, 1, 2].map(i => new T.Color((th.blumen || ['#ffffff', '#ffd23a', '#ff8ac0'])[i])) }, kBl: { value: th.flowers && !(th.snow > 0.3) ? (th.blumig ?? 1) : 0 } };
   m.onBeforeCompile = s => { Object.assign(s.uniforms, u); sicht(s);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aW; varying vec4 vW; varying vec3 vP,vN;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=aW; vP=position; vN=normal;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nuniform sampler2D tG,tR,nR,tP; uniform vec3 cG,cR,cP,cA,cF; uniform float kP,kBl; uniform vec3 uBl[3]; varying vec4 vW; varying vec3 vP,vN; float wP,wR; vec2 pN;\n${NGL}
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nuniform float uT,kK; uniform sampler2D tG,tR,nR,tP; uniform vec3 cG,cR,cP,cA,cF; uniform float kP,kBl; uniform vec3 uBl[3]; varying vec4 vW; varying vec3 vP,vN; float wP,wR; vec2 pN;\n${NGL}
       vec3 det(sampler2D t,vec2 q,float k){ vec3 a=texture2D(t,q).rgb, b=texture2D(t,q,9.0).rgb; return mix(vec3(1.0),vec3(dot(a,vec3(0.34)))/max(dot(b,vec3(0.34)),0.02),k); }
       vec2 h22(vec2 p){ return vec2(h2(p),h2(p+17.3)); }
       vec4 platten(vec2 p){ vec2 n=floor(p),f=fract(p),mg,mr; float md=8.0; for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){ vec2 g=vec2(float(i),float(j)),o=0.18+0.64*h22(n+g),r=g+o-f; float d=dot(r,r); if(d<md){md=d;mr=r;mg=g;} } md=8.0; vec2 kn=vec2(0.0); for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){ vec2 g=mg+vec2(float(i),float(j)),o=0.18+0.64*h22(n+g),r=g+o-f; if(dot(mr-r,mr-r)>0.0001){ vec2 e=normalize(r-mr); float d=dot(0.5*(mr+r),e); if(d<md){md=d;kn=e;} } } return vec4(md,h2(n+mg),kn); }`)
@@ -152,9 +154,10 @@ export function terrainMat(th) {
           float rand=1.0-abs(wP*2.0-1.0); col=mix(G,Pp,wP)*(1.0-rand*0.2); float we=vW.x*(1.0-wR), kb=smoothstep(0.34,0.4,we)*smoothstep(0.62,0.54,we)*kP; if(kb>0.01){ vec4 ks=platten(q*1.75); float fu=smoothstep(0.02,0.1,ks.x); vec3 K=mix(cP*vec3(0.3,0.27,0.3),cP*vec3(0.74,0.69,0.74)*(0.82+ks.y*0.36),fu); col=mix(col,K,kb); pN=mix(pN,ks.zw*smoothstep(0.3,0.06,ks.x)*fu,kb); wP=max(wP,kb); } }
         if(wR>0.01){ vec3 b=pow(abs(Nn),vec3(4.0)); b/=(b.x+b.y+b.z); vec3 d=det(tR,vP.zy*0.11,0.55)*b.x+det(tR,vP.xz*0.11,0.55)*b.y+det(tR,vP.xy*0.11,0.55)*b.z; float wl=fb(q*0.05)*3.0+fb(q*0.3)*0.5; float st=fract(vP.y*0.42+wl); float band=h2(vec2(floor(vP.y*0.42+wl),2.0)); vec3 R=cR*d*(0.8+band*0.28); R*=1.0-0.28*smoothstep(0.16,0.0,st); R*=1.0+0.14*smoothstep(0.75,1.0,st); R=mix(R*vec3(0.86,0.84,0.98),R*vec3(1.08,1.02,0.92),clamp(Nn.y*0.9+0.25+mac*0.3,0.0,1.0));
           float moos=smoothstep(0.52,0.72,Nn.y+(mac2-0.5)*0.45); R=mix(R,G*0.94,moos*0.9); col=mix(col,R,wR); }
+        if(kK>0.0){ vec2 z=mod(q*0.34,6.2832)-250.0,zi=z; float cc=1.0; for(int n=0;n<3;n++){ float s=uT*0.6*(1.0-3.2/float(n+1)); zi=z+vec2(cos(s-zi.x)+sin(s+zi.y),sin(s-zi.y)+cos(s+zi.x)); cc+=1.0/length(vec2(z.x/(sin(zi.x+s)*200.0),z.y/(cos(zi.y+s)*200.0))); } cc=pow(abs(1.17-pow(cc/3.0,1.4)),8.0); col*=1.0+min(cc,1.6)*kK*(0.35+0.65*max(0.0,Nn.y)); }
         diffuseColor.rgb*=col;`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mix(0.97,0.82,wP);')
       .replace('#include <normal_fragment_maps>', `vec3 nr=texture2D(nR,(abs(Nn.y)>0.6?vP.xz:abs(Nn.x)>abs(Nn.z)?vP.zy:vP.xy)*0.11).xyz*2.0-1.0; vec3 wn=vec3(nr.x,0.0,-nr.y)*(0.18+wR*0.55); wn.xz-=pN*wP; normal=normalize(normal+(viewMatrix*vec4(wn,0.0)).xyz);`);
-  }; m.customProgramCacheKey = () => 'ae-terrain4'; return m;
+  }; m.customProgramCacheKey = () => 'ae-terrain5'; return m;
 }
 const NGL = 'float h2(vec2 p){vec3 q3=fract(vec3(p.xyx)*0.1031);q3+=dot(q3,q3.yzx+33.33);return fract((q3.x+q3.y)*q3.z);} float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);} float fb(vec2 p){return n2(p)*0.5+n2(p*2.1+3.7)*0.28+n2(p*4.3+1.3)*0.15+n2(p*8.9)*0.07;}';

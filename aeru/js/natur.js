@@ -27,7 +27,7 @@ class Form {
   }
   fertig() { const g = new T.BufferGeometry(), f = (k, a, s) => g.setAttribute(k, new T.Float32BufferAttribute(a, s)); f('position', this.p, 3); f('normal', this.n, 3); f('uv', this.u, 2); f('color', this.c, 3); f('aB', this.w, 1); g.setIndex(this.i); g.computeBoundingSphere(); return g; }
 }
-function stamm(F, pts, col) { // Stamm aus Punkten [x, y, z, radius]
+export function stamm(F, pts, col) { // Stamm aus Punkten [x, y, z, radius]
   const n = 8, p = [], nn = [], ix = []; pts.forEach(([x, y, z, r], k) => { for (let i = 0; i < n; i++) { const a = i / n * TAU, w = k ? r : r * (1 + 0.28 * cos(a * 4)); p.push(x + cos(a) * w, y, z + sin(a) * w); nn.push(cos(a), 0.1, sin(a)); } });
   for (let k = 0; k + 1 < pts.length; k++) for (let i = 0; i < n; i++) { const a = k * n + i, b = k * n + (i + 1) % n; ix.push(a, a + n, b, b, a + n, b + n); }
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(nn, 3)); g.setIndex(ix); F.geo(g, new T.Matrix4(), col, 0, v => 0.72 + min(0.4, max(0, v.y) * 0.16));
@@ -47,7 +47,7 @@ function tanne(F, L, o, H, R, n) { // geschwungene Zweigröcke, Spitzen hochgezo
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setIndex(ix); g.computeVertexNormals(); const st = F.c.length; F.geo(g, new T.Matrix4(), '#fff', u * 0.6, null, (v, m) => { m.set(v.x, 0.9, v.z).normalize(); }); for (let i = 0; i < col.length; i++) F.c[st + i] = col[i]; }
 }
 /* ---------- Baumarten (Maße in Metern) */
-const BAUM = {
+export const BAUM = {
   laub1: (F, L, r, o) => { stamm(F, [[0, -0.5, 0, 0.55], [0.05, 0.5, 0, 0.34], [0.12, 1.8, 0.05, 0.25], [0, 3.1, 0, 0.17]], '#7a5638'); krone(F, [[0, 3.9, 0, 1.55], [1.15, 3.3, 0.3, 1.1], [-1.1, 3.45, -0.25, 1.12], [0.1, 3.2, 1.1, 1.05], [-0.1, 3.3, -1.15, 1.05], [0.35, 4.9, 0.1, 1.0]], L, r, o); },
   laub3: (F, L, r, o) => { stamm(F, [[0, -0.5, 0, 0.42], [0, 0.6, 0, 0.24], [-0.12, 2.4, 0, 0.18], [0, 4.2, 0, 0.1]], '#8a6444'); krone(F, [[0, 3.3, 0, 1.15], [0.35, 4.4, 0.1, 1.05], [-0.3, 5.3, 0, 0.85], [0.05, 6.1, 0, 0.58]], L, r, o); },
   apfel: (F, L, r, o) => { stamm(F, [[0, -0.5, 0, 0.42], [0.1, 0.5, 0, 0.26], [0, 1.6, 0, 0.18]], '#7a5638'); krone(F, [[0, 2.5, 0, 1.2], [0.85, 2.15, 0.2, 0.85], [-0.8, 2.2, 0.1, 0.85], [0, 2.1, -0.85, 0.8], [0, 2.1, 0.85, 0.8]], L, r, o); const s = new T.IcosahedronGeometry(0.13, 1); for (let i = 0; i < 16; i++) { const a = i * 2.4, h = 1.7 + (i * 0.618 % 1) * 1.3, d = 1.55 - abs(h - 2.2) * 0.65; F.geo(s, new T.Matrix4().makeTranslation(cos(a) * d, h, sin(a) * d), i % 4 ? '#e8331f' : '#ffc23a', 1); } },

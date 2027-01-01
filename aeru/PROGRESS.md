@@ -38,7 +38,7 @@
 - **Rundenkampf** (`js/kampf.js`): Zugleiste, Taktring, Schwächen und Haltung, Farbenfeuer. Kampfart umstellbar.
 - **Verwandlungen** (`js/wandel.js`): fünf Formen mit Meisterkunst, große Effekte je Element (Kristalle, Felsen, Kometen, Wirbel), im Rundenkampf und in der Welt.
 - Tests: `play.cjs sonnhof rollenspiel|kapitel-nadim|kapitel-mira|kapitel-borka|kapitel-sirrah`.
-- Plan für das vollständige Spiel mit sieben Reichen und rotem Faden: `WELTPLAN.md`. Spielbar sind bisher vier Reiche.
+- Plan für das vollständige Spiel mit sieben Reichen und rotem Faden: `WELTPLAN.md`. Spielbar sind bisher fünf Reiche.
 
 ## Januar 2027: Reich 4, das Menschenreich
 - Daten, Stimmungen, Bezirke und Szenen in `js/reich4.js`; Bauten (Lehmhäuser mit Dächern, Kuppeln, Windtürme, Zelte, Palast, Stadttor, Lampenketten) in `js/medina.js`, gesteuert über `THEMES.*.medina`.
@@ -47,6 +47,14 @@
 - Figuren: `mensch()` in `tools/aeru/drachen.py`. Musik: `oase`, `duenen`, `gassen`.
 - Nach Morbel geht es mit Wimbel weiter, auch bei alten Spielständen.
 - Tests: `play.cjs oasenstadt reich4-stadt|reich4-segler|reich4-licht|reich4-boss`.
+
+## Januar 2027: Reich 5, Tiefenblau
+- Daten, Stimmungen, Zeugen, Urteil und Szenen in `js/reich5.js`; Bauten und Pflanzen (Korallen, Tang, Muschelhäuser, Wracks, Schlote, Seetempel) in `js/riff.js`, gesteuert über `THEMES.*.meer` (1 Riff, 2 Tiefe).
+- **Tauchen** (`js/tauchen.js`, `L.tauch`): freies Schwimmen, Torpedo, Luftglocken (`L.glocken`), Strömungen (`L.stroemung`), Ebbe und Flut (`L.tideglocken`, `L.schalen`), **Rochenritt** (`L.manta`), Boss **Undara** (strandet bei Ebbe).
+- `L.zeugen`: Aussagen zweier Völker statt Kristalldrachen, `S.wahl5` = Urteil (riff, tief, beide) mit drei Enden.
+- `World.raus()`: Wer von oben in einen festen Körper fällt, gleitet seitlich heraus (gilt in allen Reichen).
+- Figuren: `tools/aeru/meer.py`. Musik: `riff`, `graben`, `gezeiten`.
+- Tests: `play.cjs gezeitenstadt reich5-tauchen|reich5-gezeiten|reich5-boss [riff|tief|beide]|reich5-ziele [Gebiet]`. `reich5-ziele` schwimmt alle Zeugen, Aufgaben, Portale und Truhen mit echter Steuerung ab.
 
 ## Offen / nicht getestet
 - Stärke der Gegner im Rundenkampf ist nur vom Automaten durchgespielt, nicht von Menschen.

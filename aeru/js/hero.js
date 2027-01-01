@@ -18,7 +18,7 @@ export class Hero {
   get moving() { return this.speed > 0.5; }
   // inp: { x, y } (Stick), camYaw, held: { jump, fire, charge }, press(a) → true einmal je Druck
   update(dt, inp, camYaw, held, press, W, G) {
-    this.t += dt; if (this.flying) return this.fly(dt, inp, held, press, W, G); if (this.ritt) return this.ritt.fahre(this, dt, inp, camYaw, held, press); let mx = 0, mz = 0, mag = 0;
+    this.t += dt; if (this.flying) return this.fly(dt, inp, held, press, W, G); if (this.ritt) return this.ritt.fahre(this, dt, inp, camYaw, held, press); if (G.tauch?.drin(this)) return G.tauch.schwimm(this, dt, inp, camYaw, held, press); let mx = 0, mz = 0, mag = 0;
     // Kamera blickt entlang (sin camYaw, cos camYaw): Stick vorne = von der Kamera weg, rechts = rechts im Bild
     if (!this.frozen) { const c = cos(camYaw), s = sin(camYaw); mx = -inp.y * s - inp.x * c; mz = -inp.y * c + inp.x * s; mag = min(1, hypot(mx, mz)); }
     const want = mag > 0.08 ? atan2(mx, mz) : this.yaw;
@@ -57,6 +57,7 @@ export class Hero {
     const y0 = this.pos.y, nx = this.pos.x + this.vel.x * dt, nz = this.pos.z + this.vel.z * dt; let hit = false;
     const steil = this.pos.y < W.terrain(this.pos.x, this.pos.z) + 0.35 && !(this.vel.y > 0.1); if (!(steil && W.steil(this.pos.x, this.pos.z, nx - this.pos.x, 0, this.pos.y)) && !W.blocked(nx, this.pos.z, this.pos.y, P.rad, this.on ? P.step : 0.15)) this.pos.x = nx; else { hit = true; this.vel.x *= this.st === 'ground' ? 0 : 0.2; }
     if (!(steil && W.steil(this.pos.x, this.pos.z, 0, nz - this.pos.z, this.pos.y)) && !W.blocked(this.pos.x, nz, this.pos.y, P.rad, this.on ? P.step : 0.15)) this.pos.z = nz; else { hit = true; this.vel.z *= this.st === 'ground' ? 0 : 0.2; }
+    if (hit) W.raus(this.pos, P.rad + 0.02, this.on ? P.step : 0.15, dt);
     if (hit && this.charging && this.speed > 9) { this.charging = 0; this.speed = 0; this.bonk = 0.45; this.vel.set(-sin(this.yaw) * 4, 3.2, -cos(this.yaw) * 4); this.st = 'air'; this.on = false; G.sfx('bonk'); G.shake(0.35); this.fx.spark(this.pos.x + sin(this.yaw) * 0.7, this.pos.y + 0.6, this.pos.z + cos(this.yaw) * 0.7, '#fff2c0', 10, 5); G.bonk?.(this.pos, this.yaw); }
     if (hit && this.st === 'glide') { this.st = 'air'; }
     if (this.st === 'ground') this.speed = hypot(this.vel.x, this.vel.z);
@@ -77,7 +78,7 @@ export class Hero {
     const boost = held.charge; if (boost && !this.boosting) G.sfx('ansturm'); this.boosting = boost; this.fs = damp(this.fs ?? 15, boost ? 26 : 15, 2.5, dt);
     const R = W.S / 2 - 14, out = hypot(this.pos.x, this.pos.z) > R; let turn = -inp.x * 1.9; if (out) turn = clamp(wrap(atan2(-this.pos.x, -this.pos.z) - this.yaw) * 2, -2, 2);
     this.yaw += turn * dt; this.bank = damp(this.bank ?? 0, -turn * 0.3, 5, dt); const up = -inp.y * (G.cfg?.inv ? -1 : 1); this.fp = damp(this.fp ?? 0, clamp(up * 0.75, -0.7, 0.7), 3, dt);
-    const g = W.terrain(this.pos.x, this.pos.z); if (this.pos.y < g + 2.5) this.fp = max(this.fp, 0.5); if (this.pos.y > 70) this.fp = min(this.fp, 0);
+    const g = W.terrain(this.pos.x, this.pos.z); if (this.pos.y < g + 2.5) this.fp = max(this.fp, 0.5); if (this.pos.y > (G.L.manta ? G.L.tauch.y - 6 : 70)) this.fp = min(this.fp, 0);
     this.vel.set(sin(this.yaw) * cos(this.fp) * this.fs, sin(this.fp) * this.fs, cos(this.yaw) * cos(this.fp) * this.fs); this.pos.addScaledVector(this.vel, dt); if (this.pos.y < g + 1.2) this.pos.y = g + 1.2; for (const c of W.nah(this.pos.x, this.pos.z)) if (this.pos.y < c.top && this.pos.y > c.top - (c.th || 3) - 1 && W.inside(c, this.pos.x, this.pos.z, 0.5)) this.pos.y = c.top + 0.2;
     this.speed = this.fs; this.st = 'fly'; this.on = false; this.g.position.copy(this.pos); this.g.rotation.set(0, this.yaw, 0);
     const R2 = this.rig, b = this.b, t = this.t; R2.t += dt; for (const k of R2.list) { k.position.copy(k.userData.r); k.rotation.set(0, 0, 0); k.scale.set(1, 1, 1); } const r = (n, x = 0, y = 0, z = 0) => { const q = b[n]; if (q) { q.rotation.x += x; q.rotation.y += y; q.rotation.z += z; } };
@@ -85,7 +86,7 @@ export class Hero {
     else { for (const n of ['fl', 'fr']) { r(n + '1', -1.2); r(n + '2', 1.1); } for (const n of ['bl', 'br']) { r(n + '1', 1.2); r(n + '2', -0.3); } r('neck', 0.1); r('tail1', 0.05, sin(t * 2) * 0.1); r('tail2', 0.05, sin(t * 2 - 1) * 0.12);
     const fl = sin(t * (boost ? 9 : 6)) * (boost ? 0.35 : 0.55); this.wings(0.1 + fl, -0.05, 0.1); if (this.flame > 0) { r('jaw', 0.5); r('head', -0.15); }
     }
-    if (this.tep) this.teppichWelle(); b.root.rotation.set(-this.fp * 0.8 + (this.fig === 'nadim' ? 0.9 : 0), 0, this.bank * 1.6); this.mouth.set(...this.F.mund).applyMatrix4(this.g.matrixWorld); this.headF.set(sin(this.yaw) * cos(this.fp), sin(this.fp), cos(this.yaw) * cos(this.fp)); this.effects(dt, G);
+    if (this.mt) this.mantaRitt(dt, r); if (this.tep) this.teppichWelle(); b.root.rotation.set(-this.fp * 0.8 + (this.fig === 'nadim' ? 0.9 : 0), 0, this.bank * 1.6); this.mouth.set(...this.F.mund).applyMatrix4(this.g.matrixWorld); this.headF.set(sin(this.yaw) * cos(this.fp), sin(this.fp), cos(this.yaw) * cos(this.fp)); this.effects(dt, G);
     if (boost && Math.random() < 0.6) this.fx.p(0, this.pos.x, this.pos.y + 0.4, this.pos.z, -this.vel.x * 0.2, -this.vel.y * 0.2, -this.vel.z * 0.2, 0.4, 0.3, '#bfe8ff', 0.6, 0, 0.5);
   }
   jump(G) { const ch = this.charging; this.buf = 0; this.coy = 0; this.st = 'air'; this.on = false; this.air = 0; this.glided = false; this.vel.y = P.jump * (ch ? 0.92 : 1); this.hold = P.holdT; if (!ch) { const sp = hypot(this.vel.x, this.vel.z); if (sp > P.air) { this.vel.x *= P.air / sp; this.vel.z *= P.air / sp; } } this.charging = 0; G.sfx('sprung'); this.fx.dust(this.pos.x, this.pos.y, this.pos.z, 3, 0.5); }
@@ -96,10 +97,14 @@ export class Hero {
   /* ---------- Bewegung des Modells (Knochen direkt) */
   // Fliegender Teppich (Flug im Menschenreich)
   teppich(an) { if (this.tep) { this.tep.removeFromParent(); this.tep = null; } if (!an) return; const g = new T.PlaneGeometry(2.3, 3.5, 12, 18).rotateX(-PI / 2), P = g.attributes.position, C = [], c = new T.Color(); for (let i = 0; i < P.count; i++) { const x = P.getX(i) / 1.15, z = P.getZ(i) / 1.75, r = max(abs(x), abs(z)), q = abs(x) + abs(z); c.set(r > 0.88 ? '#ffc83a' : r > 0.72 ? '#1f8aa8' : q < 0.4 ? '#ffc83a' : q < 0.62 ? '#2a9ab8' : '#c8303e'); C.push(c.r, c.g, c.b); } g.setAttribute('color', new T.Float32BufferAttribute(C, 3)); const m = this.tep = new T.Mesh(g, new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide, roughness: 0.9 })); m.castShadow = true; m.y0 = Float32Array.from(P.array); this.g.add(m); }
+  // Rochen Ria trägt Aeru oder Nadim
+  manta(an) { if (this.mt) { this.mt.dispose(); this.mt = null; } if (!an) return; const c = this.mt = new Creature('manta', { scale: 0.95 }); this.g.add(c.g); }
+  mantaRitt(dt, r) { const c = this.mt, n = this.fig === 'nadim'; c.want = this.boosting ? 1.6 : 0.8; c.g.position.set(0, n ? -0.62 : -0.72, -0.1); c.g.rotation.set(-(this.fp || 0) * 0.8, 0, (this.bank || 0) * 1.6); c.update(dt); if (!n) { const t = this.t; for (const s of ['l', 'r']) { const q = s === 'l' ? 1 : -1; r('f' + s + '1', 0.75, 0, q * 0.3); r('f' + s + '2', -0.9); r('b' + s + '1', -0.9, 0, q * 0.35); r('b' + s + '2', 0.9); } this.wings(-0.25 + sin(t * 3) * 0.05, -0.7, 0.3); } else this.rig.segel.visible = false; }
   teppichWelle() { const m = this.tep, P = m.geometry.attributes.position, t = this.t; for (let i = 0; i < P.count; i++) { const z = m.y0[i * 3 + 2], x = m.y0[i * 3]; P.setY(i, sin(z * 2.4 + t * 7) * 0.09 + sin(x * 2 + t * 4) * 0.04 + (abs(z) > 1.5 ? 0.1 : 0)); } P.needsUpdate = true; m.geometry.computeVertexNormals(); m.position.y = this.fig === 'nadim' ? 0.35 : -0.12; m.rotation.set(-(this.fp || 0) * 0.8, 0, (this.bank || 0) * 1.3); if (m.parent !== this.g) this.g.add(m); }
   pose(dt, wasOn) {
     const R = this.rig, b = this.b, t = this.t, sp = this.speed, st = this.st; R.t += dt; for (const k of R.list) { k.position.copy(k.userData.r); k.rotation.set(0, 0, 0); k.scale.set(1, 1, 1); }
     const r = (n, x = 0, y = 0, z = 0) => { const q = b[n]; if (q) { q.rotation.x += x; q.rotation.y += y; q.rotation.z += z; } };
+    if (st === 'swim') { AERU.tauch.pose(this, dt, r); const o = min(1, this.flame * 8); if (o > 0) { r('jaw', 0.55 * o); r('head', -0.2 * o); if (this.fig === 'nadim') r('ar1', -1.2 * o); } const fl = R.mat.userData.u.uFlash; if (fl.value > 0) fl.value = max(0, fl.value - dt * 4); this.g.visible = this.inv <= 0 || (this.t * 14 % 2) > 0.6; return; }
     if (this.fig === 'nadim') return this.poseN(dt, r);
     const run = st === 'ground' ? clamp(sp / P.run, 0, 1.6) : 0, ch = this.charging && st === 'ground' ? 1 : 0; this.ph += dt * (st === 'ground' ? 5 + sp * 1.55 : 0);
     const ph = this.ph, br = sin(t * 2.4); let py = 0, pitch = 0, roll = 0;

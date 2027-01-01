@@ -167,12 +167,27 @@
    ]
   },
   {
+   "t": "Tiefenblau, die Welt unter Wasser",
+   "p": [
+    "Jenseits der Wüste liegt ein Meer, in dem zwei Völker um die Mondperle streiten: das bunte Riffvolk und das leuchtende Tiefenvolk. Beide haben gute Gründe. Sprich mit den Zeugen beider Seiten, denn am Ende entscheidest du, wem die Perle gehört.",
+    "Mit zwölf Zeugen öffnet sich Undaras Thron. Wer von jeder Seite mindestens sechs gehört hat, findet eine dritte Lösung, und der Kampf wird leichter."
+   ],
+   "list": [
+    "Schwimmen: Stick lenkt, Sprung taucht auf, Ausweichrolle taucht ab. Ansturm schießt dich wie einen Torpedo voran, nach oben gezielt springst du aus dem Wasser.",
+    "Luftglocken: In den großen Blasen läufst du wie an Land, und dort brennt auch Feuer.",
+    "Strömungen tragen dich schnell durch lange Strecken.",
+    "Gezeitenglocken: Feuer oder Ansturm läutet sie. Bei Ebbe sinkt das Meer, dann lassen sich Feuerschalen entzünden und Wassertore öffnen.",
+    "Aeru atmet unter Wasser, Nadim trägt eine Luftblase. Ertrinken kann niemand."
+   ]
+  },
+  {
    "t": "Gegner",
    "list": [
     "Krawallkobold, Quaker, Wabbel, Ranknetzer, Flatterbeutel, Sturmkreischer: Feuer oder Ansturm.",
     "Rempeleber: stürmen auf dich zu – ausweichen, dann zuschlagen.",
     "Blechkäfer, Zangenritter, Schuppenwache, Kristallstachel, Grauschimmer: tragen Rüstung oder Glanz, Feuer prallt ab – nur der Ansturm hilft.",
     "Rumpelriese, Steinbrummer, Knorzel, Frostbold: zu schwer zum Rammen – nur Feuer hilft.",
+    "Im Meer: Zahnfisch und Finsterling mit Feuer oder Ansturm. Stachelkugel und Qualle nur mit Feuer, sie stechen beim Rammen.",
     "Sporenspucker: stehen still und spucken Sporen – ausweichen und anfeuern."
    ]
   },
@@ -203,7 +218,7 @@
   {
    "t": "Bosse, Reiche und Fortschritt",
    "p": [
-    "Jedes Reich hat einen Boss: Brams der Rammritter, die Knollenkönigin, Morbel und den Namenhändler. Das Bossportal öffnet sich mit 8, 9 und 10 befreiten Drachen, im Menschenreich mit 12 erinnerten Bewohnern. Nach einem Bosssieg bringt Kapitänin Wimbel mit ihrem Luftschiff Aeru ins nächste Reich.",
+    "Jedes Reich hat einen Boss: Brams der Rammritter, die Knollenkönigin, Morbel, den Namenhändler und Undara. Das Bossportal öffnet sich mit 8, 9 und 10 befreiten Drachen, im Menschenreich mit 12 erinnerten Bewohnern, in Tiefenblau mit 12 Zeugen. Nach einem Bosssieg bringt Kapitänin Wimbel mit ihrem Luftschiff Aeru ins nächste Reich.",
     "Der Fortschritt wird automatisch gespeichert, auch in der easygames-Cloud, wenn du angemeldet bist. Der Reiseführer zeigt für jedes Gebiet Edelsteine, Drachen und Eier."
    ]
   }
@@ -503,12 +518,77 @@
    ]
   },
   {
+   "t": "Tiefenblau: Gezeitenstadt",
+   "p": [
+    "Vom Strand einfach ins Wasser laufen. Links liegen Markt und Korallengärten des Riffvolks, rechts Laternen und Tiefmarkt des Tiefenvolks, in der Mitte die Perle unter der großen Luftglocke. Die Portale: westlich zum Korallengarten, östlich zum Wrackgraben, im Norden zum Gezeitenwerk, auf der Rochenweide zum Rochenritt."
+   ],
+   "list": [
+    "Portale: Korallengarten, Wrackgraben, Gezeitenwerk, Rochenritt, Undaras Thron.",
+    "Zeugen: Gärtnerin Muschla, Finno, Lumo, Wächter Nox, Seetangbauerin Algara.",
+    "Eier: Wellenei, Tintenei.",
+    "Aufgaben: Plitsch (8 Ringe in 50 Sekunden) → Schwimmei; Laternenwart Fumo (6 Feuerschalen entzünden) → Lampenei."
+   ]
+  },
+  {
+   "t": "Tiefenblau: Korallengarten",
+   "p": [
+    "Die Strömungen verbinden die äußeren Gärten, damit sparst du die langen Wege. Truhen stehen gern unter Tischkorallen: seitlich anschwimmen statt von oben."
+   ],
+   "list": [
+    "Zeugen: Hochzeitsrednerin Perlita, Taucherjunge Korin, Botin Lanterna, Tempelhüterin Nacra, Späher Grimm.",
+    "Eier: Anemonenei, Seesternei.",
+    "Aufgaben: Gärtnerin Muschla (8 × Singmuscheln) → Gesangsei; Finno (10 Ringe in 54 Sekunden) → Strömungsei; Wächterin Rubia (Gegner vertreiben) → Glücksei."
+   ]
+  },
+  {
+   "t": "Tiefenblau: Wrackgraben",
+   "p": [
+    "Das Lager an der Kante und das Archiv haben Luftglocken. Von dort in Stufen hinab: Flotte und Laternenfeld, dann Schacht, zuletzt die Spalte. Eisentruhen rammst du unter Wasser einfach mit dem Torpedo."
+   ],
+   "list": [
+    "Zeugen: Großmutter Nacht, Kapitänin Koralie, Archivarin Fathom, Schatzsucher Bronk, Tiefentaucherin Sonda.",
+    "Eier: Glühei, Schattenei.",
+    "Aufgaben: Lumo (8 Feuerschalen entzünden) → Wegfeuerei; Abyssa (7 × Logbuchseiten) → Logbuchei; Wächter Nox (Gegner vertreiben) → Wächterei."
+   ]
+  },
+  {
+   "t": "Tiefenblau: Gezeitenwerk",
+   "p": [
+    "Zuerst bei Flut alles Hohe einsammeln, dann eine Gezeitenglocke läuten. Bei Ebbe liegen zehn Feuerschalen trocken, sie öffnen drei Wassertore. Hinter jedem wartet ein Zeuge."
+   ],
+   "list": [
+    "Zeugen: Schleusenwärterin Tidella, Mechaniker Druck, Richterin Benthos, Wetterfrau Gischt, Kronprinz Jorin.",
+    "Eier: Gezeitenei, Schleusenei.",
+    "Aufgaben: Werkmeisterin Pumpe (8 × Seesternzahnräder) → Zahnradei; Plitsch (8 Ringe in 50 Sekunden) → Flutei."
+   ]
+  },
+  {
+   "t": "Tiefenblau: Rochenritt",
+   "p": [
+    "Der Rochen fliegt knapp unter dem Wasserspiegel und dicht über den Felsen am schnellsten. Erst die Ringe im Kreis, dann die Laternen, zum Schluss die Blasenwollis."
+   ],
+   "list": [
+    "Belohnung: Rochenhirte Fluto.",
+    "Zeit: 88 Sekunden, dazu je 15 Sekunden für alle Ringe, Laternen und Wolkenschafe."
+   ]
+  },
+  {
+   "t": "Tiefenblau: Undaras Thron",
+   "p": [
+    "Solange Wasser um sie ist, kommst du nicht an Undara heran. Weich ihrem Stoß aus und läute eine der vier Gezeitenglocken: Bei Ebbe strandet sie, dann Feuer oder Ansturm. Vier Treffer, mit dem Urteil für beide Völker nur drei."
+   ],
+   "list": [
+    "Nach dem Sieg: Undara."
+   ]
+  },
+  {
    "t": "Freischaltungen und Ende",
    "list": [
     "Sonnwiesen: 8 Drachen öffnen Brams’ Turnierplatz. Sieg → Kapitänin Wimbel fliegt nach Bernsteinhain.",
     "Bernsteinhain: 9 Drachen öffnen die Knollenkuhle. Sieg → Flug in die Wolkenzinnen.",
     "Wolkenzinnen: 10 Drachen öffnen die Graue Zitadelle. Sieg über Morbel → Kapitänin Wimbel fliegt ins Menschenreich.",
-    "Menschenreich: 12 Bewohner öffnen das Kontor der Namen. Sieg → die Stadt bekommt ihren Namen zurück. Danach kannst du weiter alles sammeln."
+    "Menschenreich: 12 Bewohner öffnen das Kontor der Namen. Sieg → die Stadt bekommt ihren Namen zurück, und Wimbel kennt den Weg ans Meer.",
+    "Tiefenblau: 12 Zeugen öffnen Undaras Thron. Vorher fällst du das Urteil über die Mondperle, es verändert Kampf und Ende. Danach kannst du weiter alles sammeln."
    ]
   }
  ],

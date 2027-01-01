@@ -3,7 +3,7 @@
 import * as T from 'three';
 import { Creature } from './mon.js';
 import { Arch, uTime } from './kit.js';
-import { glowTex } from './ents.js';
+import { glowTex } from './ents.js'; import { schwimmPose } from './tauchen.js';
 const { sin, cos, PI, hypot, abs, atan2, max, min } = Math, damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt)), wrap = a => atan2(sin(a), cos(a));
 // Spielfiguren: s Größe im Spiel, mund = Austritt von Feuer/Sternen, weit = Reichweite, feuer = Farben
 export const FIG = {
@@ -35,6 +35,7 @@ const SPRUCH = {
   sonnhof: 'Nadim: Folge den Edelsteinen, sie liegen auf den besten Wegen. Mit C tauschst du uns beide.', muehlhang: 'Nadim: Die Mühlen habe ich an einem windigen Morgen gezeichnet. Gleite von einer zur nächsten!', glimmer: 'Nadim: Hinter dem Wasserfall ist mehr Platz, als man denkt.', perlhafen: 'Nadim: Mein liebstes Blau. Schau auch hinter den Leuchtturm!',
   eichenrast: 'Nadim: Der Bernsteinhain! Ich habe drei ganze Stifte nur für das Laub verbraucht.', pilzmoor: 'Nadim: Die Pilze federn. Das war eigentlich ein Zeichenfehler.', wurzelfeste: 'Nadim: Diese Burg ist gewachsen, nicht gebaut. Achte auf die Ritter, da hilft nur Anlauf.', wipfeldorf: 'Nadim: Wohnen in den Wipfeln, davon habe ich als Kind geträumt.',
   zinnenhof: 'Nadim: Fast ganz oben! Von hier siehst du alles, was ich je gezeichnet habe.', frostgipfel: 'Nadim: Gut, dass ich meine Steppjacke anhabe.', sternwarte: 'Nadim: Al-Najm heißt Stern. Hier oben bin ich zu Hause.', himmelsgaerten: 'Nadim: Den Garten habe ich zuletzt gemalt. Lass dir Zeit, er ist riesig.',
+  gezeitenstadt: 'Nadim: Ich kann gar nicht schwimmen! Ach, sieh an. In einer Blase kann ich es doch.', korallengarten: 'Nadim: So viele Farben habe ich in keinem Stift. Lass dich von den Strömungen tragen!', wrackgraben: 'Nadim: Bleib dicht bei mir, dein Licht reicht weiter als meins. In den Schiffsbäuchen liegen Schätze.', gezeitenwerk: 'Nadim: Läute eine Glocke, und das Meer gehorcht. Manche Wege gibt es nur bei Ebbe, andere nur bei Flut.', rochenritt: 'Nadim: Halt dich an Rias Flossen fest. Nein, nicht da, da ist sie kitzlig!', undara: 'Nadim: Solange Wasser um sie ist, kommst du nicht an sie heran. Denk an die Glocken!',
   abendflug: 'Nadim: Ich fliege neben dir! Lichter, Ringe, Truhen: nimm alles mit.', brams: 'Nadim: Brams ist stark, aber er schaut nie, wohin er rennt.', knolle: 'Nadim: Knolle muss irgendwann Luft holen. Dann bist du dran.', morbel: 'Nadim: Das ist er. Er radiert, ich zeichne. Gemeinsam schaffen wir das!',
 };
 export class Begleiter {
@@ -47,14 +48,15 @@ export class Begleiter {
   spruch() { const t = SPRUCH[this.G.id]; if (t && !this.G.cine && this.G.S && !this.G.S.seen['nad-' + this.G.id]) { this.G.S.seen['nad-' + this.G.id] = 1; this.G.ui.toast(t, 6500); } }
   update(dt, h) {
     const c = this.c, G = this.G, W = G.W; if (!c || !W) return; if (h.ritt?.an) { h.ritt.platz(Math.sign(this.seite), this.p); this.yaw = h.yaw; this.vy = 0; this.on = true; this.fern = 0; c.g.position.copy(this.p); c.g.quaternion.copy(h.ritt.an.g.quaternion); c.want = 0; c.update(dt); if (c.segel) c.segel.visible = false; return; } if (c.g.rotation.x || c.g.rotation.z) c.g.rotation.set(0, this.yaw, 0); const p = this.p, seite = h.yaw + (h.flying ? 1.7 * Math.sign(this.seite) : this.seite), ab = h.flying ? 3.4 : this.ab, tx = h.pos.x + sin(seite) * ab, tz = h.pos.z + cos(seite) * ab, dx = tx - p.x, dz = tz - p.z, d = hypot(dx, dz);
-    const luft = h.flying || (!h.on && (h.st === 'glide' || h.pos.y - W.ground(h.pos.x, h.pos.z, h.pos.y) > 2.2)) || (!this.on && d > 1.2 && h.pos.y > p.y - 4 && this.flieg);
-    if (d > 26 || (h.on && abs(h.pos.y - p.y) > 2.4)) this.fern += dt * (d > 26 ? 3 : 1); else this.fern = max(0, this.fern - dt * 2); if (this.fern > 1.3 && (h.on || h.flying)) this.puff(h);
-    let sp = 0; if (luft) { this.flieg = true; this.on = false; const k = h.flying ? 9 : 6; p.x = damp(p.x, tx, k, dt); p.z = damp(p.z, tz, k, dt); p.y = damp(p.y, h.pos.y + (h.flying ? 0.4 : 0.1), 4, dt); const g = W.terrain(p.x, p.z) + 0.4; if (p.y < g) p.y = g; this.yaw += wrap(h.yaw - this.yaw) * min(1, 6 * dt); this.vy = 0; }
+    const sw = h.st === 'swim', luft = sw || h.flying || (!h.on && (h.st === 'glide' || h.pos.y - W.ground(h.pos.x, h.pos.z, h.pos.y) > 2.2)) || (!this.on && d > 1.2 && h.pos.y > p.y - 4 && this.flieg);
+    if (d > 26 || (h.on && abs(h.pos.y - p.y) > 2.4)) this.fern += dt * (d > 26 ? 3 : 1); else this.fern = max(0, this.fern - dt * 2); if (this.fern > 1.3 && (h.on || h.flying || sw)) this.puff(h);
+    let sp = 0; if (luft) { this.flieg = true; this.on = false; const k = h.flying ? 9 : 6; p.x = damp(p.x, tx, k, dt); p.z = damp(p.z, tz, k, dt); p.y = damp(p.y, h.pos.y + (h.flying ? 0.4 : sw ? 0.15 + sin(c.t * 1.6 + this.seite) * 0.3 : 0.1), 4, dt); const g = W.terrain(p.x, p.z) + 0.4; if (p.y < g) p.y = g; this.yaw += wrap(h.yaw - this.yaw) * min(1, 6 * dt); this.vy = 0; }
     else {
       this.flieg = false; const ziel = this.kampf; if (d > 0.7 && !(ziel && d < 6)) { sp = min(h.speed + 5.5, max(0, d - 0.5) * 5); const nx = p.x + dx / d * sp * dt, nz = p.z + dz / d * sp * dt; let frei = false; if (!W.blocked(nx, p.z, p.y, 0.3, 0.8)) { p.x = nx; frei = true; } if (!W.blocked(p.x, nz, p.y, 0.3, 0.8)) { p.z = nz; frei = true; } if (!frei || (h.pos.y > p.y + 0.7 && d < 3)) { if (this.on) { this.vy = 7.6; this.on = false; } this.fern += dt * 0.6; } if (sp > 0.5) this.yaw += wrap(atan2(dx, dz) - this.yaw) * min(1, 10 * dt); }
       const g = W.ground(p.x, p.z, p.y + 0.8); if (this.on && g > p.y - 0.8) p.y = damp(p.y, g, 18, dt); else { this.on = false; this.vy -= 24 * dt; p.y += this.vy * dt; if (p.y <= g && this.vy <= 0) { p.y = g; this.vy = 0; this.on = true; } } if (p.y < W.killY || (W.waterY > -90 && p.y < W.waterY - 0.3)) this.fern = 2;
     }
     this.hilf(dt, h); c.want = min(1, sp / 6); c.speed = 1; c.update(dt); const r = (n, x, y = 0, z = 0) => { const b = c.b[n]; if (b) { b.rotation.x += x; b.rotation.y += y; b.rotation.z += z; } };
+    if (sw && luft) { if (c.segel) c.segel.visible = false; c.g.position.copy(p); c.g.rotation.set(0, this.yaw, 0); const v = min(1, h.speed / 9); if (!c.busy) schwimmPose(this.id, r, c.b.root, c.t, v, h.vel.y, h.dash || 0); c.g.visible = h.g.visible || h.inv > 0; return; } if (this.sw !== sw) { this.sw = sw; c.b.root.rotation.set(0, 0, 0); c.b.root.position.set(0, 0, 0); }
     if (this.id === 'nadim') { c.segel.visible = !this.on && (this.flieg || this.vy < -2); if (c.segel.visible) haltGleiter(r, c.t, h.flying ? 0.9 : 0.25); else if (!c.busy && sp < 0.3) { r('ar1', -0.35 + sin(c.t * 5) * 0.05, 0.3); r('ar2', -0.5 + sin(c.t * 7) * 0.08); r('head', 0.16); } if (c.segel.visible) c.b.root.rotation.x = h.flying ? 0.9 : 0.25; }
     else if (!this.on) { for (const n of ['fl', 'fr']) { r(n + '1', -1); r(n + '2', 1); } for (const n of ['bl', 'br']) r(n + '1', 1); const w = sin(c.t * 9) * 0.5; if (c.b.wl) c.b.wl.rotation.z += w; if (c.b.wr) c.b.wr.rotation.z -= w; }
     c.g.position.copy(p); c.g.rotation.y = this.yaw; c.g.visible = h.g.visible || h.inv > 0;
