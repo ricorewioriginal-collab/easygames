@@ -15,6 +15,9 @@ Der Ordner heißt aus Gründen der Verträglichkeit weiter `anmacha-quest-rpg`.
 | `js/welt.js`, `js/weltdaten.js`, `js/orte.js`, `js/bau.js`, `js/level.js`, `js/kit.js` | Weltkarte, Städte, Häuser, Höhlen, Gelände und Pflanzen |
 | `js/kunst.js` | Schau zu jedem Zauber, jeder IP-Kunst und Gegnerfähigkeit: Ablauf, Licht, Klang (`k_*` aus `tools/aetherion/klaenge.py`), Klingenbögen je Waffe |
 | `js/casino.js` | Casino: Kasse, Klangwalzen, Siebzehn und vier, Geisterrennen (nur Spielgold) |
+| `js/himmel.js` | Tageslauf (`S.uhr`), Wetter je Landschaft, Nässe |
+| `js/bild.js` | Bildaufbau: Leuchten, Farbstimmung, Korn (ab „Mittel“) |
+| `js/schatten.js` | weiche Kontaktschatten |
 | `js/tiefe.js` | Tiefe der Echos: 99 Ebenen aus einer Zufallszahl |
 | `js/figur.js`, `js/cast.js`, `js/gear.js`, `js/rig.js`, `js/anims.js`, `js/monster.js` | Figuren, Bewegungen, Monster |
 | `js/schmuck.js` | Sichtbare Ausrüstung: Motive für Waffen und Wappen, Kopfschmuck, Schilde, Schuhe, Halsbänder, Ringe, Sphärensteine (welches Teil wie aussieht: `OPTIK` in `js/data.js`) |

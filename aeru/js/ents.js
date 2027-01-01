@@ -161,7 +161,7 @@ export class Ents {
     for (const s of this.strips) { const [d, u] = segD(hp.x, hp.z, s.a.x, s.a.z, s.b.x, s.b.z); if (d < 1.6 && h.charging && h.on) { if (h.superT <= 0) G.sfx('super'); h.superT = 2.6; } s.I.material.opacity = 0.55 + sin(t * 8) * 0.35; }
     for (const w of this.winds) if (hypot(hp.x - w.p.x, hp.z - w.p.z) < w.r && hp.y < w.p.y + w.h + 4 && hp.y > w.p.y - 1) { if (h.st === 'glide') h.wind = 7; else if (h.st === 'air') h.vel.y = max(h.vel.y, 5); if (Math.random() < 0.4) f.p(0, hp.x + (Math.random() - 0.5) * 2, hp.y, hp.z + (Math.random() - 0.5) * 2, 0, 9, 0, 0.5, 0.1, '#e8fbff', 0.7); }
   }
-  nearestGem(p) { const z = this.G.karte?.zielPos() || this.G.abent?.ziel(p) || this.G.auf?.ziel(p); if (z) return z; let b = null, bd = 1e9; for (const g of this.gems) { if (g.taken) continue; const d = hypot(g.x - p.x, g.z - p.z) + abs(g.y - p.y) * 0.5; if (d < bd) { bd = d; b = g; } } return b; }
+  nearestGem(p) { const z = this.G.karte?.zielPos() || this.G.abent?.ziel(p) || this.G.auf?.ziel(p) || (this.G.chronik?.R?.ph === 'tu' ? this.G.chronik.ziel() : null); if (z) return z; let b = null, bd = 1e9; for (const g of this.gems) { if (g.taken) continue; const d = hypot(g.x - p.x, g.z - p.z) + abs(g.y - p.y) * 0.5; if (d < bd) { bd = d; b = g; } } return b; }
   /* ---------- Gegnerverhalten */
   foe(e, dt, h) {
     const c = e.c, d = e.d, G = this.G; if (e.dead) { if (e.st !== 'gone') { e.t += dt; c.update(dt); if (e.t > 1.1) { c.g.visible = false; e.st = 'gone'; } } return; }
