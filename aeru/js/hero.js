@@ -38,6 +38,7 @@ export class Hero {
       if (press('charge') && this.air > 0.08) this.startBash(G);
     } else if (this.st === 'glide') {
       this.air += dt; if (mag > 0.08) this.yaw += clamp(wrap(want - this.yaw), -P.gTurn * dt, P.gTurn * dt); this.gs = damp(this.gs, P.glide, 0.8, dt); this.vel.x = sin(this.yaw) * this.gs; this.vel.z = cos(this.yaw) * this.gs; this.vel.y = damp(this.vel.y, -P.sink, 1.6, dt); if (this.wind > 0) this.vel.y = damp(this.vel.y, this.wind, 3, dt);
+      if (this.buf > 0 && G.auf?.flug()) { this.buf = 0; this.vel.y = min(9, max(this.vel.y, 0) + 7.5); this.gs = min(12.5, this.gs + 1); this.air = 0; G.sfx('gleiten'); this.fx.ring(this.pos.x, this.pos.y + 0.3, this.pos.z, 1.5, '#fff4c8', { d: 0.3 }); } // Flügelkraft beim Ringflug
       if (this.buf > 0) { this.buf = 0; this.st = 'air'; this.vel.y = P.hover; this.hover = 0.42; G.sfx('schweben'); this.fx.ring(this.pos.x, this.pos.y + 0.3, this.pos.z, 1.8, '#e8f6ff', { d: 0.35, a: 0.5 }); }
       if (press('charge')) this.startBash(G);
     } else if (this.st === 'bash') { this.bashT += dt; this.vel.x = damp(this.vel.x, 0, 10, dt); this.vel.z = damp(this.vel.z, 0, 10, dt); this.vel.y = this.bashT < 0.16 ? 2 : -P.bash; }
@@ -47,8 +48,8 @@ export class Hero {
     this.wind = 0;
     // ---------- Bewegen mit Kollision (Achsen getrennt → gleiten an Wänden)
     const y0 = this.pos.y, nx = this.pos.x + this.vel.x * dt, nz = this.pos.z + this.vel.z * dt; let hit = false;
-    if (!W.blocked(nx, this.pos.z, this.pos.y, P.rad, this.on ? P.step : 0.15)) this.pos.x = nx; else { hit = true; this.vel.x *= this.st === 'ground' ? 0 : 0.2; }
-    if (!W.blocked(this.pos.x, nz, this.pos.y, P.rad, this.on ? P.step : 0.15)) this.pos.z = nz; else { hit = true; this.vel.z *= this.st === 'ground' ? 0 : 0.2; }
+    const steil = this.pos.y < W.terrain(this.pos.x, this.pos.z) + 0.35 && !(this.vel.y > 0.1); if (!(steil && W.steil(this.pos.x, this.pos.z, nx - this.pos.x, 0, this.pos.y)) && !W.blocked(nx, this.pos.z, this.pos.y, P.rad, this.on ? P.step : 0.15)) this.pos.x = nx; else { hit = true; this.vel.x *= this.st === 'ground' ? 0 : 0.2; }
+    if (!(steil && W.steil(this.pos.x, this.pos.z, 0, nz - this.pos.z, this.pos.y)) && !W.blocked(this.pos.x, nz, this.pos.y, P.rad, this.on ? P.step : 0.15)) this.pos.z = nz; else { hit = true; this.vel.z *= this.st === 'ground' ? 0 : 0.2; }
     if (hit && this.charging && this.speed > 9) { this.charging = 0; this.speed = 0; this.bonk = 0.45; this.vel.set(-sin(this.yaw) * 4, 3.2, -cos(this.yaw) * 4); this.st = 'air'; this.on = false; G.sfx('bonk'); G.shake(0.35); this.fx.spark(this.pos.x + sin(this.yaw) * 0.7, this.pos.y + 0.6, this.pos.z + cos(this.yaw) * 0.7, '#fff2c0', 10, 5); G.bonk?.(this.pos, this.yaw); }
     if (hit && this.st === 'glide') { this.st = 'air'; }
     if (this.st === 'ground') this.speed = hypot(this.vel.x, this.vel.z);
@@ -56,7 +57,8 @@ export class Hero {
     const gy = W.ground(this.pos.x, this.pos.z, max(y0, this.pos.y)), wasOn = this.on;
     if (this.on && this.st === 'ground') { if (gy > this.pos.y - 0.7 && this.vel.y <= 0.01) { this.pos.y = gy; this.vel.y = 0; } else { this.on = false; this.st = 'air'; this.coy = P.coyote; this.air = 0; this.glided = false; } }
     if (!this.on && this.pos.y <= gy && this.vel.y <= 0) { this.pos.y = gy; const fall = -this.vel.y; this.vel.y = 0; this.on = true; const wasBash = this.st === 'bash', wasGlide = this.st === 'glide'; this.st = 'ground'; this.glided = false; this.air = 0; this.land = clamp(fall / 14); if (fall > 4) G.sfx('landen', min(1, fall / 14)); if (wasBash) { G.shake(0.5); G.bash(this.pos); this.fx.ring(this.pos.x, this.pos.y, this.pos.z, 3.2, '#ffe6b0', { d: 0.4 }); this.fx.dust(this.pos.x, this.pos.y, this.pos.z, 12, 1.4); this.speed = 0; } else if (fall > 6) this.fx.dust(this.pos.x, this.pos.y, this.pos.z, 6, 0.8); if (wasGlide) this.speed = min(P.run, this.speed); this.speed = hypot(this.vel.x, this.vel.z); const pad = W.padAt?.(this.pos.x, this.pos.z, this.pos.y); if (pad) { this.launch(pad, G); } }
-    if (this.on) { this.coy = P.coyote; const n = W.normal(this.pos.x, this.pos.z, V2); if (n.y > 0.88 && W.terrain(this.pos.x, this.pos.z) > W.waterY + 0.2 && !this.charging) this.safe.copy(this.pos); }
+    if (this.on) { this.coy = P.coyote; const n = W.normal(this.pos.x, this.pos.z, V2); if (n.y < 0.56 && this.pos.y < W.terrain(this.pos.x, this.pos.z) + 0.1) { const k = 7 * dt / (hypot(n.x, n.z) || 1), sx = this.pos.x + n.x * k, sz = this.pos.z + n.z * k; if (!W.blocked(sx, sz, this.pos.y, P.rad, 0.3)) { this.pos.x = sx; this.pos.z = sz; this.pos.y = W.ground(sx, sz, this.pos.y); } } // rutscht an Steilhängen ab
+      if (n.y > 0.88 && W.terrain(this.pos.x, this.pos.z) > W.waterY + 0.2 && !this.charging) this.safe.copy(this.pos); }
     // ---------- Darstellung
     this.g.position.copy(this.pos); this.g.rotation.y = this.yaw; this.pose(dt, wasOn); this.effects(dt, G);
     // Maul (Feuer) und Hornspitze (Ansturm) in Weltkoordinaten
@@ -69,7 +71,7 @@ export class Hero {
     const R = W.S / 2 - 14, out = hypot(this.pos.x, this.pos.z) > R; let turn = -inp.x * 1.9; if (out) turn = clamp(wrap(atan2(-this.pos.x, -this.pos.z) - this.yaw) * 2, -2, 2);
     this.yaw += turn * dt; this.bank = damp(this.bank ?? 0, -turn * 0.3, 5, dt); const up = -inp.y * (G.cfg?.inv ? -1 : 1); this.fp = damp(this.fp ?? 0, clamp(up * 0.75, -0.7, 0.7), 3, dt);
     const g = W.terrain(this.pos.x, this.pos.z); if (this.pos.y < g + 2.5) this.fp = max(this.fp, 0.5); if (this.pos.y > 70) this.fp = min(this.fp, 0);
-    this.vel.set(sin(this.yaw) * cos(this.fp) * this.fs, sin(this.fp) * this.fs, cos(this.yaw) * cos(this.fp) * this.fs); this.pos.addScaledVector(this.vel, dt); if (this.pos.y < g + 1.2) this.pos.y = g + 1.2; for (const c of W.solids.concat(W.col)) if (this.pos.y < c.top && this.pos.y > c.top - (c.th || 3) - 1 && W.inside(c, this.pos.x, this.pos.z, 0.5)) this.pos.y = c.top + 0.2;
+    this.vel.set(sin(this.yaw) * cos(this.fp) * this.fs, sin(this.fp) * this.fs, cos(this.yaw) * cos(this.fp) * this.fs); this.pos.addScaledVector(this.vel, dt); if (this.pos.y < g + 1.2) this.pos.y = g + 1.2; for (const c of W.nah(this.pos.x, this.pos.z)) if (this.pos.y < c.top && this.pos.y > c.top - (c.th || 3) - 1 && W.inside(c, this.pos.x, this.pos.z, 0.5)) this.pos.y = c.top + 0.2;
     this.speed = this.fs; this.st = 'fly'; this.on = false; this.g.position.copy(this.pos); this.g.rotation.set(0, this.yaw, 0);
     const R2 = this.rig, b = this.b, t = this.t; R2.t += dt; for (const k of R2.list) { k.position.copy(k.userData.r); k.rotation.set(0, 0, 0); k.scale.set(1, 1, 1); } const r = (n, x = 0, y = 0, z = 0) => { const q = b[n]; if (q) { q.rotation.x += x; q.rotation.y += y; q.rotation.z += z; } };
     for (const n of ['fl', 'fr']) { r(n + '1', -1.2); r(n + '2', 1.1); } for (const n of ['bl', 'br']) { r(n + '1', 1.2); r(n + '2', -0.3); } r('neck', 0.1); r('tail1', 0.05, sin(t * 2) * 0.1); r('tail2', 0.05, sin(t * 2 - 1) * 0.12);

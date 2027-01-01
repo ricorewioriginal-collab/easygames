@@ -6,7 +6,6 @@ Geschichte, Welt, Figuren (Aeru, Funkel, Drachen, Diebe, Wollis, Morbel), Level,
 | --- | --- | --- |
 | Musik (`assets/music/`) | Eigene Kompositionen (`tools/aeru/lieder.py`), gespielt mit Instrumentenaufnahmen der „VSCO 2 Community Edition“ von Versilian Studios – https://github.com/sgossner/VSCO-2-CE | Aufnahmen CC0 1.0 |
 | Figuren (`assets/mon/`) | Eigene Entwürfe, berechnet mit `tools/aeru/drachen.py` und `tools/aetherion/monster.py` (Gegner aus Aetherion) | – |
-| Bäume, Büsche, Felsen (`assets/nature.glb`) | Poly Haven, übernommen aus Aetherion | CC0 1.0 |
 | Oberflächen (`assets/tex/`) | Poly Haven und eigene Bearbeitungen, übernommen aus Aetherion | CC0 1.0 |
 | Schriften (`assets/fonts/`) | Saira, Fira Sans | SIL OFL 1.1 (`OFL.txt`, `OFL-FiraSans.txt`) |
 | three.js r160 (`vendor/`) | https://threejs.org | MIT |

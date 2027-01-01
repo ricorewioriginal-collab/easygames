@@ -125,3 +125,7 @@ html.hoch #flight { flex-wrap: wrap; justify-content: center; width: 92vw; } htm
 @media (prefers-reduced-motion: reduce) { *, *::before { animation-duration: .01s !important; transition-duration: .01s !important; } }
 html.im-dialog #bossbar, html.im-dialog #prompt, html.im-menu #prompt { opacity: 0; }
 .titel .mbox { padding: 6px 10px; }
+/* Aufgabe der Bewohner: laufender Stand */
+#auftrag { position: fixed; left: 50%; top: calc(14px + var(--sa-t)); transform: translateX(-50%); display: flex; gap: 10px; align-items: center; padding: 8px 16px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line); font: 700 15px Saira, sans-serif; color: #fff; pointer-events: none; z-index: 5; }
+#auftrag[hidden] { display: none; } #auftrag b { color: var(--gold); font-weight: 800; } #auftrag i { font-style: normal; color: #9be8ff; min-width: 3.2em; text-align: right; }
+html.kino #auftrag, html.im-menu #auftrag { opacity: 0; } html.hoch #auftrag { top: calc(70px + var(--sa-t)); font-size: 13px; }

@@ -25,7 +25,7 @@ export class Cam {
     const c = this.c, d = this.dist, p = this.pitch, tx = this.t.x, ty = this.t.y + 1.15, tz = this.t.z;
     let cx = tx - sin(this.yaw) * cos(p) * d, cz = tz - cos(this.yaw) * cos(p) * d, cy = ty + sin(p) * d + 0.6;
     if (W) { // Gelände: Kamera nicht in Hänge schieben – heranrücken und anheben
-      let f = 1; for (let i = 1; i <= 8; i++) { const u = i / 8, x = tx + (cx - tx) * u, z = tz + (cz - tz) * u, y = ty + (cy - ty) * u; if (W.terrain(x, z) + 0.7 > y) { f = max(0.32, (i - 1) / 8); break; } }
+      let f = 1; for (let i = 1; i <= 8; i++) { const u = i / 8, x = tx + (cx - tx) * u, z = tz + (cz - tz) * u, y = ty + (cy - ty) * u; if (W.terrain(x, z) + 0.7 > y || W.verdeckt?.(x, y, z)) { f = max(0.32, (i - 1) / 8); break; } }
       this.f = snap ? f : damp(this.f ?? 1, f, f < (this.f ?? 1) ? 14 : 2.5, dt); cx = tx + (cx - tx) * this.f; cz = tz + (cz - tz) * this.f; cy = ty + (cy - ty) * this.f; const g = W.terrain(cx, cz) + 0.9; if (cy < g) cy = g;
     }
     if (snap) c.position.set(cx, cy, cz); else { c.position.x = damp(c.position.x, cx, 18, dt); c.position.y = damp(c.position.y, cy, 10, dt); c.position.z = damp(c.position.z, cz, 18, dt); }

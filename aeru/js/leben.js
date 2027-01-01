@@ -34,12 +34,12 @@ export class Leben {
   }
   /* ---------- Schwebende Inseln am Himmel (Fels unten, Wiese und Bäume oben), wiegen sich sacht */
   inseln(L, lowQ) {
-    const th = this.th, r = this.r, R = this.W.S / 2, fog = th.fog[0], n = lowQ ? 4 : 7, rock = new T.ConeGeometry(1, 1.8, 9, 3), top = new T.CylinderGeometry(1.04, 1, 0.22, 10), tree = new T.ConeGeometry(0.22, 0.7, 6), fall = new T.PlaneGeometry(0.18, 2.4);
-    const mr = new T.MeshLambertMaterial({ color: mixC(th.stone || '#a09080', fog, 0.35), fog: false, flatShading: true }), mg = new T.MeshLambertMaterial({ color: mixC(th.grass || th.leaf || '#6aa040', fog, 0.3), fog: false }), mt = new T.MeshLambertMaterial({ color: mixC(th.leaf || '#4a8a3a', fog, 0.32), fog: false, flatShading: true }), mw = new T.MeshBasicMaterial({ color: '#e8f8ff', transparent: true, opacity: 0.55, fog: false, depthWrite: false });
-    for (const m of [mr, mg, mt, mw]) m.userData.leben = 1;
+    const th = this.th, r = this.r, R = this.W.S / 2, fog = th.fog[0], n = lowQ ? 4 : 7, rock = new T.ConeGeometry(1, 1.8, 9, 3), top = new T.CylinderGeometry(1.04, 1, 0.22, 10), tree = new T.IcosahedronGeometry(0.3, 1), fall = new T.PlaneGeometry(0.18, 2.4);
+    const mr = new T.MeshLambertMaterial({ color: mixC(th.stone || '#a09080', fog, 0.45), fog: false, flatShading: true }), mg = new T.MeshLambertMaterial({ color: mixC(th.grass || th.leaf || '#6aa040', fog, 0.3), fog: false }), mt = new T.MeshLambertMaterial({ color: mixC(th.leaf || '#4a8a3a', fog, 0.32), fog: false, flatShading: true }), mw = new T.MeshBasicMaterial({ color: '#e8f8ff', transparent: true, opacity: 0.55, fog: false, depthWrite: false });
+    for (const m of [mr, mg, mt]) { m.emissive = m.color.clone().multiplyScalar(0.45); } for (const m of [mr, mg, mt, mw]) m.userData.leben = 1;
     this.isl = [];
     for (let i = 0; i < n; i++) {
-      const a = (i / n) * PI * 2 + r() * 0.6, d = R * (1.25 + r() * 0.9), s = 5 + r() * 9, y = 38 + r() * 46 + (L.sea ? (L.seaY ?? -14) + 14 : 0), g = new T.Group();
+      const a = (i / n) * PI * 2 + r() * 0.6, d = R * (1.35 + r() * 0.7), s = 12 + r() * 16, y = 62 + r() * 46 + (L.sea ? (L.seaY ?? -14) + 14 : 0), g = new T.Group();
       const k = new T.Mesh(rock, mr); k.rotation.x = PI; k.position.y = -0.9; g.add(k); const t = new T.Mesh(top, mg); t.position.y = 0.05; g.add(t);
       for (let j = 0; j < 3 + (r() * 4 | 0); j++) { const b = new T.Mesh(tree, mt), q = r() * PI * 2, e = r() * 0.7; b.position.set(cos(q) * e, 0.5, sin(q) * e); b.scale.setScalar(0.7 + r() * 0.6); g.add(b); }
       if (r() < 0.5 && !th.snow) { const w = new T.Mesh(fall, mw); w.position.set(0.9, -1.1, 0); w.rotation.y = PI / 2; g.add(w); }
