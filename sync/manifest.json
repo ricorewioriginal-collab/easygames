@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "9ac5ab55b5bb",
- "generated": "2027-01-01T17:43:43+00:00",
+ "version": "34c2af16eab9",
+ "generated": "2027-01-01T18:04:33+00:00",
  "commit": null,
  "pinned": false,
  "entry": "index.html",
@@ -1303,6 +1303,11 @@
    "h": "181a4e6052b6299d801e5d3b9d7f2ec880ddce2753c732eb01820f68f34ca66d"
   },
   {
+   "p": "aeru/assets/mon/bolz.bin",
+   "s": 823188,
+   "h": "e74a85fd92687ee43b6dbc7d98730a886a17f0557e942df1206f09364b3102e0"
+  },
+  {
    "p": "aeru/assets/mon/borka.bin",
    "s": 1187524,
    "h": "f7d9c117043ee4c7ad67f05dbe096c6ca996dbaef65148bcd1aad008f2047c99"
@@ -1311,6 +1316,11 @@
    "p": "aeru/assets/mon/brams.bin",
    "s": 2284776,
    "h": "dc212e2388e5c9f2f376262ebe555da6b5580a0606187db26dfb6a2c4838f6fb"
+  },
+  {
+   "p": "aeru/assets/mon/briefchen.bin",
+   "s": 264400,
+   "h": "306f0b4d07a2b280f7a08b442becbd2a2d4a5297307cb6c89281e1b23f249fce"
   },
   {
    "p": "aeru/assets/mon/crab.bin",
@@ -1326,6 +1336,11 @@
    "p": "aeru/assets/mon/farid.bin",
    "s": 1068032,
    "h": "214b81556ef9dc9e218e928795b6d775a2cfb2529b89577ad832f92f9a81bd75"
+  },
+  {
+   "p": "aeru/assets/mon/feder.bin",
+   "s": 811224,
+   "h": "31d63fc4d1e89efbbb3ad3d358a1b0513c209933d87b72571c597d335a49254b"
   },
   {
    "p": "aeru/assets/mon/finno.bin",
@@ -1383,6 +1398,11 @@
    "h": "4e17c586e2f38066a86a4c07c70d20f4a5a0d7b095f84d0533d6635c985a78e9"
   },
   {
+   "p": "aeru/assets/mon/kesselchen.bin",
+   "s": 512448,
+   "h": "525c71a8f3409cc4dbf6991ab69fff4abe69f668ec25bae87309256790883afd"
+  },
+  {
    "p": "aeru/assets/mon/knolle.bin",
    "s": 2045692,
    "h": "a7ab96f9e335daeaa1b3d960e5c1ca9e6b848b2d988345e62cd69abefac64c2f"
@@ -1428,6 +1448,11 @@
    "h": "042b25ff0b3babc9de0babf4a69cbdceeb616458fdfd352d10f186e5e7672063"
   },
   {
+   "p": "aeru/assets/mon/minka.bin",
+   "s": 1028448,
+   "h": "f460f881ab3c4fb6e0d16e96b973ce1a3c8ccaed67ddc32600e87605b9d6f696"
+  },
+  {
    "p": "aeru/assets/mon/mira.bin",
    "s": 959656,
    "h": "050d6d020f60a167ef9ce04e9c646d7c4ef6c3da7319a8d23c8ef53748c6611f"
@@ -1468,6 +1493,11 @@
    "h": "7818bdf4b4de65f1a30e160c5e94ec1365d1b7910b72be803d09a059245a94d3"
   },
   {
+   "p": "aeru/assets/mon/pendulin.bin",
+   "s": 1294652,
+   "h": "c0354098280151ee9efc646829159155e484f48d7f165e2c4bde80a9729bf33a"
+  },
+  {
    "p": "aeru/assets/mon/plitsch.bin",
    "s": 1125752,
    "h": "1a132bc66a5f5dc529e213a6aa553169a3f9470af1535e2e2508e3941d5b014e"
@@ -1476,6 +1506,16 @@
    "p": "aeru/assets/mon/qualle.bin",
    "s": 454152,
    "h": "24ff1cf77e97dbc745761471dff181d9ca36ccfbb7e6436b8f14b6be19e48914"
+  },
+  {
+   "p": "aeru/assets/mon/quarz.bin",
+   "s": 1207164,
+   "h": "6ef4bc582d7ad0da5e053eed4e9bbac09daa25b6740e8f40628deadd05a1d8a2"
+  },
+  {
+   "p": "aeru/assets/mon/ritzel.bin",
+   "s": 473548,
+   "h": "3a89b7a3437fa3e686e0d85e92261b94d9069ac6f56912b605c81d4a56f24bff"
   },
   {
    "p": "aeru/assets/mon/safra.bin",
@@ -1518,6 +1558,16 @@
    "h": "b1b23bc1e57f9f694a55535eab502e5baa4431fed987c7e4c5aef00dc0c288be"
   },
   {
+   "p": "aeru/assets/mon/stempler.bin",
+   "s": 891080,
+   "h": "03a41123272b7c39f9c8c685f71ef4a32202161f229543158e1a085b15bce36d"
+  },
+  {
+   "p": "aeru/assets/mon/tick.bin",
+   "s": 754408,
+   "h": "475ac3a47335047cd3fa85f3fb7001653846e47438608796d94ff071558b1cf7"
+  },
+  {
    "p": "aeru/assets/mon/treant.bin",
    "s": 455616,
    "h": "8e55375296374170ba37740e881d0fe229866be5399dd7958b748e6955a165be"
@@ -1531,6 +1581,11 @@
    "p": "aeru/assets/mon/undara.bin",
    "s": 1211520,
    "h": "c23e712dee9786091def129163498f4ed6be28949a49bff0633ec440833fe673"
+  },
+  {
+   "p": "aeru/assets/mon/weckling.bin",
+   "s": 633012,
+   "h": "5118ce617f9844518055b0e7fee57d9849c088768270a58c59509c5f2c8b5738"
   },
   {
    "p": "aeru/assets/mon/wimbel.bin",
@@ -1563,6 +1618,11 @@
    "h": "d92f9c0f7dcf7ebb1f6c2bf9d30817f1316b317d858725786c8d6ec9defe5b64"
   },
   {
+   "p": "aeru/assets/music/archiv.mp3",
+   "s": 1903182,
+   "h": "f02c30aad0d211bd24ab8e05fe1b25fb00b02e310267d8047a456522a1e11018"
+  },
+  {
    "p": "aeru/assets/music/bernstein.mp3",
    "s": 884756,
    "h": "05bce62a4a034411244529f637d5249f35aaca1f5bd6f77dfd54db03619c5a24"
@@ -1571,6 +1631,11 @@
    "p": "aeru/assets/music/boss.mp3",
    "s": 1050352,
    "h": "68530486f77d813bfb8606ed05ce161be74709c70879974c75be4e005c7c33ef"
+  },
+  {
+   "p": "aeru/assets/music/daecher.mp3",
+   "s": 2065298,
+   "h": "5be58ebb82e7665e3a636df48bf569d9b10c02eec1f6678c25dd0d12e379f327"
   },
   {
    "p": "aeru/assets/music/duenen.mp3",
@@ -1614,8 +1679,8 @@
   },
   {
    "p": "aeru/assets/music/laenge.json",
-   "s": 383,
-   "h": "8e25b9c46d6e5d142b8ce6da208ca764a582571a6c349d170c6299825e5e0a52"
+   "s": 443,
+   "h": "d045df8f2ea905f99f61ad27abad1bd13db51e5ccf5c5d4a8264065118e0be0a"
   },
   {
    "p": "aeru/assets/music/moor.mp3",
@@ -1656,6 +1721,11 @@
    "p": "aeru/assets/music/titel.mp3",
    "s": 2069756,
    "h": "e1ec7842ec42c3efd63b77bd72b5b6d7261842083534f641c29b68ab2e48259d"
+  },
+  {
+   "p": "aeru/assets/music/uhrwerk.mp3",
+   "s": 1504495,
+   "h": "e85b3996bce1cef18b8bf085667da9a741fd7dc2129722016d30b57af447e554"
   },
   {
    "p": "aeru/assets/music/zinnen.mp3",
@@ -2205,17 +2275,17 @@
   {
    "p": "aeru/index.html",
    "s": 9464,
-   "h": "d792902f180caa14a5b0566cf863dbca176099991b2a44328a1e1dced99136bf"
+   "h": "1e2d886cc632e2ea41c8af15beb79e46fb25b9ea937c2093f8b56be74742453d"
   },
   {
    "p": "aeru/js/audio.js",
-   "s": 6220,
-   "h": "78cf00711f873313790641afaee0b6fea07563d241929dece031c48856459317"
+   "s": 6236,
+   "h": "d1805dca3451cccf1006e41432cb8cf470c97260022a4237fa1391d466adf42c"
   },
   {
    "p": "aeru/js/aufgaben.js",
-   "s": 13276,
-   "h": "9d9c122272cf38ca4a15bdde90f0ad6dd8270840f4a74fcc401efa62089e0f21"
+   "s": 13473,
+   "h": "6d85352c2e13266707219d08761e04daa1077022b61f10deca5403b043760c98"
   },
   {
    "p": "aeru/js/bau.js",
@@ -2224,8 +2294,8 @@
   },
   {
    "p": "aeru/js/boss.js",
-   "s": 20822,
-   "h": "d946b4f2886d500b6dd3736df50a1ea006a5ece87513c73edf8496bc939db07e"
+   "s": 24574,
+   "h": "c2d2488926e9980d2b9e891aa0db9c67301dbfef0ea5bbd7fc483530b9455bfc"
   },
   {
    "p": "aeru/js/cam.js",
@@ -2239,13 +2309,13 @@
   },
   {
    "p": "aeru/js/ents.js",
-   "s": 41412,
-   "h": "01ab2d804a02fada039cd70bc54b67f3793227eedfd8114f229d5b3e274e279f"
+   "s": 42073,
+   "h": "3ada5ead0706238a056d11a5b956717bf518bbc0aa64edb1b2fe76c2d32a3bf0"
   },
   {
    "p": "aeru/js/flight.js",
-   "s": 7774,
-   "h": "86b2366f59e1349a9fb80ac2765746ef59eb618e7d3de9a634fdff2ed9a87d01"
+   "s": 7874,
+   "h": "7a8c6cf0914324ffb2a812b7f3b5798bd1d451a1c34bcab76d9e2a1214c95cd0"
   },
   {
    "p": "aeru/js/freunde.js",
@@ -2259,8 +2329,8 @@
   },
   {
    "p": "aeru/js/gefaehrten.js",
-   "s": 15188,
-   "h": "d5a8d2eed24bfacf78c64928825252b927e0065d5f87e5f5174c9610b4eec367"
+   "s": 15805,
+   "h": "1b67b369d05d3b1ead96ef5885e3031af7695ff38b4d92afb385164b3af9f32d"
   },
   {
    "p": "aeru/js/hero.js",
@@ -2269,8 +2339,8 @@
   },
   {
    "p": "aeru/js/himmel.js",
-   "s": 26359,
-   "h": "9f45d437530528d9f5ee85a7051771d8eee6bed9e27485402d3f0f9a71780242"
+   "s": 26487,
+   "h": "e517d33fb815e120744f8bf17dde2c550090d363446d04f94e486f1a8a53bd19"
   },
   {
    "p": "aeru/js/input.js",
@@ -2279,8 +2349,8 @@
   },
   {
    "p": "aeru/js/kampf.js",
-   "s": 32814,
-   "h": "5e22539ff868e306c3ec7d91ab663e07c6516dea1a0dd7e18964f49dfe6797db"
+   "s": 32997,
+   "h": "6aae1f554aae30460cc811d52f4e582381069da4db827409963411347cc6a7a0"
   },
   {
    "p": "aeru/js/kit.js",
@@ -2299,8 +2369,8 @@
   },
   {
    "p": "aeru/js/main.js",
-   "s": 35355,
-   "h": "87cf22b06f9f0f9f7d67de4261da8a0c4b7adecfe6a350ef768ce3c138ba5762"
+   "s": 36156,
+   "h": "83755538bf6f02573de535ddf7cd14f665f198f660585cb2e4d148722445b42d"
   },
   {
    "p": "aeru/js/mat.js",
@@ -2338,6 +2408,11 @@
    "h": "8cf92ece6022d5894e33379f4c3a724dd996e2667b1cfe1700dad1b537ab4544"
   },
   {
+   "p": "aeru/js/reich6.js",
+   "s": 38896,
+   "h": "889d013f3d620b221c14945e9ba69f7610537bb686863128c67dad9efe761368"
+  },
+  {
    "p": "aeru/js/riff.js",
    "s": 28392,
    "h": "b19821cf19d6d5e867f43d8b985f69940d5245d326080e33d8c5db8bf57a1c4f"
@@ -2359,13 +2434,18 @@
   },
   {
    "p": "aeru/js/tasche.js",
-   "s": 34486,
-   "h": "2074f4ac91bca5d9374b35ba074ad86bcedc68717d53a1c663b98c78d46d1e56"
+   "s": 34608,
+   "h": "d98a7b8af5bfda68d7c8b6596c8b0979bf5755b5c2a260f9d73b399180f54e3b"
   },
   {
    "p": "aeru/js/tauchen.js",
    "s": 24764,
    "h": "692b761607a028dbc8e84425444cff1b80c9f4261a52115caaf81a3a7a58f90a"
+  },
+  {
+   "p": "aeru/js/uhr.js",
+   "s": 23394,
+   "h": "cfaa8bd3103969074aba59c102481abb6f1ebdac8f47ae8f8c272f37bef341bb"
   },
   {
    "p": "aeru/js/ui.js",
@@ -2388,6 +2468,11 @@
    "h": "394e5077e0c148f412e8c4522b95b1d16a533b5e5e79df4a5fe5d79ecdb1f5dc"
   },
   {
+   "p": "aeru/js/zahnstadt.js",
+   "s": 25645,
+   "h": "e83d085da863a00e191cd39ae0ad5649ae0abd01c806135a111a6889dd0f1acf"
+  },
+  {
    "p": "aeru/manifest.webmanifest",
    "s": 746,
    "h": "53725bff31c3ab36690d8e2dad525f66859fc08b2bd8e197f53306d9a9b89dd5"
@@ -2399,8 +2484,8 @@
   },
   {
    "p": "aeru/style.css",
-   "s": 25855,
-   "h": "230742e219717e60d360894763a7146b75293c9b3971a7e098a28868800fcd67"
+   "s": 26907,
+   "h": "86aeb7aeb1151ed69acfbeb0682fcde804a5a289c95d93a7bb10a91a9e4d2372"
   },
   {
    "p": "aeru/sw.js",
@@ -25234,8 +25319,8 @@
   },
   {
    "p": "games.js",
-   "s": 57572,
-   "h": "0acc9af9fe709c79e7bbdcda1c688f6705763023f80551371828ccf3a7000872"
+   "s": 57622,
+   "h": "90e30b99aa5fd576afa5466dab36f8d09cb2a15dbdd0fc8b2bcb70e47c475422"
   },
   {
    "p": "groove-arena/assets3d/ava/f-a-brille.glb",
@@ -26234,8 +26319,8 @@
   },
   {
    "p": "guides/aeru.json",
-   "s": 32186,
-   "h": "32e059d59fa5f2b81e9faa640814a7fce432da8e42c82d49236ca9cffbbcc279"
+   "s": 37443,
+   "h": "96e82520f81529c2a6a68b6b71fca40863fefd9e85a19b2948f5c72938d74fe6"
   },
   {
    "p": "guides/anmacha-flipper.json",
@@ -45669,8 +45754,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 244942,
-   "h": "bee9816d895cb4c48553b8e15fe751787b987c91ed7a2c465f2e23d9e6945e40"
+   "s": 244993,
+   "h": "58922c17d64a45a8d4e7bb110a1673ee27e278f1ae6344f22db18c6865f78866"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",

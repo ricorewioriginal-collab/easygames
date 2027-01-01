@@ -56,6 +56,14 @@
 - Figuren: `tools/aeru/meer.py`. Musik: `riff`, `graben`, `gezeiten`.
 - Tests: `play.cjs gezeitenstadt reich5-tauchen|reich5-gezeiten|reich5-boss [riff|tief|beide]|reich5-ziele [Gebiet]`. `reich5-ziele` schwimmt alle Zeugen, Aufgaben, Portale und Truhen mit echter Steuerung ab.
 
+## Januar 2027: Reich 6, Uhrwerkstadt
+- Daten, Stimmungen, Zeitschleife, Gespräche und Szenen in `js/reich6.js`; Bauten (Kupferhäuser, Uhrtürme, Kessel, Sanduhren, Häuserzeilen `strassen()`) in `js/zahnstadt.js`, gesteuert über `THEMES.*.uhrwerk`.
+- **Sternenuhr** (`js/uhr.js`, `L.uhr`): Zeit anhalten mit dem Funkel-Knopf; Maschinen `rad`, `lift`, `bahn`, `pendel`, `presse`, `dampf`, `zeiger`; `schloss` (Zeigerschlösser `zs<i>`), `rueck` (Brücken), `termine` (Missgeschicke `te<i>`).
+- **Zeitschleife** `schlag()`: `S.tag6` 0 bis 3 (nach 4, 8, 12 Bürgern), ändert Himmel, Gespräche und Tore (`OFFEN`). `L.zappel`: Bürger nur bei angehaltener Zeit erreichbar.
+- Boss **Pendulin** (nur bei angehaltener Zeit verwundbar), Flug **Eilpost** (`L.post`, Briefe statt Wolkenschafe).
+- Figuren: `tools/aeru/uhrwerk.py`. Musik: `uhrwerk`, `daecher`, `archiv`.
+- Tests: `play.cjs uhrwerkstadt reich6-ziele [Gebiet]|reich6-zeit|reich6-schleife|reich6-boss`. `reich6-ziele` flutet den begehbaren Boden und prüft jedes Ziel.
+
 ## Offen / nicht getestet
 - Stärke der Gegner im Rundenkampf ist nur vom Automaten durchgespielt, nicht von Menschen.
 - Einzelne Edelsteine auf Baumkronen (Wipfeldorf, Sternwarte, Himmelsgärten) sind laut Wegprüfung nur sehr schwer erreichbar; der freie Flug im nächsten Schritt löst das.
