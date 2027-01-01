@@ -770,7 +770,7 @@
   {
    "id": "aeru",
    "title": "AERU – Die Sterneninseln",
-   "desc": "3D-Drachen-Plattformer: Kristalldrachen befreien, Edelsteine sammeln, Eierdiebe jagen, gleiten, rammen, Feuer speien – 6 Reiche, 36 Gebiete mit Dörfern, Burgen, Inseln, einer Wüstenstadt, einem ganzen Meer zum Tauchen und einer Uhrwerkstadt, in der du die Zeit anhältst, Aufgaben der Bewohner, Flugprüfungen und 6 Bosse. Handy, PC, TV und Controller.",
+   "desc": "3D-Drachen-Plattformer: Kristalldrachen befreien, Edelsteine sammeln, Eierdiebe jagen, gleiten, rammen, Feuer speien – 7 Reiche, 42 Gebiete mit Dörfern, Burgen, Inseln, einer Wüstenstadt, einem ganzen Meer zum Tauchen, einer Uhrwerkstadt, in der du die Zeit anhältst, und einer gezeichneten Welt, die du selbst ausmalst, Aufgaben der Bewohner, Flugprüfungen und 7 Bosse. Handy, PC, TV und Controller.",
    "icon": "🐉",
    "img": "aeru/card.png",
    "bg": "linear-gradient(145deg,#15374f,#65bcae 55%,#efcb93)",
@@ -790,8 +790,8 @@
      "Eisentruhen öffnet nur der Kopfstoß, Eisentore nur der Superansturm von den leuchtenden Pfeilen."
     ]
    },
-   "size": 104295131,
-   "files": 270,
+   "size": 117394013,
+   "files": 289,
    "offline": true,
    "cloud": {
     "game": "aeru",
