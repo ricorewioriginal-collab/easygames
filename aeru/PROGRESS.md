@@ -17,6 +17,8 @@
 - Leben: Vogelschwärme, Blütenfalter (fliehen vor Aeru), springende Fische mit Spritzern in Wasserwelten.
 - Edelsteine klingen bei schneller Folge stufenweise höher.
 - Je Heimatwelt/Level 5 Wollis und 4 Gegner mehr (nur angehängt, alte Spielstände bleiben gültig).
+- Geheimsimse: in allen 9 Heimatwelten/Leveln ein versteckter Felssims (Knoten `geheim`), per Gleitflug vom höchsten Punkt erreichbar (per Simulation geprüft), mit Edelsteinspur, Ring aus Blau-Steinen, Violett-Stein und Truhe. Einträge nur angehängt → alte Spielstände gültig.
+- Ansturm bergab schneller (bis +22 %), bergauf etwas langsamer; Kamera schaut bei Ansturm und Gleiten weiter voraus und beim Gleiten etwas nach unten.
 
 ## Offen / nicht getestet
 - Echte Geräte (Handy, TV, Controller) – nur im Headless-Browser geprüft.

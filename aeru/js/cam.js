@@ -29,10 +29,10 @@ export class Cam {
       this.f = snap ? f : damp(this.f ?? 1, f, f < (this.f ?? 1) ? 14 : 2.5, dt); cx = tx + (cx - tx) * this.f; cz = tz + (cz - tz) * this.f; cy = ty + (cy - ty) * this.f; const g = W.terrain(cx, cz) + 0.9; if (cy < g) cy = g;
     }
     if (snap) c.position.set(cx, cy, cz); else { c.position.x = damp(c.position.x, cx, 18, dt); c.position.y = damp(c.position.y, cy, 10, dt); c.position.z = damp(c.position.z, cz, 18, dt); }
-    this.look.set(tx + sin(this.yaw) * 1.2, ty - 0.1, tz + cos(this.yaw) * 1.2); c.lookAt(this.look);
+    const ld = h && !h.flying ? (h.charging ? 2.6 : h.st === 'glide' ? 2.2 : 1.2) : 1.2; this.ld = damp(this.ld ?? 1.2, ld, 2.5, dt || 1); this.look.set(tx + sin(this.yaw) * this.ld, ty - 0.1 - (h?.st === 'glide' ? 0.6 : 0), tz + cos(this.yaw) * this.ld); c.lookAt(this.look);
     if (this.sh > 0.001) { this.sh = max(0, this.sh - (dt || 0) * 1.8); const a = this.sh * this.sh * 0.35, q = performance.now() * 0.05; c.rotation.z += sin(q * 1.3) * a * 0.3; c.position.x += sin(q * 2.1) * a; c.position.y += cos(q * 1.7) * a; }
     const fv = this.fov + (h?.charging ? (h.superT > 0 ? 14 : 6) : 0) + (h?.st === 'glide' ? 4 : 0); c.fov = damp(c.fov, fv, 4, dt || 1); c.updateProjectionMatrix();
   }
   // Kinoeinstellung: { from, to, look, lookTo, dur, t, fov }
-  cine(dt) { const o = this.override, c = this.c; o.t = min(o.dur, o.t + dt); const u = o.dur ? o.t / o.dur : 1, e = u * u * (3 - 2 * u); c.position.lerpVectors(o.from, o.to || o.from, e); this.look.lerpVectors(o.look, o.lookTo || o.look, e); c.lookAt(this.look); c.fov = o.fov || 45; c.updateProjectionMatrix(); }
+  cine(dt) { const o = this.override, c = this.c; if (!o) return; o.t = min(o.dur, o.t + dt); const u = o.dur ? o.t / o.dur : 1, e = u * u * (3 - 2 * u); c.position.lerpVectors(o.from, o.to || o.from, e); this.look.lerpVectors(o.look, o.lookTo || o.look, e); c.lookAt(this.look); c.fov = o.fov || 45; c.updateProjectionMatrix(); }
 }
