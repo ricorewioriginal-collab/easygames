@@ -19,13 +19,16 @@ export class World {
     this.heights(); this.mesh(); this.water(); this.bridges();
   }
   /* ---------- Höhen */
-  hAt(x, z) { // rohe Formel (für Gitter)
+  hAt(x, z, roh) { // rohe Formel (für Gitter)
     const B = this.L.base || {}, R = this.S / 2; let h = (B.h ?? 0) + (B.amp ?? 1.2) * (fbm(x * (B.f ?? 0.025) + 11, z * (B.f ?? 0.025) - 4) - 0.45) * 2;
     if (B.bowl) { const d = hypot(x - (B.cx || 0), z - (B.cz || 0)) / (B.bowl * R); h -= (1 - min(1, d * d)) * (B.dip || 0); }
     // Dünen: lange flache Luvseite, steile Leeseite, geschwungene Kämme
     if (B.duene) { const q = (x * 0.45 + z * 0.9 + (fbm(x * 0.012 + 3, z * 0.012) - 0.5) * 90) / 52, f = q - floor(q), b = f < 0.7 ? ss(0, 1, f / 0.7) : 1 - ss(0, 1, (f - 0.7) / 0.3); h += b * 8 * B.duene * (0.35 + fbm(x * 0.014 + 20, z * 0.014 + 7)); }
     // Bergring am Rand (Weltgrenze)
     const er = max(abs(x), abs(z)) * 0.6 + hypot(x, z) * 0.4, edge = (B.edge ?? 0.82) * R; if (er > edge && B.ring !== 0) { h += this.ringH(x, z, er, edge, R, B); }
+    // Faltpapier: Gelände aus großen, ebenen Dreiecken
+    if (B.falt && !roh) { const g = B.falt, u = x / g, v = z / g, i = floor(u), j = floor(v), f = u - i, q = v - j, M = this.fm ||= new Map(), c = (a, b) => { const k = a * 4096 + b; let w = M.get(k); if (w === undefined) { w = this.hAt(a * g, b * g, 1) + (noise2(a * 5.3 + 1, b * 7.1) - 0.5) * (B.falth ?? 9); M.set(k, w); } return w; }; const a = c(i, j), d = c(i + 1, j + 1); h = (i + j) & 1 ? f + q < 1 ? a + (c(i + 1, j) - a) * f + (c(i, j + 1) - a) * q : d + (c(i, j + 1) - d) * (1 - f) + (c(i + 1, j) - d) * (1 - q) : f > q ? a + (c(i + 1, j) - a) * f + (d - c(i + 1, j)) * q : a + (c(i, j + 1) - a) * q + (d - c(i, j + 1)) * f; }
+    if (roh) return h;
     for (const p of this.L.pits || []) { const d = hypot(x - p[0], z - p[1]); if (d < p[2]) h = min(h, p[3] + (d / p[2]) ** 4 * 2); }
     for (const n of this.nl) {
       const dx = x - n.x, dz = z - n.z; if (dx * dx + dz * dz > n.far * n.far) continue; const c = cos(n.rot || 0), s = sin(n.rot || 0), u = (dx * c - dz * s) / (n.rx || 1), v = (dx * s + dz * c) / (n.rz || 1), d = hypot(u, v) + (fbm(x * 0.09 + n.x, z * 0.09 + n.z) - 0.5) * (n.wob ?? 3.2);
@@ -136,7 +139,7 @@ const V = new T.Vector3();
 
 /* Bodenmaterial, gemalt: klare Farbflächen, Foto-Oberflächen nur als feine Struktur; Wege als Steinplatten, Fels in warmen Schichten */
 export function terrainMat(th) {
-  const m = new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.94, metalness: 0, envMapIntensity: 0.6 }), tx = th.tex || ['grass', 'rock', 'cobble', 'forest'];
+  const m = new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.94, metalness: 0, envMapIntensity: 0.6, flatShading: th.blatt === 'falt' }), tx = th.tex || ['grass', 'rock', 'cobble', 'forest'];
   const u = { tG: { value: tex(tx[0] + '_d') }, tR: { value: tex(tx[1] + '_d') }, nR: { value: tex(tx[1] + '_n', false) }, tP: { value: tex(tx[2] + '_d') }, uT: uTime, kK: { value: th.kaustik || 0 }, kP: { value: tx[2] === 'sand' || tx[2] === 'mud' ? 0 : 1 },
     cG: { value: new T.Color(th.cG || '#9ac85a') }, cR: { value: new T.Color(th.cR || '#c8b8a0') }, cP: { value: new T.Color(th.cP || '#e8dcc8') }, cA: { value: new T.Color(th.cA || '#b8a060') }, cF: { value: new T.Color(th.cF || th.cA || '#9a8a60') }, uBl: { value: [0, 1, 2].map(i => new T.Color((th.blumen || ['#ffffff', '#ffd23a', '#ff8ac0'])[i])) }, kBl: { value: th.flowers && !(th.snow > 0.3) ? (th.blumig ?? 1) : 0 } };
   m.onBeforeCompile = s => { Object.assign(s.uniforms, u); sicht(s);
@@ -147,6 +150,7 @@ export function terrainMat(th) {
       vec4 platten(vec2 p){ vec2 n=floor(p),f=fract(p),mg,mr; float md=8.0; for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){ vec2 g=vec2(float(i),float(j)),o=0.18+0.64*h22(n+g),r=g+o-f; float d=dot(r,r); if(d<md){md=d;mr=r;mg=g;} } md=8.0; vec2 kn=vec2(0.0); for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){ vec2 g=mg+vec2(float(i),float(j)),o=0.18+0.64*h22(n+g),r=g+o-f; if(dot(mr-r,mr-r)>0.0001){ vec2 e=normalize(r-mr); float d=dot(0.5*(mr+r),e); if(d<md){md=d;kn=e;} } } return vec4(md,h2(n+mg),kn); }`)
       .replace('#include <map_fragment>', `vec2 q=vP.xz; float mac=fb(q*0.045), mac2=fb(q*0.21+7.0); vec3 Nn=normalize(vN);
         vec3 G=mix(cG,cA,smoothstep(0.35,0.8,vW.z+(mac2-0.5)*0.5)*0.85); G*=det(tG,q*0.19,0.35)*(0.92+mac2*0.18); G=mix(G,G*vec3(1.12,1.04,0.7),smoothstep(0.5,0.75,mac)*0.5);
+        ${th.blatt === 'falt' ? 'vec2 fz=q/15.0,fi=floor(fz),ff=fract(fz); float od=mod(fi.x+fi.y,2.0),hk=od>0.5?step(1.0,ff.x+ff.y):step(ff.x,ff.y),fh=h2(fi*3.1+hk*7.7); G=(fh<0.34?cG:fh<0.6?cA:fh<0.82?cF:vec3(1.0,0.96,0.88))*(0.9+0.14*fract(fh*7.0)); float kn=min(min(min(ff.x,1.0-ff.x),min(ff.y,1.0-ff.y)),od>0.5?abs(ff.x+ff.y-1.0)*0.7:abs(ff.x-ff.y)*0.7); G*=1.0-0.22*(1.0-smoothstep(0.0,0.012,kn));' : ''}
         G*=0.93+0.16*smoothstep(0.42,0.58,fb(q*0.018+11.0));
         if(kBl>0.0){ float pa=smoothstep(0.56,0.7,fb(q*0.06+31.0))*kBl, fw=max(fwidth(q.x),fwidth(q.y)); if(pa>0.01){ vec2 z=q*1.15,zi=floor(z); vec2 o=0.25+0.5*h22(zi); float r=h2(zi+5.1), pk=step(r,pa*0.75), dt=smoothstep(0.2,0.13,length(fract(z)-o)); float w=fb(q*0.03+70.0)+r*0.16; vec3 B=w<0.5?uBl[0]:w<0.62?uBl[1]:uBl[2]; G=mix(G,B,mix(pa*0.16,pk*dt*0.95,smoothstep(0.5,0.16,fw))); } }
         wR=smoothstep(0.3,0.62,vW.y+(mac2-0.5)*0.35); wP=smoothstep(0.35,0.55,vW.x+(mac2-0.5)*0.35)*(1.0-wR); vec3 col=G; pN=vec2(0.0);
