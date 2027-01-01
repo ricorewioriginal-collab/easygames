@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "7a026bc9b750",
- "generated": "2027-01-01T20:49:17+00:00",
+ "version": "2ee6941c691e",
+ "generated": "2027-01-01T20:50:43+00:00",
  "commit": null,
  "pinned": false,
  "entry": "index.html",
@@ -2439,8 +2439,8 @@
   },
   {
    "p": "aeru/js/kampf.js",
-   "s": 34339,
-   "h": "1c75b8cc9a3bb4711adf8ab781c4385ee1f67e180425e582490ce3890a005b7e"
+   "s": 34352,
+   "h": "1acd48e017e60f27a2e6435f21b133bcae8ef9d8d750e6e6a21b7ec417d51ff2"
   },
   {
    "p": "aeru/js/kapitel2.js",
@@ -45865,7 +45865,7 @@
   {
    "p": "sync/catalog.json",
    "s": 245043,
-   "h": "884b9495cfb99d167eb0ba6f1e065e8c41e27a5a75cffcf450bb2651f915eaf4"
+   "h": "dac8610bb13cf09d6d02d97ee598460b0d4ada61414993691b1f97229bf01760"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
