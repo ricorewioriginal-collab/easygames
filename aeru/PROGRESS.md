@@ -99,3 +99,8 @@
 - Level mit `kind: 'spiel'` (nicht in ORDER), Eingang über Schilder in `L.in`, Stand in `S.spiele[id] = { m, b }`. Skateboard: holzpark, beckenpark, zahnpark (Form als Funktion `PARK[id].form`, Energie bleibt auf der Rampe erhalten). Eishockey: eisspiegel, drei Mannschaften.
 - Neue Haken für Welten: `L.form(x, z, h)`, `L.res`, `L.belag(x, z)`, Thema `boden` 2 Dielen, 3 Kacheln, 4 Platten.
 - Test: `play.cjs holzpark|beckenpark|zahnpark|eisspiegel spiele`. Schwierigkeit nur mit einem Testspieler gemessen, nicht mit Menschen.
+
+## Januar 2027: spielbare Tiere (`js/tiere.js`) und Tastenbeschriftung
+- Ulara (eulenwald), Plitsch (glitzerbach), Gero (buddelgrube), Wimbel (wolkenwerft): je drei Aufträge, Stand wie bei den Minispielen in `S.spiele`. Grundlage `class Tier` (Laufen, Gegner, Herzen, Auftragsmenü).
+- `G.tasten(o)` beschriftet die Touch-Knöpfe nach Figur (Aeru, Nadim) und Arena (`TASTEN` in spiele.js).
+- Test: `play.cjs eulenwald|glitzerbach|buddelgrube|wolkenwerft tiere`, ein Testspieler löst alle Aufträge.
