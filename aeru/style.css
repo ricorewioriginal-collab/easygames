@@ -129,3 +129,48 @@ html.im-dialog #bossbar, html.im-dialog #prompt, html.im-menu #prompt { opacity:
 #auftrag { position: fixed; left: 50%; top: calc(14px + var(--sa-t)); transform: translateX(-50%); display: flex; gap: 10px; align-items: center; padding: 8px 16px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line); font: 700 15px Saira, sans-serif; color: #fff; pointer-events: none; z-index: 5; }
 #auftrag[hidden] { display: none; } #auftrag b { color: var(--gold); font-weight: 800; } #auftrag i { font-style: normal; color: #9be8ff; min-width: 3.2em; text-align: right; }
 html.kino #auftrag, html.im-menu #auftrag { opacity: 0; } html.hoch #auftrag { top: calc(70px + var(--sa-t)); font-size: 13px; }
+
+/* Flugkraft: Federn neben der Figur */
+#kraft { position: fixed; left: calc(50% + 64px); top: 50%; display: flex; flex-direction: column-reverse; gap: 5px; z-index: 6; opacity: 0; transition: opacity .25s; pointer-events: none; }
+#kraft.an { opacity: 1; }
+#kraft i { width: 20px; height: 9px; border-radius: 10px 3px 10px 3px; transform: skewX(-18deg); border: 1.5px solid #fff; background: linear-gradient(90deg, #ffd84a calc(var(--v, 1) * 100%), rgba(20, 20, 50, .45) 0); box-shadow: 0 1px 5px #0006; }
+html.kino #kraft, html.im-menu #kraft { opacity: 0; }
+#touch .rolle { right: 184px; bottom: 16px; width: 56px; height: 56px; font-size: 24px; }
+/* Zauberkraft, Stufe, Beutel */
+#magie { position: fixed; left: calc(14px + var(--sa-l)); top: calc(62px + var(--sa-t)); display: flex; flex-direction: column; gap: 6px; z-index: 9; pointer-events: none; font: 700 14px Saira, sans-serif; text-shadow: 0 2px 4px #000a; }
+#magie span { display: flex; align-items: center; gap: 7px; }
+#magie i { display: block; width: 84px; height: 9px; border-radius: 9px; border: 1.5px solid #ffffffb0; background: linear-gradient(90deg, #8a7aff calc(var(--v) * 100%), #10142a90 0); box-shadow: 0 1px 5px #0006; }
+#magie .lv i { width: 56px; height: 5px; border-width: 1px; background: linear-gradient(90deg, #ffd84a calc(var(--v) * 100%), #10142a90 0); }
+#magie em { font-style: normal; font-size: 18px; } #magie .gd { color: #ffd0f0; }
+html.kino #magie, html.im-menu #magie, html.im-kampf #magie, html.im-kampf #hud, html.im-kampf #touch, html.im-kampf #kraft, html.im-kampf #auftrag { display: none; }
+#hud[hidden] ~ #magie { display: none; }
+#touch .zauber { right: 250px; bottom: 16px; width: 56px; height: 56px; font-size: 24px; } #touch .kommando { right: 184px; bottom: 84px; width: 52px; height: 52px; font-size: 22px; }
+/* Tasche: zweispaltig auf breiten Bildschirmen */
+.tasche .mlist { max-height: 58vh; overflow-y: auto; scrollbar-width: thin; padding: 2px 10px 2px 2px; }
+/* Rundenkampf */
+#kampf { position: fixed; inset: 0; z-index: 20; pointer-events: none; font-family: Saira, sans-serif; overflow: hidden; }
+#kampf .kf { position: absolute; top: calc(10px + var(--sa-t)); left: 50%; transform: translateX(-50%); display: flex; gap: 6px; }
+#kampf .kf b { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; align-content: center; font-size: 21px; line-height: 1; background: rgba(30, 90, 130, .8); border: 2px solid #8ae0ff90; }
+#kampf .kf b.f { background: rgba(120, 30, 50, .82); border-color: #ff9a8a90; } #kampf .kf b.an { transform: scale(1.18); border-color: #ffe070; box-shadow: 0 0 16px #ffd04a; margin-right: 8px; }
+#kampf .kf small { font: 600 8px Fira, sans-serif; max-width: 40px; overflow: hidden; } #kampf .kf small:empty { display: none; }
+#kampf .kt { position: absolute; top: calc(66px + var(--sa-t)); left: 50%; transform: translateX(-50%); padding: 4px 18px; border-radius: 99px; background: rgba(10, 16, 34, .62); font-weight: 700; font-size: 16px; white-space: nowrap; } #kampf .kt:empty { display: none; }
+#kampf i { display: block; height: 8px; border-radius: 8px; border: 1px solid #ffffff80; background: linear-gradient(90deg, #5ae07a calc(var(--v) * 100%), #10142aa0 0); transition: background .3s; }
+#kampf i.zk { background: linear-gradient(90deg, #8a7aff calc(var(--v) * 100%), #10142aa0 0); } #kampf i.ff { background: linear-gradient(90deg, #ff5a6a, #ffb02a, #ffe84a, #5ad86a, #4ab0ff, #b06aff); position: relative; overflow: hidden; } #kampf i.ff::after { content: ''; position: absolute; inset: 0 0 0 calc(var(--v) * 100%); background: #10142ae0; } #kampf i.voll { animation: puls2 .7s infinite alternate; } @keyframes puls2 { to { box-shadow: 0 0 14px 3px #ffe070; } }
+#kampf .kb div { position: absolute; left: 0; top: 0; width: 132px; text-align: center; text-shadow: 0 2px 4px #000c; } #kampf .kb b { font-size: 14px; white-space: nowrap; } #kampf .kb small { opacity: .8; font-weight: 600; } #kampf .kb i { background: linear-gradient(90deg, #ff6a5a calc(var(--v) * 100%), #10142aa0 0); margin: 2px 0; } #kampf .kb span { font-size: 12px; color: #ffe0a0; }
+#kampf .kg { position: absolute; left: calc(14px + var(--sa-l)); bottom: calc(14px + var(--sa-b)); display: grid; gap: 6px; width: min(250px, 42vw); }
+#kampf .kg div, #kampf .kg p { margin: 0; position: relative; padding: 6px 12px 8px; border-radius: 14px; background: linear-gradient(90deg, rgba(16, 28, 54, .86), rgba(16, 28, 54, .6)); border: 1px solid #ffffff24; display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: center; } #kampf .kg i { grid-column: 1 / -1; } #kampf .kg b { font-size: 16px; } #kampf .kg span { font-weight: 800; } #kampf .kg small { opacity: .6; } #kampf .kg .an { border-color: #ffd84a; box-shadow: 0 0 14px #ffd04a70; } #kampf .kg .aus { opacity: .45; filter: grayscale(1); } #kampf .kg em { position: absolute; right: -14px; top: 6px; font-style: normal; } #kampf .kg p span { font-size: 12px; grid-column: 1 / -1; opacity: .85; }
+#kampf .km { position: absolute; right: calc(14px + var(--sa-r)); bottom: calc(14px + var(--sa-b)); width: min(300px, 48vw); max-height: 62vh; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: 5px; pointer-events: auto; } #kampf [hidden] { display: none !important; }
+#kampf .km h3 { margin: 0 0 2px; font-size: 16px; color: #ffe08a; text-shadow: 0 2px 5px #000; } #kampf .km p { margin: 2px 4px; font: 500 13px Fira, sans-serif; text-shadow: 0 1px 3px #000; min-height: 2.4em; order: 1; }
+#kampf .km button { all: unset; order: 2; cursor: pointer; box-sizing: border-box; padding: 8px 16px; border-radius: 12px 4px 12px 4px; background: linear-gradient(90deg, rgba(20, 60, 140, .9), rgba(30, 40, 90, .78)); border: 1px solid #8ac0ff60; font-weight: 700; font-size: 17px; transition: transform .12s; } #kampf .km button.an { background: linear-gradient(90deg, #ffb52e, #ff7a3a); color: #2a1206; border-color: #fff0b0; transform: translateX(-10px); } #kampf .km button.dis { opacity: .42; } #kampf .km .zur { background: rgba(20, 24, 40, .7); font-size: 14px; order: 100; }
+#kampf .kr { position: absolute; left: 0; top: 0; width: 0; height: 0; } #kampf .kr u, #kampf .kr i { position: absolute; left: -46px; top: -46px; width: 92px; height: 92px; box-sizing: border-box; border-radius: 50%; background: none; transition: none; } #kampf .kr u { border: 5px solid #ffe070; box-shadow: 0 0 18px #ffb02a, inset 0 0 14px #ffb02a80; } #kampf .kr i { border: 5px solid #fff; transform: scale(var(--r)); } #kampf .kr.ab u { border-color: #8ae8ff; box-shadow: 0 0 18px #3aa8ff, inset 0 0 14px #3aa8ff80; }
+#kampf .kz { position: absolute; left: 0; top: 0; font-weight: 800; font-size: 30px; text-shadow: 0 0 4px #000, 0 3px 0 #0009; white-space: nowrap; } #kampf .kz.dick { font-size: 38px; } #kampf .kz.wort { font-size: 20px; }
+html.hoch #kampf .kg { width: 44vw; } html.hoch #kampf .kg b { font-size: 13px; } html.hoch #kampf .km button { font-size: 15px; padding: 8px 11px; } html.hoch #kampf .kf b { width: 36px; height: 36px; font-size: 17px; }
+@media (max-height: 460px) { #kampf .km button { padding: 5px 12px; font-size: 15px; } #kampf .km { max-height: 74vh; gap: 4px; } #kampf .kg { gap: 3px; } #kampf .kg div { padding: 3px 10px 5px; } #kampf .kg b { font-size: 14px; } #kampf .kt { top: 60px; } }
+#kampf i.wu, #magie .wu i { background: linear-gradient(90deg, #ff8a2a calc(var(--v) * 100%), #10142aa0 0); } #kampf i.wu { height: 5px; }
+#magie .wu.voll i { box-shadow: 0 0 10px 2px #ffb02a; }
+#kampf .kn { position: absolute; left: 0; right: 0; top: 24%; text-align: center; animation: kn 1.9s both; text-shadow: 0 4px 0 #0008, 0 0 26px var(--c); background: linear-gradient(90deg, transparent, rgba(8, 12, 30, .6) 30%, rgba(8, 12, 30, .6) 70%, transparent); padding: 6px 0 8px; }
+#kampf .kn b { display: block; font-size: clamp(30px, 6vw, 60px); line-height: 1; letter-spacing: .03em; color: #fff; -webkit-text-stroke: 1px var(--c); } #kampf .kn small { font-size: 17px; font-weight: 600; color: #ffeec0; }
+@keyframes kn { 0% { opacity: 0; transform: translateX(-90px) skewX(-14deg); } 14%, 76% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateX(80px); } }
+@media (min-width: 720px) { .tasche .mbox { width: min(920px, 94vw); } .tasche .mlist { display: grid; grid-template-columns: 1fr 1fr; } }
+#kampf .kg p { margin-left: 46px !important; }
+#kampf .kg { transition: opacity .25s; } #kampf.ruhe .kg, #kampf.ruhe .ko { opacity: 0; }

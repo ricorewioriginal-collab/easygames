@@ -24,7 +24,12 @@
     "Laufen: WASD oder Pfeile, linker Stick, auf dem Handy links auf den Bildschirm tippen und ziehen.",
     "Springen: Leertaste, A/✕ oder Sprung. Gedrückt halten springt höher.",
     "Gleiten: in der Luft noch einmal Sprung. Aeru segelt langsam abwärts.",
-    "Schweben: im Gleiten noch einmal Sprung. Ein kurzer Flügelschlag nach oben, einmal pro Sprung.",
+    "Flügelschlag: im Gleiten noch einmal Sprung. Jeder Schlag trägt dich höher und kostet eine Flugkraft, am Boden lädt sie sich auf.",
+    "Sturzflug: im Gleiten Ansturm halten. Aeru wird schneller und nimmt den Schwung mit nach oben.",
+    "Ausweichrolle: X, RB/R1 oder Rolle. Während der Rolle trifft dich nichts.",
+    "Feuerball: Feuer kurz antippen. Feueratem: Feuer halten.",
+    "Kommandomenü: T, rechter Stick drücken oder ✨. Zauber, Items und Verwandlung, das Spiel wartet solange.",
+    "Zauber direkt: G, linker Stick drücken oder der Zauberknopf.",
     "Feueratem: J, F oder Linksklick, B/◯ oder Feuer.",
     "Ansturm: Umschalt, K oder Rechtsklick halten, X/▢ oder Ansturm halten. Aeru rennt mit den Hörnern voran.",
     "Kopfstoß: in der Luft Ansturm drücken. Aeru stößt senkrecht hinunter.",
@@ -44,6 +49,65 @@
     "Aeru: Feueratem aus der Nähe, Flügel, Ansturm mit den Hörnern.",
     "Nadim: Sternenstift mit größerer Reichweite, gezeichneter Gleiter, Sternensprint.",
     "Nadims Staffeleien in den drei Heimatwelten starten seine eigenen Aufgaben."
+   ]
+  },
+  {
+   "t": "Gefährten: Mira, Borka und Sirrah",
+   "p": [
+    "Drei Drachen können sich dir anschließen: Mira, die Wolkenhirtin, Borka, der vorsichtige Steinmetz, und Sirrah, die Sternenzählerin. Ihr Herzstern leuchtet als Lichtsäule in einem Gebiet. Geh hin, hör zu und steh das Duell durch, dann geht es ein Kapitel weiter. Auch Nadim hat eigene Kapitel.",
+    "In der Tasche unter Gefährten wählst du, wer mitläuft. Dort steht auch, wo das nächste Kapitel wartet."
+   ],
+   "list": [
+    "Mira heilt Funkel von Zeit zu Zeit.",
+    "Borka stampft Gegner in der Nähe um.",
+    "Sirrah schickt Blitze auf entfernte Gegner.",
+    "Gefährten sammeln eigene Erfahrung und steigen in der Stufe."
+   ]
+  },
+  {
+   "t": "Echtzeit und Rundenkampf",
+   "p": [
+    "In der Welt kämpfst du in Echtzeit. Wächter und Duelle laufen als Rundenkampf. In der Tasche unter Kampfart stellst du ein, ob das so bleibt, ob jede Begegnung ein Rundenkampf wird oder ob Wächter ebenfalls in Echtzeit kämpfen. Duelle der Gefährten sind immer Rundenkämpfe.",
+    "Im Rundenkampf zeigt die Leiste oben, wer als Nächstes zieht. Drück OK genau dann, wenn der Ring den Kreis trifft: So triffst du härter und wehrst besser ab."
+   ],
+   "list": [
+    "Schwächen: Jeder Gegner hat zwei schwache Elemente. Treffer darauf brechen seine Haltung, dann verliert er Züge.",
+    "Farbenfeuer: Ist die Leiste voll, greifen alle zusammen an.",
+    "Abwehren halbiert den Schaden bis zum nächsten Zug.",
+    "Fliehen geht jederzeit, der Kampf lässt sich wiederholen."
+   ]
+  },
+  {
+   "t": "Verwandlungen und Meisterkünste",
+   "p": [
+    "Jeder Held hat eine erwachte Form. Die orange Leiste füllt sich durch Treffer, Siege und Edelsteine. Ist sie voll, kannst du dich verwandeln, du musst aber nicht.",
+    "Im Rundenkampf kostet die Verwandlung keinen Zug, heilt ein Viertel, macht 40 Prozent stärker und hält drei Züge. In dieser Zeit ist die Meisterkunst frei, sie beendet die Verwandlung. In der Welt hält die Form 20 Sekunden."
+   ],
+   "list": [
+    "Aeru: Sturmherz mit Weltenbrand, ein Feuersturm auf alle Gegner.",
+    "Nadim: Farbmeister mit Meisterwerk, ein gezeichneter Riesenstern.",
+    "Mira: Wolkenkönigin mit Himmelschor, trifft alle und heilt die Gruppe.",
+    "Borka: Bergkoloss mit Gebirge, Felsnadeln unter allen Gegnern.",
+    "Sirrah: Sternbild mit Drachensternbild, Sternenlinien durchschlagen alle."
+   ]
+  },
+  {
+   "t": "Stufen, Laden, Zauber und Ausrüstung",
+   "p": [
+    "Siege, Kapitel und Aufgaben geben Erfahrung. Jede Stufe macht stärker und gibt einen Fähigkeitspunkt für Flug, Feuer, Magie oder Freundschaft. Ausgegebene Edelsteine zählen weiter für den Reiseführer, dein Beutel ist davon getrennt.",
+    "Safra, die Wüstenfüchsin, verkauft in jeder Heimatwelt und in jedem Level Items und Ausrüstung. Ulara, die Schneeeule, lehrt in den Heimatwelten Zauber."
+   ],
+   "list": [
+    "Zauber: Froststern, Aufwind, Kettenblitz, Lichtkreis, Schutzblase, Zeitlupe und Sternenregen.",
+    "Ausrüstung: Kopf, Körper und Ring für Aeru und Nadim getrennt. Einige Stücke liegen nur in Truhen.",
+    "Schatztruhen: fünf je Gebiet, zwei davon werden bewacht."
+   ]
+  },
+  {
+   "t": "Riesenkristalle und Drachenballon",
+   "p": [
+    "Riesenkristalle rammst du oder triffst sie mit einem Feuerball. Danach erscheint für kurze Zeit eine Spur aus Bonus-Edelsteinen.",
+    "In Heimatwelten und Leveln schwebt hoch oben eine Himmelsinsel mit Statue und Himmelstruhe. Stell dich in den Korb des Drachenballons, er bringt dich hinauf. Abspringen und gleiten geht jederzeit."
    ]
   },
   {
@@ -137,7 +201,7 @@
    "t": "Für den Einstieg",
    "list": [
     "Halte den Sprung immer gedrückt – fast jede Plattform ist so erreichbar.",
-    "Gleiten ist wichtiger als Springen: über Abgründen erst springen, dann sofort gleiten und am Ende kurz schweben.",
+    "Gleiten ist wichtiger als Springen: über Abgründen erst springen, dann sofort gleiten und am Ende ein Flügelschlag.",
     "Nutze ✦ (Funkel), wenn dir in einem Gebiet nur noch wenige Edelsteine fehlen."
    ]
   },
@@ -372,6 +436,14 @@
   }
  ],
  "faq": [
+  {
+   "q": "Wie verwandle ich mich?",
+   "a": "Fülle die orange Leiste durch Siege und Edelsteine. Dann wählst du die Verwandlung im Kommandomenü oder im Rundenkampf als ersten Eintrag."
+  },
+  {
+   "q": "Muss ich im Rundenkampf spielen?",
+   "a": "Nur bei den Duellen der Gefährten. Alles andere stellst du in der Tasche unter Kampfart ein."
+  },
   {
    "q": "Wie öffne ich eine Eisentruhe?",
    "a": "Spring hoch und drück in der Luft Ansturm – nur der Kopfstoß öffnet sie."

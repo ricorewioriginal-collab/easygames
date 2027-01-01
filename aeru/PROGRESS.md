@@ -31,7 +31,17 @@
 - **Nadim Al-Najm** (`js/gefaehrten.js`, Modell `tools/aeru/drachen.py nadim`): Begleiter von Anfang an und spielbar (`S.fig`, `Hero.figur()`), eigene Bewegungen (`Hero.poseN`), Gleiter, Sternenstift. Seine drei Aufgaben starten an Staffeleien (`erfinder: 1`).
 - **Optik**: Kamera näher und tiefer, violettes Umgebungslicht, sattere Farben, Quellwolken, gestapelte Felsen, Gras über Klippenkanten, Efeu, Goldschmuck, Bordsteine an Wegen.
 
+## Januar 2027: Flug, Gefährten, Rundenkampf, Verwandlungen
+- **Flug und Himmel** (`js/himmel.js`): Flugkraft mit Flügelschlägen, Sturzflug, Rolle, Feuerball, Riesenkristalle mit Bonusjagd, Himmelsinsel mit Statue, Drachenballon (in allen 12 Gebieten automatisch gefahren).
+- **Tasche** (`js/tasche.js`): Stufen, Beutel, Items, Ausrüstung, sieben Zauber, Fähigkeiten, Laden (Safra), Zauberschule (Ulara), Truhen `tr0..4` mit Wächtern, Kommandomenü.
+- **Gefährten** (`js/freunde.js`): Mira, Borka, Sirrah (je 4 Kapitel), Nadim (3 Kapitel), Herzsterne in den Gebieten.
+- **Rundenkampf** (`js/kampf.js`): Zugleiste, Taktring, Schwächen und Haltung, Farbenfeuer. Kampfart umstellbar.
+- **Verwandlungen** (`js/wandel.js`): fünf Formen mit Meisterkunst, große Effekte je Element (Kristalle, Felsen, Kometen, Wirbel), im Rundenkampf und in der Welt.
+- Tests: `play.cjs sonnhof rollenspiel|kapitel-nadim|kapitel-mira|kapitel-borka|kapitel-sirrah`.
+- Plan für das vollständige Spiel mit sieben Reichen und rotem Faden: `WELTPLAN.md`. Spielbar sind bisher drei Reiche.
+
 ## Offen / nicht getestet
+- Stärke der Gegner im Rundenkampf ist nur vom Automaten durchgespielt, nicht von Menschen.
 - Einzelne Edelsteine auf Baumkronen (Wipfeldorf, Sternwarte, Himmelsgärten) sind laut Wegprüfung nur sehr schwer erreichbar; der freie Flug im nächsten Schritt löst das.
 - Echte Geräte (Handy, TV, Controller) – nur im Headless-Browser geprüft.
 - Spielbalance (Sprungweiten an jeder Stelle, Zeitlimits der Flüge, Boss-Schwierigkeit) ist nach Gefühl gesetzt, nicht von Hand durchgespielt.
