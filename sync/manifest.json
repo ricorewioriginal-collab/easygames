@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "2ee6941c691e",
- "generated": "2027-01-01T20:50:43+00:00",
+ "version": "e3f24ed7cda5",
+ "generated": "2027-01-01T20:53:44+00:00",
  "commit": null,
  "pinned": false,
  "entry": "index.html",
@@ -2344,8 +2344,8 @@
   },
   {
    "p": "aeru/card.png",
-   "s": 453284,
-   "h": "2b5b428d7089b5708b63663d1ec894de37b124079cd3985223be67280dcf8ca4"
+   "s": 641116,
+   "h": "965d94eea84e2826cddb0c1d3fbf33444d383873a0baca63c3ef875dd745e1cb"
   },
   {
    "p": "aeru/index.html",
@@ -45865,7 +45865,7 @@
   {
    "p": "sync/catalog.json",
    "s": 245043,
-   "h": "dac8610bb13cf09d6d02d97ee598460b0d4ada61414993691b1f97229bf01760"
+   "h": "334c80f9346a577afcec1f29ff89fdaeb215fae2b456c3d506d426841a37a677"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
@@ -48774,8 +48774,8 @@
   },
   {
    "p": "thumbs/aeru.webp",
-   "s": 48168,
-   "h": "fa9ddb902ee2e10c1fb11e1ddecafdc44491f93456584e991077b4e127018391"
+   "s": 37060,
+   "h": "ae392f8cb84895ebfe6b6ee770d395dff0483865dd3cb03358f51186829e2de6"
   },
   {
    "p": "thumbs/anmacha-flipper.webp",
@@ -49095,7 +49095,7 @@
   {
    "p": "thumbs/thumbs.js",
    "s": 2201,
-   "h": "f428f7ad1b3061a59ff7c9b90356b3c7a7b2e3f4e302545e707dd95b8ee78ecd"
+   "h": "2d27cdd2169222549410201c782fc6e9de88ac81ff5a37622a013cb0b0a8c949"
   },
   {
    "p": "thumbs/tortenschlacht.webp",
