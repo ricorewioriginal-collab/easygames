@@ -1,9 +1,8 @@
 // Geländehöhe der Insel. Wird einmal als Höhenkarte berechnet (2-m-Raster) und dann bilinear abgefragt.
 import { HEIGHT_RES, MAP_CENTER, MAP_SIZE, SEA_FLOOR, WATER_LEVEL } from './constants';
-import { CRATER, DESERT, ISLAND_RADIUS, LAKES, MOUNTAINS, POIS, RIVER, ROADS, type Line } from './mapdef';
+import { CRATER, DESERT, ISLAND_RADIUS, LAKES, MAP, MOUNTAINS, POIS, RIVER, ROADS, mapVersion, type Line } from './mapdef';
 import { clamp, distToPolyline, fbm, lerp, smoothstep, valueNoise } from './math';
 
-const SEED = 7331;
 
 interface Box {
   x0: number;
@@ -25,11 +24,20 @@ const bbox = (l: Line, pad: number): Box => {
   return { x0: x0 - pad, z0: z0 - pad, x1: x1 + pad, z1: z1 + pad };
 };
 const inBox = (b: Box, x: number, z: number): boolean => x >= b.x0 && x <= b.x1 && z >= b.z0 && z <= b.z1;
-const RIVER_BOX = bbox(RIVER, 80);
-const ROAD_BOXES = ROADS.map((r) => bbox(r, 14));
+// Begrenzungsrahmen je Insel (neu bei Kartenwechsel)
+let boxVer = -1;
+let RIVER_BOX: Box = { x0: 0, z0: 0, x1: 0, z1: 0 };
+let ROAD_BOXES: Box[] = [];
+function boxes(): void {
+  if (boxVer === mapVersion()) return;
+  boxVer = mapVersion();
+  RIVER_BOX = bbox(RIVER, 80);
+  ROAD_BOXES = ROADS.map((r) => bbox(r, 14));
+}
 
 /** Abstand zur Küstenlinie normiert: < 1 = Land. */
 export function islandDist(x: number, z: number): number {
+  const SEED = MAP.seed;
   const dx = x - MAP_CENTER,
     dz = z - MAP_CENTER;
   const d = Math.hypot(dx, dz);
@@ -39,6 +47,7 @@ export function islandDist(x: number, z: number): number {
 
 /** Grundgelände ohne Orte, Flüsse und Straßen. detail=false liefert eine geglättete Variante für Straßen. */
 function baseHeight(x: number, z: number, detail: boolean): number {
+  const SEED = MAP.seed;
   const id = islandDist(x, z);
   const land = 1 - smoothstep(0.84, 1.0, id);
   // Strandnähe flach halten
@@ -55,7 +64,7 @@ function baseHeight(x: number, z: number, detail: boolean): number {
   }
   // Mesas der Rostschlucht
   const dd = Math.hypot(x - DESERT.x, z - DESERT.z);
-  if (dd < DESERT.r) {
+  if (DESERT.r > 0 && dd < DESERT.r) {
     const w = 1 - smoothstep(DESERT.r * 0.55, DESERT.r, dd);
     const r = Math.abs(valueNoise(x / 90, z / 90, SEED + 41));
     const mesa = smoothstep(0.25, 0.32, r) * 16;
@@ -73,6 +82,7 @@ function baseHeight(x: number, z: number, detail: boolean): number {
 
 /** Exakte Höhe an einer Stelle (teuer – zur Höhenkarten-Erzeugung). */
 export function computeHeight(x: number, z: number): number {
+  boxes();
   let h = baseHeight(x, z, true);
   // Orte einebnen
   for (const p of POIS) {
@@ -209,17 +219,18 @@ export class Terrain {
   }
 
   biome(x: number, z: number, h: number, slope: number): Biome {
+    boxes();
     if (h < WATER_LEVEL - 0.4) return Biome.Seabed;
     for (let i = 0; i < ROADS.length; i++) {
       if (inBox(ROAD_BOXES[i]!, x, z) && distToPolyline(x, z, ROADS[i]!) < 3.2) return Biome.Road;
     }
     const dc = Math.hypot(x - CRATER.x, z - CRATER.z);
     if (dc < CRATER.rim * 0.92) return Biome.Crater;
-    if (h > 62 + fbm(x / 40, z / 40, 5, 2) * 6) return Biome.Snow;
+    if (h > MAP.snowLine + fbm(x / 40, z / 40, 5, 2) * 6) return Biome.Snow;
     if (slope > 0.62) return Biome.Rock;
     if (h < WATER_LEVEL + 1.4 && islandDist(x, z) > 0.78) return Biome.Beach;
     const dd = Math.hypot(x - DESERT.x, z - DESERT.z);
-    if (dd < DESERT.r * (0.72 + 0.12 * fbm(x / 70, z / 70, 3, 2))) return Biome.Desert;
+    if (DESERT.r > 0 && dd < DESERT.r * (0.72 + 0.12 * fbm(x / 70, z / 70, 3, 2)) && !oasis(x, z)) return Biome.Desert;
     for (const p of POIS) {
       const d = Math.hypot(x - p.x, z - p.z);
       if (p.kind === 'farm' && d < p.r * 1.1) return Biome.Farm;
@@ -232,14 +243,22 @@ export class Terrain {
 
 /** Walddichte 0 … 1 (Glimmerwald und Hänge). */
 export function forestDensity(x: number, z: number): number {
-  const g = POIS[4]!;
-  const d = Math.hypot(x - g.x, z - g.z);
-  let v = 1 - smoothstep(g.r * 0.7, g.r * 1.9, d);
-  v += 0.55 * (1 - smoothstep(60, 240, Math.hypot(x - 650, z - 470)));
-  v += 0.35 * (1 - smoothstep(80, 260, Math.hypot(x - 980, z - 900)));
-  v += 0.35 * (1 - smoothstep(60, 200, Math.hypot(x - 1300, z - 300)));
+  let v = 0;
+  for (const g of POIS) {
+    if (g.kind !== 'forest') continue;
+    v += 1 - smoothstep(g.r * 0.7, g.r * 1.9, Math.hypot(x - g.x, z - g.z));
+  }
+  for (const [wx, wz, r0, r1, w] of MAP.woods) v += w * (1 - smoothstep(r0, r1, Math.hypot(x - wx, z - wz)));
   v += fbm(x / 90, z / 90, 61, 3) * 0.45;
   return clamp(v, 0, 1);
+}
+
+/** Wüsteninsel: grüne Flecken um Palmenhain und Seen (Oasen) */
+export function oasis(x: number, z: number): boolean {
+  if (MAP.theme !== 'desert') return false;
+  for (const p of POIS) if (p.kind === 'forest' && Math.hypot(x - p.x, z - p.z) < p.r * 1.15) return true;
+  for (const l of LAKES) if (Math.hypot(x - l.x, z - l.z) < l.r * 2.6) return true;
+  return false;
 }
 
 let shared: Terrain | null = null;

@@ -6,6 +6,7 @@ import type { GroundItem, MatchEvent } from '../../../shared/src/match';
 import { copyBody, newBody, stepBody, type Body } from '../../../shared/src/movement';
 import { decodeFrame, encodeInputs, encodeSpectate, type Frame, type NetPlayer, type NetVehicle, type SelfState, type StartInfo, type SyncData } from '../../../shared/src/protocol';
 import { getTerrain } from '../../../shared/src/terrain';
+import { activateMap } from '../core/maps';
 import { Btn, Mode, Phase, type MatchConfig, type PlacementResult, type PlayerInput, type RosterEntry } from '../../../shared/src/types';
 import { copyVehicle, newVehicle, stepVehicle, type Vehicle } from '../../../shared/src/vehicle';
 import { World } from '../../../shared/src/world';
@@ -113,6 +114,8 @@ export class Session {
     this.roster.clear();
     for (const r of s.roster) this.roster.set(r.id, r);
     if (!this.world) {
+      // Insel des Matches aktivieren (Gäste kennen sie erst jetzt; fehlt die Höhenkarte, wird gerechnet)
+      activateMap(s.config.map);
       this.world = new World(getTerrain());
       this.content = generateWorld(this.world);
     }

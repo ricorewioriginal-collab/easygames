@@ -1,7 +1,7 @@
 # RIFTZONE
 
 Ein eigenständiges 3D-Third-Person-Battle-Royale für Browser, Handy und Tablet. Bis zu 100 Teilnehmer springen aus
-der **Riftfähre** über der Insel **Aurelia** ab, gleiten zu einem von 14 Orten, plündern Waffen und Ausrüstung, bauen
+der **Riftfähre** über einer von drei Inseln ab (**Aurelia**, die Winterinsel **Frostmark** oder die Wüsteninsel **Sandmeer**), gleiten zu einem von 14 Orten, plündern Waffen und Ausrüstung, bauen
 Deckung und überleben den schrumpfenden **Riftsturm**. Offline gegen Bots (Web Worker), online **ohne Server** (ein Gerät eröffnet einen Raum und ist selbst der Server,
 Freunde treten mit dem 5-stelligen Code oder dem Link `?room=CODE` bei; Vermittlung über Firebase, gespielt wird direkt
 per WebRTC) oder über einen eigenen Server – mit identischem Simulationscode überall.

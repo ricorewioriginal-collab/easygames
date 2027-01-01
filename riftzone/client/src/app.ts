@@ -2,7 +2,8 @@
 // Einstellungen, Gruppe/Freunde, Matchmaking, Ladebildschirm, Match, Ergebnis.
 import { BACKS, EMOTES, GLIDERS, HATS, OUTFITS, PICKAXES, RARITY_LABEL, SKINS, VICTORY_POSES } from '../../shared/src/cosmetics';
 import { HEROES, heroOfOutfit } from '../../shared/src/heroes';
-import { POIS } from '../../shared/src/mapdef';
+import { DEFAULT_MAP, MAP, MAPS, POIS, mapById } from '../../shared/src/mapdef';
+import { activateMap, currentMap, fetchHeights, mapThumb } from './core/maps';
 import { MAX_LEVEL, levelFromXp } from '../../shared/src/progression';
 import { MODES, isLive, rankDelta, rankOf, rankSkill, RANK_COLORS, type ModeId } from '../../shared/src/modes';
 import { icon } from './ui/icons';
@@ -22,7 +23,6 @@ import { preloadHumans } from './render/humans';
 import { preloadBuggy } from './render/cars';
 import { loadSurfaces } from './render/surfaces';
 import type { Renderer3D } from './render/renderer';
-import type { ColorMap } from './render/terrain';
 import { confirmDialog, toast } from './ui/overlays';
 
 type Kind = 'offline' | 'public' | 'private';
@@ -37,9 +37,11 @@ interface ModeChoice {
   zone: 'normal' | 'fast';
   time: 'random' | 'day' | 'evening' | 'night';
   weather: 'random' | 'clear' | 'rain' | 'fog';
+  /** Insel (mapdef.ts) */
+  map: string;
 }
 
-const DEFAULT_MODE: ModeChoice = { mode: 'br', kind: 'offline', teamSize: 1, build: true, players: 60, botSkill: 1, zone: 'normal', time: 'random', weather: 'random' };
+const DEFAULT_MODE: ModeChoice = { mode: 'br', kind: 'offline', teamSize: 1, build: true, players: 60, botSkill: 1, zone: 'normal', time: 'random', weather: 'random', map: DEFAULT_MAP };
 const TEAM_LABEL: Record<number, string> = { 1: 'Solo', 2: 'Duo', 4: 'Squad' };
 
 interface Friend {
@@ -74,11 +76,7 @@ export class App {
   private p2p: { role: 'host' | 'guest'; code: string; host: P2PHost | null } | null = null;
   private p2pAsk = 0;
 
-  constructor(
-    private readonly R: Renderer3D,
-    private readonly colors: ColorMap,
-    private readonly heights: Uint16Array | null,
-  ) {
+  constructor(private readonly R: Renderer3D) {
     this.ui = document.getElementById('ui')!;
     void preloadHumans();
     preloadBuggy().catch((e) => console.warn('Buggy nicht geladen', e));
@@ -87,6 +85,7 @@ export class App {
     this.mode = { ...DEFAULT_MODE, ...load<Partial<ModeChoice>>('mode', {}), kind: 'offline' };   // Start immer offline mit Bots; online wählt man im Menü
     if (!MODES[this.mode.mode]) this.mode.mode = 'br';
     if (this.mode.mode === 'br' && !this.mode.build) this.mode.mode = 'zero';   // alte Einstellung „ohne Bauen“
+    this.mode.map = mapById(this.mode.map).id;
     this.watchLive();
     this.friends = load<Friend[]>('friends', []);
     this.online.onStatus = (s, reason) => {
@@ -217,7 +216,7 @@ export class App {
     if (this.p2p && !this.live) return `Raum ${this.p2p.code} · ${this.onlineState === 'open' ? `${this.priv?.members.length ?? 1} dabei` : 'verbinde …'}`;
     if (m.kind === 'public') return 'Online · Matchmaking';
     if (m.mode === 'ranked') return rankOf(profile.data.rank ?? 0).label;
-    return `${Math.min(m.players, MODES[m.mode].maxPlayers)} Rifter · Bots ${['leicht', 'normal', 'schwer'][m.botSkill]}`;
+    return `${mapById(m.map).name} · ${Math.min(m.players, MODES[m.mode].maxPlayers)} Rifter · Bots ${['leicht', 'normal', 'schwer'][m.botSkill]}`;
   }
 
   showLobby(): void {
@@ -444,7 +443,7 @@ export class App {
   private async openRoom(): Promise<void> {
     if (this.p2p) return;
     this.online.disconnect();
-    const host = new P2PHost(this.heights);
+    const host = new P2PHost(currentMap().heights, MAP.id);
     host.onError = (msg) => {
       toast(msg, 4000);
       this.leaveRoom();
@@ -581,6 +580,24 @@ export class App {
       h(
         'div',
         { class: 'scroll mlist' },
+        h('h3', { class: 'mhead' }, 'Insel wählen'),
+        h(
+          'div',
+          { class: 'maprow' },
+          MAPS.map((mp) => {
+            const card = h(
+              'button',
+              { class: `mapcard th-${mp.theme} ${m.map === mp.id ? 'on' : ''}`, onclick: () => (put({ map: mp.id }), this.showModes(more)) },
+              h('span', { class: 'thumb' }),
+              h('span', { class: 'mt' }, h('small', null, mp.tag), h('b', null, mp.name), h('span', null, mp.text)),
+            );
+            // Kartenbild nachladen (echte Insel aus Höhenkarte und Geländefarben)
+            void mapThumb(mp.id).then((u) => ((card.firstElementChild as HTMLElement).style.backgroundImage = `url(${u})`));
+            return card;
+          }),
+        ),
+        h('small', { class: 'muted' }, 'Live-Insel und Online-Suche spielen immer auf Aurelia, Freundesräume auf der Insel des Gastgebers.'),
+        h('h3', { class: 'mhead' }, 'Modus'),
         h('div', { class: 'mgrid' }, tile('live', true), tile('br', true), tile('zero'), tile('reload'), tile('blitz'), tile('ranked'), tile('meet', true)),
         h('button', { class: 'btn small', onclick: () => this.showModes(!more) }, more ? 'Eigene Regeln schließen' : 'Eigene Regeln'),
         more
@@ -629,13 +646,14 @@ export class App {
       zoneScale: R.zoneScale * (m.zone === 'fast' && R.zoneScale === 1 ? 0.55 : 1),
       timeOfDay: time,
       weather,
+      map: mapById(m.map).id,
       label: `${R.name}${R.sizes.length > 1 ? ` · ${TEAM_LABEL[m.teamSize]}` : ''}`,
     });
   }
 
   private createPrivate(): void {
     const c = this.matchConfig();
-    this.online.send({ t: 'private.create', cfg: { mode: c.mode, teamSize: c.teamSize, build: c.build, maxPlayers: c.maxPlayers, fillBots: true, botSkill: c.botSkill, zoneScale: c.zoneScale } });
+    this.online.send({ t: 'private.create', cfg: { mode: c.mode, teamSize: c.teamSize, build: c.build, maxPlayers: c.maxPlayers, fillBots: true, botSkill: c.botSkill, zoneScale: c.zoneScale, map: c.map } });
   }
 
   // ---------------- Live-Insel ----------------
@@ -724,7 +742,9 @@ export class App {
     if (!L) return;
     L.step = 'host';
     this.liveScreen('Gerade ist niemand da – du eröffnest die Insel. Wer jetzt auf „Live“ tippt, landet bei dir.');
-    const host = new P2PHost(this.heights);
+    // Die Live-Insel ist immer Aurelia (alle landen auf derselben Insel)
+    await fetchHeights(DEFAULT_MAP);
+    const host = new P2PHost(activateMap(DEFAULT_MAP).heights, DEFAULT_MAP);
     let code = '';
     let taken = false;
     for (const c of L.free) {
@@ -755,7 +775,7 @@ export class App {
     this.live = null;
     toast('Keine Verbindung zu anderen – du spielst die Insel mit Bots', 4500);
     const R = MODES[mode];
-    this.launch(new LocalTransport(defaultConfig({ mode, teamSize: 1, build: R.build, maxPlayers: R.players, timeOfDay: 13 }), profile.data.name, this.lookCos(), this.heights), false, R.name, mode);
+    this.launch(new LocalTransport(defaultConfig({ mode, teamSize: 1, build: R.build, maxPlayers: R.players, timeOfDay: 13 }), profile.data.name, this.lookCos(), activateMap(DEFAULT_MAP).heights), false, R.name, mode);
   }
 
   /** Raum, dessen Gastgeber gerade eingefroren ist */
@@ -811,7 +831,7 @@ export class App {
     const m = this.mode;
     this.live = null;
     if (m.kind === 'offline') {
-      this.startOffline();
+      void this.startOffline();
       return;
     }
     if (this.onlineState !== 'open') {
@@ -952,7 +972,7 @@ export class App {
       'Rauch nimmt auch Bots die Sicht.',
       'Markiere Gegner für dein Team: Taste T, auf dem Handy das Pin-Symbol.',
       'Wände aus Metall halten am meisten aus, brauchen aber Zeit, bis sie fest sind.',
-      `Bekannte Orte: ${POIS.slice(0, 6).map((p) => p.name).join(', ')} …`,
+      `Orte auf ${MAP.name}: ${POIS.slice(0, 6).map((p) => p.name).join(', ')} …`,
     ];
     this.set(
       h(
@@ -968,9 +988,10 @@ export class App {
     );
   }
 
-  private startOffline(): void {
+  private async startOffline(): Promise<void> {
     const cfg = this.matchConfig();
-    this.launch(new LocalTransport(cfg, profile.data.name, this.lookCos(), this.heights), false, cfg.label, cfg.mode);
+    await fetchHeights(mapById(cfg.map).id);
+    this.launch(new LocalTransport(cfg, profile.data.name, this.lookCos(), activateMap(cfg.map).heights), false, cfg.label, cfg.mode);
   }
 
   private startOnline(mode: ModeId): void {
@@ -996,7 +1017,6 @@ export class App {
           online,
           modeLabel: label,
           ui: this.ui,
-          colors: this.colors,
           onEnd: (r, selfId, winner, session) => this.onMatchEnd(r, selfId, winner, session, online, label),
           onExit: (reason) => void (this.game === game && this.exitGame(reason)),
           openSettings: (onClose) => this.showSettings(() => {

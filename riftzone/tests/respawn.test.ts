@@ -7,7 +7,7 @@ import { World } from '../shared/src/world';
 import { Btn, Mode, defaultConfig, defaultCosmetics } from '../shared/src/types';
 import { flatTerrain } from './helpers';
 
-const EMPTY = { loot: [], vehicles: [], decor: [], buildings: [] };
+const EMPTY = { loot: [], vehicles: [], decor: [], buildings: [], trims: [] };
 
 test('Rückkehr nach dem Aus: alte Laufeingabe wird nicht wiederholt', () => {
   const m = new Match(defaultConfig({ seed: 1, teamSize: 1, maxPlayers: 2, mode: 'live' }), new World(flatTerrain(10)), EMPTY);
@@ -51,4 +51,25 @@ test('Wiederverbindung im Aus: die KI gibt die Figur wieder ab', () => {
     z = me.body.z;
   for (let i = 0; i < 90; i++) room.step();
   assert.ok(Math.hypot(me.body.x - x, me.body.z - z) < 0.01, 'Figur bewegt sich ohne Eingabe');
+});
+
+test('Riftanomalien: Ereignis geht über das Netz, Schildwelle und Heilnebel wirken', async () => {
+  const { ANOMALIES } = await import('../shared/src/match');
+  const { decodeFrame, encodeFrame } = await import('../shared/src/protocol');
+  const m = new Match(defaultConfig({ seed: 2, teamSize: 1, maxPlayers: 2 }), new World(flatTerrain(10)), EMPTY);
+  const a = m.addPlayer('A', 0, false, defaultCosmetics());
+  m.addPlayer('B', 1, false, defaultCosmetics());
+  m.start();
+  a.body.mode = Mode.Ground;
+  a.alive = true;
+  m.events = [];
+  m.anomaly(ANOMALIES.findIndex((x) => x.id === 'shield'));
+  assert.equal(a.shield, 50);
+  const f = decodeFrame(encodeFrame(m, { viewer: a, focus: a, ack: 0, events: m.events }))!;
+  assert.ok(f.events.some((e) => e.t === 'anomaly'), 'Ereignis kommt nicht an');
+  a.hp = 40;
+  m.anomaly(ANOMALIES.findIndex((x) => x.id === 'heal'));
+  (m as unknown as { phase: number }).phase = 1; // Phase.Play
+  for (let i = 0; i < 90; i++) m.step();
+  assert.ok(a.hp > 45, 'Heilnebel heilt nicht');
 });

@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "version": "f3fbf97db7df",
- "generated": "2027-01-01T11:16:42+00:00",
- "commit": "41a38c9bff9bc6377a0c59f5b1ef0d5bf4324989",
- "pinned": true,
+ "version": "11b8fdb1b985",
+ "generated": "2027-01-01T11:48:48+00:00",
+ "commit": null,
+ "pinned": false,
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -26299,8 +26299,8 @@
   },
   {
    "p": "guides/riftzone.json",
-   "s": 29712,
-   "h": "35c022dfc521356598dffe0425c042d18af94c0a41092065b4a420903197f858"
+   "s": 33868,
+   "h": "55b2c9ffad08b4e9ae96c844ed174ed1225f2ffee53a6eb24ad17f18ff514768"
   },
   {
    "p": "guides/saftblitz.json",
@@ -40338,14 +40338,14 @@
    "h": "66125de5fca475f4fc3265a36f83581a17bb1b4fb9f19b590bba16117119d5de"
   },
   {
-   "p": "riftzone/app/assets/index-01aad92114.js",
-   "s": 1256646,
-   "h": "01aad92114c55967ebe0e56b5c7d50ee72d347cecadc9cc8216d70e5a99f71fd"
+   "p": "riftzone/app/assets/index-7d493e5913.js",
+   "s": 1267882,
+   "h": "7d493e591345399527c54ecc97092d9160e19547c6320c25f22f311c22c0857b"
   },
   {
-   "p": "riftzone/app/assets/index-e742dc4a27.css",
-   "s": 61502,
-   "h": "e742dc4a2733be37b51cf296b8bf0fdfceddee1c3b160996f913c2eb868b760e"
+   "p": "riftzone/app/assets/index-9da71fa9ae.css",
+   "s": 62456,
+   "h": "9da71fa9ae66654acee7b0b4afe63f89bccba91e42334496968014f42b261167"
   },
   {
    "p": "riftzone/app/assets/logo.webp",
@@ -41383,14 +41383,24 @@
    "h": "ab5afcd59b7d217d47449b4d117b2ccd07b0de35bcb2eeb0973de6dd5b141468"
   },
   {
-   "p": "riftzone/app/assets/worker-f730618d4c.js",
-   "s": 162504,
-   "h": "f730618d4cc6438747987ae371a8934154fd9ab1b77c6475ff157e4c056b8bf5"
+   "p": "riftzone/app/assets/worker-357b9b62a0.js",
+   "s": 171464,
+   "h": "357b9b62a0f1103e10da3d2da5140c671d670b80daadba7aa9e6cdace10ec2eb"
   },
   {
    "p": "riftzone/app/favicon.svg",
    "s": 454,
    "h": "aac0bb2d363093a24c4193c85dbf97743467c4a617f6c44237304432d1209e38"
+  },
+  {
+   "p": "riftzone/app/heightmap-frostmark.bin",
+   "s": 1182722,
+   "h": "22b2c5038ee33f337493998a044ac3cc5fad1337dfe1f3721cb11259e8d8f0a7"
+  },
+  {
+   "p": "riftzone/app/heightmap-sandmeer.bin",
+   "s": 1182722,
+   "h": "fc3be28d24b23455c04b211391846363b3ebeddc61fcaaa4fe673a8671afb52d"
   },
   {
    "p": "riftzone/app/heightmap.bin",
@@ -41400,7 +41410,7 @@
   {
    "p": "riftzone/app/index.html",
    "s": 2209,
-   "h": "a08f87f04e9de9f298dcef7387cf4fed09e1692b7e025b62158f365160d4e1b6"
+   "h": "19f88fab9bf251fbc1e4771b69e3f8a59651b755c58524b4d70fb3447a104a54"
   },
   {
    "p": "riftzone/card.png",
@@ -42779,8 +42789,8 @@
   },
   {
    "p": "riftzone/client/src/ui/lobby.css",
-   "s": 19487,
-   "h": "ac1820d8818ac88caafa7db615bb414dcd6b873391895db6b09e32387d7c9751"
+   "s": 20649,
+   "h": "c8e77dfd9b8aab3b0e5f810bfcacb29e8cfcee27c54eab280ab162285c882e3e"
   },
   {
    "p": "riftzone/client/src/ui/styles.css",
@@ -42849,8 +42859,8 @@
   },
   {
    "p": "riftzone/scripts/build.mjs",
-   "s": 3826,
-   "h": "d6090a5b49eadf110466029e98a6bd15f3f46a943625a21e06ebde8c016c0258"
+   "s": 3843,
+   "h": "3f79638c06094f74a82e2af8fe5c9e9ddc21dfa255fa0a7dc78220671baf64a4"
   },
   {
    "p": "riftzone/scripts/serve.mjs",
@@ -45399,8 +45409,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 244835,
-   "h": "5b7ee5f64cafb4309700951d7fe7bc9c818c636fff66cff9bb0b07a7960c61d3"
+   "s": 244836,
+   "h": "913455fe8a781f6bb31cd8489d29f14b7672cc828d8f5d47356267ba57b5d89e"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",

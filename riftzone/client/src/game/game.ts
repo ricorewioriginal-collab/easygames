@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { BUILD_COST, BUS_HEIGHT, DT, MAP_SIZE, PLAYER_HEIGHT, TICK_RATE, WATER_LEVEL } from '../../../shared/src/constants';
 import { computePlacement } from '../../../shared/src/building';
 import { DropKind, GRENADE_ID, WEAPONS, consumable, fireInterval, itemName, weapon } from '../../../shared/src/items';
-import { NO_SHOOTER, SUPPLY_DROP, SUPPLY_STYLE, Sfx, type MatchEvent } from '../../../shared/src/match';
+import { ANOMALIES, NO_SHOOTER, SUPPLY_DROP, SUPPLY_STYLE, Sfx, type MatchEvent } from '../../../shared/src/match';
 import { clamp, lerp } from '../../../shared/src/math';
 import { bodyHeight } from '../../../shared/src/movement';
 import { Kind } from '../../../shared/src/pieces';
@@ -32,7 +32,9 @@ import { Sky } from '../render/sky';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { StructureView } from '../render/structures';
 import { tickSurfaces } from '../render/surfaces';
-import { ColorMap, TerrainView } from '../render/terrain';
+import { TerrainView } from '../render/terrain';
+import { currentMap } from '../core/maps';
+import { MAP } from '../../../shared/src/mapdef';
 import { DecorView } from '../render/decor';
 import { Vegetation } from '../render/vegetation';
 import { GroundShade, shadeUniforms } from '../render/shade';
@@ -54,7 +56,6 @@ export interface GameOptions {
   online: boolean;
   modeLabel: string;
   ui: HTMLElement;
-  colors: ColorMap;
   onEnd: (results: PlacementResult[], selfId: number, winnerTeam: number, session: Session) => void;
   onExit: (reason?: string) => void;
   openSettings: (onClose: () => void) => void;
@@ -252,7 +253,7 @@ export class Game {
     this.sky.sunHour = s.config!.timeOfDay;
     this.shade = new GroundShade(w, getTerrain(), s.content!, sunDirection(this.sky.sunHour), this.R.gl);
     this.scene.add(this.blobs.mesh, this.smoke.mesh, this.rings.group);
-    this.terrainView = new TerrainView(getTerrain(), this.opts.colors);
+    this.terrainView = new TerrainView(getTerrain(), currentMap().colors);
     this.scene.add(this.terrainView.group);
     this.structures = new StructureView(w, s.content!.trims);
     this.scene.add(this.structures.group);
@@ -260,7 +261,7 @@ export class Game {
     this.scene.add(this.vegetation.group);
     this.decor = new DecorView(s.content!.decor);
     this.scene.add(this.decor.group);
-    const mapImg = renderMapImage(this.opts.colors, getTerrain(), w, 1024, this.session.content?.buildings ?? []);
+    const mapImg = renderMapImage(currentMap().colors, getTerrain(), w, 1024, this.session.content?.buildings ?? []);
     this.hud = new Hud(mapImg);
     this.hud.onSlotTap = (n) => this.pendingActs.push(packAct(Act.Slot, n));
     this.hud.onSpectate = (d) => this.cycleSpectate(d);
@@ -284,7 +285,10 @@ export class Game {
     const cfg = s.config!;
     this.hourStart = cfg.timeOfDay;
     this.sky.hour = cfg.timeOfDay;
-    this.sky.setWeather(cfg.weather);
+    // Winterinsel: Regen wird zu dichtem Schneefall, sonst leichter Schnee; Wüste: statt Regen Dunst
+    const theme = MAP.theme;
+    this.sky.setWeather(theme === 'frost' && cfg.weather === 1 ? 2 : theme === 'desert' && cfg.weather === 1 ? 2 : cfg.weather);
+    this.sky.setSnow(theme === 'frost', cfg.weather !== 0);
     this.items.sync(s.items, (r) => rarityColor(r, settings.data.colorblind));
     this.applyQuality(this.R.profile);
     const bus = s.bus;
@@ -1399,6 +1403,14 @@ export class Game {
           if (e.by !== e.pid) this.hud?.feed(`${s.name(e.by)} hat ${s.name(e.pid)} zurückgeholt`, e.pid === me || e.by === me);
           if (e.pid === me) this.hud?.big(e.by === e.pid ? 'Weiter geht’s!' : 'Du bist zurück!', '', 1.6);
           break;
+        case 'anomaly': {
+          const a = ANOMALIES[e.k];
+          if (!a) break;
+          this.hud?.big(`Riftanomalie: ${a.name}`, a.text, 4.5);
+          this.hud?.feed(`Riftanomalie: ${a.name}`, true);
+          audio.play('zoneWarn', null, 0.8);
+          break;
+        }
         case 'zone': {
           const z = frame.zone;
           if (z.shrinking && !this.lastZoneShrink) {

@@ -178,6 +178,9 @@ export class Sky {
   sunHour = 16;
   weather = 0;
   private rain: THREE.LineSegments | null = null;
+  private snow: THREE.Points | null = null;
+  private snowPos: Float32Array | null = null;
+  private snowT = 0;
   private rainPos: Float32Array | null = null;
   shadowSize = 2048;
   private readonly topC = new THREE.Color();
@@ -241,6 +244,26 @@ export class Sky {
       (this.sun.shadow as { map: THREE.WebGLRenderTarget | null }).map = null;
     }
     this.sun.shadow.mapSize.set(size, size);
+  }
+
+  /** Schneefall (Winterinsel): leise treibende Flocken um die Kamera, dicht = stärkerer Fall */
+  setSnow(on: boolean, dense = false): void {
+    if (!on) {
+      if (this.snow) this.snow.visible = false;
+      return;
+    }
+    if (!this.snow) {
+      const n = 2600;
+      this.snowPos = new Float32Array(n * 3);
+      for (let i = 0; i < n; i++) this.snowPos.set([(Math.random() - 0.5) * 60, Math.random() * 36, (Math.random() - 0.5) * 60], i * 3);
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(this.snowPos, 3));
+      this.snow = new THREE.Points(g, new THREE.PointsMaterial({ color: 0xffffff, size: 0.16, transparent: true, opacity: 0.85, depthWrite: false }));
+      this.snow.frustumCulled = false;
+      this.group.add(this.snow);
+    }
+    this.snow.visible = true;
+    this.snow.geometry.setDrawRange(0, dense ? 2600 : 1300);
   }
 
   setWeather(w: number): void {
@@ -320,6 +343,27 @@ export class Sky {
     this.fog.far = this.viewDistance * fogMul + Math.max(0, cam.y - 40) * 1.8;
     this.fog.near = Math.min(this.fog.far * 0.3, 120 * fogMul);
     this.dome.position.copy(cam);
+    if (this.snow?.visible && this.snowPos) {
+      this.snow.position.set(Math.floor(cam.x / 60) * 60, cam.y - 14, Math.floor(cam.z / 60) * 60);
+      const p = this.snowPos;
+      this.snowT += dt;
+      const fall = dt * 2.2,
+        ox = this.snow.position.x,
+        oz = this.snow.position.z;
+      for (let k = 0; k < p.length; k += 3) {
+        p[k]! += Math.sin(this.snowT * 0.7 + k) * dt * 0.6;
+        p[k + 1]! -= fall * (0.7 + ((k * 7) % 10) / 16);
+        if (p[k + 1]! < 0) p[k + 1]! += 36;
+        // Flocken um die Kamera halten (Block wandert in 60-m-Schritten mit)
+        const wx = ox + p[k]! - cam.x,
+          wz = oz + p[k + 2]! - cam.z;
+        if (wx > 30) p[k]! -= 60;
+        else if (wx < -30) p[k]! += 60;
+        if (wz > 30) p[k + 2]! -= 60;
+        else if (wz < -30) p[k + 2]! += 60;
+      }
+      (this.snow.geometry.attributes.position as THREE.BufferAttribute).needsUpdate = true;
+    }
     if (this.rain && this.rainPos) {
       this.rain.visible = this.weather === 1;
       this.rain.position.set(cam.x, cam.y - 10, cam.z);

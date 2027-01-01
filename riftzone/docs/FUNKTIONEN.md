@@ -1,6 +1,6 @@
 # Umgesetzte Funktionen – ehrliche Übersicht
 
-Stand: Dezember 2026. „Umgesetzt“ heißt: im Spiel vorhanden, mit dem Spielsystem verbunden und durch Tests oder
+Stand: Januar 2027. „Umgesetzt“ heißt: im Spiel vorhanden, mit dem Spielsystem verbunden und durch Tests oder
 Browserläufe geprüft. Einschränkungen stehen ausdrücklich dabei.
 
 ## Spielablauf
@@ -17,6 +17,8 @@ Browserläufe geprüft. Einschränkungen stehen ausdrücklich dabei.
 | Versorgungskisten aus der Luft | ✅ Phasen 1–4 schwebt eine Kiste am Schirm in den neuen Kreis (Schild mit Entfernung), zwei starke Waffen, Munition, Schildtank, Material |
 | Wiedereinstieg im Team | ✅ Riftsplitter des Ausgeschiedenen 90 s lang aufheben → Rückkehr nach 5 s im freien Fall über dem Team (bis Sturmphase 5) |
 | Ergebnis, EP, Herausforderungen | ✅ |
+| Riftanomalien | ✅ ab Sturmphase 2 oft ein Ereignis für alle: Beuteregen, Heilnebel, Schildwelle, Nachschub (`ANOMALIES` in `match.ts`) |
+| Rückkehr/Wiederbeleben ohne Altlasten | ✅ alte Eingaben, Stieransturm, Nachladen usw. werden gelöscht; nach Wiederverbindung im Aus gibt die KI die Figur ab (`tests/respawn.test.ts`) |
 
 ## Spielmodi
 
@@ -34,6 +36,7 @@ Browserläufe geprüft. Einschränkungen stehen ausdrücklich dabei.
 | Sprinten, Springen, Ducken, Rutschen, Klettern (Kanten bis 2,4 m), Schwimmen | ✅ |
 | Fallschaden, Sprungpads | ✅ |
 | Ausdauer beim Sprinten, Wandtritt, Abrollen, Türen im Sprint aufstoßen | ✅ |
+| Kantensprung (Sprint-Sprung an Dach- oder Klippenkante trägt höher und weiter), Sprint-Kriechen im Niedergeschlagen-Zustand | ✅ in `movement.ts`, auch in der Vorhersage |
 | Riftgeräte: Stoßwelle, Rauchkapsel, Flaschenrift, Notfallset | ✅ |
 | Münzen, Riftautomaten, Werkbänke zum Aufwerten, mythische Seltenheit | ✅ |
 | Drei Wächter mit Wachen, mythischer Waffe und Riftsiegel | ✅ |
@@ -73,7 +76,7 @@ Browserläufe geprüft. Einschränkungen stehen ausdrücklich dabei.
 | Möblierte Häuser und Straßenrequisiten (32 Modelle) | ✅ `shared/src/props.ts`, `render/props.ts` |
 | Wasser mit Tiefe und Brandung, Wolkenhimmel, Rauch, Staub, Riftringe | ✅ |
 | Kopfteile, Rückenteile und Gleiter mit je eigener Form | ✅ `render/cosgear.ts` |
-| Handgestaltete Insel (1,5 × 1,5 km) mit 14 Orten, Fluss, Seen, Straßen, Brücken, Berg mit Schnee, Wüstenschlucht, Krater | ✅ |
+| Drei handgestaltete Inseln (je 1,5 × 1,5 km, 14 Orte, Fluss, Seen, Straßen, Brücken, Krater, Wächter): Aurelia, Frostmark (Winter, Schneefall), Sandmeer (Wüste, Tafelberge, Oase) | ✅ `shared/src/mapdef.ts`, Inselwahl mit Kartenbild im Modus-Menü. Live-Insel und eigener Server: immer Aurelia (ein Gelände je Serverprozess); Freundesräume: Insel des Gastgebers |
 | ~80 Gebäude mit Stockwerken, Treppen, Fenstern, Türen, Dächern; Einzelgehöfte | ✅ |
 | Terrain in 128-m-Abschnitten mit 4 Detailstufen, Ränder gegen Lücken, bedarfsgerechtes Laden/Freigeben | ✅ |
 | InstancedMesh für alle Bauteile, Bäume, Felsen, Gras; Abschnitts-Sichtbarkeit; Figuren-LOD (volle Figur nah, Silhouette fern) | ✅ |

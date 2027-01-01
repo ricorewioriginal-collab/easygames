@@ -3,6 +3,7 @@
 import { TICK_RATE } from '../../../shared/src/constants';
 import { MatchRoom, type RoomClient } from '../../../shared/src/room';
 import { Terrain, decodeHeights, setTerrain } from '../../../shared/src/terrain';
+import { useMap } from '../../../shared/src/mapdef';
 import type { Cosmetics, MatchConfig } from '../../../shared/src/types';
 import { Lobby, type Conn, type LobbyConfig } from '../../../server/src/lobby';
 
@@ -22,7 +23,7 @@ interface CreateMsg {
 
 // ---- Spiel ohne Server: dieses Gerät ist der Server (gleiche Lobby wie server/src), Verbindungen kommen über p2p.ts ----
 type HostMsg =
-  | { type: 'host'; heights: ArrayBuffer | null; cfg: LobbyConfig }
+  | { type: 'host'; heights: ArrayBuffer | null; map?: string; cfg: LobbyConfig }
   | { type: 'hopen'; id: number }
   | { type: 'hdata'; id: number; data: string | ArrayBuffer }
   | { type: 'hgone'; id: number };
@@ -31,8 +32,10 @@ const conns = new Map<number, Conn>();
 
 function onHost(msg: HostMsg): void {
   if (msg.type === 'host') {
-    if (msg.heights) setTerrain(new Terrain(decodeHeights(new Uint16Array(msg.heights))));
-    lobby = new Lobby(msg.cfg, null);
+    useMap(msg.map);
+    setTerrain(msg.heights ? new Terrain(decodeHeights(new Uint16Array(msg.heights))) : new Terrain());
+    // Gastgeber im Browser: ein Match zur Zeit, daher darf jede Runde ihre eigene Insel haben
+    lobby = new Lobby({ ...msg.cfg, switchMaps: true }, null);
     lobby.start();
     return;
   }
@@ -64,7 +67,8 @@ self.onmessage = (ev: MessageEvent) => {
   const msg = ev.data as CreateMsg | HostMsg | { type: 'input'; data: ArrayBuffer } | { type: 'pause'; paused: boolean } | { type: 'leave' } | { type: 'test'; amount: number };
   if (msg.type === 'host' || msg.type === 'hopen' || msg.type === 'hdata' || msg.type === 'hgone') return onHost(msg);
   if (msg.type === 'create') {
-    if (msg.heights) setTerrain(new Terrain(decodeHeights(new Uint16Array(msg.heights))));
+    useMap(msg.cfg.map);
+    setTerrain(msg.heights ? new Terrain(decodeHeights(new Uint16Array(msg.heights))) : new Terrain());
     room = new MatchRoom('lokal', msg.cfg, [{ key: 'me', name: msg.name, cos: msg.cos, party: 'me' }], 1);
     const client: RoomClient = {
       send: (d) => {

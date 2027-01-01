@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Produktions-Build mit esbuild (Alternative zu `vite build`, gleiche Ausgabe-Struktur in ../app).
-// Erzeugt: app/index.html, app/assets/*.js|css, app/heightmap.bin, statische Dateien aus client/public.
+// Erzeugt: app/index.html, app/assets/*.js|css, app/heightmap*.bin (eine je Insel), statische Dateien aus client/public.
 //   node scripts/build.mjs
 import { build } from 'esbuild';
 import { createHash } from 'node:crypto';

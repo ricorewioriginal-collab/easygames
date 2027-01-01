@@ -87,6 +87,8 @@ export interface MatchConfig {
   timeOfDay: number;
   weather: number;
   label: string;
+  /** Insel (mapdef.ts), fehlt = Aurelia */
+  map?: string;
 }
 
 export const defaultConfig = (over: Partial<MatchConfig> = {}): MatchConfig => ({

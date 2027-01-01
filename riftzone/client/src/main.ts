@@ -2,11 +2,12 @@
 import './ui/styles.css';
 import './ui/hud.css';
 import './ui/lobby.css';
-import { Terrain, decodeHeights, setTerrain } from '../../shared/src/terrain';
+import { mapById } from '../../shared/src/mapdef';
 import { App } from './app';
 import { Renderer3D } from './render/renderer';
-import { ColorMap } from './render/terrain';
 import { h } from './core/dom';
+import { activateMap, fetchHeights } from './core/maps';
+import { load } from './core/storage';
 
 const bootFill = document.getElementById('bootFill') as HTMLElement | null;
 const bootMsg = document.getElementById('bootMsg') as HTMLElement | null;
@@ -32,32 +33,14 @@ function fatal(msg: string): void {
   );
 }
 
-async function loadHeights(): Promise<Uint16Array | null> {
-  try {
-    const res = await fetch(new URL('heightmap.bin', document.baseURI).href);
-    if (!res.ok) return null;
-    const buf = await res.arrayBuffer();
-    if (buf.byteLength % 2 !== 0) return null;
-    return new Uint16Array(buf);
-  } catch {
-    return null;
-  }
-}
-
 async function boot(): Promise<void> {
   await step(8, 'Lade Insel …');
-  let heights = await loadHeights();
+  // Zuletzt gewählte Insel zuerst (die anderen lädt die Lobby bei Bedarf nach)
+  const first = mapById(load<{ map?: string }>('mode', {}).map).id;
+  await fetchHeights(first);
   await step(30, 'Forme Gelände …');
-  let terrain: Terrain;
-  if (heights) {
-    terrain = new Terrain(decodeHeights(heights));
-    if (terrain.h.length !== heights.length) heights = null;
-  } else {
-    terrain = new Terrain();
-  }
-  setTerrain(terrain);
   await step(55, 'Färbe Landschaft …');
-  const colors = new ColorMap(terrain);
+  activateMap(first);
   await step(80, 'Starte Grafik …');
   let renderer: Renderer3D;
   try {
@@ -67,7 +50,7 @@ async function boot(): Promise<void> {
     return;
   }
   await step(100, 'Bereit');
-  const app = new App(renderer, colors, heights);
+  const app = new App(renderer);
   (window as unknown as { riftzone: App }).riftzone = app;
   const bootEl = document.getElementById('boot');
   if (bootEl) {

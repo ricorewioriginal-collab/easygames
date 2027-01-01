@@ -1,10 +1,13 @@
 // Vorgerendertes Kartenbild der Insel (für Minikarte und große Karte).
 import { MAP_SIZE } from '../../../shared/src/constants';
-import { POIS, ROADS, TOWN } from '../../../shared/src/mapdef';
+import { MAP, POIS, ROADS, TOWN } from '../../../shared/src/mapdef';
 import type { ColorMap } from '../render/terrain';
 import type { Terrain } from '../../../shared/src/terrain';
 import type { World } from '../../../shared/src/world';
 import { Kind } from '../../../shared/src/pieces';
+
+/** Untergrund der Orte auf der Karte je Insel-Art */
+const TOWN_GROUND = { green: [0.42, 0.66, 0.26], frost: [0.86, 0.9, 0.95], desert: [0.8, 0.68, 0.46] } as const;
 
 export function renderMapImage(colors: ColorMap, terrain: Terrain, world: World | null, size = 1024, houses: readonly { x: number; z: number; w: number; d: number; rot: number }[] = []): HTMLCanvasElement {
   const c = document.createElement('canvas');
@@ -22,9 +25,10 @@ export function renderMapImage(colors: ColorMap, terrain: Terrain, world: World 
       colors.sample(wx, wz, tmp);
       for (const t of towns)
         if ((wx - t.x) ** 2 + (wz - t.z) ** 2 < (t.r + 14) ** 2 && Math.max(tmp[0], tmp[1], tmp[2]) - Math.min(tmp[0], tmp[1], tmp[2]) < 0.12) {
-          tmp[0] = 0.42;
-          tmp[1] = 0.66;
-          tmp[2] = 0.26;
+          const [r, gg, b] = TOWN_GROUND[MAP.theme];
+          tmp[0] = r;
+          tmp[1] = gg;
+          tmp[2] = b;
         }
       terrain.normal(wx, wz, nrm);
       // Schummerung (Licht von Nordwest)
