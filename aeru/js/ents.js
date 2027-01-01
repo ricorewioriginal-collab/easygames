@@ -1,5 +1,6 @@
 /* AERU – Spielobjekte: Edelsteine, Funkel, Lichtfalter, Körbe/Krüge/Truhen, Gegner, Wollis, Eierdiebe, Drachenstatuen, Portale,
    Sprungpilze, Leuchtpfeile (Superansturm), Aufwinde, Flugziele. Jede Art hat ihre Schwäche: Panzer nur Ansturm, Riesen nur Feuer. */
+import { zeitring } from './uhr.js';
 import * as T from 'three';
 import { Creature } from './mon.js';
 import { mat, tex, uTime } from './kit.js';
@@ -27,6 +28,10 @@ export const FOE = {
   finsterling: { m: 'finster', s: 0.95, weak: 'both', ai: 'fly', sp: 4, r: 12, n: 'Finsterling', tief: 1 },
   kugelfisch: { m: 'kugel', s: 0.85, weak: 'flame', ai: 'fly', sp: 3, r: 10, n: 'Stachelkugel', tief: 1 },
   qualle: { m: 'qualle', s: 1, weak: 'flame', ai: 'fly', sp: 2, r: 8, n: 'Blitzqualle', tief: 1 },
+  weckling: { m: 'weckling', s: 0.8, weak: 'both', ai: 'walk', sp: 3.4, r: 11, n: 'Weckling' },
+  ritzel: { m: 'ritzel', s: 0.85, weak: 'charge', ai: 'walk', sp: 2.6, r: 9, n: 'Ritzelkäfer', metal: 1 },
+  kesselchen: { m: 'kesselchen', s: 0.8, weak: 'flame', ai: 'fly', sp: 3.6, r: 12, n: 'Kesselchen' },
+  stempler: { m: 'stempler', s: 0.95, weak: 'flame', ai: 'big', sp: 1.5, r: 9, n: 'Stempler', hp: 1 },
   irrlicht: { m: 'wisp', s: 0.7, weak: 'charge', ai: 'fly', sp: 3, r: 12, n: 'Grauschimmer' },
 };
 const V = new T.Vector3(), V2 = new T.Vector3(), M = new T.Matrix4(), Q = new T.Quaternion(), E = new T.Euler(), S1 = new T.Vector3(1, 1, 1);
@@ -90,7 +95,7 @@ export class Ents {
     // Eierdiebe (laufen eine Runde, sobald Aeru nahe kommt)
     for (const [i, q] of (L.thieves || []).entries()) { const pts = q.path.map(p => this.pos(p)), c = new Creature('dieb', { scale: 1.15 }); c.g.position.copy(pts[0]); scene.add(c.g); const egg = L.menschen ? schildMesh(q.egg) : eggMesh(q.egg || '#7ad0ff'); egg.position.set(0, 0.62, -0.32); egg.scale.setScalar(0.6); c.g.add(egg); this.thieves.push({ id: 'e' + i, c, pts, k: 0, p: c.g.position, yaw: 0, run: 0, sp: q.sp || 9.2, egg, col: q.egg || '#7ad0ff', name: q.name || 'Ei', done: false, laugh: 0 }); }
     // Drachenstatuen
-    const B = this.G.bau; for (const [i, q] of (L.dragons || []).entries()) { const p = L.zeugen ? this.platzFrei(this.pos(q.at)) : this.pos(q.at), me = L.menschen, ze = L.zeugen, y = me || ze ? p.y : B.plinth(p.x, p.z, 1.5), c = new Creature(q.m || 'alt_sonne', { scale: me ? 1.2 : 1, tint: me ? '#8c8ca4' : undefined }); c.g.position.set(p.x, y, p.z); c.g.rotation.y = q.ry ?? atan2(-p.x, -p.z); scene.add(c.g); c.update(0.5); const shell = me ? vergessen() : ze ? schweigeblase() : new T.Mesh(new T.IcosahedronGeometry(1, 1), crystalMat(q.cc || '#bfe4ff')); if (me) this.W.addCyl(p.x, p.z, 0.5, p.y + 1.7); else if (ze) shell.position.y = 1.15; else { shell.scale.set(1.25, 1.7, 1.25); shell.position.y = 1.35; } c.g.add(shell); this.dragons.push({ id: 'd' + i, q, c, p: c.g.position, shell, mensch: me, free: false, name: q.n, line: q.say }); }
+    const B = this.G.bau; for (const [i, q] of (L.dragons || []).entries()) { const p = L.zeugen || L.zappel ? this.platzFrei(this.pos(q.at)) : this.pos(q.at), me = L.menschen, ze = L.zeugen, y = me || ze || L.zappel ? p.y : B.plinth(p.x, p.z, 1.5), c = new Creature(q.m || 'alt_sonne', { scale: me ? 1.2 : 1, tint: me ? '#8c8ca4' : undefined }); c.g.position.set(p.x, y, p.z); c.g.rotation.y = q.ry ?? atan2(-p.x, -p.z); scene.add(c.g); c.update(0.5); const shell = me ? vergessen() : L.zappel ? zeitring() : ze ? schweigeblase() : new T.Mesh(new T.IcosahedronGeometry(1, 1), crystalMat(q.cc || '#bfe4ff')); if (me) this.W.addCyl(p.x, p.z, 0.5, p.y + 1.7); else if (L.zappel) c.g.rotation.y = q.ry ?? atan2(-p.x, -p.z); else if (ze) shell.position.y = 1.15; else { shell.scale.set(1.25, 1.7, 1.25); shell.position.y = 1.35; } c.g.add(shell); this.dragons.push({ id: 'd' + i, q, c, p: c.g.position, shell, mensch: me, free: false, name: q.n, line: q.say }); }
     // Portale (Heimatwelt) und Ausgang
     for (const q of L.portals || []) this.portal(q, scene);
     // Sonderflächen
@@ -139,10 +144,10 @@ export class Ents {
     // Gegner
     const fern = (p, c, r = 72) => { const w = abs(p.x - hp.x) + abs(p.z - hp.z) > r * 1.3 * max(0.62, this.G.Q?.weit || 1); if (w !== c.fern) { c.fern = w; c.g.visible = !w; } return w; }; for (const e of this.foes) if (e.st === 'gone' || !fern(e.p, e.c)) this.foe(e, dt * zl, h);
     for (const w of this.fodder) if (!w.dead && !fern(w.p, w.c, 60)) this.wolli(w, dt, h);
-    for (const s of this.thieves) this.thief(s, dt, h);
+    for (const s of this.thieves) this.thief(s, dt * (G.uhr?.stop ? 0.0001 : 1), h);
     for (const s of this.shots) { if (!s.on) continue; const d = dt * zl; s.t += d; s.p.addScaledVector(s.v, d); s.v.y -= s.g * d; s.o.position.copy(s.p); if (s.p.distanceTo(V.set(hp.x, hp.y + 0.5, hp.z)) < 0.75) { s.on = false; s.o.visible = false; G.hit(s.p); } if (s.t > 4 || s.p.y < this.W.terrain(s.p.x, s.p.z)) { s.on = false; s.o.visible = false; f.dust(s.p.x, s.p.y, s.p.z, 3, 0.5, s.col); } }
     // Drachen: Berührung befreit
-    for (const d of this.dragons) { if (fern(d.p, d.c, 100)) continue; if (d.free) d.c.update(dt); if (!d.free && hypot(hp.x - d.p.x, hp.z - d.p.z) < 2.3 && abs(hp.y - d.p.y) < 2.5) G.freeDragon(d); if (!d.free) { if (d.mensch) { d.shell.children.forEach((s, i) => { if (!i) s.position.y = 2.95 + sin(t * 2.2 + d.p.x) * 0.12; else { const a = t * 0.5 + i * 1.57; s.position.set(sin(a) * 0.75, 0.5 + (i % 2) * 0.9 + sin(t + i) * 0.15, cos(a) * 0.75); } }); d.c.update(dt * 0.25); } else if (this.L.zeugen) { d.shell.scale.set(1 + sin(t * 1.7 + d.p.x) * 0.04, 1 + cos(t * 1.9 + d.p.x) * 0.04, 1 + sin(t * 2.1) * 0.04); d.c.update(dt * 0.3); } else d.shell.material.emissiveIntensity = 0.25 + sin(t * 2 + d.p.x) * 0.1; } }
+    for (const d of this.dragons) { if (fern(d.p, d.c, 100)) continue; if (d.free) d.c.update(dt); if (!d.free && hypot(hp.x - d.p.x, hp.z - d.p.z) < 2.3 && abs(hp.y - d.p.y) < 2.5 && (!this.L.zappel || G.uhr.stop)) G.freeDragon(d); if (!d.free) { if (this.L.zappel) { /* uhr.js */ } else if (d.mensch) { d.shell.children.forEach((s, i) => { if (!i) s.position.y = 2.95 + sin(t * 2.2 + d.p.x) * 0.12; else { const a = t * 0.5 + i * 1.57; s.position.set(sin(a) * 0.75, 0.5 + (i % 2) * 0.9 + sin(t + i) * 0.15, cos(a) * 0.75); } }); d.c.update(dt * 0.25); } else if (this.L.zeugen) { d.shell.scale.set(1 + sin(t * 1.7 + d.p.x) * 0.04, 1 + cos(t * 1.9 + d.p.x) * 0.04, 1 + sin(t * 2.1) * 0.04); d.c.update(dt * 0.3); } else d.shell.material.emissiveIntensity = 0.25 + sin(t * 2 + d.p.x) * 0.1; } }
     for (const n of this.npcs) { n.c.update(dt); const d = hypot(hp.x - n.p.x, hp.z - n.p.z); if (d < 2.6 && abs(hp.y - n.p.y) < 2) { if (!n.near) { n.near = 1; G.npc(n); } } else if (d > 4) n.near = 0; n.c.g.rotation.y = damp(n.c.g.rotation.y, d < 8 ? atan2(hp.x - n.p.x, hp.z - n.p.z) : n.q.ry ?? 0, 3, dt); }
     // Portale
     for (const p of this.portals) { const d = hypot(hp.x - p.p.x, hp.z - p.p.z); if (d < 2.2 && abs(hp.y - p.p.y) < 2.5) { if (!p.in) { p.in = 1; G.portal(p); } } else if (d > 3.5) p.in = 0; p.near = d < 14; }

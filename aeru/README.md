@@ -6,7 +6,7 @@ Morbel der Graumacher hat alle Drachen in Kristall verwandelt, seine Krümeldieb
 
 ## Inhalt
 
-- **5 Reiche, 30 Gebiete** (`js/levels.js` Grunddaten, `js/welten.js` Ausbau und neue Level, `js/reich4.js` Menschenreich, `js/reich5.js` Tiefenblau unter Wasser, `js/aufgaben.js` Bewohner-Aufgaben): je Reich eine Heimatwelt mit Portalen, drei Abenteuer, eine Flugprüfung, ein Boss.
+- **6 Reiche, 36 Gebiete** (`js/levels.js` Grunddaten, `js/welten.js` Ausbau und neue Level, `js/reich4.js` Menschenreich, `js/reich5.js` Tiefenblau unter Wasser, `js/reich6.js` Uhrwerkstadt mit Zeitschleife, `js/aufgaben.js` Bewohner-Aufgaben): je Reich eine Heimatwelt mit Portalen, drei Abenteuer, eine Flugprüfung, ein Boss.
   Sonnwiesen (Sonnhof, Mühlenhang, Glimmerschlucht, Abendflug, Brams), Bernsteinhain (Eichenrast, Pilzmoor, Wurzelfeste, Glühwürmchenflug, Knollenkönigin), Wolkenzinnen (Zinnenhof, Frostgipfel, Sternwarte, Sturmflug, Morbel).
 - **Bewegung** (`js/hero.js`): Laufen, Sprung (halten = höher), Gleiten, Schweben, Ansturm, Superansturm (Pfeilstreifen), Kopfstoß, Feueratem, freier Flug.
 - **Sammeln** (`js/ents.js`): Edelsteine 1/2/5/10/25, Kristalldrachen (Kontrollpunkte mit Tipps), Eierdiebe, Körbe/Krüge/Truhen/Eisentruhen, Eisentore, Aufwinde, Pilzhüte, Lichtfalter für Funkel (Lebensanzeige Gold/Blau/Grün).
