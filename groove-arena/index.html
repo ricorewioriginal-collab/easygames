@@ -96,9 +96,12 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
     <p class="src" id="pSrc"></p>
     <button class="btn small nav" id="pOrig" hidden>🎬 Original-Tanz auf YouTube suchen</button>
     <p class="lbl">Wie tanzt du?</p><div class="seg" id="pInput"></div>
-    <div id="pCamBox" class="note"><p id="camMsg">📷 Kamera …</p><p class="hint small">Die Körper-Erkennung läuft nur auf diesem Gerät – es wird kein Bild hochgeladen.</p></div>
-    <div id="pRemoteTip" class="note" hidden><p>🎮 <b>Wii-Remote</b> oder <b>Joy-Con</b> in die rechte Hand nehmen und die Arm-Bewegungen nachmachen. Verbinden: <b>DolphinBar</b> auf <b>Modus 4</b> stellen und an der Remote 1 + 2 drücken – oder den Controller per Bluetooth mit dem PC koppeln. Dann hier verbinden (Chrome, Edge oder easygames für Windows).</p><p><button class="btn small" id="remConnect" type="button">🔗 Controller verbinden</button></p><ul id="remList" class="remList"></ul></div>
-    <div id="pPhoneTip" class="note" hidden><p>📱 Halte das Handy fest in der <b>rechten Hand</b> und mach die Arm-Bewegungen der Vortänzerin nach.</p></div>
+    <div id="pCamBox" class="note"><p id="camMsg">📷 Kamera …</p><select class="field nav camSel" id="camSel" aria-label="Kamera wählen" hidden></select><p class="hint small">Die Körper-Erkennung läuft nur auf diesem Gerät – es wird kein Bild hochgeladen.</p></div>
+    <div id="pRemoteTip" class="note" hidden><p>🎮 <b>Wii-Remote</b>, <b>PlayStation Move</b>, <b>DualShock 4</b>/<b>DualSense</b> oder <b>Joy-Con</b> in die rechte Hand nehmen und die Arm-Bewegungen nachmachen.</p><p class="hint small">Wii-Remote: <b>DolphinBar</b> auf <b>Modus 4</b> stellen und an der Remote 1 + 2 drücken, oder per Bluetooth koppeln. Move: einmal per Bluetooth mit dem PC koppeln (PS-Taste). PS4/PS5-Controller: USB-Kabel oder Bluetooth. Dann hier verbinden (Chrome, Edge oder easygames für Windows). Steuerkreuz und A (Wii) bzw. ✕/○ (Move) bedienen auch die Menüs.</p><p><button class="btn small" id="remConnect" type="button">🔗 Controller verbinden</button></p><ul id="remList" class="remList"></ul></div>
+    <div id="pPhoneTip" class="note" hidden><p>📱 Halte das Handy fest in der <b>rechten Hand</b> und mach die Arm-Bewegungen der Vortänzerin nach.</p>
+      <div id="phOwn"><p id="phOwnMsg"></p></div>
+      <div id="phPair" class="pair" hidden><div class="pairQr" id="pairQr">…</div><div><p>Handy als Controller koppeln · Code <b id="pairCode">····</b></p><p class="hint small" id="pairMsg"></p></div></div>
+      <div class="meter" id="phMeter" aria-hidden="true"><i></i></div></div>
     <p class="lbl">Schwierigkeit</p><div class="seg" id="pDiff"></div>
     <p class="lbl">Vortänzer</p><div class="seg small dzRow" id="pDancer"></div>
     <div id="pStyleRow"><p class="lbl">Tanzstil</p><div class="seg small" id="pStyle"></div></div>

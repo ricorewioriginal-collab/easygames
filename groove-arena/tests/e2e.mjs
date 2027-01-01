@@ -37,11 +37,11 @@ await p.evaluate(() => { GAApp.SYNC.AAAAAAAAAAA = { bpm: 120, beat0: .5 }; }); a
 ok(await p.evaluate(() => GAApp.D.locked && GAApp.D.ch.list.length > 50), 'Choreografie für den ganzen Song'); ok(/YouTube · Test Band/.test(await p.textContent('#dSrc')), 'Quelle beim Tanzen: ' + await p.textContent('#dSrc'));
 // Kamera-Posen einspielen: Spieler macht die Vortänzerin perfekt (spiegelbildlich) nach
 await p.evaluate(() => { const C = GAApp.C; window.__lm = t => { const Jp = C.joints(C.at(GAApp.D.ch, t).pose), lm = []; for (let i = 0; i < 33; i++) lm.push({ x: .5, y: .5, visibility: 1 }); const M = { 12: 'shL', 14: 'elL', 16: 'wrL', 11: 'shR', 13: 'elR', 15: 'wrR', 24: 'hpL', 26: 'knL', 28: 'anL', 23: 'hpR', 25: 'knR', 27: 'anR' }; for (const i in M) { const P = Jp[M[i]]; lm[i] = { x: .5 - P[0] * .25, y: .9 - P[1] * .25, visibility: .95 }; } return lm; };
-  GASense.Cam.stop(); GAApp.D.input = 'cam'; GASense.Cam.aspect = 1; const orig = GAApp.sim; window.__simCam = (sec) => { for (let i = 0; i < sec * 30; i++) { GASense.Cam.lm = window.__lm(GAApp.S.player.time() + .03); orig(1 / 30); } }; });
+  GASense.Cam.stop(); GAApp.D.input = 'cam'; GASense.Cam.aspect = 1; const orig = GAApp.sim; window.__simCam = (sec) => { for (let i = 0; i < sec * 30; i++) { GASense.Cam.lm = window.__lm(GAApp.S.player.time() + .03); GASense.Cam.hist.push({ t: performance.now() / 1000, lm: GASense.Cam.lm }); if (GASense.Cam.hist.length > 90) GASense.Cam.hist.splice(0, 30); orig(1 / 30); } }; });
 await p.evaluate(() => window.__simCam(40)); await p.waitForTimeout(700); await shot('dance');
 const c1 = await p.evaluate(() => GAApp.D.counts); ok(c1.perfekt > 20 && c1.perfekt > c1.daneben * 4, 'perfekt nachgetanzt: ' + JSON.stringify(c1));
 // falsche Haltung → schlechte Bewertung
-await p.evaluate(() => { const C = GAApp.C; GAApp.D.counts = { perfekt: 0, super: 0, gut: 0, ok: 0, daneben: 0 }; for (let i = 0; i < 300; i++) { GASense.Cam.lm = window.__lm(3); GAApp.sim(1 / 30); } });
+await p.evaluate(() => { const C = GAApp.C; GAApp.D.counts = { perfekt: 0, super: 0, gut: 0, ok: 0, daneben: 0 }; for (let i = 0; i < 300; i++) { GASense.Cam.lm = window.__lm(3); GASense.Cam.hist.push({ t: performance.now() / 1000, lm: GASense.Cam.lm }); if (GASense.Cam.hist.length > 90) GASense.Cam.hist.splice(0, 30); GAApp.sim(1 / 30); } });
 const c2 = await p.evaluate(() => GAApp.D.counts); ok(c2.perfekt < c2.daneben + c2.ok + c2.gut, 'stillstehen wird schlecht bewertet: ' + JSON.stringify(c2));
 await p.evaluate(() => window.__simCam(5)); await p.waitForTimeout(500); await shot('dance2');
 await p.evaluate(() => { GAApp.finish(); }); await p.waitForSelector('#sResult.on'); await p.waitForTimeout(500); await shot('result');

@@ -1,23 +1,10 @@
 // Groove Arena – Online-Test über ein Test-Relais statt Firebase: Bildschirm (?tv) + Handy im selben Raum (Bewegung) + Freund von woanders
 // (eigenes Video). Start: Server im Repo-Ordner, dann node groove-arena/tests/online.mjs [Basis-URL] [Screenshot-Ordner]
 import { chromium } from 'playwright';
-import { stub } from './stubs.mjs';
+import { stub, fakePeer } from './stubs.mjs';
 const base = (process.argv[2] || 'http://localhost:8766/') + 'groove-arena/', out = process.argv[3] || '';
 const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
 const errs = [], ok = (c, m) => { console.log((c ? 'ok   ' : 'FEHLER ') + m); if (!c) process.exitCode = 1; };
-const relay = new Map();
-async function fakePeer(c) {
-  await c.exposeBinding('__fp', (src, kind, a, b2) => { if (kind === 'reg') relay.set(a, src.page); else if (kind === 'send') { const to = relay.get(a); if (to) to.evaluate(([from, d, me]) => window.__fpIn(from, d, me), [b2.from, b2.d, a]).catch(() => { }); } });
-  await c.route(/cloud\/fire-peer\.js/, async r => { const res = await r.fetch(); r.fulfill({ response: res, body: (await res.text()) + '\n;Object.defineProperty(window, "Peer", { value: window.__FakePeer, writable: true, configurable: true });', contentType: 'text/javascript' }); });
-  await c.route(/vendor\/peerjs/, r => r.fulfill({ body: '', contentType: 'text/javascript' }));
-  await c.addInitScript(() => {
-    window.__conns = {}; window.__peers = {};
-    class Conn { constructor(me, other) { this.me = me; this.peer = other; this.open = false; this.h = {}; } on(e, f) { (this.h[e] = this.h[e] || []).push(f); } emit(e, x) { (this.h[e] || []).forEach(f => f(x)); } send(d) { window.__fp('send', this.peer, { from: this.me, d: JSON.parse(JSON.stringify(d)) }); } close() { } }
-    window.__fpIn = (from, d, me) => { const key = me + '|' + from; let c = window.__conns[key]; if (d && d.__open) { if (!c) { c = new Conn(me, from); window.__conns[key] = c; window.__peers[me].emit('connection', c); } c.open = true; c.emit('open'); if (!d.__ack) c.send({ __open: 1, __ack: 1 }); return; } if (c) c.emit('data', d); };
-    window.__FakePeer = window.Peer = class { constructor(id) { this.id = id || 'g' + Math.random().toString(36).slice(2, 8); this.h = {}; window.__peers[this.id] = this; window.__fp('reg', this.id); setTimeout(() => this.emit('open', this.id), 30); } on(e, f) { (this.h[e] = this.h[e] || []).push(f); } emit(e, x) { (this.h[e] || []).forEach(f => f(x)); }
-      connect(id) { const c = new Conn(this.id, id); window.__conns[this.id + '|' + id] = c; setTimeout(() => c.send({ __open: 1 }), 30); return c; } destroy() { } reconnect() { } };
-  });
-}
 const tvc = await b.newContext({ viewport: { width: 1280, height: 720 }, serviceWorkers: 'block' }); await fakePeer(tvc); await stub(tvc);
 const tv = await tvc.newPage(); tv.on('pageerror', e => errs.push('TV: ' + e.message));
 await tv.goto(base + '?tv&lowfx'); await tv.waitForSelector('#sLobby.on', { timeout: 20000 }); await tv.waitForFunction(() => /^[A-Z0-9]{4}$/.test(document.getElementById('code').textContent), null, { timeout: 8000 });
@@ -51,7 +38,7 @@ await fr.waitForSelector('#phJoinVid:not([hidden])', { timeout: 10000 }); await 
 const dt = await fr.evaluate(() => GAApp.S.player.time()) - await tv.evaluate(() => GAApp.S.player.time()); ok(Math.abs(dt) < 2.5, 'Video von woanders läuft synchron (Versatz ' + dt.toFixed(2) + ' s)');
 ok(await fr.evaluate(() => GAApp.D && GAApp.D.locked && GAApp.D.bpm === 120), 'Takt vom Gastgeber übernommen');
 // Handy-Kamera: Körperpunkte passend zur Choreo einspielen
-await cam.evaluate(() => { const C = GAApp.C, Q = GASense.Cam; Q.aspect = 1; setInterval(() => { const G = GAApp.G; if (!G || !G.ch) return; const t = G.ht + (G.playing ? (performance.now() - G.hat) / 1000 : 0), J = C.joints(C.at(G.ch, t).pose), lm = []; for (let i = 0; i < 33; i++) lm.push({ x: .5, y: .2, visibility: 1 }); const M = { 12: 'shL', 14: 'elL', 16: 'wrL', 11: 'shR', 13: 'elR', 15: 'wrR', 24: 'hpL', 26: 'knL', 28: 'anL', 23: 'hpR', 25: 'knR', 27: 'anR' }; for (const i in M) { const P = J[M[i]]; lm[i] = { x: .5 - P[0] * .25, y: .9 - P[1] * .25, visibility: .95 }; } Q.lm = lm; }, 30); });
+await cam.evaluate(() => { const C = GAApp.C, Q = GASense.Cam; Q.aspect = 1; setInterval(() => { const G = GAApp.G; if (!G || !G.ch) return; const t = G.ht + (G.playing ? (performance.now() - G.hat) / 1000 : 0), J = C.joints(C.at(G.ch, t).pose), lm = []; for (let i = 0; i < 33; i++) lm.push({ x: .5, y: .2, visibility: 1 }); const M = { 12: 'shL', 14: 'elL', 16: 'wrL', 11: 'shR', 13: 'elR', 15: 'wrR', 24: 'hpL', 26: 'knL', 28: 'anL', 23: 'hpR', 25: 'knR', 27: 'anR' }; for (const i in M) { const P = J[M[i]]; lm[i] = { x: .5 - P[0] * .25, y: .9 - P[1] * .25, visibility: .95 }; } Q.lm = lm; Q.hist.push({ t: performance.now() / 1000, lm }); if (Q.hist.length > 90) Q.hist.splice(0, 30); }, 30); });
 await tv.waitForTimeout(6000); ok(await cam.evaluate(() => GAApp.G.score) > 250, 'Handy-Kamera bewertet die Pose: ' + await cam.evaluate(() => GAApp.G.score) + ' Punkte · ' + await cam.textContent('#phCam')); if (out) { await cam.screenshot({ path: out + '/ga-on-cam.jpg', type: 'jpeg', quality: 80 }); await tv.screenshot({ path: out + '/ga-on-live.jpg', type: 'jpeg', quality: 80 }); }
 // Partyrunde mit Stopptanz: Regel gilt auf TV und Handys gleich, Rangliste und Podium
 await tv.evaluate(() => { GAApp.toMenu(); GAApp.startQueue('party', [{ track: 'neonherz', rule: 'stopp', clip: true }]); }); await tv.waitForSelector('#sRound.on'); await tv.waitForTimeout(400); if (out) await tv.screenshot({ path: out + '/ga-on-runde.jpg', type: 'jpeg', quality: 80 }); await tv.evaluate(() => document.getElementById('rdGo').click()); await tv.waitForSelector('#sDance.on');

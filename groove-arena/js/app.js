@@ -130,7 +130,7 @@
     S.player = TR.player(tr, (ev, P) => { if (!S || S !== s0) return; if (ev === 'ready') { S.ready = true; $('pGo').disabled = false; if (!quiet) { $('pInfo').textContent = tr.file ? (tr.pride ? '🏳️‍🌈 ' : '❤️ ') + 'Mit eigenem Tanz zu diesem Song. Es geht sofort los.' : '🎧 Eigener Song des Spiels. Takt und Aufbau sind bekannt, es geht sofort los.'; if (cur === 'sPrep') { P.vol(45); P.seek((tr.hook || tr.sections[2]).t0); P.play(); } } } if (ev === 'error') $('pInfo').textContent = '📶 Der Song konnte nicht geladen werden. Prüfe das Internet.'; if (ev === 'state' && D) danceState(P); }); }
   // Eingabe: am großen Bildschirm mit Handys zählen nur die Handys, bis man selbst etwas anderes wählt
   let hostIn = 'none'; const inp = () => hosting() && PL.size ? hostIn : SET.input;
-  function inputSeg(el) { const net = hosting() && PL.size; seg(el, [{ v: 'cam', n: '📷 Kamera' }, { v: 'phone', n: '📱 Handy in der Hand' }].concat(window.GARemote && GARemote.supported() ? [{ v: 'remote', n: '🎮 Wii-Remote / Joy-Con' }] : []).concat([{ v: 'none', n: net ? `📱 Nur die Handys zählen (${PL.size})` : '👀 Nur tanzen (ohne Wertung)' }]), inp(), v => { if (net) hostIn = v; else { SET.input = v; saveSet(); } inputReady(); }); }
+  function inputSeg(el) { const net = hosting() && PL.size; seg(el, [{ v: 'cam', n: '📷 Kamera' }, { v: 'phone', n: '📱 Handy in der Hand' }].concat(window.GARemote && GARemote.supported() ? [{ v: 'remote', n: '🎮 Wii / Move / Controller' }] : []).concat([{ v: 'none', n: net ? `📱 Nur die Handys zählen (${PL.size})` : '👀 Nur tanzen (ohne Wertung)' }]), inp(), v => { if (net) hostIn = v; else { SET.input = v; saveSet(); } inputReady(); }); }
   function prep() { scr('sPrep'); const rad = S.mode === 'radio'; bodyMode(); $('pTitle').textContent = S.song.title; $('pArtist').textContent = (S.song.artist || '') + (S.song.dur ? ' · ' + fmt(S.song.dur) : '') + (S.track ? ' · ' + S.track.bpm + ' BPM' : ''); $('pCover').src = S.song.cover || ''; $('pCover').hidden = !S.song.cover;
     inputSeg($('pInput'));
     seg($('pDiff'), Object.keys(DIFF).map(v => ({ v, n: DIFF[v].n })), SET.diff, v => { SET.diff = v; saveSet(); });
@@ -196,10 +196,29 @@
   document.addEventListener('click', async e => { if (!e.target.closest('#remConnect')) return; try { await GARemote.connect(); remoteDraw(); toast('🎮 Controller verbunden – beweg ihn mal!'); } catch (x) { if (x && x.name !== 'NotFoundError') toast('Verbinden nicht möglich: ' + (x.message || x)); } });
   async function inputReady() { const i = inp(); $('pCamBox').hidden = i !== 'cam'; $('pPhoneTip').hidden = i !== 'phone'; $('pRemoteTip').hidden = i !== 'remote';
     if (i === 'remote' && window.GARemote) { await GARemote.restore().catch(() => { }); remoteDraw(); }
-    if (i === 'cam' && !SE.Cam.on) { $('camMsg').textContent = '📷 Kamera wird gestartet …'; try { await SE.Cam.start($('camv')); document.body.classList.add('camOn'); $('camMsg').textContent = 'Stell dich so hin, dass du von Kopf bis Knie zu sehen bist.'; } catch (e) { $('camMsg').innerHTML = '🚫 ' + permHelp('camera', SE.Cam.lastErr) + '<br><small>Oder wähle „Handy in der Hand“ bzw. „Nur tanzen“.</small>'; } }
+    if (i === 'cam' && !SE.Cam.on) await camStart(SET.camId || '');
     if (i !== 'cam' && SE.Cam.on) { SE.Cam.stop(); document.body.classList.remove('camOn'); }
-    if (i === 'phone' && !SE.Motion.on) { try { await SE.Motion.start(); } catch (e) { toast('Bewegungssensor nicht erlaubt'); } } }
-  $('pBack').onclick = () => prepBack(); $('pGo').onclick = () => startDance();
+    if (i === 'phone') phoneReady(); }
+  // Kamera starten (gewählte oder Standard-Kamera) und die Kamera-Auswahl füllen – USB-Webcam, PlayStation Eye / EyeToy, Handy vorn/hinten
+  async function camStart(id) { $('camMsg').textContent = '📷 Kamera wird gestartet …'; try { await SE.Cam.start($('camv'), id); document.body.classList.add('camOn'); $('camMsg').textContent = (SE.Cam.ps ? '🎮 PlayStation-Kamera erkannt. ' : '') + 'Stell dich so hin, dass du von Kopf bis Knie zu sehen bist.'; camList(); } catch (e) { $('camMsg').innerHTML = '🚫 ' + permHelp('camera', SE.Cam.lastErr) + '<br><small>Oder wähle „Handy in der Hand“ bzw. „Nur tanzen“.</small>'; } }
+  async function camList() { const l = await SE.Cam.devices(), el = $('camSel'); el.hidden = l.length < 2; if (l.length < 2) return; el.innerHTML = l.map(d => `<option value="${esc(d.id)}"${d.id === SE.Cam.id ? ' selected' : ''}>${d.ps ? '🎮 ' : '📷 '}${esc(d.name)}</option>`).join(''); }
+  $('camSel').onchange = () => { SET.camId = $('camSel').value; saveSet(); camStart(SET.camId); };
+  /* ---------- Handy als Tanz-Controller ----------
+   * Hat dieses Gerät selbst einen Bewegungssensor (Handy/Tablet), zählt der. Am PC und TV wird ein Handy per QR-Code gekoppelt:
+   * es schickt nur seine Bewegung, gewertet wird hier – genau wie mit dem eigenen Sensor. */
+  const CTL = new Map();   // gekoppelte Controller-Handys { name, n }
+  const touchDev = () => matchMedia('(pointer: coarse)').matches && 'ontouchstart' in window;
+  function phoneReady() { const own = touchDev() && !CTL.size; $('phOwn').hidden = !own; $('phPair').hidden = own;
+    if (own) { if (!SE.Motion.on) SE.Motion.start().then(phoneDraw, () => phoneDraw()); else phoneDraw(); setTimeout(() => { if (inp() === 'phone' && !CTL.size && !SE.Motion.got && SE.Motion.perm !== 'denied') { $('phOwn').hidden = true; $('phPair').hidden = false; pairStart(); } }, 1800); }
+    else pairStart(); }
+  async function pairStart() { if (!hosting()) { NET = mkNet({ onMsg: hostMsg, onLeave: hostLeave }); try { await NET.host(); } catch (e) { $('pairMsg').textContent = netErr(e); return; } badge(); }
+    const u = NET.link() + '&ctl=1'; $('pairCode').textContent = NET.code; try { await NET.loadQR(); const q = qrcode(0, 'M'); q.addData(u); q.make(); $('pairQr').innerHTML = q.createSvgTag({ cellSize: 3, margin: 0, scalable: true }); } catch (e) { $('pairQr').textContent = NET.code; } phoneDraw(); }
+  function phoneDraw() { if ($('pPhoneTip').hidden) return; const lv = SE.Motion.alive() ? Math.min(1, SE.Motion.level() / 12) : 0; $('phMeter').style.setProperty('--lv', lv.toFixed(2));
+    const c = Array.from(CTL.values()); $('pairMsg').innerHTML = c.length ? `✅ <b>${esc(c[0].name)}</b> ist dein Controller – ${SE.Motion.alive() ? 'Bewegung kommt an' : 'beweg das Handy mal'}.` : 'Scanne den QR-Code mit dem Handy (oder öffne die Seite dort und gib den Code ein). Es bleibt beim Tanzen in deiner rechten Hand.';
+    $('phOwnMsg').innerHTML = SE.Motion.perm === 'denied' ? '🚫 Bewegungssensor nicht freigegeben. <button class="btn small nav" id="phPerm" type="button">📱 Sensor freigeben</button>' : SE.Motion.alive() ? '✅ Bewegung kommt an.' : 'Beweg das Handy einmal.'; }
+  setInterval(() => { if (inp() === 'phone') phoneDraw(); }, 250);
+  document.addEventListener('click', e => { if (e.target.closest('#phPerm')) { SE.Motion.perm = 'unknown'; SE.Motion.start().then(phoneDraw, () => { phoneDraw(); toast('Bitte im Browser „Bewegung und Ausrichtung“ erlauben.'); }); } });
+  $('pBack').onclick = () => prepBack(); $('pGo').onclick = () => { if (inp() === 'phone' && !CTL.size && touchDev() && !SE.Motion.got) SE.Motion.start().catch(() => { }); startDance(); };   // iPhone: Freigabe nur direkt nach einem Tippen
 
   /* ---------- Tanzen ---------- */
   let D = null; // { ch, hits, hi, score, max, combo, counts, golds, locked, t, … }
@@ -209,7 +228,9 @@
     document.body.classList.add('dancing'); scr('sDance'); document.body.classList.toggle('free', D.input === 'none'); fitStage(); SN.ctx(); wake(); S.player.vol(100); $('dRule').hidden = D.rule === 'klassisch'; $('dRule').textContent = MO.RULES[D.rule].i + ' ' + MO.RULES[D.rule].n; $('dBoard').hidden = !PL.size; if (hosting()) liveBoard();
     if (!remote) { S.player.seek(S.clip ? S.clip[0] : 0); S.player.play(); }
     if (rad) { D.t0 = D.est = S.player.time(); if (S.now) D.songs.push(S.now); }
-    if (sy) lock(sy.bpm, sy.beat0, true); else if (rad) { if (S.player.plain) radioTempo(S.now, true); else { setSync('📻 Der Takt wird aus dem Radio erkannt … (oder 👆 mitklopfen)'); SE.Mic.startEl(S.player.el, () => S.player.playing() ? S.player.time() : 0).catch(() => radioTempo(S.now, true)); radioTempo(S.now, false); } } else if (!remote) { setSync('🎤 Ich höre auf den Takt … (oder klopf mit: Leertaste / 👆)'); SE.Mic.start(() => S.player.playing() ? S.player.time() : 0).catch(e => { setSync('👆 Klopf 8× im Takt mit (Leertaste oder 👆) – ' + permHelp('microphone', e).replace(/<button[^>]*>.*?<\/button>/, '')); }); }
+    if (sy) { lock(sy.bpm, sy.beat0, true); if (!remote && !S.track && !rad) SE.Mic.start(() => S.player.playing() ? S.player.time() : 0).catch(() => { }); }   // gespeicherter Takt: Mikrofon hört trotzdem mit und zieht nach
+    else if (rad) { if (S.player.plain) radioTempo(S.now, true); else { setSync('📻 Der Takt wird aus dem Radio erkannt … (oder 👆 mitklopfen)'); SE.Mic.startEl(S.player.el, () => S.player.playing() ? S.player.time() : 0).catch(() => radioTempo(S.now, true)); radioTempo(S.now, false); } } else if (!remote) { setSync('🎤 Ich höre auf den Takt … (oder klopf mit: Leertaste / 👆)'); const d0 = D; if (D.mode !== 'video') M.bpmOf(S.song).then(h => { if (D === d0 && h && !D.locked) D.hint = h.bpm; });   // Tempo aus der iTunes-Hörprobe: das Mikrofon muss dann nur noch den Schlag finden
+      SE.Mic.start(() => S.player.playing() ? S.player.time() : 0).catch(e => { if (D !== d0) return; setSync('👆 Klopf ' + (D.hint ? 4 : 8) + '× im Takt mit (Leertaste oder 👆) – ' + permHelp('microphone', e).replace(/<button[^>]*>.*?<\/button>/, '')); }); }
     $('dTitle').textContent = S.song.title; $('dSrc').textContent = srcShort(); $('dHud').hidden = false; $('dLive').innerHTML = ''; if (rad) radioUi();
     if (NET && NET.role === 'host') netSong();
   }
@@ -226,7 +247,14 @@
   function setSync(t) { $('dSync').textContent = t; $('dSync').hidden = !t; }
   function tap() { if (!D || D.remote || S.track) return; const t = S.player.time(), need = D.hint ? 4 : 8; D.taps.push(t); D.taps = D.taps.filter(x => t - x < 6); sfx('tap'); flash('👆'); if (D.taps.length >= need) { const r = D.hint ? C.tapPhase(D.taps, D.hint) : C.tapTempo(D.taps); if (r) { SE.Mic.stop(); lock(r.bpm, r.beat0 + SET.lat / 1000 * .4); D.taps = []; } } else setSync(`👆 Weiter klopfen … ${D.taps.length}/${need}`); }
   $('dTap').onclick = () => tap(); $('dNudgeL').onclick = () => nudge(-.03); $('dNudgeR').onclick = () => nudge(.03);
-  function nudge(d) { if (!D || !D.locked) return; D.beat0 += d; D.ch.beat0 = D.beat0; ruleUp(D, S.clip); const now = S.player.time(); D.hi = 0; while (D.hi < D.hits.length && D.hits[D.hi].t < now + .3) D.hi++; if (D.mode !== 'radio' && !S.track) { SYNC[D.v.id] = { bpm: D.bpm, beat0: D.beat0 }; LS.set('sync', SYNC); } toast((d > 0 ? '▶ später ' : '◀ früher ') + Math.abs(d * 1000) + ' ms'); if (NET && NET.role === 'host') netSong(); }
+  function nudge(d) { if (!D || !D.locked) return; SE.Mic.stop(); shift(d); toast((d > 0 ? '▶ später ' : '◀ früher ') + Math.abs(d * 1000) + ' ms'); }
+  // Takt nachführen: das Mikrofon (bzw. der Radio-Stream) hört weiter mit; alle 4 s wird der Schlag verglichen und sanft nachgezogen,
+  // so laufen Moves und Musik auch bei leicht falsch geschätztem Tempo oder Rucklern im Video nicht auseinander (wie eine PLL)
+  function follow(t) { if (!D.locked || !SE.Mic.on || S.track || D.remote || t - (D.follow || 0) < 4) return; D.follow = t;
+    const r = SE.Mic.estimate(D.bpm); if (!r || r.conf < .25 || Math.abs(r.bpm / D.bpm - 1) > .02) return;
+    const P = 60 / D.bpm, lat = D.mode === 'radio' ? 0 : SET.lat / 1000; let e = (r.beat0 - lat - D.beat0) % P; if (e > P / 2) e -= P; if (e < -P / 2) e += P;
+    if (Math.abs(e) < .012 || Math.abs(e) > P * .3) return; shift(e * .5); }
+  function shift(d) { D.beat0 += d; D.ch.beat0 = D.beat0; ruleUp(D, S.clip); const now = S.player.time(); D.hi = 0; while (D.hi < D.hits.length && D.hits[D.hi].t < now + .3) D.hi++; if (D.mode !== 'radio' && !S.track) { SYNC[D.v.id] = { bpm: D.bpm, beat0: D.beat0 }; LS.set('sync', SYNC); } if (NET && NET.role === 'host') netSong(); }
   function danceState(P) { if (P.ended() && D && !D.over) finish(); }
   function endDance() { if (D) { SE.Mic.stop(); } D = null; document.body.classList.remove('dancing', 'free', 'frozen'); $('dHud').hidden = true; V.dim(1); V.zoom(1); }
   // Bewertung je Treffer (Kamera: beste Übereinstimmung im Zeitfenster, Handy: Bewegungsverlauf)
@@ -236,8 +264,11 @@
     if (h.stop) { const w = h.stop, a = w[0] + .65;   // Stopptanz: erst nach kurzer Reaktionszeit zählt jede Bewegung
       if (K.input === 'cam' && SE.Cam.lm && t > a && t < w[1]) { const uv = C.userVec(SE.Cam.lm, SE.Cam.aspect); if (uv) { if (!K.frz) { K.frz = uv; K.mov = 0; } else K.mov = Math.max(K.mov, C.change(uv, K.frz)); } }
       if (t < w[1]) return null; const off = performance.now() / 1000 - t, s = K.input === 'cam' ? (K.frz ? MO.stillCam(K.mov) : 0) : SE.Motion.alive() ? MO.stillPhone(SE.Motion.series(a + off, w[1] + off, 30)) : 0; K.frz = null; K.hi++; return s; }
-    if (K.input === 'cam' && SE.Cam.lm && t > h.t - .25) { const cv = C.coachVec(C.at(K.ch, h.t).pose), uv = C.userVec(SE.Cam.lm, SE.Cam.aspect), s = C.compare(cv, uv, armsOnly); if (s >= (K.win || 0)) { K.win = s; K.winUv = uv; K.winCv = cv; } }
-    if (t <= h.t + .35) return null; let s = 0;
+    // Kamera: jedes erkannte Bild zählt zu dem Zeitpunkt, an dem es aufgenommen wurde – die Erkennung hängt sonst je nach Gerät bis zu ½ s hinterher
+    const camLate = K.input === 'cam' ? .5 : 0, netLate = K.input === 'phone' && SE.Motion.src === 'phone' ? .3 : 0;
+    if (K.input === 'cam') { const now = performance.now() / 1000, cv = C.coachVec(C.at(K.ch, h.t).pose); for (const f of SE.Cam.hist) { if (!f.lm) continue; const ft = f.st === undefined ? (f.st = t - (now - f.t)) : f.st;   // Songzeit der Aufnahme, einmal festgehalten
+      if (ft < h.t - .3 || ft > h.t + .4) continue; const uv = C.userVec(f.lm, SE.Cam.aspect), s = C.compare(cv, uv, armsOnly); if (s >= (K.win || 0)) { K.win = s; K.winUv = uv; K.winCv = cv; } } }
+    if (t <= h.t + .35 + camLate + netLate) return null; let s = 0;
     if (K.input === 'cam') { s = K.win || 0; if (K.winUv && K.lastUv && C.change(K.winCv, K.lastCv) > .55 && C.change(K.winUv, K.lastUv) < .15) s *= .45; if (K.winUv) { K.lastUv = K.winUv; K.lastCv = K.winCv; } K.winUv = null; }
     else if (K.input === 'phone' || K.input === 'remote') { const off = performance.now() / 1000 - t, coach = C.handAccel(K.ch, h.t - .4, h.t + .3, 30), ph = SE.Motion.series(h.t - .4 + off, h.t + .3 + off, 30); s = SE.Motion.alive() ? C.motionScore(coach, ph) : 0; }
     K.win = null; K.hi++; return s;
@@ -250,7 +281,7 @@
   }
   function award(s, h) { const r = C.rate(s), pts = Math.round(r[3] * 33.4); D.score += pts; if (D.mode === 'radio') D.max += 100 + (h.gold ? 150 : 0); D.counts[r[1]]++; if (r[1] === 'perfekt' || r[1] === 'super') D.combo++; else D.combo = 0; if (r[1] !== 'daneben') V.energy(Math.min(1, .55 + D.combo * .02)); else V.energy(.5); D.best = Math.max(D.best, D.combo);
     if (h.gold && (r[1] === 'perfekt' || r[1] === 'super')) { D.score += 150; D.golds++; V.gold(); flash('✨ GOLD!', 'gold'); sfx('gold'); vib([30, 30, 60]); } else { flash(r[2] + (D.combo >= 5 ? ' ×' + D.combo : ''), r[1]); if (r[1] === 'perfekt') sfx('perfect'); }
-    if (NET) netSend({ t: 'sc', s: D.score, r: r[1] }); }
+    if (NET) { netSend({ t: 'sc', s: D.score, r: r[1] }); CTL.forEach((c, id) => NET.sendTo(id, { t: 'fb', r: r[1], s: D.score, g: h.gold && r[3] >= 2 ? 1 : 0 })); } }
   let flT = 0; function flash(t, cls) { const e = $('dFlash'); e.textContent = t; e.className = 'fl ' + (cls || ''); void e.offsetWidth; e.classList.add('pop'); clearTimeout(flT); flT = setTimeout(() => { e.className = 'fl'; }, 700); }
   function stars(sc, mx) { const p = mx ? sc / mx : 0; return p >= .9 ? 5 : p >= .76 ? 4 : p >= .6 ? 3 : p >= .4 ? 2 : p >= .2 ? 1 : 0; }
   function danceFrame(dt) {
@@ -259,7 +290,8 @@
     if (D.remote) { /* Zeit kommt vom Gastgeber */ }
     D.secs += dt;
     if (!D.locked && SE.Mic.on && SE.Mic.src === 'radio' && t - D.t0 > 8 && SE.Mic.level < 1e-4) { SE.Mic.stop(); radioTempo(D.songs[D.songs.length - 1] || S.now, true); }   // Browser liefert nur Stille aus dem Stream → Hörprobe
-    if (!D.locked && SE.Mic.on && t - D.t0 > 6 && t - D.est > 1.5) { D.est = t; const r = SE.Mic.estimate(D.hint), rt = t - D.t0; if (r && (r.conf > .2 && rt > 7.5 || rt > 20)) { SE.Mic.stop(); lock(r.bpm, r.beat0); } }
+    if (!D.locked && SE.Mic.on && t - D.t0 > (D.hint ? 4 : 6) && t - D.est > 1.5) { D.est = t; const r = SE.Mic.estimate(D.hint), rt = t - D.t0; if (r && (r.conf > .2 && rt > (D.hint ? 4.5 : 7.5) || rt > 20)) { lock(r.bpm, r.beat0); D.follow = t; } }
+    follow(t);
     const ch = D.ch; if (!ch) { V.pose(C.idle(t, null), dt); V.beat((t * 2) % 1); drawPictos(t); return; }
     const a = C.at(ch, t), stopW = MO.inStop(D.stops, t); if (!!stopW !== !!D.inStop) { D.inStop = stopW; document.body.classList.toggle('frozen', !!stopW); if (stopW) D.frzPose = a.pose; S.player.vol(stopW ? 0 : 100); if (stopW) { sfx('lock'); flash('🧊 STOPP!', 'ice'); } else flash('WEITER!', 'super'); }
     if (D.rule === 'dunkel') { const dk = D.mode !== 'video' && a.bt > 16 && Math.floor(a.bt / 8) % 2 === 1; if (dk !== D.dark) { D.dark = dk; V.dim(dk ? .02 : 1); } } if (D.rule === 'achterbahn') { V.zoom(1 + Math.sin(a.bt * .37) * .38 + Math.sin(a.bt * .11) * .2); V.sway(1 + 3.4 * (Math.sin(a.bt * .19) + 1)); }
@@ -402,7 +434,7 @@
     const d = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.code]; if (d) { e.preventDefault(); moveFocus(d[0], d[1]); } });
   addEventListener('pointerdown', () => document.body.classList.remove('kbd'), true);
   let padPrev = {}, padDir = null, padT = 0;
-  function pad(dt) { let gp = null; try { gp = Array.from(navigator.getGamepads ? navigator.getGamepads() : []).find(p => p && p.connected); } catch (e) { } if (!gp) return; const b = gp.buttons || [], ax = gp.axes || [], pr = n => !!(b[n] && (b[n].pressed || b[n].value > .5)), now = { a: pr(0), b: pr(1), st: pr(9), x: pr(2) }, edge = k => now[k] && !padPrev[k];
+  function pad(dt) { let gp = null; try { gp = Array.from(navigator.getGamepads ? navigator.getGamepads() : []).find(p => p && p.connected); } catch (e) { } if (!gp && window.GARemote) gp = GARemote.gamepad(); if (!gp) return;   // Wii-Remote / Move-Tasten wie ein Gamepad const b = gp.buttons || [], ax = gp.axes || [], pr = n => !!(b[n] && (b[n].pressed || b[n].value > .5)), now = { a: pr(0), b: pr(1), st: pr(9), x: pr(2) }, edge = k => now[k] && !padPrev[k];
     if (cur === 'sDance' && !overlays().length) { if (edge('st')) pause(); if (edge('a')) tap(); padPrev = now; return; }
     if (cur === 'sRound' && !overlays().length) { if (edge('a')) roundGo(); if (edge('b')) back(); padPrev = now; return; }
     let x = Math.abs(ax[0] || 0) > .5 ? Math.sign(ax[0]) : 0, z = Math.abs(ax[1] || 0) > .5 ? Math.sign(ax[1]) : 0; if (pr(14)) x = -1; if (pr(15)) x = 1; if (pr(12)) z = -1; if (pr(13)) z = 1; if (x || z || now.a || now.b) document.body.classList.add('kbd');
@@ -427,15 +459,20 @@
   const netErr = e => ({ nocode: 'Diesen Code gibt es nicht (mehr).', timeout: 'Keine Verbindung – bitte nochmal versuchen.', code: 'Bitte den 4-stelligen Code eingeben.' }[e && e.message] || 'Online ist gerade nicht erreichbar.');
   let NET = null; const PL = new Map(); // Gastgeber: Mitspieler { name, col, score, st, r }
   const COLS = ['#ff3d8b', '#33d6ff', '#ffcf33', '#4be37d', '#b98bff', '#ff8a3d', '#ff6464', '#6f9bff'];
-  function netClose() { if (NET) NET.close(); NET = null; PL.clear(); clearInterval(clkT); hostIn = 'none'; badge(); }
+  function netClose() { if (NET) NET.close(); NET = null; PL.clear(); CTL.clear(); clearInterval(clkT); hostIn = 'none'; badge(); }
   function badge() { const b = $('tvCode'), on = hosting() && !!NET.code; b.hidden = !on; if (on) b.innerHTML = `📱 <b>${NET.code}</b><span>${PL.size ? PL.size + (PL.size === 1 ? ' Handy' : ' Handys') : 'Mittanzen'}</span>`; document.body.classList.toggle('hosting', on); }
   const netSend = m => { if (NET) NET.send(m); };
   $('onX').onclick = () => closeOv('ovOnline'); $('onHost').onclick = () => { closeOv('ovOnline'); hostLobby(); }; $('onJoin').onclick = () => { closeOv('ovOnline'); joinScreen(''); };
   function hostLobby() { netClose(); scr('sLobby'); $('code').textContent = '····'; $('qr').textContent = '…'; $('url').textContent = ''; $('lobbyMsg').textContent = 'Die Tanzfläche wird vorbereitet …'; drawLobby();
-    NET = mkNet({ onMsg: hostMsg, onLeave: id => { const p = PL.get(id); PL.delete(id); drawLobby(); badge(); liveBoard(); if (p) toast('📴 ' + p.name + ' ist weg'); } });
+    NET = mkNet({ onMsg: hostMsg, onLeave: hostLeave });
     NET.host().then(async code => { $('code').textContent = code; badge(); $('url').textContent = NET.link(); $('lobbyMsg').textContent = 'Handys & Freunde: QR-Code scannen oder Code eingeben – von überall!'; try { await NET.loadQR(); const q = qrcode(0, 'M'); q.addData(NET.link()); q.make(); $('qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); } catch (e) { $('qr').textContent = code; } }).catch(e => { $('lobbyMsg').textContent = netErr(e); }); }
+  function hostLeave(id) { const c = CTL.get(id); if (c) { CTL.delete(id); toast('📴 Controller-Handy ist weg'); if (inp() === 'phone') phoneReady(); return; } const p = PL.get(id); PL.delete(id); drawLobby(); badge(); liveBoard(); if (p) toast('📴 ' + p.name + ' ist weg'); }
   function drawLobby() { $('lobbyList').innerHTML = Array.from(PL.values()).map(p => `<div class="seat" style="--pc:${p.col}">${pic(DZ.byId(p.dz))}<b>${esc(p.name)}</b><small>${{ remote: '🌍 von woanders', cam: '📷 Kamera', room: '📱 in der Hand' }[p.where]}</small></div>`).join('') || '<p class="hint">Noch niemand verbunden. Du kannst auch allein loslegen.</p>'; }
   function hostMsg(id, m) {
+    if (m.t === 'hi' && m.where === 'ctl') { CTL.set(id, { name: String(m.name || 'Handy').slice(0, 12), off: null }); sendUi(id); sfx('ok'); toast('📱 ' + m.name + ' ist jetzt dein Tanz-Controller'); if (inp() === 'phone') phoneReady(); return; }
+    const c = CTL.get(id); if (c) { if (m.t === 'mo' && Array.isArray(m.a)) { // Bewegung vom Controller-Handy: Zeit des Handys → Zeit hier (kleinster Versatz = schnellste Übertragung)
+        const now = performance.now() / 1000, o = now - m.n; c.off = c.off === null || o < c.off ? o : c.off + (o - c.off) * .02; for (let k = 0; k + 1 < m.a.length; k += 2) SE.Motion.push(m.n - m.a[k] / 1000 + c.off, m.a[k + 1] / 10, 'phone'); return; }
+      if (m.t === 'cmd') return tvCmd(String(m.k || ''), String(m.q || '').slice(0, 80)); if (m.t === 'ping') return NET.sendTo(id, { t: 'pong', c: m.c, h: 0, pl: false }); return; }
     if (m.t === 'hi') { if (PL.size >= 8) return NET.sendTo(id, { t: 'full' }); PL.set(id, { name: String(m.name || 'Gast').slice(0, 12), col: COLS.find(c => !Array.from(PL.values()).some(p => p.col === c)) || COLS[0], score: 0, tot: 0, where: ['remote', 'cam'].includes(m.where) ? m.where : 'room', dz: DZ.byId(m.dz) ? m.dz : DZ.PRESETS[PL.size % DZ.PRESETS.length].id, r: '' }); drawLobby(); badge(); if (cur === 'sMenu') showDancer('pop'); if (cur === 'sMode') modeInput(); sendUi(id); sfx('ok'); toast('🌐 ' + m.name + ' tanzt mit!'); if (D && D.locked) netSong(id); return; }
     if (m.t === 'ping') return NET.sendTo(id, { t: 'pong', c: m.c, h: S && S.player ? S.player.time() : 0, pl: S && S.player ? S.player.playing() : false });
     const p = PL.get(id); if (!p) return; if (m.t === 'cmd') return tvCmd(String(m.k || ''), String(m.q || '').slice(0, 80)); if (m.t === 'sc') { p.score = m.s | 0; p.r = m.r; liveBoard(); } if (m.t === 'end') { p.score = m.s | 0; p.st = m.st | 0; }
@@ -459,14 +496,14 @@
   $('lbGo').onclick = () => songsScreen(cat === 'videos' ? 'kult' : cat); $('lbParty').onclick = () => modeScreen('party'); $('lbBack').onclick = () => toMenu(); $('lbClose').onclick = () => { netClose(); toMenu(); }; $('tvCode').onclick = () => { if (cur !== 'sDance') scr('sLobby'); };
   // Gast (Handy-Controller oder von woanders)
   let G = null, clkT = 0;
-  function joinScreen(code) { netClose(); scr('sPhone'); document.body.classList.add('padOnly'); $('jWrap').hidden = false; $('phPlay').hidden = true; $('jName').value = SET.name || ''; $('jCode').value = code || ''; $('jMsg').textContent = code ? '' : 'Gib den Code vom Bildschirm ein.';
-    const set = v => { $('jWhere').dataset.v = v; $('jWhereD').textContent = { room: 'Das Handy liegt beim Tanzen in deiner rechten Hand und spürt deine Bewegungen.', cam: 'Stell das Handy unter den Fernseher, die Kamera schaut dich an. Du tanzt mit freien Händen, das Bild bleibt auf dem Handy.', remote: 'Du tanzt bei dir zu Hause: Song und Vortänzer laufen auf deinem Gerät mit.' }[v]; }; seg($('jWhere'), [{ v: 'room', n: '📱 Handy in der Hand' }, { v: 'cam', n: '📷 Handy als Kamera' }, { v: 'remote', n: '🌍 Ich bin woanders' }], 'room', set); set('room');
+  function joinScreen(code, ctl) { netClose(); scr('sPhone'); document.body.classList.add('padOnly'); $('jWrap').hidden = false; $('phPlay').hidden = true; $('jName').value = SET.name || ''; $('jCode').value = code || ''; $('jMsg').textContent = code ? '' : 'Gib den Code vom Bildschirm ein.';
+    const set = v => { $('jWhere').dataset.v = v; $('jWhereD').textContent = { ctl: 'Das Handy ist dein Tanz-Controller: Es bleibt beim Tanzen in deiner rechten Hand und schickt deine Bewegung an den Bildschirm. Gewertet wird dort.', room: 'Das Handy liegt beim Tanzen in deiner rechten Hand und spürt deine Bewegungen.', cam: 'Stell das Handy unter den Fernseher, die Kamera schaut dich an. Du tanzt mit freien Händen, das Bild bleibt auf dem Handy.', remote: 'Du tanzt bei dir zu Hause: Song und Vortänzer laufen auf deinem Gerät mit.' }[v]; }; seg($('jWhere'), (ctl ? [{ v: 'ctl', n: '🎮 Handy als Controller' }] : []).concat([{ v: 'room', n: '📱 Handy in der Hand' }, { v: 'cam', n: '📷 Handy als Kamera' }, { v: 'remote', n: '🌍 Ich bin woanders' }]), ctl ? 'ctl' : 'room', set); set(ctl ? 'ctl' : 'room');
     const mine = SET.avatar || DZ.PRESETS[(Math.random() * DZ.PRESETS.length) | 0].id; $('jDz').innerHTML = DZ.PRESETS.map(d => `<button class="av nav${d.id === mine ? ' on' : ''}" data-id="${d.id}" aria-label="${esc(d.name)}">${pic(d)}</button>`).join(''); $('jDz').dataset.v = mine; $('jDz').querySelectorAll('.av').forEach(b => b.onclick = () => { $('jDz').querySelectorAll('.av').forEach(x => x.classList.toggle('on', x === b)); $('jDz').dataset.v = b.dataset.id; sfx('nav'); }); }
   $('jBack').onclick = () => toMenu();
   $('jGo').onclick = async () => { const name = $('jName').value.trim().slice(0, 12) || 'Gast', where = $('jWhere').dataset.v || 'room', dz = $('jDz').dataset.v; SET.name = name; SET.avatar = dz; saveSet(); $('jMsg').textContent = 'Verbinde …'; $('jGo').disabled = true; SN.ctx();
-    if (where === 'room') { try { await SE.Motion.start(); } catch (e) { } } if (where === 'cam') { $('jMsg').textContent = '📷 Kamera wird gestartet …'; try { await SE.Cam.start($('camv')); document.body.classList.add('camOn'); } catch (e) { $('jMsg').innerHTML = '🚫 ' + permHelp('camera', SE.Cam.lastErr); $('jGo').disabled = false; return; } $('jMsg').textContent = 'Verbinde …'; } if (where === 'remote') { document.body.classList.remove('padOnly'); need3D(); }
+    if (where === 'room' || where === 'ctl') { try { await SE.Motion.start(); } catch (e) { $('jMsg').innerHTML = '🚫 Bewegungssensor nicht freigegeben – tippe nochmal auf „Beitreten“ und erlaube „Bewegung und Ausrichtung“.'; $('jGo').disabled = false; return; } } if (where === 'cam') { $('jMsg').textContent = '📷 Kamera wird gestartet …'; try { await SE.Cam.start($('camv')); document.body.classList.add('camOn'); } catch (e) { $('jMsg').innerHTML = '🚫 ' + permHelp('camera', SE.Cam.lastErr); $('jGo').disabled = false; return; } $('jMsg').textContent = 'Verbinde …'; } if (where === 'remote') { document.body.classList.remove('padOnly'); need3D(); }
     NET = mkNet({ onMsg: guestMsg, onLeave: () => { toast('📴 Verbindung verloren'); toMenu(); } });
-    try { await NET.join($('jCode').value); G = { where, input: where === 'cam' ? 'cam' : 'phone', name, off: 0, rtt: .2, ht: 0, hat: 0, playing: false, song: null }; $('phName').innerHTML = pic(DZ.byId(dz)) + `<b>${esc(name)}</b>`; phTab('pad'); wake(); NET.send({ t: 'hi', name, where, dz }); $('jWrap').hidden = true; $('phPlay').hidden = false; phoneUi('⏳ Warte auf den nächsten Song …', ''); clkT = setInterval(ping, 1000); ping(); } catch (e) { $('jMsg').textContent = netErr(e); }
+    try { await NET.join($('jCode').value); G = { where, input: where === 'cam' ? 'cam' : 'phone', name, off: 0, rtt: .2, ht: 0, hat: 0, playing: false, song: null, moT: 0, moAt: 0 }; $('phName').innerHTML = pic(DZ.byId(dz)) + `<b>${esc(name)}</b>`; phTab(where === 'ctl' ? 'dance' : 'pad'); wake(); NET.send({ t: 'hi', name, where, dz }); $('jWrap').hidden = true; $('phPlay').hidden = false; if (where === 'ctl') { phoneUi('🎮 Du bist der Controller', 'Halte das Handy in der RECHTEN Hand und mach die Arme der Vortänzerin nach. Die Punkte siehst du am Bildschirm.'); $('phScore').textContent = ''; } else phoneUi('⏳ Warte auf den nächsten Song …', ''); clkT = setInterval(ping, 1000); ping(); } catch (e) { $('jMsg').textContent = netErr(e); }
     $('jGo').disabled = false; };
   function ping() { if (NET) NET.send({ t: 'ping', c: performance.now() }); }
   function phoneUi(a, b) { $('phMsg').textContent = a; $('phSub').textContent = b; }
@@ -475,6 +512,7 @@
   $('phPlay').querySelectorAll('[data-k]').forEach(b => { let rt = 0; const go = () => { vib(12); if (NET) NET.send({ t: 'cmd', k: b.dataset.k }); }, off = () => { clearInterval(rt); rt = 0; }; b.addEventListener('pointerdown', e => { e.preventDefault(); go(); if (/up|down|left|right/.test(b.dataset.k)) rt = setInterval(go, 260); }); ['pointerup', 'pointerleave', 'pointercancel'].forEach(n => b.addEventListener(n, off)); b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); go(); } }); });
   $('phFind').onsubmit = e => { e.preventDefault(); const q = $('phQ').value.trim(); if (q && NET) NET.send({ t: 'cmd', k: 'find', q }); $('phQ').blur(); };
   function guestMsg(id, m) {
+    if (G && G.where === 'ctl') { if (m.t === 'fb') { $('phRate').textContent = m.g ? '✨ GOLD!' : { perfekt: 'PERFEKT!', super: 'SUPER!', gut: 'GUT', ok: 'OK', daneben: 'DANEBEN' }[m.r] || ''; $('phRate').className = 'phRate ' + (m.g ? 'gold' : m.r); $('phScore').textContent = m.s; if (m.r === 'perfekt' || m.r === 'super') vib(m.g ? [30, 30, 60] : 20); } else if (m.t === 'ui') { $('phTv').textContent = m.s || ''; $('phTvF').textContent = m.f || ''; } return; }
     if (m.t === 'full') { $('jMsg').textContent = 'Die Tanzfläche ist voll (8).'; return; }
     if (m.t === 'pong') { const now = performance.now(), rtt = (now - m.c) / 1000; G.rtt = G.rtt * .7 + rtt * .3; G.ht = m.h + rtt / 2; G.hat = now; G.playing = m.pl; return; }
     if (m.t === 'ui') { $('phTv').textContent = m.s || ''; $('phTvF').textContent = m.f || ''; return; } if (m.t === 'idle') { G.ch = null; phoneUi('Bereit!', 'Such dir mit der Fernbedienung einen Song aus.'); $('phRate').textContent = '💃'; $('phRate').className = 'phRate'; $('phNext').textContent = ''; if (G.where !== 'remote') phTab('pad'); return; }
@@ -488,7 +526,9 @@
   $('phJoinVid').onclick = () => { if (!S || !S.player) return; $('phJoinVid').hidden = true; G.joined = true; SN.ctx(); if (S.mode === 'radio') return startDance(); const m = S.remoteSong; S.player.seek(Math.max(0, gTime())); S.player.play(); startDance({ bpm: m.bpm, beat0: m.beat0, input: SET.input }); if (SET.input === 'cam' || SET.input === 'phone') inputReady(); };
   const gTime = () => G ? G.ht + (G.playing ? (performance.now() - G.hat) / 1000 : 0) : 0;
   function guestFrame(dt) { // Handy im selben Raum: Bewegung (in der Hand) oder Kamera (steht unter dem TV) bewerten
-    if (!G || G.where === 'remote') return; if (G.input === 'cam') { drawSkel(); $('phCam').textContent = camHint(); } if (!G.ch) return; const t = gTime(), h = G.hits[G.hi], stopW = MO.inStop(G.stops, t); if (!!stopW !== !!G.inStop) { G.inStop = stopW; document.body.classList.toggle('frozen', !!stopW); if (stopW) { vib([80, 40, 80]); $('phRate').textContent = '🧊 STOPP!'; $('phRate').className = 'phRate ice'; } }
+    if (!G || G.where === 'remote') return;
+    if (G.where === 'ctl') { const now = performance.now(); if (now - G.moAt < 80 || !NET) return; G.moAt = now; const a = [], n = now / 1000; for (const x of SE.Motion.buf) if (x.t > G.moT) { a.push(Math.round((n - x.t) * 1000), Math.round(x.m * 10)); G.moT = x.t; } if (a.length) NET.send({ t: 'mo', n, a }); return; }   // Controller-Handy: nur die Bewegung schicken
+    if (G.input === 'cam') { drawSkel(); $('phCam').textContent = camHint(); } if (!G.ch) return; const t = gTime(), h = G.hits[G.hi], stopW = MO.inStop(G.stops, t); if (!!stopW !== !!G.inStop) { G.inStop = stopW; document.body.classList.toggle('frozen', !!stopW); if (stopW) { vib([80, 40, 80]); $('phRate').textContent = '🧊 STOPP!'; $('phRate').className = 'phRate ice'; } }
     if (h && G.playing) { const s = judge(G, t, false); if (s !== null) { const r = C.rate(s), au = h.gold && r[3] >= 2; G.score += Math.round(r[3] * 33.4) + (au ? 150 : 0); G.combo = r[3] >= 2 ? G.combo + 1 : 0; $('phRate').textContent = au ? '✨ GOLD!' : r[2]; $('phRate').className = 'phRate ' + (au ? 'gold' : r[1]); $('phScore').textContent = G.score; if (r[3] >= 2) vib(au ? [30, 30, 60] : 20); NET.send({ t: 'sc', s: G.score, r: r[1] }); } }
     while (G.hits[G.hi] && G.hits[G.hi].t < t - 1.5) G.hi++; // aufholen, falls das Handy kurz weg war
     const it = G.ch.list[C.at(G.ch, t).i]; $('phNext').textContent = it && !stopW ? (it.gold ? '✨ Gold-Move: ' : '') + moveName(it.mv.n) : '';
@@ -517,7 +557,7 @@
   (async function boot() { const bar = p => { $('loadBar').style.width = Math.round(p * 100) + '%'; }; bar(.15); const q = new URLSearchParams(location.search), jc = q.get('join'); await new Promise(r => setTimeout(r, 30));
     requestAnimationFrame(frame); if (!jc) { showDancer('pop'); const slow = new Promise(r => setTimeout(r, 15000)); need3D(); let k = .15; const iv = setInterval(() => { k += (.92 - k) * .12; bar(k); }, 160); await Promise.race([V.first, slow]); clearInterval(iv); }
     bar(1); await new Promise(r => setTimeout(r, 200)); $('sLoad').classList.add('out'); setTimeout(() => $('sLoad').classList.remove('on', 'out'), 450);
-    if (jc) return joinScreen(jc.toUpperCase()); if (q.has('tv')) return hostLobby(); scr('sTitle'); setTimeout(() => SE.Cam.preload(), 1500); })();
+    if (jc) return joinScreen(jc.toUpperCase(), q.has('ctl')); if (q.has('tv')) return hostLobby(); scr('sTitle'); setTimeout(() => SE.Cam.preload(), 1500); })();
   // Test-Hilfen: Songzeit vorspulen (ohne echte Wartezeit), dabei jedes Bild rechnen
   function sim(sec, dt) { dt = dt || 1 / 30; for (let i = 0; i < sec / dt && D && S && S.player; i++) { const P = S.player; P.t0 = P.time() + dt; P.at = performance.now(); if (P.yt && P.yt.__set) P.yt.__set(P.t0); danceFrame(dt); if (G) guestFrame(dt); } }
   window.GAApp = { sim, PV, get Q() { return Q; }, get PL() { return PL; }, get cur() { return cur; }, openTrack, startQueue, modeScreen, profileScreen, playNext, tvCmd, judge, ruleUp, hostLobby, songKey, get D() { return D; }, get S() { return S; }, get G() { return G; }, SET, ST, BEST, SYNC, C, openSong, openVideo, openRadio, radioPoll, radioNext, STATIONS, startDance, lock, finish, toMenu, songsScreen, tap, award };
