@@ -1,10 +1,6 @@
 /* Aetherion – Das Lied der Vergessenen: Start, Titel, Hauptschleife, Kampfaufruf, Speichern. */
 import * as T from 'three';
-<<<<<<< HEAD
 import { Bild, stimme } from './bild.js';
-=======
-import { EffectComposer } from '../vendor/addons/postprocessing/EffectComposer.js'; import { RenderPass } from '../vendor/addons/postprocessing/RenderPass.js'; import { UnrealBloomPass } from '../vendor/addons/postprocessing/UnrealBloomPass.js'; import { OutputPass } from '../vendor/addons/postprocessing/OutputPass.js'; import { ShaderPass } from '../vendor/addons/postprocessing/ShaderPass.js';
->>>>>>> origin/main
 import { loadBodies, bodies, figMaterial, B as BN } from './rig.js'; import { stylize } from './gear.js'; import { heldLook, geo, setDetail, Figur } from './figur.js'; import { CAST } from './cast.js'; import { Creature, preloadMon, monReady } from './monster.js'; import { loadNature, texReady, setAniso, tex, uRes, uHide, uZiel, uNah } from './kit.js';
 import { prozent } from './fortschritt.js'; import { Questlog } from './questlog.js'; import { rettung, weiterNachRettung, mitFrist } from './rettung.js'; import { baustoff } from './insel.js'; import * as SV from './save.js'; import { Sound } from './audio.js'; import { Input } from './input.js'; import { Nav, el, btn, ico } from './nav.js'; import { UI, FARBE } from './ui.js'; import { Explore, TOOLN } from './explore.js'; import { BattleView, arenenWeg } from './battleview.js'; import { Titel } from './titel.js'; import * as L from './logic.js'; import { ENEMIES, HEROES, GEAR, ITEMS, ELEM, needXp } from './data.js'; import { ARENA } from './orte2.js'; import { ziel, phase, nachtragen } from './story.js'; import { PUNKT, WC } from './weltdaten.js';
 import { minikarte } from './minikarte.js'; import { Echtzeit } from './echtzeit.js'; import { pruefe, ACH } from './erfolge.js';

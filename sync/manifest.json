@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "8d51fe84e40c",
- "generated": "2027-01-01T23:12:35+00:00",
+ "version": "f9c71bec5de6",
+ "generated": "2027-01-01T23:14:25+00:00",
  "commit": null,
  "pinned": false,
  "entry": "index.html",
@@ -16474,8 +16474,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/battleview.js",
-   "s": 47333,
-   "h": "bbafd1d9268cdc2a2765d7cc4c7031d5e29192e33f86167b7ddbe78f6b01e133"
+   "s": 44566,
+   "h": "a613165173d2bbee6449fd6f0fbecf8e037a3c76561b2971fa9ecaead723fde1"
   },
   {
    "p": "anmacha-quest-rpg/js/bau.js",
@@ -16514,8 +16514,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/explore.js",
-   "s": 128826,
-   "h": "abe76a14820d823d3e6ea3656a4059cfb8efd52b378d05dac7508082a32c12fe"
+   "s": 127001,
+   "h": "4cbcc1ee61f0cc4c4681f05fc091c023e79f63c9c4a1ffacf1c82cd6f23796bb"
   },
   {
    "p": "anmacha-quest-rpg/js/figur.js",
@@ -16554,8 +16554,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/kit.js",
-   "s": 29474,
-   "h": "af5e0a31a7d87f75ab4cc9df11b3b5f3fd666eb7be2f335c372bd2cec60272bf"
+   "s": 26978,
+   "h": "0e04189302be2ed85a0cfbd1fc43b3d70d8a2a5f4979cad1613c81b635a5bc64"
   },
   {
    "p": "anmacha-quest-rpg/js/kunst.js",
@@ -16574,8 +16574,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/main.js",
-   "s": 33588,
-   "h": "e29f431f8ee9df8ce463cbf69411f7bb54c25ccf173ce479237b67861aa2301e"
+   "s": 33149,
+   "h": "8bed8b7b430700e73c06befed50af6d0903b654278e87e752cb72708dbd1ab84"
   },
   {
    "p": "anmacha-quest-rpg/js/minikarte.js",
@@ -45940,7 +45940,7 @@
   {
    "p": "sync/catalog.json",
    "s": 245043,
-   "h": "5b82179e33f7c069b77743e3442c70570183dc66a5b3248f16641d9c8b309b72"
+   "h": "388e571660c774060915b989ec1c039639c9abd57257863ca03ef30d8e862ac0"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
