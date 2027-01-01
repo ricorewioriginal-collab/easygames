@@ -58,6 +58,17 @@
    ]
   },
   {
+   "t": "Tageszeit und Wetter",
+   "p": [
+    "Auf der Weltkarte und in den Orten vergeht die Zeit: Ein ganzer Tag dauert rund 20 Minuten, mit Morgenrot, Abendsonne und Mondlicht. In Menüs und Szenen steht die Uhr still. Wer im Gasthaus oder Lager schläft, wacht am Morgen auf."
+   ],
+   "list": [
+    "Das Wetter passt zur Gegend: Regen und Gewitter im Grünland, Schneetreiben im Norden, Sandstürme in der Asche. Es ändert nur das Bild und den Klang, nicht die Kämpfe.",
+    "Einstellungen › Tageszeit und Wetter schaltet beides ab. Dann ist immer heller Tag.",
+    "Einstellungen › Leuchten: Automatisch schaltet den Lichtschein aus, falls das Gerät ins Stocken kommt."
+   ]
+  },
+  {
    "t": "Echtzeitkampf",
    "p": [
     "Unter Einstellungen › Kampfart schaltest du vom Rundenkampf auf Echtzeit um. Gleiche Gegner, gleiche Werte, aber gekämpft wird direkt dort, wo du einem Monster begegnest, im Dungeon oder auf der Weltkarte, ohne Wechsel in eine Arena. Bosse und Seekämpfe finden auf ihrer eigenen Bühne statt. Du kämpfst selbst, deine Mitstreiter unterstützen dich mit schwächeren Hieben, Heilung und Zaubern."
