@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "version": "a27894a1c8cd",
- "generated": "2027-01-01T22:33:10Z",
- "commit": "89f0fe87a621d9cee1fba23ebe84fba64c21979a",
- "pinned": true,
+ "version": "ad6c61ae2eb4",
+ "generated": "2027-01-01T22:41:28+00:00",
+ "commit": null,
+ "pinned": false,
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -2374,8 +2374,8 @@
   },
   {
    "p": "aeru/index.html",
-   "s": 9513,
-   "h": "3aadcbc4c767dff8872477562abcae76e14703fecb400f8097d30a5a51f5b49b"
+   "s": 9543,
+   "h": "223375d4044c627d0c49b2e383fa5093a02e72fa45b207ed0e3f7dba44faed38"
   },
   {
    "p": "aeru/js/abenteuer.js",
@@ -2409,8 +2409,8 @@
   },
   {
    "p": "aeru/js/cam.js",
-   "s": 4803,
-   "h": "f6ee506cc6ec75eec8c91dd201b5835bb9141d0f9f4fb64ba8d3478748527bce"
+   "s": 4817,
+   "h": "600f3d3d1ae254cfb645339c68f35cb536120f8ad562d4183efafc504083bf88"
   },
   {
    "p": "aeru/js/cine.js",
@@ -2444,8 +2444,8 @@
   },
   {
    "p": "aeru/js/gruppe.js",
-   "s": 10556,
-   "h": "e4b2b5387d68cea912deaca3ae48051c811897f0c239dd17fb07e346bfdaa61f"
+   "s": 10586,
+   "h": "ddcb85536a3d71891b4392eb463b8bf1984b476f7cc2dbb5337fb79048b63cca"
   },
   {
    "p": "aeru/js/hefte.js",
@@ -2464,8 +2464,8 @@
   },
   {
    "p": "aeru/js/input.js",
-   "s": 8628,
-   "h": "ca5b3dfa2478fd693e29a6357da9f025fd050ae96e56b2db9a8e8b27440ecb8f"
+   "s": 8749,
+   "h": "ace5b837cb2ac1f614ce3fe7569d83b9f6e1ac190d449c64bc21d4e5cae8e430"
   },
   {
    "p": "aeru/js/kampf.js",
@@ -2499,8 +2499,8 @@
   },
   {
    "p": "aeru/js/main.js",
-   "s": 39412,
-   "h": "8aaff42a055df2488bc081082af60b45d12040e467041e73a3a21427eed53896"
+   "s": 40206,
+   "h": "75a89e8c9ee56afe64edc7527657859c3768b5f6ba152acce2b37b4870e6f81e"
   },
   {
    "p": "aeru/js/mat.js",
@@ -2589,8 +2589,8 @@
   },
   {
    "p": "aeru/js/spiele.js",
-   "s": 42879,
-   "h": "a0e01e690d7439c5516610e0a58100c478043a1622b57b3978afd8bb50a01cf9"
+   "s": 44570,
+   "h": "c477449250f768df5eda18732e4bd094f2058192f354a9172c804008e1e8cd91"
   },
   {
    "p": "aeru/js/stift.js",
@@ -2599,13 +2599,18 @@
   },
   {
    "p": "aeru/js/tasche.js",
-   "s": 35655,
-   "h": "5050b7c2de157964ee924dab3a9ff76692e7284b60e41b4b5810c76c2a0ef808"
+   "s": 36474,
+   "h": "5401733b06162433c87d71edc26b59cd91e5a4981b7f6f32fe9de4d25472287e"
   },
   {
    "p": "aeru/js/tauchen.js",
    "s": 24764,
    "h": "692b761607a028dbc8e84425444cff1b80c9f4261a52115caaf81a3a7a58f90a"
+  },
+  {
+   "p": "aeru/js/tiere.js",
+   "s": 52972,
+   "h": "87fc7576f0a6e54d9457368fe8b23f96470779a5838666a6042fb9a21dba2f59"
   },
   {
    "p": "aeru/js/uhr.js",
@@ -2614,8 +2619,8 @@
   },
   {
    "p": "aeru/js/ui.js",
-   "s": 11580,
-   "h": "ed89d0b893c7a4367293f91c8bfb93c879f33173f732985095301216c4817a95"
+   "s": 11603,
+   "h": "558fe8cd7f260f128715c9ce389aad1be112a8f1ca98c2f22425d5699648a8ce"
   },
   {
    "p": "aeru/js/wandel.js",
@@ -2629,8 +2634,8 @@
   },
   {
    "p": "aeru/js/world.js",
-   "s": 30614,
-   "h": "1cce07fe3b9b48f1ae416b664b10e377d3a5d8c19a4bb87c367f0ec5e977707b"
+   "s": 30636,
+   "h": "f371d592273c00500512cd67e0f169db6f76ba708d644c15552d007efa9b2fe1"
   },
   {
    "p": "aeru/js/zahnstadt.js",
@@ -2649,8 +2654,8 @@
   },
   {
    "p": "aeru/style.css",
-   "s": 47144,
-   "h": "2ca175928f06a779fc55437edf9b0b41dfaa54d3de410ae382e668707696f575"
+   "s": 47447,
+   "h": "a5c0cb54d7c733c1ee4b302c00dea88db649219d38019d15d448bf549798597e"
   },
   {
    "p": "aeru/sw.js",
@@ -26484,8 +26489,8 @@
   },
   {
    "p": "guides/aeru.json",
-   "s": 48119,
-   "h": "527bfc520f3ff41058d68c448ef27da3e4db76c2dd98c20ab01be176d5b848e4"
+   "s": 49164,
+   "h": "98bffd2008f9f2fabc9392969ba38d8ee1b57cce663b11b1319dae33bc5fd658"
   },
   {
    "p": "guides/anmacha-flipper.json",
@@ -45920,7 +45925,7 @@
   {
    "p": "sync/catalog.json",
    "s": 245043,
-   "h": "c27cbfd21623baade8b3ef3c940f7c0b37bb9db9274167e446218cb84e6227e1"
+   "h": "1fec176c3d4b197df5f3baa5669f3b7e08d8077c7228738e0e2a70a7d9ef0b98"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
