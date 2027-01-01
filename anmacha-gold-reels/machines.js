@@ -1,5 +1,5 @@
 'use strict';
-/* AnMaCha Casino – alle Spielautomaten als Daten. pay: { Anzahl: Faktor × Einheit } (Einheit = Einsatz / unit),
+/* Casino – alle Spielautomaten als Daten. pay: { Anzahl: Faktor × Einheit } (Einheit = Einsatz / unit),
    Scatter zahlt × Gesamteinsatz. scale wird von tests/logic-tests.js --calibrate ermittelt (Ziel-Auszahlungsquote ca. 95 %).
    Symbol-Zeichnungen: art (sonst id) → symbols.js. */
 (function (G) {
@@ -12,26 +12,26 @@
   ];
 
   const MACHINES = [
-    { id: 'gold-reels', title: 'AnMaCha Gold Reels', scale: 0.89815, tag: 'Sender-Logos · 20 Linien · Freispiele', reels: 5, rows: 3, lines: 'l20', cover: ['logo:04', 'seven', 'logo:09'],
+    { id: 'gold-reels', title: 'Royal Gold Reels', scale: 0.89815, tag: 'Schatzkammer · 20 Linien · Freispiele', reels: 5, rows: 3, lines: 'l20', cover: ['ring', 'seven', 'chalice'],
       theme: { a: '#ffb11f', b: '#ff2d95', c: '#8b5cf6', bg: '#170a2e', tile: ['#241a46', '#120c26'] },
       symbols: [
         { id: 'seven', w: 3, pay: { 3: 137, 4: 685, 5: 3425 } },
         { id: 'diamond', w: 4, pay: { 3: 103, 4: 411, 5: 1713 } },
         { id: 'crown', w: 5, pay: { 3: 68, 4: 274, 5: 1096 } },
         { id: 'bell', w: 7, pay: { 3: 41, 4: 137, 5: 616 } },
-        { id: 'logo1', art: 'logo:04', w: 9, pay: { 3: 27, 4: 82, 5: 342 } },
-        { id: 'logo2', art: 'logo:09', w: 10, pay: { 3: 21, 4: 68, 5: 274 } },
-        { id: 'logo3', art: 'logo:01', w: 11, pay: { 3: 16, 4: 55, 5: 206 } },
-        { id: 'logo4', art: 'logo:06', w: 12, pay: { 3: 11, 4: 34, 5: 123 } },
-        { id: 'logo5', art: 'logo:12', w: 12, pay: { 3: 8, 4: 27, 5: 103 } },
+        { id: 'logo1', art: 'ring', w: 9, pay: { 3: 27, 4: 82, 5: 342 } },
+        { id: 'logo2', art: 'chalice', w: 10, pay: { 3: 21, 4: 68, 5: 274 } },
+        { id: 'logo3', art: 'scepter', w: 11, pay: { 3: 16, 4: 55, 5: 206 } },
+        { id: 'logo4', art: 'coinstack', w: 12, pay: { 3: 11, 4: 34, 5: 123 } },
+        { id: 'logo5', art: 'clover', w: 12, pay: { 3: 8, 4: 27, 5: 103 } },
         { id: 'wild', w: [0, 3, 3, 3, 0], name: 'Wild' },
         { id: 'scatter', art: 'bonus', w: 2, name: 'Bonus' },
-        { id: 'studio', art: 'mic', w: [3.4, 0, 3.4, 0, 3.4], name: 'Studio-Bonus' }
+        { id: 'studio', art: 'chest', w: [3.4, 0, 3.4, 0, 3.4], name: 'Schatzkammer-Bonus' }
       ],
       wild: 'wild', scatter: { id: 'scatter', pay: { 3: 2, 4: 10, 5: 50 }, free: { 3: 10, 4: 10, 5: 10 }, retrigger: 5 }, freeMult: 2,
-      bonus: { id: 'studio', type: 'pick', trigger: 3, picks: { 3: 3 }, items: 12, faces: ['logo:01', 'logo:04', 'logo:06', 'logo:09', 'logo:12'],
+      bonus: { id: 'studio', type: 'pick', trigger: 3, picks: { 3: 3 }, items: 12, faces: ['ring', 'chalice', 'scepter', 'coinstack', 'crown'],
         prizes: [[30, 2], [25, 3], [18, 5], [12, 8], [8, 10], [4, 15], [2, 25], [0.8, 50], [0.2, 100]] },
-      info: 'Wild ersetzt alle Symbole außer Bonus und Mikrofon. 3 oder mehr Bonus-Symbole lösen 10 Freispiele mit doppeltem Gewinn aus (erneut auslösbar: +5). 3 Mikrofone auf Walze 1, 3 und 5 starten den Studio-Bonus: Wähle 3 von 12 Sender-Logos, jedes verbirgt einen Gewinn.' },
+      info: 'Wild ersetzt alle Symbole außer Bonus und Schatztruhe. 3 oder mehr Bonus-Symbole lösen 10 Freispiele mit doppeltem Gewinn aus (erneut auslösbar: +5). 3 Schatztruhen auf Walze 1, 3 und 5 öffnen die Schatzkammer: Wähle 3 von 12 Schätzen, jeder verbirgt einen Gewinn.' },
 
     { id: 'nugget-rush', title: 'Nugget Rush', scale: 1.31948, tag: '20 Linien · Nugget-Feature · bis zu 3 Felder', reels: 5, rows: 3, lines: 'l20', cover: ['tnt', 'nugget', 'gem:#ffd24a'],
       theme: { a: '#ffc53d', b: '#d9480f', c: '#f59e0b', bg: '#120b04', tile: ['#2b1d0e', '#110a03'] },

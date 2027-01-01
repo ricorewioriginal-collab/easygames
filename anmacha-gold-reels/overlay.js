@@ -1,5 +1,5 @@
 'use strict';
-/* AnMaCha Casino – große Einblendungen: Feature-Hinweise, Big Win mit Hochzählen, Risiko-Leiter (Rot/Schwarz). */
+/* Casino – große Einblendungen: Feature-Hinweise, Big Win mit Hochzählen, Risiko-Leiter (Rot/Schwarz). */
 (function (G) {
   const C = G.CasinoCore, S = G.CasinoSymbols, L = G.CasinoLogic, T = G.CasinoTables;
   const { el, fmt, wallet, sound, wait } = C;

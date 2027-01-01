@@ -1,5 +1,5 @@
 'use strict';
-/* AnMaCha Casino – Tischspiele in 3D: Roulette, Blackjack, Video-Poker, Glücksrad. */
+/* Casino – Tischspiele in 3D: Roulette, Blackjack, Video-Poker, Glücksrad. */
 (function (G) {
   const THREE = G.THREE, Gfx = G.CasinoGfx, S = G.CasinoSymbols, L = G.CasinoLogic, C = G.CasinoCore;
   const { el, fmt, wallet, sound, wait } = C;
@@ -282,7 +282,7 @@
         S.text(g, 'BLACKJACK ZAHLT 3 : 2', 512, 330, 34, 'rgba(255,225,150,.9)');
         S.text(g, 'BANK MUSS BIS 16 ZIEHEN UND AB 17 STEHEN', 512, 374, 20, 'rgba(255,225,150,.7)');
         g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 4; g.beginPath(); g.arc(512, 629, 40, 0, 7); g.stroke();
-        S.text(g, 'ANMACHA CASINO', 512, 120, 30, 'rgba(255,225,150,.35)');
+        S.text(g, G.CasinoBrand.full, 512, 120, 30, 'rgba(255,225,150,.35)');
       });
       const shoe = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.6, 1.5), new THREE.MeshStandardMaterial({ color: 0x5a0a1a, roughness: 0.35, metalness: 0.5 })); shoe.position.set(4.6, 0.3, -2.6); shoe.rotation.y = -0.3; this.scene.add(shoe);
       this.buildHud(hud); Gfx.set(this); C.input.setScreen(this.ctrl());
@@ -535,7 +535,7 @@
         g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 490, a0, a1); g.closePath(); g.fillStyle = COL[k]; g.fill(); g.strokeStyle = '#ffd36b'; g.lineWidth = 3; g.stroke();
         g.save(); g.rotate(a); g.translate(400, 0); g.rotate(Math.PI / 2); S.text(g, k === 'star' ? '★' : k === 'logo' ? 'A' : k, 0, 0, k.length > 1 && k !== 'star' && k !== 'logo' ? 40 : 46, '#fff', 'rgba(0,0,0,.6)', 6); g.restore();
       });
-      g.fillStyle = S.rg(g, 0, 0, 10, 160, '#fff3c0', '#d4a017', '#6a4a00'); g.beginPath(); g.arc(0, 0, 150, 0, 7); g.fill(); S.text(g, 'ANMACHA', 0, 4, 46, '#3a1c00');
+      g.fillStyle = S.rg(g, 0, 0, 10, 160, '#fff3c0', '#d4a017', '#6a4a00'); g.beginPath(); g.arc(0, 0, 150, 0, 7); g.fill(); S.text(g, G.CasinoBrand.top, 0, 4, 46, '#3a1c00');
       const wheel = new THREE.Mesh(new THREE.CircleGeometry(2.6, 108), new THREE.MeshStandardMaterial({ map: Gfx.canvasTex(c), roughness: 0.45, metalness: 0.1 }));
       this.scene.add(wheel); this.wheel = wheel; wheel.position.y = 0.4;
       const rim = new THREE.Mesh(new THREE.TorusGeometry(2.62, 0.12, 12, 96), new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 0.9, roughness: 0.25 })); rim.position.copy(wheel.position); this.scene.add(rim);
