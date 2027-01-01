@@ -499,5 +499,112 @@ def wimbel():
         m.cap((-.1, .76, .06), (.1, .76, .06), .045, .045, '#ff5a4a', 'body', L='cloth', k=.02)
     tier('wimbel', '#d8602a', '#fff0dc', '#2a4a9a', '#1e3470', 'rund', .07, (.1, '#d8602a', '#f8c890', 8), ey='#4a2a18', size=1.1, extra=ex)
 
+# ---------- Menschen (Reich 4): dieselben Proportionen wie Nadim, Kleidung und Haare je Figur
+TAU = 2 * math.pi
+def mensch(id, sk='#d89a6c', hr='#2a1a14', kleid='#3a8ab8', kleid2='#f0c860', hose='#5a4a6a', schuh='#7a4a2a', art='hemd', haar='kurz', kopf=None, bart=None, ey='#5a3416', dick=1.0, size=1.5, gross=1.28, schmuck='#ffc83a', extra=None, hemd=None, frau=False):
+    m = Mon(id, 'biped', .0145, .045, rough=.0018); m.meta['size'] = size; m.meta['uv'] = 2.4; D = dick; hemd = hemd or kleid
+    m.bone('root', None, (0, 0, 0)); m.bone('body', 'root', (0, .68, 0)); m.bone('head', 'body', (0, 1.2, .01)); m.bone('jaw', 'head', (0, 1.27, .1))
+    br = .2 * D; m.ell((0, .84, 0), (br, .28, .15 * D), hemd, 'body', L='cloth', ro=.8, k=.03); m.ell((0, 1.05, -.005), (br * (.98 if not frau else .88), .12, .135 * D), hemd, 'body', L='cloth', ro=.8, k=.04); m.cap((-.13, 1.13, -.01), (.13, 1.13, -.01), .065, .065, hemd, 'body', L='cloth', k=.03)
+    if art in ('robe', 'kleid'):
+        # langes Gewand mit Falten und Saum
+        for i in range(12): a = i / 12 * TAU; x, z = S(a), Co(a); m.cap((x * .15 * D, .8, z * .11 * D), (x * .235 * D, .14, z * .2 * D), .05, .062, kleid if i % 2 else hemd, 'body', L='cloth', ro=.85, k=.025)
+        for i in range(18): a = i / 18 * TAU; m.ell((S(a) * .26 * D, .11, Co(a) * .225 * D), (.052, .028, .045), kleid2, 'body', L='cloth', ro=.6, k=.012)
+    if art in ('robe', 'mantel'):
+        # offener Mantel mit Borte vorn
+        for g in (1, -1):
+            m.cap((g * .1, 1.13, .1), (g * .13 * D, .62, .15 * D), .03, .034, kleid2, 'body', L='cloth', ro=.55, k=.008)
+            if art == 'mantel': m.cap((g * .17 * D, 1.05, 0), (g * .23 * D, .42, -.02), .07, .085, kleid, 'body', L='cloth', k=.03)
+        if art == 'mantel': m.cap((0, 1.05, -.1 * D), (0, .42, -.15 * D), .12, .17, kleid, 'body', L='cloth', k=.04)
+    if art == 'weste':
+        for g in (1, -1): m.ell((g * .12 * D, .9, .045), (.1 * D, .24, .125 * D), kleid, 'body', L='cloth', ro=.7, k=.01); m.cap((g * .045, 1.1, .135 * D), (g * .06, .7, .165 * D), .012, .012, kleid2, 'body', L='plain', m=.3, ro=.4, k=.004)
+    if art == 'schuerze': m.box((0, .74, .165 * D), (.14 * D, .27, .012), .03, kleid2, 'body', L='leather', ro=.8, k=.012); m.cap((-.11, 1.0, .14), (-.05, 1.15, .07), .012, .012, kleid2, 'body', L='leather', k=0); m.cap((.11, 1.0, .14), (.05, 1.15, .07), .012, .012, kleid2, 'body', L='leather', k=0)
+    # breite Schärpe mit Knoten und Schließe
+    for i in range(3): m.ell((0, .66 + i * .034, 0), (.195 * D, .026, .15 * D), kleid2 if art != 'schuerze' else kleid, 'body', L='cloth', ro=.65, k=.008)
+    m.ell((0, .695, .155 * D), (.034, .034, .016), schmuck, 'body', L='plain', m=.85, ro=.25, k=.004)
+    H = 1.4; m.cap((0, 1.14, 0), (0, 1.24, .01), .055, .055, sk, 'body', L='plain', k=.02)
+    m.ell((0, H, .02), (.165, .175, .16), sk, 'head', L='plain', ro=.55); m.ell((0, H - .09, .05), (.118 if not frau else .108, .09, .11), sk, 'head', L='plain', ro=.55, k=.04)
+    nl = .2 if not frau else .192; m.cap((0, H + .015, .17), (0, H - .03, nl), .015, .026 if not frau else .021, sk, 'head', L='plain', ro=.5, k=.025)
+    for g in (1, -1): m.ell((g * .09, H - .055, .135), (.036, .026, .02), lerpc(sk, '#ff7a6a', .16), 'head', L='plain', k=.02)
+    if bart:
+        bc = bart if isinstance(bart, str) else hr; m.ell((0, H - .135, .065), (.13, .095, .11), bc, 'jaw', L='hair', ro=.8, k=.012)
+        for g in (1, -1): m.cap((0, H - .072, .187), (g * .075, H - .1, .158), .017, .01, bc, 'head', L='hair', k=.01); m.cap((g * .135, H - .1, .04), (g * .152, H + .02, 0), .028, .016, bc, 'head', L='hair', k=.012)
+    else: m.ell((0, H - .1, .12), (.08, .05, .05), sk, 'jaw', L='plain', k=.03)
+    m.horn([(-.05, H - .092, .172), (-.026, H - .112, .184), (.026, H - .112, .184), (.05, H - .092, .172)], .012, '#c8584e' if frau else '#c86a5a', 'head', .012, 7)
+    for g, sd in ((1, 'l'), (-1, 'r')):
+        m.eye((g * .07, H + .028, .142), .049 if not frau else .053, ey, 'head', (g * .25, .02, 1)); m.horn([(g * .028, H + .097, .172), (g * .07, H + .108, .163), (g * .12, H + .078, .134)], .013 if not frau else .01, bart if isinstance(bart, str) else hr, 'head', .005, 7, 'hair', flat=.6)
+        m.ell((g * .165, H, 0), (.025, .045, .03), sk, 'head', L='plain', k=.015)
+        if frau: m.ball((g * .178, H - .065, .01), .019, schmuck, 'head', m=.85, ro=.2); m.cap((g * .118, H + .05, .15), (g * .142, H + .068, .132), .008, .004, '#1a1012', 'head', L='hair', k=0)
+        m.bone('a' + sd + '1', 'body', (g * br, 1.06, 0)); m.bone('a' + sd + '2', 'a' + sd + '1', (g * (br + .1), .84, .04)); A, B, C = V((g * br, 1.06, 0)), V((g * (br + .1), .84, .04)), V((g * (br + .04), .7, .2)); ae = kleid if art in ('robe', 'mantel') else hemd
+        m.cap(A, B, .07, .066, ae, 'a' + sd + '1', L='cloth', k=.02); m.cap(B, C, .06, .08 if art in ('robe', 'mantel', 'kleid') else .05, ae, 'a' + sd + '2', L='cloth', k=.02); ringe(m, C, (g * -.1, -.55, .8), .066 if art in ('robe', 'mantel', 'kleid') else .046, .012, kleid2, 'a' + sd + '2', ro=.5)
+        hx = g * (br + .03); m.ell((hx, .68, .25), (.04, .042, .045), sk, 'a' + sd + '2', L='plain', k=.012)
+        for k in (-1, 0, 1): m.cap((hx + k * .02, .675, .28), (hx + k * .018 - g * .012, .66, .315), .013, .011, sk, 'a' + sd + '2', L='plain', k=.006)
+        m.bone('l' + sd + '1', 'body', (g * .09 * D, .58, 0)); m.bone('l' + sd + '2', 'l' + sd + '1', (g * .1 * D, .32, .02))
+        if art not in ('robe', 'kleid'): m.cap((g * .09 * D, .6, 0), (g * .11 * D, .3, .02), .1 * D, .1 * D, hose, 'l' + sd + '1', L='cloth', ro=.85, k=.025)
+        m.cap((g * .11 * D, .3, .02), (g * .1 * D, .13, 0), .095 * D, .052, hose, 'l' + sd + '2', L='cloth', ro=.85, k=.02)
+        m.ell((g * .1 * D, .05, .05), (.064, .048, .115), schuh, 'l' + sd + '2', L='leather', ro=.5, k=.015); m.cap((g * .1 * D, .05, .15), (g * .1 * D, .1, .19), .026, .012, schuh, 'l' + sd + '2', L='leather', ro=.5, k=.012)
+    # Haare
+    dunkel, hell = hr, lerpc(hr, '#a8704a', .22)
+    if haar == 'kurz' and kopf not in ('turban', 'kapuze', 'tuch'):
+        for i in range(70):
+            u = (i + .5) / 70; fy = 1 - u * 1.35; a = i * 2.39996; q = math.sqrt(max(0, 1 - fy * fy)); x, z = S(a) * q, Co(a) * q
+            if z > .4 and fy < .5 or z > -.2 and fy < -.1 or kopf == 'kappe' and fy > .35: continue
+            m.ball((x * .18, H + .05 + fy * .15, z * .175 - .005), .046 if fy > .2 else .036, hell if i % 3 == 0 else dunkel, 'head', ro=.6, L='hair', n=8)
+    if haar in ('lang', 'zopf', 'zoepfe'):
+        m.ell((0, H + .05, -.02), (.19, .17, .18), dunkel, 'head', L='hair', ro=.6, k=.01) if kopf != 'tuch' else None
+        for g in (1, -1): m.horn([(0, H + .2, .1), (g * .1, H + .185, .13), (g * .165, H + .1, .1), (g * .18, H - .02, .04)], .046, hell if g > 0 else dunkel, 'head', .03, 10, 'hair')
+        if haar == 'lang':
+            for i in range(7): a = (i / 6 - .5) * 2.5; x, z = S(a) * .15, -Co(a) * .13; m.horn([(x, H + .06, z), (x * 1.2, H - .12, z * 1.2), (x * 1.15, H - .3, z * 1.15), (x * 1.3, H - .42 - .04 * (i % 2), z * 1.05)], .062, hell if i % 2 else dunkel, 'head', .016, 10, 'hair')
+        if haar == 'zopf':
+            for i in range(7): m.ball((.06 * S(i * .5), H - .02 - i * .062, -.19 - .02 * S(i)), .052 - i * .004, hell if i % 2 else dunkel, 'head', ro=.6, L='hair', n=9)
+            m.ball((.0, H - .46, -.19), .03, schmuck, 'head', m=.8, ro=.3)
+        if haar == 'zoepfe':
+            for g in (1, -1):
+                for i in range(5): m.ball((g * (.2 + .012 * i), H - .01 - i * .055, -.03), .046 - i * .004, hell if i % 2 else dunkel, 'head', ro=.6, L='hair', n=9)
+                m.ball((g * .2, H + .03, -.03), .03, kleid2, 'head', ro=.5)
+    if kopf == 'turban':
+        for i in range(9): a = i * .7; m.ell((.02 * S(a), H + .12 + i * .012, -.01), (.2 - abs(i - 3) * .014, .034, .195 - abs(i - 3) * .014), kleid2 if i % 2 else lerpc(kleid2, '#ffffff', .25), 'head', L='cloth', ro=.8, k=.008)
+        m.ell((0, H + .235, -.01), (.1, .05, .1), kleid, 'head', L='cloth', k=.02); m.ell((0, H + .15, .19), (.03, .036, .014), schmuck, 'head', L='plain', m=.85, ro=.2, k=.004); m.horn([(0, H + .17, .19), (.01, H + .28, .2), (.05, H + .37, .16)], .03, '#ffffff', 'head', .006, 8, 'hair', flat=.4)
+    if kopf == 'fes': m.cap((0, H + .15, -.01), (0, H + .29, -.02), .135, .105, kleid2, 'head', L='cloth', ro=.8, k=.01); m.cap((0, H + .3, -.02), (-.13, H + .2, .02), .008, .008, schmuck, 'head', k=0); m.ell((-.135, H + .15, .02), (.018, .05, .018), schmuck, 'head', k=.004)
+    if kopf == 'tuch':
+        m.ell((0, H + .045, -.03), (.195, .19, .185), kleid2, 'head', L='cloth', ro=.85, k=.01); m.horn([(.17, H - .02, .06), (.13, H - .16, .09), (-.02, H - .2, .11), (-.15, H - .17, .05)], .05, kleid2, 'head', .03, 9, 'cloth')
+        for i in range(9): a = (i / 8 - .5) * 1.9; m.ball((S(a) * .186, H + .125, Co(a) * .165 - .005), .012, schmuck, 'head', m=.85, ro=.25)
+        m.horn([(0, H, -.19), (.03, H - .18, -.22), (.0, H - .4, -.19)], .09, kleid2, 'head', .05, 10, 'cloth')
+    if kopf == 'kapuze': m.ell((0, H + .045, -.045), (.215, .225, .2), kleid, 'head', L='cloth', ro=.9, k=.01); m.horn([(0, H + .22, -.06), (0, H + .28, -.18), (0, H + .2, -.3)], .09, kleid, 'head', .012, 9, 'cloth'); m.horn([(-.17, H - .1, .08), (-.19, H + .08, .11), (-.1, H + .225, .12), (.1, H + .225, .12), (.19, H + .08, .11), (.17, H - .1, .08)], .026, kleid2, 'head', .026, 16, 'cloth')
+    if kopf == 'kappe': m.ell((0, H + .12, -.01), (.185, .11, .18), kleid2, 'head', L='cloth', ro=.8, k=.01); [m.ball((S(i / 10 * TAU) * .183, H + .11, Co(i / 10 * TAU) * .178 - .01), .014, schmuck, 'head', m=.8, ro=.3) for i in range(10)]
+    if extra: extra(m, H)
+    hz = V((0, 1.2, .01)); K = gross; hb = {m.bi['head'], m.bi['jaw']}; up = lambda p: np.array(hz) + (np.array(p) - np.array(hz)) * K
+    for i, q in enumerate(m.pr):
+        if q[5] in hb: q = list(q); q[1] = up(q[1]); q[2] = up(q[2]) if q[0] == 'c' else q[2] * K; q[3] = tuple(x * K for x in q[3]) if q[0] == 'c' else q[3]; m.pr[i] = tuple(q)
+    for i, q in enumerate(m.ex):
+        if q[3] in ('head', 'jaw'): q = list(q); q[0] = up(q[0]); m.ex[i] = tuple(q)
+    m.build()
+def lerpc(a, b, t): h = lambda c: [int(c[i:i + 2], 16) for i in (1, 3, 5)]; return '#%02x%02x%02x' % tuple(round(x + (y - x) * t) for x, y in zip(h(a), h(b)))
+def ringe(mm, c, ax, r, t, col, b, m=0, ro=.4):
+    a = np.array(ax, float); a /= np.linalg.norm(a); u = np.cross(a, (0, 1, 0) if abs(a[1]) < .9 else (1, 0, 0)); u /= np.linalg.norm(u); v = np.cross(a, u); c = np.array(c, float)
+    mm.horn([tuple(c + u * S(i / 12 * TAU) * r + v * Co(i / 12 * TAU) * r) for i in range(13)], t, col, b, t, 24, 'cloth', m=m, ro=ro)
+def laterne(m, x, y, z, b, c='#ffd070'): m.cap((x, y + .16, z), (x, y + .07, z), .006, .006, '#c8a050', b, m=.8, ro=.3, k=0); m.crystal((x, y, z), (0, 1, 0), .07, .05, c, b, m=-.9, n=6); m.ell((x, y + .075, z), (.045, .016, .045), '#c8a050', b, L='plain', m=.8, ro=.3, k=0); m.ell((x, y - .07, z), (.045, .016, .045), '#c8a050', b, L='plain', m=.8, ro=.3, k=0)
+@mon
+def layla(): """Layla, Nadims Schwester: Seglerin und Kartenzeichnerin."""; mensch('layla', '#e0a478', '#2e1c16', '#1f9aa8', '#ffb84a', '#f4e6cc', '#8a4a2a', 'mantel', 'lang', None, None, '#6a4a1e', frau=True, hemd='#fff2dc', size=1.45, extra=lambda m, H: (ringe(m, (0, H + .11, -.02), (0, 1, .12), .182, .022, '#ffb84a', 'head', ro=.6), m.crystal((0, H + .135, .172), (0, .2, 1), .03, .03, '#4af0e0', 'head', m=-.7, n=5), m.cap((-.16, .5, -.2), (.2, 1.15, -.2), .035, .035, '#b8804a', 'body', L='leather', k=0)))
+@mon
+def farid(): """Farid, der Lampenmacher: rund, herzlich, mit Fes und Laterne."""; mensch('farid', '#c88a5c', '#3a2a24', '#a8402e', '#d8963a', '#4a3a5a', '#5a3420', 'schuerze', 'kurz', 'fes', '#8a7a72', '#4a2e18', dick=1.3, size=1.5, hemd='#f0dcb8', extra=lambda m, H: laterne(m, -.29, .54, .28, 'ar2'))
+@mon
+def jamila(): """Jamila, die Geschichtenerzählerin: alt, klein, mit besticktem Tuch."""; mensch('jamila', '#b87a52', '#d8d4d8', '#7a3a98', '#e85a7a', '#5a3a6a', '#8a5a34', 'kleid', 'kurz', 'tuch', None, '#3a2414', dick=1.12, size=1.25, frau=True, extra=lambda m, H: (m.box((-.23, .74, .33), (.11, .016, .085), .006, '#3a6ab8', 'ar2', rot=(-.5, 0, 0), L='leather', k=0), m.box((-.23, .754, .336), (.1, .01, .075), .004, '#fff6e0', 'ar2', rot=(-.5, 0, 0), L='plain', k=0)))
+@mon
+def samir(): """Samir, Anführer der Kinderbande."""; mensch('samir', '#d09468', '#1e1412', '#e8603a', '#ffd23a', '#3a6a9a', '#b87a4a', 'weste', 'kurz', 'kappe', None, '#4a2e18', size=1.02, gross=1.52, hemd='#fff4e0', dick=.95)
+@mon
+def noor(): """Noor, klügstes Kind der Bande."""; mensch('noor', '#b87c54', '#241614', '#ff8ab0', '#8a5ae0', '#8a5ae0', '#d8a05a', 'kleid', 'zoepfe', None, None, '#5a3a1a', size=.98, gross=1.54, frau=True, dick=.95, hemd='#ff9ac0')
+@mon
+def karim(): """Karim, Torwache ohne Auftrag."""; mensch('karim', '#a86a44', '#1e1412', '#2a4a8a', '#e8e2f0', '#3a3a5a', '#4a3020', 'weste', 'kurz', 'turban', True, '#3a2414', dick=1.15, size=1.65, hemd='#c8d0e0', extra=lambda m, H: (m.cap((-.26, .05, .3), (-.24, 1.75, .28), .017, .017, '#8a5a34', 'ar2', L='plain', k=0), m.crystal((-.24, 1.77, .28), (0, 1, 0), .16, .045, '#ffd870', 'ar2', m=.7, n=4)))
+@mon
+def zahra(): """Zahra, Bäckerin und Mutter der halben Gasse."""; mensch('zahra', '#d89c70', '#3a2018', '#d8485a', '#fff0d8', '#8a3a4a', '#8a5a34', 'schuerze', 'zopf', None, None, '#4a6a2e', dick=1.2, size=1.42, frau=True, hemd='#3aa890')
+@mon
+def namenhaendler():
+    """Der Namenhändler: hager, freundlich lächelnd, Mantel voller kleiner Namensschilder."""
+    def ex(m, H):
+        for i in range(26): a = i * 2.39996; y = .25 + (i / 26) * .8; r = .25 - .08 * (y - .25); m.box((S(a) * r, y, Co(a) * r * .88), (.034, .022, .01), .004, ('#ffe8b0', '#c8f0ff', '#ffd0e0')[i % 3], 'body', rot=(0, a, .2 * S(i)), L='plain', ro=.5, k=0)
+        m.cap((.24, .05, .3), (.235, 1.5, .27), .02, .016, '#3a2a4a', 'al2', L='plain', k=0); ringe(m, (.235, 1.6, .27), (0, 0, 1), .1, .016, '#e8c860', 'al2', m=.85, ro=.25); m.crystal((.235, 1.6, .27), (0, 1, 0), .07, .04, '#b88aff', 'al2', m=-.9, n=6)
+        for g in (1, -1): m.horn([(0, H - .07, .19), (g * .07, H - .07, .19), (g * .13, H - .02, .17), (g * .15, H + .03, .16)], .014, '#1a1420', 'head', .004, 10, 'hair')
+    mensch('namenhaendler', '#c8b0a8', '#1a1420', '#3a2a5e', '#c8a0ff', '#2a2040', '#1a1428', 'robe', 'kurz', 'kapuze', None, '#b88aff', dick=.96, size=1.9, gross=1.2, schmuck='#e8c860', extra=ex)
+
 if __name__ == '__main__':
     for n in (sys.argv[1:] or list(REG)): REG[n]()

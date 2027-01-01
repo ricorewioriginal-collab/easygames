@@ -18,7 +18,7 @@ export class Hero {
   get moving() { return this.speed > 0.5; }
   // inp: { x, y } (Stick), camYaw, held: { jump, fire, charge }, press(a) → true einmal je Druck
   update(dt, inp, camYaw, held, press, W, G) {
-    this.t += dt; if (this.flying) return this.fly(dt, inp, held, press, W, G); let mx = 0, mz = 0, mag = 0;
+    this.t += dt; if (this.flying) return this.fly(dt, inp, held, press, W, G); if (this.ritt) return this.ritt.fahre(this, dt, inp, camYaw, held, press); let mx = 0, mz = 0, mag = 0;
     // Kamera blickt entlang (sin camYaw, cos camYaw): Stick vorne = von der Kamera weg, rechts = rechts im Bild
     if (!this.frozen) { const c = cos(camYaw), s = sin(camYaw); mx = -inp.y * s - inp.x * c; mz = -inp.y * c + inp.x * s; mag = min(1, hypot(mx, mz)); }
     const want = mag > 0.08 ? atan2(mx, mz) : this.yaw;
@@ -85,7 +85,7 @@ export class Hero {
     else { for (const n of ['fl', 'fr']) { r(n + '1', -1.2); r(n + '2', 1.1); } for (const n of ['bl', 'br']) { r(n + '1', 1.2); r(n + '2', -0.3); } r('neck', 0.1); r('tail1', 0.05, sin(t * 2) * 0.1); r('tail2', 0.05, sin(t * 2 - 1) * 0.12);
     const fl = sin(t * (boost ? 9 : 6)) * (boost ? 0.35 : 0.55); this.wings(0.1 + fl, -0.05, 0.1); if (this.flame > 0) { r('jaw', 0.5); r('head', -0.15); }
     }
-    b.root.rotation.set(-this.fp * 0.8 + (this.fig === 'nadim' ? 0.9 : 0), 0, this.bank * 1.6); this.mouth.set(...this.F.mund).applyMatrix4(this.g.matrixWorld); this.headF.set(sin(this.yaw) * cos(this.fp), sin(this.fp), cos(this.yaw) * cos(this.fp)); this.effects(dt, G);
+    if (this.tep) this.teppichWelle(); b.root.rotation.set(-this.fp * 0.8 + (this.fig === 'nadim' ? 0.9 : 0), 0, this.bank * 1.6); this.mouth.set(...this.F.mund).applyMatrix4(this.g.matrixWorld); this.headF.set(sin(this.yaw) * cos(this.fp), sin(this.fp), cos(this.yaw) * cos(this.fp)); this.effects(dt, G);
     if (boost && Math.random() < 0.6) this.fx.p(0, this.pos.x, this.pos.y + 0.4, this.pos.z, -this.vel.x * 0.2, -this.vel.y * 0.2, -this.vel.z * 0.2, 0.4, 0.3, '#bfe8ff', 0.6, 0, 0.5);
   }
   jump(G) { const ch = this.charging; this.buf = 0; this.coy = 0; this.st = 'air'; this.on = false; this.air = 0; this.glided = false; this.vel.y = P.jump * (ch ? 0.92 : 1); this.hold = P.holdT; if (!ch) { const sp = hypot(this.vel.x, this.vel.z); if (sp > P.air) { this.vel.x *= P.air / sp; this.vel.z *= P.air / sp; } } this.charging = 0; G.sfx('sprung'); this.fx.dust(this.pos.x, this.pos.y, this.pos.z, 3, 0.5); }
@@ -94,6 +94,9 @@ export class Hero {
   startBash(G) { this.st = 'bash'; this.bashT = 0; this.vel.set(0, 2, 0); this.charging = 0; G.sfx('kopfstoss'); }
   hurt(from, G) { if (this.inv > 0) return false; this.inv = 1.6; this.st = 'hurt'; this.hurtT = 0.4; const a = atan2(this.pos.x - from.x, this.pos.z - from.z); this.vel.set(sin(a) * 6, 5, cos(a) * 6); this.on = false; this.charging = 0; this.flame = 0; this.rig.flash(1); G.sfx('autsch'); G.shake(0.4); return true; }
   /* ---------- Bewegung des Modells (Knochen direkt) */
+  // Fliegender Teppich (Flug im Menschenreich)
+  teppich(an) { if (this.tep) { this.tep.removeFromParent(); this.tep = null; } if (!an) return; const g = new T.PlaneGeometry(2.3, 3.5, 12, 18).rotateX(-PI / 2), P = g.attributes.position, C = [], c = new T.Color(); for (let i = 0; i < P.count; i++) { const x = P.getX(i) / 1.15, z = P.getZ(i) / 1.75, r = max(abs(x), abs(z)), q = abs(x) + abs(z); c.set(r > 0.88 ? '#ffc83a' : r > 0.72 ? '#1f8aa8' : q < 0.4 ? '#ffc83a' : q < 0.62 ? '#2a9ab8' : '#c8303e'); C.push(c.r, c.g, c.b); } g.setAttribute('color', new T.Float32BufferAttribute(C, 3)); const m = this.tep = new T.Mesh(g, new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide, roughness: 0.9 })); m.castShadow = true; m.y0 = Float32Array.from(P.array); this.g.add(m); }
+  teppichWelle() { const m = this.tep, P = m.geometry.attributes.position, t = this.t; for (let i = 0; i < P.count; i++) { const z = m.y0[i * 3 + 2], x = m.y0[i * 3]; P.setY(i, sin(z * 2.4 + t * 7) * 0.09 + sin(x * 2 + t * 4) * 0.04 + (abs(z) > 1.5 ? 0.1 : 0)); } P.needsUpdate = true; m.geometry.computeVertexNormals(); m.position.y = this.fig === 'nadim' ? 0.35 : -0.12; m.rotation.set(-(this.fp || 0) * 0.8, 0, (this.bank || 0) * 1.3); if (m.parent !== this.g) this.g.add(m); }
   pose(dt, wasOn) {
     const R = this.rig, b = this.b, t = this.t, sp = this.speed, st = this.st; R.t += dt; for (const k of R.list) { k.position.copy(k.userData.r); k.rotation.set(0, 0, 0); k.scale.set(1, 1, 1); }
     const r = (n, x = 0, y = 0, z = 0) => { const q = b[n]; if (q) { q.rotation.x += x; q.rotation.y += y; q.rotation.z += z; } };

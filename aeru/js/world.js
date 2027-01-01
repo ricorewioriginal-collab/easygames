@@ -22,6 +22,8 @@ export class World {
   hAt(x, z) { // rohe Formel (für Gitter)
     const B = this.L.base || {}, R = this.S / 2; let h = (B.h ?? 0) + (B.amp ?? 1.2) * (fbm(x * (B.f ?? 0.025) + 11, z * (B.f ?? 0.025) - 4) - 0.45) * 2;
     if (B.bowl) { const d = hypot(x - (B.cx || 0), z - (B.cz || 0)) / (B.bowl * R); h -= (1 - min(1, d * d)) * (B.dip || 0); }
+    // Dünen: lange flache Luvseite, steile Leeseite, geschwungene Kämme
+    if (B.duene) { const q = (x * 0.45 + z * 0.9 + (fbm(x * 0.012 + 3, z * 0.012) - 0.5) * 90) / 52, f = q - floor(q), b = f < 0.7 ? ss(0, 1, f / 0.7) : 1 - ss(0, 1, (f - 0.7) / 0.3); h += b * 8 * B.duene * (0.35 + fbm(x * 0.014 + 20, z * 0.014 + 7)); }
     // Bergring am Rand (Weltgrenze)
     const er = max(abs(x), abs(z)) * 0.6 + hypot(x, z) * 0.4, edge = (B.edge ?? 0.82) * R; if (er > edge && B.ring !== 0) { h += this.ringH(x, z, er, edge, R, B); }
     for (const p of this.L.pits || []) { const d = hypot(x - p[0], z - p[1]); if (d < p[2]) h = min(h, p[3] + (d / p[2]) ** 4 * 2); }
@@ -123,7 +125,7 @@ export class World {
       for (let k = 0; k < 14 && !rand; k++) { const q = this.normal(x, z, V); if (q.y > 0.93) break; x += q.x * 1.1; z += q.z * 1.1; } const h = this.terrain(x, z), s = rand ? 2.6 + r() * 4 : 1.1 + r() * 1.5; if (h < this.waterY - 1 || (L.sea && h < (L.seaY ?? -14) + 4) || !free(x, z, s * 1.9) || st.some(q => hypot(q[0] - x, q[1] - z) < (q[3] + s) * 1.7)) continue; n++; st.push([x, z, r(), s, h]); this.addCyl(x, z, s * 0.82, h + s * 0.95, { th: s * 2 }); }
     if (st.length) this.g.add(felsgruppe(st, th, (x, z) => this.terrain(x, z), !!Q.shadow)); if (th.grass) { const k = kanten(this, th, Q.shadow ? 9000 : 3000, r); if (k) this.g.add(k); }
     for (const [k, l] of Object.entries(L.plant || {})) for (const p of l) add(k, [p[0], p[1], r(), p[2] || 1, this.terrain(p[0], p[1])]);
-    for (const [k, l] of Object.entries(lists)) { const sc = { laub1: 1.35, laub3: 1.3, apfel: 1.35, bluete: 1.4, tanne1: 1.25, tanne2: 1.25, busch1: 1.25, fels1: 1.0 }[k] || 1; for (const t of l) t[3] *= sc; this.g.add(baeume(k, l, k === 'busch1' ? (th.bush || th.leaf) : k === 'fels1' ? (th.cR || '#b8ac98') : th.leaf, { snow: th.snow || 0, bluete: th.bluete, beere: th.beere, hell: th.laubHell }));
+    for (const [k, l] of Object.entries(lists)) { const sc = { laub1: 1.35, laub3: 1.3, apfel: 1.35, bluete: 1.4, tanne1: 1.25, tanne2: 1.25, busch1: 1.25, fels1: 1.0, palme: 1.35, kaktus: 1.1 }[k] || 1; for (const t of l) t[3] *= sc; this.g.add(baeume(k, l, k === 'busch1' ? (th.bush || th.leaf) : k === 'fels1' ? (th.cR || '#b8ac98') : th.leaf, { snow: th.snow || 0, bluete: th.bluete, beere: th.beere, hell: th.laubHell }));
       if (k === 'fels1') { for (const t of l) if (t[3] > 1.2) this.addCyl(t[0], t[1], 0.75 * t[3], t[4] + t[3] * 0.75, { baum: 1 }); } else if (k !== 'busch1') for (const t of l) this.addCyl(t[0], t[1], 0.32 * t[3], t[4] + 6, { baum: 1 }); }
   }
 }

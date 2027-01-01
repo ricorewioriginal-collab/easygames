@@ -154,7 +154,43 @@ def abspann():
 def sieg():
     S = Song('sieg', 132, 3, loop=False, tail=2.5); h = chords("F | Bb C | F", 4); mel(S, ['tp', 'vln'], 0, "c5 .34 c5 .33 c5 .33 f5 1 a5 1 g5 .5 a5 .5 bb5 1 c6 1 d6 1 c6 4", .85); mel(S, 'hn', 0, "a3 1 a3 1 bb3 1 g3 1 a3 1 bb3 1 c4 1 a3 4", .7); bass(S, 0, h, 'cb', .6); pad(S, 0, h, ('vla', 'tb', 'vc'), .5, 50, 67); drum(S, 0, 2, {'snare': [(0, .5), (.33, .4), (.66, .4), (1, .6), (2, .4), (3, .5)]}); tmp(S, 0, h, [(0, .9)], .7); S.d('clash', 8, .8); arp(S, 8, [(0, 4, 'F')], 'harp', .5, .25, 48, 3, 'up'); mel(S, 'glock', 8, "c6 .5 f6 .5 a6 3", .4)
     return S.render(-17.5)
-ALL = [titel, sonnwiesen, schlucht, flug, boss, bernstein, moor, feste, zinnen, frost, sterne, finale, abspann, sieg]; LOOPS = {f.__name__ for f in ALL[:12]}
+# Menschenreich: Hidschas-Leiter (D Es Fis G A B C), Handtrommeln, Harfe als Laute, Solo-Oboe und Solo-Geige
+MAQSUM = {'conga': [(0, .45), (1, .2), (1.5, .4), (2, .45), (3.5, .2)], 'bongo': [(.5, .3), (1, .2), (2.5, .25), (3, .34), (3.5, .24), (3.75, .18)], 'shk': [(x / 2, .2) for x in range(8)], 'tri': [(3, .2)]}
+def oase():
+    S = Song('oase', 104, 32); A = chords("D | D | Gm | D | Cm | Eb | Gm | D", 4); B = chords("Gm | Cm | F | Bb | Gm | Eb | Cm | D", 4)
+    m = "a4 1 bb4 .5 a4 .5 g4 .5 f#4 .5 g4 1  a4 2 d5 2  d5 .5 c5 .5 bb4 1 a4 .5 bb4 .5 c5 1  bb4 .5 a4 .5 g4 .5 f#4 .5 d4 2  eb5 1 d5 .5 c5 .5 bb4 1 c5 1  bb4 1.5 a4 .5 g4 2  bb4 .5 a4 .5 g4 .5 f#4 .5 eb4 .5 f#4 .5 g4 1  f#4 .5 eb4 .5 d4 3"
+    n = "d5 1.5 bb4 .5 g4 2  c5 .5 d5 .5 eb5 1 d5 1 c5 1  f5 2 eb5 1 c5 1  d5 4  g5 1.5 f5 .5 d5 2  eb5 1 d5 .5 c5 .5 bb4 2  c5 .5 bb4 .5 a4 .5 g4 .5 a4 1 eb5 1  d5 4"
+    for k, t in enumerate((0, 32, 64, 96)):
+        H = A if k != 2 else B; arp(S, t, H, 'harp', .42, .5, 50, 1.8, 'ud'); bass(S, t, H, 'cbp', .6, [(0, 0, 1), (1.5, 0, .5), (2, 1, 1), (3, 0, .5)]); drum(S, t, 8, MAQSUM, .85)
+        if k == 0: mel(S, 'ob', t, m, .6)
+        if k == 1: mel(S, ['solo', 'fl'], t, m, .62); pad(S, t, H, ('vla', 'vla', 'vc'), .26, g=.6); ost(S, t, H, [0, 2, 3, 2], 'mar', .34, 50)
+        if k == 2: mel(S, 'vln', t, n, .64); mel(S, 'hn', t, n, .46, oct=-1, g=.7); pad(S, t, H, v=.3)
+        if k == 3: mel(S, ['vln', 'ob'], t, m, .68); mel(S, 'glock', t, "d6 2 r 6 " * 4, .26); pad(S, t, H, ('vla', 'vla', 'vc'), .3, g=.7); stab(S, t, H, [(1.5, .5), (3, .6)], ('vlnp', 'vlap', 'vcp'), .4)
+    return S.render(-18)
+def duenen():
+    S = Song('duenen', 138, 32); A = chords("Dm | Dm | Eb | Dm | Gm | Cm | Eb | D", 4); B = chords("Gm | F | Eb | D | Gm | F | Eb | D", 4)
+    m = "d5 .5 d5 .25 eb5 .25 f#5 .5 g5 .5 a5 1 g5 1  f#5 .5 eb5 .5 d5 1 a4 2  bb4 .5 c5 .5 d5 .5 eb5 .5 g5 1 eb5 1  d5 3 r 1  g5 .5 a5 .5 bb5 1 a5 .5 g5 .5 d5 1  eb5 .5 d5 .5 c5 1 g5 2  bb5 .5 a5 .5 g5 .5 f5 .5 eb5 1 c5 1  d5 4"
+    n = "bb5 2 a5 1 g5 1  a5 2 f5 1 c5 1  g5 1 f5 .5 eb5 .5 bb4 1 eb5 1  f#5 2 a5 2  d6 2 bb5 1 g5 1  c6 2 a5 1 f5 1  bb5 1 a5 1 g5 1 eb5 1  d5 4"
+    gal = {'conga': [(x + y, v) for x in range(4) for y, v in ((0, .42), (.5, .24), (.75, .28))], 'taiko': [(0, .55), (2.5, .35)], 'shk': [(x / 2, .2) for x in range(8)], 'susp': [(0, .12)]}
+    for k, t in enumerate((0, 32, 64, 96)):
+        H = A if k != 2 else B; ost(S, t, H, [0, 0, 2, 3, 2, 0, 2, 1], 'vcs', .5, 38); bass(S, t, H, 'cbp', .62, [(0, 0, 1), (1.5, 0, .5), (2, 1, 1), (3.5, 0, .5)]); drum(S, t, 8, gal, .85)
+        if k == 0: mel(S, 'cl', t, m, .6); mel(S, 'hn', t, "d4 4 d4 4 eb4 4 d4 4 g4 4 g4 4 eb4 4 d4 4", .42, oct=-1, g=.7)
+        if k == 1: mel(S, ['vln', 'ob'], t, m, .72); pad(S, t, H, ('vla', 'vla', 'vc'), .3); arp(S, t, H, 'harp', .36, .5, 50, 2, 'ud')
+        if k == 2: mel(S, ['vln', 'hn'], t, n, .74); pad(S, t, H, v=.34); tmp(S, t, H, [(0, .7), (3, .4)], .55)
+        if k == 3: mel(S, ['vln', 'tpv'], t, m, .76, g=.85); mel(S, 'xyl', t, m, .34); stab(S, t, H, [(1, .6), (2.5, .6)], v=.45); S.d('clash', t, .6); tmp(S, t, H, [(0, .8)], .6)
+    return S.render(-17.5)
+def gassen():
+    S = Song('gassen', 84, 32); A = chords("Gm | Eb | Cm | D | Gm | Bb | Cm | D", 4); B = chords("Eb | Bb | Cm | Gm | Eb | F | D | D", 4)
+    m = "d5 1.5 eb5 .5 d5 1 bb4 1  g4 2 bb4 1 c5 1  eb5 1.5 d5 .5 c5 1 bb4 1  a4 3 f#4 1  g4 1 bb4 1 d5 1 g5 1  f5 2 d5 1 bb4 1  c5 1 eb5 1 d5 .5 c5 .5 bb4 .5 a4 .5  d5 4"
+    n = "g5 2 f5 1 eb5 1  f5 2 d5 2  eb5 1 d5 1 c5 1 g4 1  bb4 4  g5 1.5 a5 .5 bb5 2  a5 1 g5 1 f5 1 c5 1  f#5 2 eb5 1 c5 1  d5 4"
+    for k, t in enumerate((0, 32, 64, 96)):
+        H = A if k != 2 else B; arp(S, t, H, 'harp', .4, .5, 50, 2, 'ud'); bass(S, t, H, 'cbp', .5, [(0, 0, 1.5), (2, 1, 1), (3.5, 0, .5)]); drum(S, t, 8, {'bongo': [(0, .3), (1.5, .2), (2, .26), (3, .18), (3.5, .2)], 'shk': [(x, .15) for x in range(4)], 'tri': [(0, .18)]}, .7)
+        if k == 0: mel(S, 'cl', t, m, .54); mel(S, 'glock', t, "r 3 d6 .5 g6 .5 r 4 " * 4, .22)
+        if k == 1: mel(S, 'solo', t, m, .6); pad(S, t, H, ('vla', 'vla', 'vc'), .28)
+        if k == 2: mel(S, ['vln', 'fl'], t, n, .6); pad(S, t, H, v=.32); mel(S, 'vc', t, "eb3 4 bb2 4 c3 4 g3 4 eb3 4 f3 4 d3 8", .5)
+        if k == 3: mel(S, 'ob', t, m, .56); mel(S, 'mar', t, m, .36, oct=-1); pad(S, t, H, v=.28); mel(S, 'glock', t, "g6 1 r 7 " * 4, .2)
+    return S.render(-18.5)
+ALL = [titel, sonnwiesen, schlucht, flug, boss, bernstein, moor, feste, zinnen, frost, sterne, finale, oase, duenen, gassen, abspann, sieg]; LOOPS = {f.__name__ for f in ALL[:15]}
 if __name__ == '__main__':
     p = os.path.join(OUT, 'laenge.json'); L = json.load(open(p)) if os.path.exists(p) else {}
     for f in ALL:
