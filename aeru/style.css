@@ -126,9 +126,9 @@ html.hoch #flight { flex-wrap: wrap; justify-content: center; width: 92vw; } htm
 html.im-dialog #bossbar, html.im-dialog #prompt, html.im-menu #prompt { opacity: 0; }
 .titel .mbox { padding: 6px 10px; }
 /* Aufgabe der Bewohner: laufender Stand */
-#auftrag { position: fixed; left: 50%; top: calc(14px + var(--sa-t)); transform: translateX(-50%); display: flex; gap: 10px; align-items: center; padding: 8px 16px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line); font: 700 15px Saira, sans-serif; color: #fff; pointer-events: none; z-index: 5; }
-#auftrag[hidden] { display: none; } #auftrag b { color: var(--gold); font-weight: 800; } #auftrag i { font-style: normal; color: #9be8ff; min-width: 3.2em; text-align: right; }
-html.kino #auftrag, html.im-menu #auftrag { opacity: 0; } html.hoch #auftrag { top: calc(70px + var(--sa-t)); font-size: 13px; }
+.auftrag { position: fixed; left: 50%; top: calc(14px + var(--sa-t)); transform: translateX(-50%); display: flex; gap: 10px; align-items: center; padding: 8px 16px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line); font: 700 15px Saira, sans-serif; color: #fff; pointer-events: none; z-index: 5; }
+.auftrag[hidden] { display: none; } .auftrag b { color: var(--gold); font-weight: 800; } .auftrag i { font-style: normal; color: #9be8ff; min-width: 3.2em; text-align: right; }
+html.kino .auftrag, html.im-menu .auftrag { opacity: 0; } html.hoch .auftrag { top: calc(70px + var(--sa-t)); font-size: 13px; }
 
 /* Flugkraft: Federn neben der Figur */
 #kraft { position: fixed; left: calc(50% + 64px); top: 50%; display: flex; flex-direction: column-reverse; gap: 5px; z-index: 6; opacity: 0; transition: opacity .25s; pointer-events: none; }
@@ -142,7 +142,7 @@ html.kino #kraft, html.im-menu #kraft { opacity: 0; }
 #magie i { display: block; width: 84px; height: 9px; border-radius: 9px; border: 1.5px solid #ffffffb0; background: linear-gradient(90deg, #8a7aff calc(var(--v) * 100%), #10142a90 0); box-shadow: 0 1px 5px #0006; }
 #magie .lv i { width: 56px; height: 5px; border-width: 1px; background: linear-gradient(90deg, #ffd84a calc(var(--v) * 100%), #10142a90 0); }
 #magie em { font-style: normal; font-size: 18px; } #magie .gd { color: #ffd0f0; }
-html.kino #magie, html.im-menu #magie, html.im-kampf #magie, html.im-kampf #hud, html.im-kampf #touch, html.im-kampf #kraft, html.im-kampf #auftrag { display: none; }
+html.kino #magie, html.im-menu #magie, html.im-kampf #magie, html.im-kampf #hud, html.im-kampf #touch, html.im-kampf #kraft, html.im-kampf .auftrag { display: none; }
 #hud[hidden] ~ #magie { display: none; }
 #touch .zauber { right: 250px; bottom: 16px; width: 56px; height: 56px; font-size: 24px; } #touch .kommando { right: 184px; bottom: 84px; width: 52px; height: 52px; font-size: 22px; }
 /* Tasche: zweispaltig auf breiten Bildschirmen */
@@ -188,3 +188,9 @@ html.kino #tintmeter, html.im-menu #tintmeter, html.im-kampf #tintmeter { opacit
 #uhrmeter.an { transform: scale(1.16); background: radial-gradient(#16305ad8 56%, #0000 58%), conic-gradient(#8ae0ff calc(var(--u, 1) * 360deg), #10142a90 0); }
 html.uhrwelt #touch .hint { font-size: 0; } html.uhrwelt #touch .hint::after { content: '⏳'; font-size: 24px; }
 html.zeitstopp canvas { filter: saturate(.42) brightness(1.06) hue-rotate(-8deg); } html.kino #uhrmeter, html.im-menu #uhrmeter, html.im-kampf #uhrmeter { opacity: 0; }
+
+/* Bilderbuch, Sternenlauf */
+#lauf { z-index: 6; } #auftrag:not([hidden]) ~ #lauf { top: calc(62px + var(--sa-t)); }
+.seite { margin: 0 auto 4px; max-width: 460px; padding: 14px; background: #fffaf0; border-radius: 6px 18px 18px 6px; border-left: 12px solid var(--c); box-shadow: 0 14px 34px #0006; }
+.seite img { display: block; width: 100%; border-radius: 4px; } .seite figcaption { padding: 12px 6px 4px; font: 500 18px/1.45 Fira, sans-serif; color: #3a3048; text-align: left; }
+@media (max-height: 700px) { .seite { display: flex; gap: 12px; align-items: center; max-width: 620px; } .seite img { width: 46%; } .seite figcaption { font-size: 16px; } }

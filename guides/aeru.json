@@ -155,6 +155,35 @@
    ]
   },
   {
+   "t": "Sternenpokal, das Kampfturnier",
+   "p": [
+    "In jeder Heimatwelt steht ein Podest mit einem großen Pokal. Sprich den Ansager an, um am Turnier teilzunehmen: vier Rundenkämpfe hintereinander, und jedes Reich hat seine eigene Regel. Eure Kraft nehmt ihr von Runde zu Runde mit, dazwischen erholt ihr euch ein wenig.",
+    "Nach dem Sieg gibt es einen einmaligen Siegerring, und der Meisterpokal mit sieben Stufen stärkeren Gegnern öffnet sich."
+   ],
+   "list": [
+    "Windpokal: Wind und Stoß treffen härter, alles andere schwächer.",
+    "Wurzelpokal: Erst wenn die Haltung bricht, tut es richtig weh.",
+    "Wolkenpokal: schneller Takt-Ring, dafür lädt das Farbenfeuer doppelt.",
+    "Wüstenpokal: Die Schwächen der Gegner wechseln ständig.",
+    "Perlenpokal: Jeder Zug kostet etwas Kraft, Heilung wirkt stärker.",
+    "Zeigerpokal: Nach 30 Zügen ist die Runde verloren.",
+    "Unfertiger Pokal: keine Zauberkraft am Anfang, keine Items, perfekter Takt gibt Zauberkraft."
+   ]
+  },
+  {
+   "t": "Nadims Bilderbuch",
+   "p": [
+    "Abseits der Wege schweben verlorene Seiten, drei in jeder Heimatwelt und jedem großen Gebiet. Auf jeder ist eine Zeichnung und ein paar Zeilen. Jedes Reich ergibt ein eigenes Heft mit eigener Stimme, und zusammen erzählen alle 84 Seiten, warum die Welt grau wird.",
+    "Nachlesen kannst du alles in der Tasche unter Bilderbuch. Ein vollständiges Heft mit 12 Seiten schenkt dir eine Himmelsfeder."
+   ]
+  },
+  {
+   "t": "Sternenlauf",
+   "p": [
+    "Fast jedes große Gebiet hat ein kariertes Starttor nahe am Eingang. Von dort führt ein Rennen über acht Sterne durch das Gebiet. Je nach Zeit gibt es Bronze, Silber oder Gold. Deine Bestzeit bleibt gespeichert. Nur im Dünenmeer gibt es stattdessen das Rennen mit dem Sandsegler."
+   ]
+  },
+  {
    "t": "Das Menschenreich",
    "p": [
     "Hinter den Wolken liegt Nadims Heimat: eine Oasenstadt, die ihren Namen vergessen hat. Statt Kristalldrachen triffst du graue Menschen mit einem Fragezeichen über dem Kopf. Berühr sie, dann kehren Farbe und Erinnerung zurück. Je drei Bewohner bringen einen Buchstaben des Stadtnamens über das Tor.",
@@ -255,6 +284,15 @@
   }
  ],
  "ratgeber": [
+  {
+   "t": "Pokale und Läufe gewinnen",
+   "list": [
+    "Lies die Regel vor dem Turnier und wähle danach deine Gefährten: Mira für den Windpokal und den Perlenpokal, Borka für den Wurzelpokal, Sirrah für den Zeigerpokal.",
+    "Spare die Verwandlung für das Finale auf, die Leiste füllt sich auch beim Einstecken.",
+    "Beim Sternenlauf siehst du immer zwei Sterne voraus. Nimm auf geraden Wegen den Ansturm und gleite an Kanten hinunter.",
+    "Seiten liegen nie auf der Mitte eines Platzes, sondern am Rand. Such die farbige Heftkante."
+   ]
+  },
   {
    "t": "Für den Einstieg",
    "list": [
@@ -754,6 +792,10 @@
   }
  ],
  "faq": [
+  {
+   "q": "Wie lange geht die Geschichte der Gefährten?",
+   "a": "Mira, Borka und Sirrah haben je acht Kapitel, Nadim sieben. In jedem der ersten drei Reiche beginnt eine Geschichte, und in den Reichen 4 bis 7 wartet in jedem großen Gebiet ein weiteres Kapitel."
+  },
   {
    "q": "Wie verwandle ich mich?",
    "a": "Fülle die orange Leiste durch Siege und Edelsteine. Dann wählst du die Verwandlung im Kommandomenü oder im Rundenkampf als ersten Eintrag."

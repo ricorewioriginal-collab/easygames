@@ -27,7 +27,7 @@ const DING = {
 export class Aufgaben {
   constructor(G, L, lv) {
     this.G = G; this.L = L; this.lv = lv; this.t = 0; this.an = null; this.list = (L.aufgaben || []).map((q, i) => { const p = G.E.pos(q.at), c = q.erfinder ? { g: new T.Group().add(staffelei()), update() {}, dispose() { this.g.removeFromParent(); } } : new Creature(q.m, { scale: q.s || 0.8 }); c.g.position.copy(p); c.g.rotation.y = q.ry ?? 0; lv.add(c.g); const s = new T.Sprite(new T.SpriteMaterial({ transparent: true, depthWrite: false })); s.scale.setScalar(1.1); lv.add(s); const a = { id: 'q' + i, q, c, p, s, n: 0, obj: [], st: G.pr.e.includes('q' + i) ? 'fertig' : 'neu' }; this.zeichen(a); G.W.addCyl(p.x, p.z, 0.5, p.y + 1.6); return a; });
-    this.el = document.getElementById('auftrag') || Object.assign(document.body.appendChild(document.createElement('div')), { id: 'auftrag' }); this.el.hidden = true;
+    this.el = document.getElementById('auftrag') || Object.assign(document.body.appendChild(document.createElement('div')), { id: 'auftrag', className: 'auftrag' }); this.el.hidden = true;
   }
   zeichen(a) { a.s.material.map = a.st === 'neu' ? schild('!', '#ff9a1a') : a.st === 'an' ? schild('?', '#3a9ae8') : schild('♥', '#ff5a8a'); a.s.material.needsUpdate = true; }
   punkte(q) { return q.wo.map(w => { const p = this.G.E.pos(w.slice(0, 3)); if (q.t === 'ringe') p.y = (this.G.W.nodes[w[0]] ? this.G.W.terrain(p.x, p.z) < this.G.W.nodes[w[0]].h - 6 ? this.G.W.nodes[w[0]].h : this.G.W.terrain(p.x, p.z) : p.y) + w[3]; return p; }); }
