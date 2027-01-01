@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "version": "db265bb0d169",
- "generated": "2027-01-01T13:34:55Z",
- "commit": "c24f9a2c3305da934340ea0f904c98dd47e07775",
- "pinned": true,
+ "version": "bc62f984a074",
+ "generated": "2027-01-01T13:42:30+00:00",
+ "commit": null,
+ "pinned": false,
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -2093,14 +2093,19 @@
    "h": "a1b366fe317bfce1330f21ec9f45631f87120fbe5c5296392bce8e8427a8bc72"
   },
   {
+   "p": "aeru/js/leben.js",
+   "s": 12031,
+   "h": "cc50db5ed6e6f34c3aeffc15213a34d8d77508344bcaac7993f125eadd567ad6"
+  },
+  {
    "p": "aeru/js/levels.js",
-   "s": 53446,
-   "h": "96a060f82da5175b1312b4c72a2018df2645303b0424118ff1f3c80cd1eeb1bb"
+   "s": 55374,
+   "h": "729cf48424001705fe5bcbe6b9b11b77b98a6a21da6fefb1acde856ba26dda56"
   },
   {
    "p": "aeru/js/main.js",
-   "s": 25336,
-   "h": "3729eeed0de472b7b95e44080f69bc9d50845e80848987466f0196bae56190e1"
+   "s": 25612,
+   "h": "2dc88b0505f92c81e7fd28e7e766c78a94717af4f1eba84051118d4499eae4ce"
   },
   {
    "p": "aeru/js/mat.js",
@@ -2129,8 +2134,8 @@
   },
   {
    "p": "aeru/js/world.js",
-   "s": 16630,
-   "h": "fe4e70b5d9f6a715d5d00a91eb0531ec880424bf08e5937f33230ed47e06a560"
+   "s": 18370,
+   "h": "90b91c03b948cbafa880baeef2661a0b768216cd3f8c0715d4eb177c45e1486a"
   },
   {
    "p": "aeru/manifest.webmanifest",
@@ -45415,7 +45420,7 @@
   {
    "p": "sync/catalog.json",
    "s": 244836,
-   "h": "f27c0c6edc3becd74029b3ef94cadc898712996d1260be5f5036243ae7afc023"
+   "h": "aaf76b1b5921e6c3f06e450b888922bb5a628827c00ee46f82e7965dd22f7e03"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
