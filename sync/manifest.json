@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "f558e3da7640",
- "generated": "2027-01-01T11:09:01+00:00",
+ "version": "f3fbf97db7df",
+ "generated": "2027-01-01T11:14:26+00:00",
  "commit": null,
  "pinned": false,
  "entry": "index.html",
@@ -27265,7 +27265,7 @@
   {
    "p": "kraterkommando/game.js",
    "s": 218218,
-   "h": "b9a9acb7f7da031fcd366d5af1d6835ed07cc65d77053357ca3a4b6736899126"
+   "h": "3d7b029a6166ba476b0fade5cfc589bcdc3da4513a0c85edb534ed4dea5b2871"
   },
   {
    "p": "kraterkommando/icon.svg",

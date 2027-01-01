@@ -1049,7 +1049,7 @@
       if (!o.isMesh) return;
       o.castShadow = true; o.frustumCulled = false; o.geometry.userData.shared = true;
       const m = o.material; m.skinning = true; m.envMapIntensity = 1; if (m.map) m.map.anisotropy = 4;
-      if (id === 'raumfahrerin') { m.metalness = .05; m.roughness = .6; m.metalnessMap = null; m.color.setRGB(2.3, .95, .32); }   // Raumanzug in Signalorange
+      if (id === 'raumfahrerin') { m.metalness = .05; m.roughness = .6; m.metalnessMap = null; m.color.setRGB(1.9, .42, .05); }   // Raumanzug in Signalorange
       if (m.transparent) { m.transparent = false; m.alphaTest = .5; }
       if (!m.map && m.color.r + m.color.g + m.color.b < .08) m.color.setRGB(.045, .055, .065);
       m.onBeforeCompile = figRim;
