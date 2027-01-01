@@ -175,6 +175,13 @@ html.hoch #kampf .kg { width: 44vw; } html.hoch #kampf .kg b { font-size: 13px; 
 #kampf .kg p { margin-left: 46px !important; }
 #kampf .kg { transition: opacity .25s; } #kampf.ruhe .kg, #kampf.ruhe .ko { opacity: 0; }
 
+/* Sternenstift (Reich 7): Tinte als Ring, darunter der Farbanteil des Gebiets */
+#tintmeter { position: fixed; left: calc(18px + var(--sa-l)); top: calc(150px + var(--sa-t)); width: 54px; height: 54px; border-radius: 50%; display: none; align-items: center; justify-content: center; z-index: 9; pointer-events: none; background: radial-gradient(#fffaf0f0 56%, #0000 58%), conic-gradient(#3a6af0 calc(var(--u, 1) * 360deg), #10142a50 0); box-shadow: 0 2px 9px #0005; transition: transform .2s; }
+#tintmeter i { font-style: normal; font-size: 23px; } html.stiftwelt #tintmeter { display: flex; }
+#tintmeter b { position: absolute; top: 58px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 14px; color: #fff; background: #2a3060c0; border-radius: 9px; padding: 1px 8px; }
+#tintmeter.an { transform: scale(1.16); background: radial-gradient(#fff3c8f4 56%, #0000 58%), conic-gradient(from 0deg, #ff5a5a, #ffb02a, #3ac07a, #3a9af0, #9a6af0 calc(var(--u, 1) * 360deg), #10142a50 0); }
+html.stiftwelt #touch .hint { font-size: 0; } html.stiftwelt #touch .hint::after { content: '✏️'; font-size: 24px; } html.stiftan #touch .hint { box-shadow: 0 0 0 4px #ffc83a; }
+html.kino #tintmeter, html.im-menu #tintmeter, html.im-kampf #tintmeter { opacity: 0; }
 /* Sternenuhr (Reich 6): Kreis füllt sich, steht die Zeit, läuft er ab und die Welt verblasst */
 #uhrmeter { position: fixed; left: calc(18px + var(--sa-l)); top: calc(150px + var(--sa-t)); width: 54px; height: 54px; border-radius: 50%; display: none; align-items: center; justify-content: center; z-index: 9; pointer-events: none; background: radial-gradient(#1a1a40d8 56%, #0000 58%), conic-gradient(#ffc040 calc(var(--u, 1) * 360deg), #10142a90 0); box-shadow: 0 2px 9px #0007; transition: transform .2s; }
 #uhrmeter i { font-style: normal; font-size: 23px; } html.uhrwelt #uhrmeter { display: flex; }

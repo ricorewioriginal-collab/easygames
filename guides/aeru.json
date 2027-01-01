@@ -5,7 +5,7 @@
    "t": "Worum es geht",
    "p": [
     "Morbel der Graumacher hat mit einem grauen Blitz alle Drachen der Sterneninseln in Kristall verwandelt, und seine Krümeldiebe stehlen die Dracheneier. Nur der kleinste Drache ist übrig: Aeru. Zusammen mit dem Glühwürmchen Funkel befreit er die Drachen, sammelt die verstreuten Edelsteine, holt die Eier zurück und besiegt Morbels Helfer.",
-    "Das Spiel ist ein 3D-Plattformer in vier Reichen: Sonnwiesen, Bernsteinhain, Wolkenzinnen und das Menschenreich. Jedes Reich hat eine Heimatwelt mit Portalen, drei große Abenteuer-Gebiete, eine Flugprüfung und einen Bosskampf."
+    "Das Spiel ist ein 3D-Plattformer in sieben Reichen: Sonnwiesen, Bernsteinhain, Wolkenzinnen, Menschenreich, Tiefenblau, Uhrwerkstadt und Leeres Blatt. Jedes Reich hat eine Heimatwelt mit Portalen, drei große Abenteuer-Gebiete, eine Flugprüfung und einen Bosskampf."
    ]
   },
   {
@@ -195,6 +195,21 @@
    ]
   },
   {
+   "t": "Das Leere Blatt und der Sternenstift",
+   "p": [
+    "Hinter dem ersten Morgen ist die Welt noch nicht fertig gezeichnet. Alles besteht aus Strichen: das Weißland aus Bleistift, der Tuschewald aus Tinte, die Kritzelstadt aus Kreide, das Faltgebirge aus Papier. Wo du malst, wird es bunt. Ausgerechnet Morbel hilft dir, denn er weiß, warum hier alles verschwindet.",
+    "Mit zwölf fertig gemalten Figuren öffnet sich das Portal zum letzten Strich."
+   ],
+   "list": [
+    "Sternenstift: Der Funkel-Knopf (Taste R, Controller Y, am Handy ✏️) setzt den Stift an, noch einmal drücken setzt ihn ab. Solange er malt, läufst du auf deiner eigenen Linie durch die Luft.",
+    "Springen halten zieht die Linie hinauf, Ansturm halten führt sie hinunter. Du kannst auch mitten im Flug ansetzen. Die Linie bleibt etwa eine Viertelminute stehen.",
+    "Tinte: Der Kreis links zeigt den Vorrat. Tintenfässer füllen ihn sofort, Edelsteine ein wenig, und auf bemaltem Boden füllt er sich von selbst.",
+    "Halbfertige: Berühre sie mit angesetztem Stift, dann werden sie zu Ende gemalt.",
+    "Skizzen: Lauf die blauen Punkte mit dem Stift ab. Daraus wird eine Regenbogenbrücke, eine Sprungblume, ein Kletterbaum, ein Papiervogel, der dich trägt, ein Herz mit Aufwind oder eine Sonne, die ein Gitter öffnet.",
+    "Ausmalen: Unter dem Kreis steht, wie viel vom Gebiet schon bunt ist. Bei 25, 50, 75 und 100 Prozent gibt es Edelsteine. Radierlinge und Lochmäuler nehmen wieder Farbe weg, also besiege sie zuerst."
+   ]
+  },
+  {
    "t": "Gegner",
    "list": [
     "Krawallkobold, Quaker, Wabbel, Ranknetzer, Flatterbeutel, Sturmkreischer: Feuer oder Ansturm.",
@@ -203,6 +218,7 @@
     "Rumpelriese, Steinbrummer, Knorzel, Frostbold: zu schwer zum Rammen – nur Feuer hilft.",
     "Im Meer: Zahnfisch und Finsterling mit Feuer oder Ansturm. Stachelkugel und Qualle nur mit Feuer, sie stechen beim Rammen.",
     "In der Uhrwerkstadt: Weckling mit Feuer oder Ansturm, Ritzelkäfer nur mit Ansturm, Kesselchen und Stempler nur mit Feuer.",
+    "Im Leeren Blatt: Radierling mit Feuer oder Ansturm, Fussel und Lochmaul nur mit Feuer, Tintenteufel nur mit Ansturm.",
     "Sporenspucker: stehen still und spucken Sporen – ausweichen und anfeuern."
    ]
   },
@@ -233,7 +249,7 @@
   {
    "t": "Bosse, Reiche und Fortschritt",
    "p": [
-    "Jedes Reich hat einen Boss: Brams der Rammritter, die Knollenkönigin, Morbel, den Namenhändler, Undara und den Glockenwart Pendulin. Das Bossportal öffnet sich mit 8, 9 und 10 befreiten Drachen, im Menschenreich mit 12 erinnerten Bewohnern, in Tiefenblau mit 12 Zeugen, in der Uhrwerkstadt mit 12 Bürgern. Nach einem Bosssieg bringt Kapitänin Wimbel mit ihrem Luftschiff Aeru ins nächste Reich.",
+    "Jedes Reich hat einen Boss: Brams der Rammritter, die Knollenkönigin, Morbel, den Namenhändler, Undara, den Glockenwart Pendulin und das Vergessen. Das Bossportal öffnet sich mit 8, 9 und 10 befreiten Drachen, im Menschenreich mit 12 erinnerten Bewohnern, in Tiefenblau mit 12 Zeugen, in der Uhrwerkstadt mit 12 Bürgern, im Leeren Blatt mit 12 fertig gemalten Figuren. Nach einem Bosssieg bringt Kapitänin Wimbel mit ihrem Luftschiff Aeru ins nächste Reich.",
     "Der Fortschritt wird automatisch gespeichert, auch in der easygames-Cloud, wenn du angemeldet bist. Der Reiseführer zeigt für jedes Gebiet Edelsteine, Drachen und Eier."
    ]
   }
@@ -661,6 +677,70 @@
    ]
   },
   {
+   "t": "Leeres Blatt: Weißland",
+   "p": [
+    "Vom Seitenrand ins Buchdorf und zuerst den großen Regenbogen zeichnen: Er führt vom Tintenviertel quer über das Dorf zum Stiftwald. Die Turminsel in der Mitte erreichst du mit dem Papiervogel hinter dem großen Stift. Die Portale: westlich zum Tuschewald, östlich zur Kritzelstadt, im Nordwesten zum Faltgebirge, im Nordosten zum Papierflieger, ganz im Norden der letzte Strich."
+   ],
+   "list": [
+    "Portale: Tuschewald, Kritzelstadt, Faltgebirge, Papierflieger, Der letzte Strich.",
+    "Halbfertige: Strichel, Klecks, Faltin der Kurier, Kreida, Papp.",
+    "Eier: Radierei, Malei.",
+    "Aufgaben: Farbenwart Tropf (8 × Buntstifte) → Buntei; Strichel (Gegner vertreiben) → Krümelei."
+   ]
+  },
+  {
+   "t": "Leeres Blatt: Tuschewald",
+   "p": [
+    "Der Kletterbaum im Bambushain und die Sprungblume am Teich bringen dich auf die Pagodendächer. Vom Gipfel trägt dich der rote Kranich zum Mondfels, dort liegt die schwierigste Truhe. Ins Gitter am Lager kommst du mit der gezeichneten Abendsonne."
+   ],
+   "list": [
+    "Halbfertige: Meister Falz, Schreinwart Halm, Wanderin Grau, Tuschekröte Blot, Holzfäller Klotz.",
+    "Eier: Tuschei, Nachtei.",
+    "Aufgaben: Laternenträger Docht (6 Feuerschalen entzünden) → Lichterei; Kurier Faltin (8 Ringe in 62 Sekunden) → Kranichei."
+   ]
+  },
+  {
+   "t": "Leeres Blatt: Kritzelstadt",
+   "p": [
+    "Der Regenbogen vom Zoo zur Rutsche überspannt den ganzen Markt und ist der beste Startplatz zum Gleiten. Trampoline stehen neben fast jedem Haus. Zur Rakete auf dem hohen Felsen fliegt der Papiervogel vom Mondspielplatz."
+   ],
+   "list": [
+    "Halbfertige: Zoodirektor Platsch, Bürgermeister Karton, Kreida die Zweite, Lehrer Linie, Flieger Knick.",
+    "Eier: Kritzelei, Kreidei.",
+    "Aufgaben: Kreida (8 × Kinderbilder) → Kinderei; Ritter Papprolle (Gegner vertreiben) → Ritterei."
+   ]
+  },
+  {
+   "t": "Leeres Blatt: Faltgebirge",
+   "p": [
+    "Die Berge sind steil, darum zuerst Brücken und Vögel zeichnen: Vom Grat fährt die Kranichfähre zum Hafen, von der Krone der letzte Kranich zur Spitze. Auf Rücken und Flügeln der großen Kraniche kannst du landen."
+   ],
+   "list": [
+    "Halbfertige: Kapitän Kniff, Bergführer Kante, Gärtnerin Tupf, Kartograf Zirkel, Einsiedler Fleck.",
+    "Eier: Falterei, Papierei.",
+    "Aufgaben: Kurier Faltin (8 × Papierkraniche) → Wunschei; Bergführer Kante (6 Feuerschalen entzünden) → Gipfelei."
+   ]
+  },
+  {
+   "t": "Leeres Blatt: Papierflieger",
+   "p": [
+    "Wo du fliegst, wird der Boden bunt. Die Ringe führen im Kreis um den großen Stift, die Laternen hängen über den vier Plätzen, ein Brief flattert genau über der Stiftspitze."
+   ],
+   "list": [
+    "Belohnung: Kurier Faltin.",
+    "Zeit: 88 Sekunden, dazu je 15 Sekunden für alle Ringe, Laternen und Wolkenschafe."
+   ]
+  },
+  {
+   "t": "Leeres Blatt: Der letzte Strich",
+   "p": [
+    "Das Vergessen radiert Schollen aus dem Boden, bleib im Zweifel auf der runden Mitte. Über dem Nichts schweben goldene Punkte: Stift ansetzen, Springen halten und alle berühren. Dann hält es still und sinkt in die Mitte, jetzt Feuer oder Ansturm. Fünfmal, und jedes Mal werden es mehr Punkte. Tintenfässer stehen in der Mitte."
+   ],
+   "list": [
+    "Nach dem Sieg: Der Anfang."
+   ]
+  },
+  {
    "t": "Freischaltungen und Ende",
    "list": [
     "Sonnwiesen: 8 Drachen öffnen Brams’ Turnierplatz. Sieg → Kapitänin Wimbel fliegt nach Bernsteinhain.",
@@ -668,7 +748,8 @@
     "Wolkenzinnen: 10 Drachen öffnen die Graue Zitadelle. Sieg über Morbel → Kapitänin Wimbel fliegt ins Menschenreich.",
     "Menschenreich: 12 Bewohner öffnen das Kontor der Namen. Sieg → die Stadt bekommt ihren Namen zurück, und Wimbel kennt den Weg ans Meer.",
     "Tiefenblau: 12 Zeugen öffnen Undaras Thron. Vorher fällst du das Urteil über die Mondperle, es verändert Kampf und Ende. Sieg → das Licht der Perle zeigt Wimbel den Weg zur Uhrwerkstadt.",
-    "Uhrwerkstadt: 4, 8 und 12 Bürger lösen je eine Mitternacht aus. Mit 12 öffnet sich der Mitternachtsturm. Sieg → es wird Morgen, und die Erinnerungen fliegen heim. Danach kannst du weiter alles sammeln."
+    "Uhrwerkstadt: 4, 8 und 12 Bürger lösen je eine Mitternacht aus. Mit 12 öffnet sich der Mitternachtsturm. Sieg → es wird Morgen, und die Erinnerungen fliegen heim, und am Horizont beginnt das Weiß.",
+    "Leeres Blatt: 12 fertig gemalte Figuren öffnen den letzten Strich. Sieg → das Vergessen bekommt sein Gesicht und seinen Namen zurück. Danach kannst du weiter alles sammeln und ausmalen."
    ]
   }
  ],

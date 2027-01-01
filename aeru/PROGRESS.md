@@ -71,3 +71,11 @@
 - Spielbalance (Sprungweiten an jeder Stelle, Zeitlimits der Flüge, Boss-Schwierigkeit) ist nach Gefühl gesetzt, nicht von Hand durchgespielt.
 - Keine Sprachaufnahmen: Dialoge nutzen die Sprachausgabe des Geräts bzw. der einbindenden Seite.
 - Trailer (`promo/aeru-trailer-*.mp4`) fehlt noch.
+
+## Januar 2027: Reich 7, Leeres Blatt
+- Die Welt ist gezeichnet und wird bunt, wo Aeru malt. `js/skizze.js`: Farbkarte (256², Spielstand `pr.farbe` als 64²-Bits) und Bildfilter mit vier Zeichenarten (Bleistift, Tusche, Kreide, Faltpapier), ein Durchgang auf allen Grafikstufen. Nur aktiv in Gebieten mit `L.stift`.
+- `js/stift.js`: Sternenstift auf dem Funkel-Knopf (Linie in der Luft, Tinte, Tintenfässer), nachzufahrende Skizzen (`L.stift.skizzen`, Kennung `sk<i>`), Ausmalstufen `fa25/50/75/100`, Halbfertige (`L.halb`).
+- `js/blatt.js`: vier Baukästen, gesteuert über `THEMES.*.blatt`; `base.falt` in `world.js` faltet das Gelände zu großen Dreiecken.
+- `js/reich7.js`: Gebiete, Gespräche, Szenen und das Ende der Geschichte. Boss `vergessen` in `js/boss.js`. Figuren: `tools/aeru/blatt.py`.
+- Tests: `play.cjs weissland reich7-stift|reich7-ziele [Gebiet]|reich7-boss`.
+- Nicht geprüft: Bildrate des Skizzenfilters auf echten Handys und Fernsehern.
