@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "61fd548e87f7",
- "generated": "2027-01-01T23:06:16+00:00",
+ "version": "05eb78260963",
+ "generated": "2027-01-01T23:16:48+00:00",
  "commit": null,
  "pinned": false,
  "entry": "index.html",
@@ -16499,8 +16499,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/battleview.js",
-   "s": 40911,
-   "h": "1612ff5cc8c70db50da5824c3e3a5246f4c6bc74e9dd8cc46d1f3a22e8d565eb"
+   "s": 43831,
+   "h": "2a692ea6d63d1cc52e2ce4394e1e1f911021d6352501025563d731ebb614d866"
   },
   {
    "p": "anmacha-quest-rpg/js/bau.js",
@@ -16524,8 +16524,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/echtzeit.js",
-   "s": 30957,
-   "h": "420e81460f8ff1ebbf658698558f5c07c06bac5945984f741ee694df1acb0155"
+   "s": 31586,
+   "h": "2a723db73a1543300eb7d23189c6ebafc22cf5b8bb99ba240bd6cabe827a0e0b"
   },
   {
    "p": "anmacha-quest-rpg/js/erfolge.js",
@@ -16534,8 +16534,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/explore.js",
-   "s": 125310,
-   "h": "68ac28c4ba00b10ac4087637e083841d2607158ecd3edb7eda48ce1d5f737666"
+   "s": 125501,
+   "h": "5feb94e8c8710b18c513b662ca1ff2431c425b5a388f92c3d4681690ef8acaf4"
   },
   {
    "p": "anmacha-quest-rpg/js/figur.js",
@@ -16549,8 +16549,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/fx.js",
-   "s": 17244,
-   "h": "401f75c8db23167d70be7698f007ede107151ae5cbd7888740fc104cbbfa58c0"
+   "s": 17799,
+   "h": "0bc9768c0f58832ae5858dc34a6b8fdc3c766e6e859fdeae3db34a0425890054"
   },
   {
    "p": "anmacha-quest-rpg/js/gear.js",
@@ -16569,8 +16569,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/kit.js",
-   "s": 25245,
-   "h": "d74a6470cb164c1d96e6940d58bd5266a1988dac446f3b5f7e646ff2499d6e87"
+   "s": 25641,
+   "h": "4a17e5a715134b094b13d79b29910499a89548271d2d58a2d3dfa17359e58d5d"
   },
   {
    "p": "anmacha-quest-rpg/js/kunst.js",
@@ -16589,8 +16589,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/main.js",
-   "s": 34511,
-   "h": "3c0337650c991fa0ee522034a7ec1aed00748b70d868d3464ea1c7c7969b7e4c"
+   "s": 34553,
+   "h": "75bbadb49c91d1d1e5cd1416792a4c536a9df0b0b83d69f73698ae62e05b89a1"
   },
   {
    "p": "anmacha-quest-rpg/js/minikarte.js",
@@ -45950,7 +45950,7 @@
   {
    "p": "sync/catalog.json",
    "s": 245043,
-   "h": "f91b3a1043dddb190acb0fca15c23559f3955d86c1d3980ee95199843fa3cbae"
+   "h": "44d91b9723df8707f42ba8603c45dd9baabecdea03d73970942fb5f1be58a414"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
