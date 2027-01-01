@@ -18,6 +18,17 @@ Jedes Reich braucht deshalb **fünf eigene Dinge**: Landschaftsform, Spielmechan
 | 6 Uhrwerkstadt | Zahnräder, Dampf, Dächer bei Nacht | Zeit anhalten und zurückdrehen, bewegte Plattformen | **Zeitschleife:** Derselbe Tag wiederholt sich, jeder Durchgang ändert etwas | Der Glockenwart, der den Morgen fürchtet | Gero |
 | 7 Leeres Blatt | Weißes Papier, Tusche, halbfertige Inseln | Mit dem Sternenstift Wege, Brücken und Tiere zeichnen | **Ende:** Morbel hilft; der erste Radiergummi löscht Geschichten | Das Vergessen | alle gemeinsam |
 
+## Chronik: die lange Hauptgeschichte (`js/chronik*.js`, 34 Akte, 161 Schritte)
+| Reich | Worum es in der Chronik geht | Ton |
+|---|---|---|
+| 1 | Der Wind ist gestohlen; der Dieb Krümel ist selbst ein Kind | Abenteuer, warm |
+| 2 | Der Wald klagt an, Aeru sammelt Beweise vor Gericht | Ermittlung |
+| 3 | Morbels Vergangenheit: der Junge mit der Laterne | Schuld, still |
+| 4 | Nadims Stadt ohne Namen, Einbruch beim Händler | Gaunerstück |
+| 5 | Zwei Völker, ein halbes Lied | Diplomatie |
+| 6 | Derselbe Abend, jedes Mal anders | Zeitschleife |
+| 7 | Alle malen gemeinsam gegen das Weiß | Finale |
+
 ## Spielzeit
 Heimatwelt, drei große Level, Flug- oder Sonderprüfung und Boss je Reich, dazu Gefährtenkapitel, Wächterduelle, Läden, Himmelsinseln und Kampfturnier.
 Die Stunden werden gemessen (Spieltest mit Laufwegen), nicht geschätzt versprochen.
