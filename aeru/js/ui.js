@@ -6,7 +6,7 @@ export const ICON = { gem: '<svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L
 export class UI {
   constructor(G) { this.G = G; this.hudT = 0; this.toasts = []; this.menu = null; this.dlg = null; this.$ = $;
     this.hud = $('#hud'); this.gemB = $('#hGem b'); this.gemS = $('#hGem small'); this.drB = $('#hDr b'); this.drS = $('#hDr small'); this.egB = $('#hEi b'); this.egS = $('#hEi small'); this.fk = $('#hFunkel'); this.toastE = $('#toast'); this.cardE = $('#card'); this.dlgE = $('#dlg'); this.menuE = $('#menu'); this.prompt = $('#prompt'); this.timer = $('#flight'); this.bossE = $('#bossbar');
-    $('#bPause').onclick = () => G.pause(); $('#bAtlas').onclick = () => G.atlas(); this.dlgE.onclick = () => this.next();
+    $('#bPause').onclick = () => G.pause(); $('#bAtlas').onclick = () => G.atlas(); $('#bFig').onclick = () => G.wechsel(); this.dlgE.onclick = () => this.next();
   }
   // ---------- Anzeige
   stats(o, show) { this.gemB.textContent = o.g; this.gemS.textContent = '/' + o.gt; this.drB.textContent = o.d; this.drS.textContent = '/' + o.dt; this.egB.textContent = o.e; this.egS.textContent = '/' + o.et; $('#hEi').hidden = !o.et; $('#hDr').hidden = !o.dt; if (show) this.peek(show); }
@@ -46,10 +46,11 @@ export class UI {
     <tr><td>Springen · halten = höher</td><td>Leertaste</td><td>A / ✕</td><td>Sprung</td></tr>
     <tr><td>Gleiten (in der Luft)</td><td>Leertaste</td><td>A / ✕</td><td>Sprung</td></tr>
     <tr><td>Schweben (im Gleiten)</td><td>Leertaste</td><td>A / ✕</td><td>Sprung</td></tr>
-    <tr><td>Feueratem</td><td>J, F oder Linksklick</td><td>B / ◯</td><td>Feuer</td></tr>
+    <tr><td>Feueratem · Nadim: Sternenstift</td><td>J, F oder Linksklick</td><td>B / ◯</td><td>Feuer</td></tr>
     <tr><td>Ansturm (halten)</td><td>Umschalt, K oder Rechtsklick</td><td>X / ▢</td><td>Ansturm</td></tr>
     <tr><td>Kopfstoß (in der Luft)</td><td>Umschalt / K</td><td>X / ▢</td><td>Ansturm</td></tr>
-    <tr><td>Kamera</td><td>Maus, Q / E</td><td>rechter Stick, L / R</td><td>rechte Hälfte wischen</td></tr>
+    <tr><td>Kamera</td><td>Maus, Q / E</td><td>rechter Stick, LT / RT</td><td>rechte Hälfte wischen</td></tr>
+    <tr><td>Aeru / Nadim wechseln</td><td>C</td><td>LB / L1</td><td>✏️ 🐲</td></tr>
     <tr><td>Funkel zeigt Edelsteine</td><td>R</td><td>Y / △</td><td>✦</td></tr>
     <tr><td>Reiseführer · Pause</td><td>Tab · Esc</td><td>Select · Start</td><td>🗺 · ⏸</td></tr></table>`; this.open({ title: 'Steuerung', html, cls: 'breit', back, items: [{ t: 'Zurück', go: back }] }); }
 }

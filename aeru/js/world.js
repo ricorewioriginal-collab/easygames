@@ -1,7 +1,7 @@
 /* AERU – Welt: Gelände aus Hochflächen, Rampen und Wegen (Höhenfeld), Oberflächen, Wasser, Pflanzen, Kollision.
    Ein Level beschreibt nur Knoten (Hochflächen) und Verbindungen; alles Sichtbare und Begehbare entsteht hier. */
 import * as T from 'three';
-import { tex, uTime, fluid, rng, noise2, fbm, sicht } from './kit.js'; import { baeume, Wiese } from './natur.js';
+import { tex, uTime, fluid, rng, noise2, fbm, sicht } from './kit.js'; import { baeume, Wiese, felsgruppe, kanten } from './natur.js';
 const { min, max, abs, sqrt, hypot, floor, PI, sin, cos, atan2 } = Math, clamp = (x, a = 0, b = 1) => min(b, max(a, x)), ss = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 const smax = (a, b, k) => { const h = max(k - abs(a - b), 0) / k; return max(a, b) + h * h * k * 0.25; };
 // Abstand Punkt–Strecke, t = Lage auf der Strecke (0..1), s = Seite
@@ -37,8 +37,8 @@ export class World {
   ringH(x, z, er, edge, R, B) {
     const q0 = (er - edge) / (R - edge), q = q0 < 1 ? q0 : 1 + (1 - 1 / (1 + (q0 - 1) * 2)) * 0.35, a = atan2(z, x), rg = B.ring ?? 38, vary = 0.75 + 0.5 * fbm(a * 3 + 5, er * 0.03);
     const rid = 1 - abs(fbm(a * 7.5 + 2, q * 1.6 + 9) * 2 - 1), rid2 = 1 - abs(fbm(a * 19 + 7, q * 3 + 1) * 2 - 1);
-    const hill = rg * 0.42 * ss(0, 0.75, q) * vary * (0.7 + 0.6 * fbm(x * 0.03 + 8, z * 0.03)), c = max(0, (q - 0.62) / 0.38);
-    let raw = rg * vary * 0.72 * c ** 1.6 + rg * c ** 2 * (rid * rid * 0.42 + rid2 * 0.12);
+    const hill = rg * 0.5 * ss(0, 0.9, q) * vary * (0.7 + 0.6 * fbm(x * 0.03 + 8, z * 0.03)), c = max(0, (q - 0.62) / 0.38);
+    let raw = rg * vary * 0.4 * c ** 1.6 + rg * c ** 2 * (rid * rid * 0.42 + rid2 * 0.12);
     if (B.terr === 0) return hill + raw;
     const st = (B.terr ?? 6) * (0.8 + 0.4 * fbm(a * 2 + 1, 3)), w = raw / st + (fbm(x * 0.045 + 4, z * 0.045 - 2) - 0.5) * 0.7, i = floor(w), f = w - i;
     return hill + max(0, (i + ss(0.55, 0.95, f)) * st);
@@ -116,6 +116,10 @@ export class World {
     // Bergsimse: Wald auf den Felsstufen des Rings
     const edge = (L.base?.edge ?? 0.82) * R; if (L.base?.ring !== 0) for (let i = 0; i < tries * 0.9; i++) { const a = r() * PI * 2, d = edge + r() * (R - edge) * 0.85, x = cos(a) * d * 1.08, z = sin(a) * d * 1.08; if (max(abs(x), abs(z)) > R * 0.96) continue; const h = this.terrain(x, z), n = this.normal(x, z, V); if (n.y < 0.88 || h < this.waterY + 0.6) continue; add(art(x, z), [x, z, r(), 0.9 + r() * 0.8, h]); }
     for (let i = 0; i < tries * 0.5; i++) { const x = (r() * 2 - 1) * R * 0.95, z = (r() * 2 - 1) * R * 0.95, h = this.terrain(x, z), n = this.normal(x, z, V); if (n.y > 0.9 || n.y < 0.4) continue; if (!free(x, z, 1)) continue; add('fels1', [x, z, r(), 0.6 + r() * 1.6, h - 0.2]); }
+    // Gestapelte Felsen: am Fuß von Klippen und auf den Randhügeln
+    const st = [], ziel = Math.round(R * R * 0.0016 * (Q.trees || 1)); for (let i = 0, n = 0; i < 6000 && n < ziel; i++) { let x = (r() * 2 - 1) * R * 0.95, z = (r() * 2 - 1) * R * 0.95, n0 = this.normal(x, z, V); const rand = max(abs(x), abs(z)) > R * 0.78; if (!rand && (n0.y > 0.72 || n0.y < 0.2)) continue; if (rand && r() > 0.12) continue;
+      for (let k = 0; k < 14 && !rand; k++) { const q = this.normal(x, z, V); if (q.y > 0.93) break; x += q.x * 1.1; z += q.z * 1.1; } const h = this.terrain(x, z), s = rand ? 2.6 + r() * 4 : 1.1 + r() * 1.5; if (h < this.waterY - 1 || (L.sea && h < (L.seaY ?? -14) + 4) || !free(x, z, s * 1.9) || st.some(q => hypot(q[0] - x, q[1] - z) < (q[3] + s) * 1.7)) continue; n++; st.push([x, z, r(), s, h]); this.addCyl(x, z, s * 0.82, h + s * 0.95, { th: s * 2 }); }
+    if (st.length) this.g.add(felsgruppe(st, th, (x, z) => this.terrain(x, z), !!Q.shadow)); if (th.grass) { const k = kanten(this, th, Q.shadow ? 9000 : 3000, r); if (k) this.g.add(k); }
     for (const [k, l] of Object.entries(L.plant || {})) for (const p of l) add(k, [p[0], p[1], r(), p[2] || 1, this.terrain(p[0], p[1])]);
     for (const [k, l] of Object.entries(lists)) { const sc = { laub1: 1.35, laub3: 1.3, apfel: 1.35, bluete: 1.4, tanne1: 1.25, tanne2: 1.25, busch1: 1.25, fels1: 1.0 }[k] || 1; for (const t of l) t[3] *= sc; this.g.add(baeume(k, l, k === 'busch1' ? (th.bush || th.leaf) : k === 'fels1' ? (th.cR || '#b8ac98') : th.leaf, { snow: th.snow || 0, bluete: th.bluete, beere: th.beere, hell: th.laubHell }));
       if (k === 'fels1') { for (const t of l) if (t[3] > 1.2) this.addCyl(t[0], t[1], 0.75 * t[3], t[4] + t[3] * 0.75, { baum: 1 }); } else if (k !== 'busch1') for (const t of l) this.addCyl(t[0], t[1], 0.32 * t[3], t[4] + 6, { baum: 1 }); }
@@ -141,12 +145,12 @@ export function terrainMat(th) {
         if(kBl>0.0){ float pa=smoothstep(0.56,0.7,fb(q*0.06+31.0))*kBl, fw=max(fwidth(q.x),fwidth(q.y)); if(pa>0.01){ vec2 z=q*1.15,zi=floor(z); vec2 o=0.25+0.5*h22(zi); float r=h2(zi+5.1), pk=step(r,pa*0.75), dt=smoothstep(0.2,0.13,length(fract(z)-o)); float w=fb(q*0.03+70.0)+r*0.16; vec3 B=w<0.5?uBl[0]:w<0.62?uBl[1]:uBl[2]; G=mix(G,B,mix(pa*0.16,pk*dt*0.95,smoothstep(0.5,0.16,fw))); } }
         wR=smoothstep(0.3,0.62,vW.y+(mac2-0.5)*0.35); wP=smoothstep(0.35,0.55,vW.x+(mac2-0.5)*0.35)*(1.0-wR); vec3 col=G; pN=vec2(0.0);
         if(wP>0.01){ vec3 Pp; if(kP>0.5){ vec4 pl=platten(q*0.78); float fu=smoothstep(0.03,0.13,pl.x), ka=smoothstep(0.3,0.06,pl.x); pN=pl.zw*ka*fu*0.55; Pp=mix(cP*vec3(0.5,0.5,0.42),cP*(0.78+pl.y*0.34)*mix(vec3(1.0),vec3(1.05,0.97,0.88),h2(vec2(pl.y*91.0,3.0))),fu); Pp=mix(Pp,G*0.8,(1.0-fu)*smoothstep(0.35,0.6,mac2)); Pp*=det(tR,q*0.3,0.3); } else Pp=cP*det(tP,q*0.3,0.4)*(0.88+mac2*0.24);
-          float rand=1.0-abs(wP*2.0-1.0); col=mix(G,Pp,wP)*(1.0-rand*0.16); }
+          float rand=1.0-abs(wP*2.0-1.0); col=mix(G,Pp,wP)*(1.0-rand*0.2); float we=vW.x*(1.0-wR), kb=smoothstep(0.34,0.4,we)*smoothstep(0.62,0.54,we)*kP; if(kb>0.01){ vec4 ks=platten(q*1.75); float fu=smoothstep(0.02,0.1,ks.x); vec3 K=mix(cP*vec3(0.3,0.27,0.3),cP*vec3(0.74,0.69,0.74)*(0.82+ks.y*0.36),fu); col=mix(col,K,kb); pN=mix(pN,ks.zw*smoothstep(0.3,0.06,ks.x)*fu,kb); wP=max(wP,kb); } }
         if(wR>0.01){ vec3 b=pow(abs(Nn),vec3(4.0)); b/=(b.x+b.y+b.z); vec3 d=det(tR,vP.zy*0.11,0.55)*b.x+det(tR,vP.xz*0.11,0.55)*b.y+det(tR,vP.xy*0.11,0.55)*b.z; float wl=fb(q*0.05)*3.0+fb(q*0.3)*0.5; float st=fract(vP.y*0.42+wl); float band=h2(vec2(floor(vP.y*0.42+wl),2.0)); vec3 R=cR*d*(0.8+band*0.28); R*=1.0-0.28*smoothstep(0.16,0.0,st); R*=1.0+0.14*smoothstep(0.75,1.0,st); R=mix(R*vec3(0.86,0.84,0.98),R*vec3(1.08,1.02,0.92),clamp(Nn.y*0.9+0.25+mac*0.3,0.0,1.0));
           float moos=smoothstep(0.52,0.72,Nn.y+(mac2-0.5)*0.45); R=mix(R,G*0.94,moos*0.9); col=mix(col,R,wR); }
         diffuseColor.rgb*=col;`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mix(0.97,0.82,wP);')
       .replace('#include <normal_fragment_maps>', `vec3 nr=texture2D(nR,(abs(Nn.y)>0.6?vP.xz:abs(Nn.x)>abs(Nn.z)?vP.zy:vP.xy)*0.11).xyz*2.0-1.0; vec3 wn=vec3(nr.x,0.0,-nr.y)*(0.18+wR*0.55); wn.xz-=pN*wP; normal=normalize(normal+(viewMatrix*vec4(wn,0.0)).xyz);`);
-  }; m.customProgramCacheKey = () => 'ae-terrain3'; return m;
+  }; m.customProgramCacheKey = () => 'ae-terrain4'; return m;
 }
 const NGL = 'float h2(vec2 p){vec3 q3=fract(vec3(p.xyx)*0.1031);q3+=dot(q3,q3.yzx+33.33);return fract((q3.x+q3.y)*q3.z);} float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);} float fb(vec2 p){return n2(p)*0.5+n2(p*2.1+3.7)*0.28+n2(p*4.3+1.3)*0.15+n2(p*8.9)*0.07;}';

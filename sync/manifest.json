@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "version": "07a0b6a2930e",
- "generated": "2027-01-01T15:35:06Z",
- "commit": "c83f6ae480bca3ebffb6915dfc3d6135e49baf0e",
- "pinned": true,
+ "version": "4258fc4dc54c",
+ "generated": "2027-01-01T15:51:22+00:00",
+ "commit": null,
+ "pinned": false,
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -1368,6 +1368,11 @@
    "h": "915ebbc89f66b788b20956ab9ad640732141438adfc63147d101319a07c456af"
   },
   {
+   "p": "aeru/assets/mon/nadim.bin",
+   "s": 1293256,
+   "h": "117b7695affc2ce163830475dbd2c45f9525b8a953677e246db7501e310eef89"
+  },
+  {
    "p": "aeru/assets/mon/ogre.bin",
    "s": 313036,
    "h": "7818bdf4b4de65f1a30e160c5e94ec1365d1b7910b72be803d09a059245a94d3"
@@ -2029,23 +2034,23 @@
   },
   {
    "p": "aeru/index.html",
-   "s": 8751,
-   "h": "b2b5d6a1a73f8767f0397b812609236991b10708e6546659247ee2aa5532bf02"
+   "s": 8825,
+   "h": "0e98bd24a69f6cfe6321fc28b4800486f2b80e6effd386b3978ac2e06f303108"
   },
   {
    "p": "aeru/js/audio.js",
-   "s": 6201,
-   "h": "497bf6f17dd1ea5d9127ee3c5e9eaa5c119ee4d62145a9cfada8fc396066f321"
+   "s": 6220,
+   "h": "78cf00711f873313790641afaee0b6fea07563d241929dece031c48856459317"
   },
   {
    "p": "aeru/js/aufgaben.js",
-   "s": 12532,
-   "h": "d651b9f2f1c975023ad53443a7ac935ecf770787a4dd36bf6b6298ea451d4df9"
+   "s": 13083,
+   "h": "0182e0b6b0173d39cec77b8cfec8aa3c2818918f6983c988368b1d7b72b3c8c7"
   },
   {
    "p": "aeru/js/bau.js",
-   "s": 57486,
-   "h": "79c8dcd1202077f666d5a706f60613a505d9e17b1d747a60bf3472834d3242b7"
+   "s": 59806,
+   "h": "e47a5de55da5fa080cee1e16b0c805c4dcd88dc94018ab18a512489a95844983"
   },
   {
    "p": "aeru/js/boss.js",
@@ -2055,17 +2060,17 @@
   {
    "p": "aeru/js/cam.js",
    "s": 4467,
-   "h": "a9df5c266afbca8ea637884eec9b83786a6edac123f69a24ebb8b8e39ef577dc"
+   "h": "a28a9439a685453f923f4c5d794d57c198a76dfb5dfea252525c0b818d83f851"
   },
   {
    "p": "aeru/js/cine.js",
-   "s": 6471,
-   "h": "c62f66e671f8437aeecbf9dd274e00495e1372929bf6534f67ccf154e29ba603"
+   "s": 6906,
+   "h": "e4347b188477a5729531c62bdd4062f9ad77c6f4fd867e106d472730f1d706e4"
   },
   {
    "p": "aeru/js/ents.js",
-   "s": 35742,
-   "h": "b44200c3afe985ead384ff54e3000007eb9895627d4aa650fb1f3fa332cae8fc"
+   "s": 35743,
+   "h": "684a1d1c71acb9f4bc75246c668bd5104daf659f1f341d62668967461e424a2f"
   },
   {
    "p": "aeru/js/flight.js",
@@ -2078,34 +2083,39 @@
    "h": "02817037345fd18cdf66e43ed67b2af00b44e00c0bdbc98248a83bff13e37b85"
   },
   {
+   "p": "aeru/js/gefaehrten.js",
+   "s": 11452,
+   "h": "48414fecf67c6f5b2509c23905f779f2ea55add21e607a2aafa4b6c8559008fb"
+  },
+  {
    "p": "aeru/js/hero.js",
-   "s": 19078,
-   "h": "b6a14a0c855851645533bdb6b3e884209891c4c3e9aa7e01c39281ec1cdd3e5e"
+   "s": 23129,
+   "h": "03ccba20946aabbb59fe0b1fdc40ab1779ebed3b808772a65f3b747e854f69f6"
   },
   {
    "p": "aeru/js/input.js",
-   "s": 8325,
-   "h": "1643fca3e9fbdc727a45586a55cc53e4c23c55f75b1a0500a5cac0efa513ab20"
+   "s": 8306,
+   "h": "f87fe5cf083710e131e665140630ea2ee6add08bc335fba189a673d3ee188b62"
   },
   {
    "p": "aeru/js/kit.js",
-   "s": 20511,
-   "h": "625adbd0dc8c961c3abd7e176dd05ba73ea19fa59532b76b6beeedb936833f3e"
+   "s": 20547,
+   "h": "8a170682e7cda12d24344412d7e7470793817340dd6bcab112164a64a3c9895e"
   },
   {
    "p": "aeru/js/leben.js",
-   "s": 12119,
-   "h": "83d45a96bd050a0cebebcb64301b820587aba57e2352e4843d71b373dde7ef4d"
+   "s": 14498,
+   "h": "6fc60523cc756730815ddfb950af0156918456def65499d545dcaf538ef2d1d8"
   },
   {
    "p": "aeru/js/levels.js",
-   "s": 57792,
-   "h": "f9e8250abe66786433357f7b6b945e0a086c0cfd1ab0a259200a4a5ceb79b0ec"
+   "s": 57928,
+   "h": "b0a0b9fb64e1d5545c41078b2320edab373d9efd5d1a89db297ae5eaec03a353"
   },
   {
    "p": "aeru/js/main.js",
-   "s": 26931,
-   "h": "85b7e9c9901e64de9b56f285ee2e20a289a87ccd68a4bd82ff2a713414f75f65"
+   "s": 28621,
+   "h": "98f3f72449cf9c3fb68adfdd9eb0e270b7d5460b1ecaa1ddb33f326373dfbc6a"
   },
   {
    "p": "aeru/js/mat.js",
@@ -2119,8 +2129,8 @@
   },
   {
    "p": "aeru/js/natur.js",
-   "s": 18705,
-   "h": "6ca6157d46335af44d995543491a25c40fe425401ee810157113eab09e9ebb34"
+   "s": 25802,
+   "h": "6212db541867225e6d56fc8dcc4d3569e802df6dbb238987b5efba069d013570"
   },
   {
    "p": "aeru/js/rausch.js",
@@ -2129,23 +2139,23 @@
   },
   {
    "p": "aeru/js/save.js",
-   "s": 1440,
-   "h": "d309de12e5f84a4ea7a6808531c3973944f983e9c91f38508b811df50ed4de55"
+   "s": 1453,
+   "h": "c22a68dda84482a0930939d3a23ca8506eb56fabc698a19ad9ce5973305ca3d1"
   },
   {
    "p": "aeru/js/ui.js",
-   "s": 9928,
-   "h": "4645c0ef4a35c58cbb2ace37fed676d1d83033cc99163662799cc11f96fb8e77"
+   "s": 10083,
+   "h": "0dcdd6ef28958de96a5ed91132ff1b967f968c6b0bb441762e329a62e4a2b9d3"
   },
   {
    "p": "aeru/js/welten.js",
-   "s": 50959,
-   "h": "e8ab8e38d6c208a37e789cc8dce707895202cca0b903b00e73ac4ba15c9e7eed"
+   "s": 53022,
+   "h": "58f18ccca44c6514ec7c42f8effd2f015e7439426c19e3939889f2f2535c1376"
   },
   {
    "p": "aeru/js/world.js",
-   "s": 24650,
-   "h": "4d7fdd8f1fb047f05580cc0922b6927a63cf0972da5a8839fa7b53753eb1250b"
+   "s": 26049,
+   "h": "85f5eecb600cef0620e0c2d2908c6ba066468b75c97f98ee9485db6dab74c9d8"
   },
   {
    "p": "aeru/manifest.webmanifest",
@@ -25994,8 +26004,8 @@
   },
   {
    "p": "guides/aeru.json",
-   "s": 17424,
-   "h": "7daf33f46451f8c466164ca66474b38ff74b154a66edb7368211a54ba443b4c3"
+   "s": 18498,
+   "h": "6509979c483ad1a3b4be33f830ee255dd538d0368164fb289b43ad22eeafdceb"
   },
   {
    "p": "guides/anmacha-flipper.json",
@@ -45430,7 +45440,7 @@
   {
    "p": "sync/catalog.json",
    "s": 244891,
-   "h": "26b165a3df7ac573ff92c056aec5adaa5d2494ebef8fcb88e95689489ce08398"
+   "h": "9304725623698aca9e9b0ea842878a3a7a6fc80dcd0e9904beaaf70feecd299b"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",

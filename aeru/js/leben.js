@@ -8,7 +8,7 @@ const mixC = (a, b, t) => new T.Color(a).lerp(new T.Color(b), t);
 export class Leben {
   constructor(G, W, th, L, parent) {
     this.G = G; this.W = W; this.th = th; this.g = new T.Group(); this.g.name = 'leben'; parent.add(this.g); this.r = rng((L.seed || 7) * 31 + 5); this.t = 0;
-    const Q = G.Q, lowQ = !Q.shadow; this.kulisse(L, lowQ); this.inseln(L, lowQ);
+    const Q = G.Q, lowQ = !Q.shadow; this.kulisse(L, lowQ); this.inseln(L, lowQ); if (L.theme !== 'zitadelle') this.wolken(L, lowQ);
     if (!(th.stars >= 1) && L.theme !== 'zitadelle') this.voegel(lowQ ? 8 : 16);
     if (th.grass && L.kind !== 'flight') this.falter(lowQ ? 14 : 30);
     if (W.waterY > -90 && th.waterK !== 'gift' && th.waterK !== 'eis' && th.waterK !== 'lava') this.fische();
@@ -31,6 +31,14 @@ export class Leben {
       const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('color', new T.Float32BufferAttribute(C, 3)); g.setIndex(I);
       const m = new T.MeshBasicMaterial({ vertexColors: true, fog: false, side: T.DoubleSide, depthWrite: true }); const me = new T.Mesh(g, m); me.userData.own = 1; me.userData.ownMat = 1; me.renderOrder = -5 + li; me.frustumCulled = false; this.g.add(me);
     }
+  }
+  /* ---------- Quellwolken: hohe Türme aus weichen Ballen am Horizont, oben sonnig, unten kühl */
+  wolken(L, lowQ) {
+    const th = this.th, r = this.r, R = this.W.S / 2, n = lowQ ? 8 : 15, B = [], y0 = (L.sea ? (L.seaY ?? -14) : 0) + 34; const g = new T.IcosahedronGeometry(1, lowQ ? 2 : 3);
+    for (let i = 0; i < n; i++) { const a = (i + r() * 0.7) / n * PI * 2, d = R * (2.1 + r() * 1.1), w = 60 + r() * 80, h = 34 + r() * 62, k = 11 + (r() * 9 | 0), y = y0 + r() * 46; for (let j = 0; j < k; j++) { const u = (r() + r()) - 1, t = r() * (1 - abs(u)) , s = (0.2 + 0.2 * (1 - abs(u)) * (1 - t * 0.55) + r() * 0.07) * w * 0.62; B.push([cos(a) * d - sin(a) * u * w, y + t * h, sin(a) * d + cos(a) * u * w, s]); } }
+    const dunkel = th.stars >= 0.6, hell = dunkel ? mixC(th.sky[1], '#ffffff', 0.45) : mixC(th.sun[0], '#ffffff', 0.55), sch = mixC(mixC(th.sky[0], th.sky[1], 0.55), '#ffffff', dunkel ? 0.05 : 0.3);
+    const m = new T.ShaderMaterial({ fog: false, uniforms: { uS: { value: this.G.sunDir.clone().normalize() }, cL: { value: hell }, cD: { value: sch }, cH: { value: new T.Color(th.sky[1]) } }, vertexShader: 'varying vec3 vN,vP; varying float vF; void main(){ vec4 w=instanceMatrix*vec4(position,1.0); vec3 q=w.xyz*0.11; float d=sin(q.x+sin(q.y*1.3))*sin(q.y*1.1+q.z)*0.5+sin(q.x*2.3+q.z*1.7)*sin(q.y*2.1)*0.25; w.xyz+=normalize(mat3(instanceMatrix)*normal)*d*length(instanceMatrix[0].xyz)*0.2; vN=normalize(mat3(instanceMatrix)*normal+vec3(0.0,0.15,0.0)); vP=w.xyz; w=modelMatrix*w; vF=pow(1.0-abs(dot(normalize(cameraPosition-w.xyz),vN)),2.5); gl_Position=projectionMatrix*viewMatrix*w; }', fragmentShader: 'uniform vec3 uS,cL,cD,cH; varying vec3 vN,vP; varying float vF; void main(){ vec3 n=normalize(vN); float l=smoothstep(-0.35,0.85,dot(n,uS)*0.6+n.y*0.55); vec3 c=mix(cD,cL,l); c=mix(c,cH,clamp(vF*0.55+smoothstep(70.0,10.0,vP.y)*0.5,0.0,0.85)); gl_FragColor=vec4(c,1.0);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}' });
+    const I = this.wolk = new T.InstancedMesh(g, m, B.length), M = new T.Matrix4(); B.forEach((b, i) => { M.makeScale(b[3], b[3] * 0.82, b[3]).setPosition(b[0], b[1], b[2]); I.setMatrixAt(i, M); }); I.frustumCulled = false; I.renderOrder = -4; I.userData.own = 1; I.userData.ownMat = 1; this.g.add(I);
   }
   /* ---------- Schwebende Inseln am Himmel (Fels unten, Wiese und Bäume oben), wiegen sich sacht */
   inseln(L, lowQ) {
@@ -74,7 +82,7 @@ export class Leben {
     for (let i = 0; i < 2; i++) { const f = new T.Group(), a = new T.Mesh(g, m), b = new T.Mesh(tail, m); f.add(a, b); f.visible = false; this.g.add(f); this.fish.push({ f, t: -1 - r() * 4, d: 1 }); }
     this.geos = (this.geos || []).concat([g, tail]); this.mats = (this.mats || []).concat([m]);
   }
-  update(dt, cam, hero) {
+  update(dt, cam, hero) { if (this.wolk) this.wolk.rotation.y += dt * 0.0012;
     const t = this.t += dt, M = new T.Matrix4(), Qn = new T.Quaternion(), E = new T.Euler(), V = new T.Vector3(), S = new T.Vector3();
     if (this.isl) for (const s of this.isl) { s.g.position.y = s.y + sin(t * 0.3 + s.ph) * 1.2; s.g.rotation.y += dt * 0.01; }
     if (this.birds) { const I = this.birds; this.bl.forEach((b, i) => { const c = b.c, a = c.ph + t * c.sp - b.o * Math.sign(c.sp) * 6, rr = c.rad + b.dr; V.set(c.x + cos(a) * rr, c.h + b.dy + sin(t * 0.7 + i) * 0.8, c.z + sin(a) * rr); const yaw = atan2(-sin(a), cos(a)) * 1 + (c.sp > 0 ? 0 : PI); M.compose(V, Qn.setFromEuler(E.set(0, yaw, sin(t + i) * 0.15)), S.setScalar(b.s * 1.6)); I.setMatrixAt(i, M); }); I.instanceMatrix.needsUpdate = true; }

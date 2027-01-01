@@ -1,8 +1,8 @@
 /* AERU – Eingabe: Tastatur/Maus, Touch, Controller und Fernbedienung liefern dieselben Aktionen.
    Aktionen: jump · fire · charge (gehalten) · hint (Funkel zeigt) · pause · atlas · Menü: up/down/left/right/ok/back */
 import { cfg } from './save.js';
-const KEY = { Space: 'jump', KeyJ: 'fire', KeyF: 'fire', KeyK: 'charge', ShiftLeft: 'charge', ShiftRight: 'charge', KeyL: 'charge', KeyR: 'hint', Escape: 'pause', KeyP: 'pause', Tab: 'atlas', KeyM: 'atlas', Enter: 'ok', NumpadEnter: 'ok', Backspace: 'back', ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right' };
-const PAD = { 0: 'jump', 1: 'fire', 2: 'charge', 3: 'hint', 8: 'atlas', 9: 'pause', 12: 'up', 13: 'down', 14: 'left', 15: 'right' };
+const KEY = { Space: 'jump', KeyJ: 'fire', KeyF: 'fire', KeyK: 'charge', ShiftLeft: 'charge', ShiftRight: 'charge', KeyL: 'charge', KeyR: 'hint', KeyC: 'wechsel', Escape: 'pause', KeyP: 'pause', Tab: 'atlas', KeyM: 'atlas', Enter: 'ok', NumpadEnter: 'ok', Backspace: 'back', ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right' };
+const PAD = { 0: 'jump', 1: 'fire', 2: 'charge', 3: 'hint', 4: 'wechsel', 8: 'atlas', 9: 'pause', 12: 'up', 13: 'down', 14: 'left', 15: 'right' };
 export class Input {
   constructor(cv) {
     this.cv = cv; this.keys = {}; this.held = { jump: 0, fire: 0, charge: 0 }; this.q = []; this.on = null; this.dx = 0; this.dy = 0; this.dev = 'kb'; this.prev = {}; this.rep = {}; this.t = { id: null, x: 0, y: 0, cam: null }; this.btn = {}; this.lock = false; this.camT = 0;
@@ -38,7 +38,7 @@ export class Input {
     if (p) { const now = performance.now(); p.buttons.forEach((b, i) => { const v = b.pressed || b.value > 0.5, a = PAD[i]; if (v && !this.prev[i]) { this.setDev('pad'); this.rep[i] = now + 380; if (a) { this.fire(a); if (i === 0) this.fire('ok'); if (i === 1) this.fire('back'); } } else if (v && a && ['up', 'down', 'left', 'right'].includes(a) && now > this.rep[i]) { this.rep[i] = now + 110; this.fire(a, true); } this.prev[i] = v; });
       const ax = dz(p.axes[0] || 0), ay = dz(p.axes[1] || 0); if (ax || ay) { x = ax; y = ay; this.setDev('pad'); } if (this.prev[14]) x = -1; if (this.prev[15]) x = 1; if (this.prev[12]) y = -1; if (this.prev[13]) y = 1;
       const big = Math.abs(ax) > 0.6 || Math.abs(ay) > 0.6; if (big && now > (this.sn || 0)) { this.sn = now + (this.sk ? 140 : 380); this.sk = 1; this.on?.(Math.abs(ax) > Math.abs(ay) ? (ax > 0 ? 'right' : 'left') : (ay > 0 ? 'down' : 'up'), 'stick'); } else if (!big) { this.sn = 0; this.sk = 0; }
-      const rx = dz(p.axes[2] || 0), ry = dz(p.axes[3] || 0); if (rx || ry) this.camT = now; cx += rx * dt * 2.8 * cfg.camS; cy += ry * dt * 1.5 * cfg.camS * (cfg.inv ? -1 : 1); if (p.buttons[4]?.pressed || p.buttons[6]?.value > 0.4) { cx -= dt * 2.4; this.camT = now; } if (p.buttons[5]?.pressed || p.buttons[7]?.value > 0.4) { cx += dt * 2.4; this.camT = now; }
+      const rx = dz(p.axes[2] || 0), ry = dz(p.axes[3] || 0); if (rx || ry) this.camT = now; cx += rx * dt * 2.8 * cfg.camS; cy += ry * dt * 1.5 * cfg.camS * (cfg.inv ? -1 : 1); if (p.buttons[6]?.value > 0.4) { cx -= dt * 2.4; this.camT = now; } if (p.buttons[7]?.value > 0.4) { cx += dt * 2.4; this.camT = now; }
       h.jump ||= p.buttons[0]?.pressed; h.fire ||= p.buttons[1]?.pressed; h.charge ||= p.buttons[2]?.pressed; }
     const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } this.held = h; return { x, y, cx, cy, manual: performance.now() - this.camT < 1600 };
   }

@@ -55,7 +55,7 @@ export class Ents {
     const out = []; for (const v of [25, 10, 5, 2, 1]) while (val >= v) { val -= v; out.push(v); } out.forEach((v, i) => { if (this.G.known(prefix + ':' + i)) return; const a = i / out.length * PI * 2 + Math.random(), s = 1.6 + Math.random() * 1.6, g = this.gem(x, y + 0.4, z, v, { loose: 1, id: prefix + ':' + i }); g.vx = cos(a) * s; g.vz = sin(a) * s; g.vy = 6 + Math.random() * 2; g.fly = 0; g.drop = 1; this.gemI[v].list.push(g); });
   }
   /* ---------- Funkel (Begleiter) und Lichtfalter */
-  funkel(scene) { const c = this.fk = new Creature('funkel'); c.g.scale.setScalar(1.25); scene.add(c.g); const glow = this.fkGlow = new T.Sprite(new T.SpriteMaterial({ map: glowTex(), color: '#ffd84a', blending: T.AdditiveBlending, depthWrite: false, transparent: true })); glow.scale.setScalar(0.9); c.g.add(glow); this.fkL = new T.PointLight('#ffd84a', 3, 6, 1.8); c.g.add(this.fkL); this.fp = new T.Vector3(); this.hint = 0; }
+  funkel(scene) { const c = this.fk = new Creature('funkel'); c.g.scale.setScalar(1.25); scene.add(c.g); const glow = this.fkGlow = new T.Sprite(new T.SpriteMaterial({ map: glowTex(), color: '#ffd84a', blending: T.AdditiveBlending, depthWrite: false, transparent: true })); glow.scale.setScalar(0.62); c.g.add(glow); this.fkL = new T.PointLight('#ffd84a', 3, 6, 1.8); c.g.add(this.fkL); this.fp = new T.Vector3(); this.hint = 0; }
   /* ---------- Aufbau aus den Leveldaten */
   build(scene) {
     const L = this.L, W = this.W, P = this.P;
