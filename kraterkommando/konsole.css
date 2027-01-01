@@ -103,3 +103,14 @@ kbd.g.ps[data-g=select],kbd.g.ps[data-g=start]{font-size:9px;letter-spacing:.02e
 }
 .sys-right{padding:5px 6px 5px 6px;border-radius:99px;background:#060f1a99;backdrop-filter:blur(10px)}.sys-right b{padding-right:8px}#sysPad{color:var(--k-text)}
 body.prompts .menu-info{margin-bottom:34px}
+
+/* Filmische Randabdunklung über dem 3D-Bild */
+#viewport::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 58%,#04101c59 100%)}
+.tile.cycler-link{justify-content:space-between;min-height:46px;padding:8px 16px;font-size:14px}.tile[hidden]{display:none}
+.rules-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:8px;margin-top:12px}.rules-list .tile{margin:0;width:100%}
+.tile.cycler{overflow:hidden}.tile.cycler .opt-label{flex:0 1 auto;min-width:0}.rules-list .opt-value{flex:0 0 auto;width:172px;min-width:0}.rules-list .opt-value b{flex:1;min-width:0;font-size:13px}
+.rules-list .opt-label{font-size:11px;letter-spacing:.04em}
+#menu .opt-value b{font-size:14px;white-space:nowrap}
+#menuList>*{scroll-margin:12px}
+@media (min-width:900px) and (max-height:820px){#menu .lead,#menu .menu-sec{display:none}.menu-list{gap:4px}#menu .tile.cycler,#menu .cycler-link{min-height:38px;padding-top:4px;padding-bottom:4px}#menu .tile.small{min-height:50px}}
+@media (min-width:620px){.rules-list .opt-value{width:146px}.rules-list .opt-value i{width:26px;height:26px}.rules-list .opt-value{gap:4px}}

@@ -4,8 +4,8 @@
   {
    "t": "Ziel des Spiels",
    "p": [
-    "Zwei Trupps aus Würmern stehen sich auf einer 3D-Insel gegenüber: Team ROT (du) und Team BLAU (der Computer oder dein Mitspieler). Abwechselnd ist je ein Wurm am Zug. Gewonnen hat das Team, das als letztes noch einen lebenden Wurm hat. Sind beide Trupps gleichzeitig ausgelöscht, endet das Gefecht unentschieden.",
-    "Würmer verlieren Lebenspunkte (LP) durch Explosionen, Schüsse, Schläge und harte Stürze. Bei 0 LP scheiden sie aus und explodieren noch einmal kurz. Wer ins Wasser oder in die Lava fällt, ist sofort raus – egal wie viele LP er hatte."
+    "Zwei Trupps aus Kommandos stehen sich auf einer 3D-Insel gegenüber: Team ROT (du) und Team BLAU (der Computer oder dein Mitspieler). Abwechselnd ist je ein Kommando am Zug. Gewonnen hat das Team, das als letztes noch ein lebendes Kommando hat. Sind beide Trupps gleichzeitig ausgelöscht, endet das Gefecht unentschieden.",
+    "Kommandos verlieren Lebenspunkte (LP) durch Explosionen, Schüsse, Schläge und harte Stürze. Bei 0 LP scheiden sie aus und explodieren noch einmal kurz. Wer ins Wasser oder in die Lava fällt, ist sofort raus – egal wie viele LP er hatte."
    ]
   },
   {
@@ -15,22 +15,55 @@
     "Spielmodus: „Feldzug“ (mit Leveln), „Schnelles Gefecht“ (gegen den Computer) oder „Zu zweit“ an einem Gerät. Werte in den Zeilen änderst du mit ◀/▶ (Steuerkreuz links/rechts, Pfeiltasten oder Antippen der Pfeile).",
     "Schwierigkeit: Locker, Normal oder Knifflig. Sie macht den Computer schwächer oder stärker und bestimmt die Zielhilfe: Bei Locker zeigt eine lange Flugbahn-Linie, wohin der Schuss fliegt, bei Normal nur ein kurzes Stück, bei Knifflig gar keine.",
     "Im Feldzug: Zeile „Level“. „NEU“ steht am höchsten freigeschalteten Level, „✓“ an geschafften. Die Infotafel zeigt Karte, Truppgrößen, Minen und Wind.",
-    "Im Schnellen Gefecht und zu zweit: „Karte“ – 🌴 Smaragdinsel (Inselgruppe und Brücken), 🏜️ Staub-Canyon (Tafelberge und Fluss), ❄️ Frostfestung (zwei Burgen mit Mauern), 🌋 Lava-Krater (Ringinsel im Lavasee) – und „Würmer pro Team“ von 2 bis 8. Jede Karte wird jedes Mal neu gebaut.",
+    "Im Schnellen Gefecht und zu zweit: „Karte“ (zehn Welten, siehe unten), „Kommandos pro Team“ von 2 bis 8 und „Gefechtsregeln“ zum freien Einstellen. Jede Karte wird jedes Mal neu gebaut.",
+    "„Grafik“: Automatisch, Hoch, Ausgewogen oder Leistung. Automatisch passt sich deinem Gerät an und senkt die Auflösung, wenn es ruckelt. Auf schwächeren Handys und TVs hilft „Leistung“.",
     "„Gefecht fortsetzen“ erscheint, wenn ein gespeichertes Gefecht vorhanden ist. „Gefecht starten“ beginnt ein neues (ein gespeichertes wird nach Rückfrage ersetzt).",
     "Spielsound an/aus, „Steuerung“ (Übersicht für Controller, Tastatur und Touch), „Spielstand“ (Google-Sicherung) und „Alle Spiele“."
    ]
   },
   {
+   "t": "Die zehn Welten",
+   "list": [
+    "🌴 Smaragdinsel: Inselgruppe mit Brücken.",
+    "🏜️ Staub-Canyon: Tafelberge und ein Fluss.",
+    "❄️ Frostfestung: zwei Burgen mit Mauern.",
+    "🌋 Lava-Krater: Ringinsel mitten im Lavasee.",
+    "Dschungeltempel: Stufenpyramide mit Wassergraben.",
+    "Rostwerft: Werftgelände mit Schiffswrack und Hafenbecken.",
+    "Korallenatoll: Ringinsel um eine Lagune mit Felsnadeln.",
+    "Pilzmoor: Hügel, Riesenpilze und Moorlöcher.",
+    "Mondstation: Kraterlandschaft mit halber Schwerkraft – Sprünge und Geschosse fliegen viel weiter.",
+    "Neonviertel: nächtliche Stadt, gekämpft wird auf und zwischen Hochhäusern."
+   ]
+  },
+  {
+   "t": "Gefechtsregeln",
+   "p": [
+    "Im Schnellen Gefecht und zu zweit stellst du die Regeln über „Gefechtsregeln“ selbst ein. Sie bleiben gespeichert. Im Feldzug gibt das Level die Regeln vor."
+   ],
+   "list": [
+    "Zugzeit: 20, 30, 45, 60 oder 90 Sekunden.",
+    "Lebenspunkte: 50, 100, 150 oder 200 je Kommando.",
+    "Sudden Death: ab Runde 5, 12, 20 oder aus.",
+    "Arsenal: Normal, Unbegrenzt (alle Waffen ohne Limit) oder Nur Grundwaffen (Bazooka, Granate, Schrotflinte und 5 Enterhaken).",
+    "Kisten: Keine, Normal (höchstens 3 gleichzeitig) oder Kistenregen (bis zu 10).",
+    "Minen: keine, 6 oder 14.",
+    "Wind: Windstill, Normal oder Sturm.",
+    "Ziel: Alle ausschalten oder Anführer ausschalten. Der Anführer trägt ein ♛ vor dem Namen; fällt er, hat sein Team verloren.",
+    "Fallschaden: an oder aus."
+   ]
+  },
+  {
    "t": "Ablauf eines Zuges",
    "steps": [
-    "Zu Beginn eines Zuges zeigt das Spiel, wer dran ist („Du ist dran: Nova“, „Computer ist dran“ oder „Team Rot/Blau ist dran“). Die Würmer eines Teams kommen reihum dran. Du beginnst immer.",
-    "Du hast 45 Sekunden (Anzeige oben, ab 10 Sekunden rot). Während du die Feuertaste hältst, läuft die Zeit nicht weiter.",
+    "Zu Beginn eines Zuges zeigt das Spiel, wer dran ist („Du ist dran: Nova“, „Computer ist dran“ oder „Team Rot/Blau ist dran“). Die Kommandos eines Teams kommen reihum dran. Du beginnst immer.",
+    "Du hast 45 Sekunden (in den Gefechtsregeln einstellbar; Anzeige oben, ab 10 Sekunden rot). Während du die Feuertaste hältst, läuft die Zeit nicht weiter.",
     "Laufen, drehen, springen und Salto schlagen, um eine gute Position zu finden. Steile Wände kannst du nicht hochlaufen, Ölfässer versperren den Weg.",
     "Waffe wählen, Richtung und Winkel einstellen (−80° bis 85°) und feuern. Bei Wurfwaffen und Raketen hältst du Feuer gedrückt, um Kraft aufzuladen; bei 100 % geht der Schuss von selbst los.",
     "Nach dem Schuss beginnt der Rückzug: Du hast 4 Sekunden („LAUF!“), um in Deckung zu gehen. Die Zeit läuft erst, wenn das Geschoss eingeschlagen ist.",
     "Danach wartet das Spiel, bis alles zur Ruhe gekommen ist, verteilt den Schaden und gibt den Zug weiter.",
     "Statt zu schießen kannst du mit » PASS den Zug beenden. Läuft die Zeit ab, ist der Zug ebenfalls vorbei („Zeit abgelaufen!“).",
-    "Wird dein Wurm während seines eigenen Zuges verletzt (zum Beispiel durch eine Mine), endet der Zug sofort."
+    "Wird dein Kommando während seines eigenen Zuges verletzt (zum Beispiel durch eine Mine), endet der Zug sofort."
    ]
   },
   {
@@ -38,18 +71,19 @@
    "list": [
     "Wind: Die Anzeige oben zeigt Richtung und Stärke. Er ändert sich jeden Zug und treibt Bazooka, Zielsuchrakete und die Bomben des Luftangriffs ab.",
     "Zerstörbares Gelände: Jede Explosion reißt einen Krater. So entstehen Deckungen oder Abgründe.",
-    "Rückstoß: Explosionen schleudern Würmer weg – auch ins Wasser.",
-    "Fallschaden: Wer mit hoher Geschwindigkeit aufprallt, verliert Lebenspunkte. An Steilhängen rutschen Würmer ab.",
-    "Minen: liegen zu Beginn verstreut. Kommt ein Wurm nahe heran, piepen sie und gehen nach gut einer Sekunde hoch (45 Schaden).",
+    "Rückstoß: Explosionen schleudern Kommandos weg – auch ins Wasser.",
+    "Fallschaden: Wer mit hoher Geschwindigkeit aufprallt, verliert Lebenspunkte. An Steilhängen rutschen Kommandos ab.",
+    "Minen: liegen zu Beginn verstreut. Kommt ein Kommando nahe heran, piepen sie und gehen nach gut einer Sekunde hoch (45 Schaden).",
     "Ölfässer: explodieren, wenn eine Explosion sie trifft (40 Schaden, großer Radius) und können Kettenreaktionen auslösen.",
-    "Kisten: Ab Runde 2 fällt manchmal eine Kiste am Fallschirm herab (höchstens 3 gleichzeitig). Erste-Hilfe-Kisten geben +25 LP, Waffenkisten eine Extra-Ladung einer Waffe. Einsammeln, indem du hinläufst. Explosionen zerstören Kisten.",
+    "Kisten: Ab Runde 2 fällt manchmal eine Kiste am Fallschirm herab. Erste-Hilfe-Kisten geben +25 LP, Waffenkisten eine Extra-Ladung, Bonus-Kisten wirken sofort: 💢 Doppelschaden, 🌙 Mondschwerkraft (beides für diesen Zug) oder ⏱️ +15 Sekunden. Einsammeln, indem du hinläufst. Explosionen zerstören Kisten.",
     "Sudden Death: Ab einer festen Runde (Schnelles Gefecht: Runde 12, Feldzug je nach Level) steigt das Wasser bzw. die Lava jede Runde ein Stück an."
    ]
   },
   {
-   "t": "Die 14 Waffen",
+   "t": "Die 22 Waffen und Werkzeuge",
    "p": [
-    "Bazooka, Granate und Schrotflinte haben unbegrenzte Munition (∞), alle anderen eine feste Anzahl pro Team. Mit den Tasten 1 bis 0 wählst du die ersten zehn Waffen direkt (1 = Bazooka … 0 = Schaf), alle 14 findest du in der Waffenliste (Tab oder Waffen-Knopf)."
+    "Bazooka, Granate und Schrotflinte haben unbegrenzte Munition (∞), alles andere eine feste Anzahl pro Team. Mit den Tasten 1 bis 0 wählst du die ersten zehn Waffen direkt (1 = Bazooka … 0 = Krabbelbot), alle 22 findest du in der Waffenliste (Tab oder Waffen-Knopf).",
+    "Enterhaken, Raketenrucksack, Gleitschirm, Erdwall und Truppwechsel sind Werkzeuge: Sie beenden den Zug nicht, danach kannst du noch schießen."
    ],
    "list": [
     "1 🚀 Bazooka (∞): fliegt mit dem Wind, explodiert beim Aufprall. 50 Schaden.",
@@ -58,23 +92,32 @@
     "4 ✨ Streubombe (3×): 3 s Zünder, zerplatzt in 5 kleine Bomben (30 + je 24 Schaden).",
     "5 🎯 Zielsuchrakete (2×): Ziel antippen (ohne Ziel nimmt sie den nächsten Gegner), lenkt nach kurzer Flugzeit selbst zum Ziel. 50 Schaden.",
     "6 ✈️ Luftangriff (1×): Ziel auf der Karte antippen, fünf Bomben (je 30) fallen in einer Reihe, sie fliegen mit dem Wind.",
-    "7 🏏 Baseballschläger (2×): Nahkampf direkt vor dir, 30 Schaden und ein gewaltiger Schlag – „Homerun!“.",
+    "7 🔨 Vorschlaghammer (2×): Nahkampf direkt vor dir, 30 Schaden und ein gewaltiger Schlag, der Gegner weit wegschleudert.",
     "8 🧨 Dynamit (2×): ablegen und weglaufen, nach 5 Sekunden 75 Schaden mit großem Radius.",
     "9 ⚙️ Mine (2×): ablegen, nach etwa 2 Sekunden scharf.",
-    "0 🐑 Schaf (2×): läuft los und hüpft über Hindernisse; nochmal Feuer = Bumm, spätestens nach 7 Sekunden. 70 Schaden. Schafe können nicht schwimmen.",
-    "🍌 Bananenbombe (1×): riesige Streuwirkung, 55 Schaden plus 5 Splitter zu je 42.",
-    "🔆 Heilige Granate (1×): „Halleluja!“ – 95 Schaden und der größte Radius im Spiel.",
+    "0 🪲 Krabbelbot (2×): läuft los und hüpft über Hindernisse; nochmal Feuer = Bumm, spätestens nach 7 Sekunden. 70 Schaden. Im Wasser schließt er kurz.",
+    "🔥 Brandbombe (2×): wenig Aufprallschaden (15), setzt aber den Boden in Flammen. Wer im Feuer steht, verliert laufend Lebenspunkte.",
+    "☄️ Meteorsplitter (1×): 45 Schaden, zerbirst beim Aufprall in 6 Glutbrocken zu je 30.",
+    "🌌 Gravitonkern (1×): 3 s Zünder, zieht erst alle Kommandos in der Nähe an und entlädt sich dann mit 85 Schaden und dem größten Radius im Spiel.",
     "⛏️ Bohrrakete (2×): bohrt sich ins Gelände und explodiert dort (42 Schaden), gut gegen eingegrabene Gegner.",
-    "🌀 Teleporter (2×): Ziel antippen, dein Wurm erscheint dort; der Zug endet sofort. Auf Wasser kann man nicht landen."
+    "🔩 Nietenschleuder (3×): zwölf schnelle Nieten hintereinander, je 4 Schaden, die den Gegner vor sich hertreiben.",
+    "🌋 Erdstoß (1×): das Beben wirft alle Kommandos durcheinander, auch deine eigenen. Gefährlich für jeden, der am Ufer steht.",
+    "🪝 Enterhaken (5×): hakt sich im Gelände fest, du schwingst am Seil und lässt mit Sprung oder Feuer los. Findet er keinen Halt, wird nichts verbraucht.",
+    "🎒 Raketenrucksack (2×): Feuer halten = Schub, Stick oder Lauftasten = Richtung, etwa 6 Sekunden Treibstoff.",
+    "🪂 Gleitschirm (3×): einsetzen, dann von einer Kante springen. Er bremst den Fall, der Wind trägt dich.",
+    "🧱 Erdwall (2×): Ziel antippen, dort wächst quer zu dir eine etwa 6 m lange Deckung aus dem Boden.",
+    "🔁 Truppwechsel (2×): ein anderes Kommando deines Teams übernimmt den Zug.",
+    "🌀 Teleporter (2×): Ziel antippen, dein Kommando erscheint dort; der Zug endet sofort. Auf Wasser kann man nicht landen."
    ]
   },
   {
    "t": "Bedienung",
    "list": [
-    "Gamecontroller (Xbox, PlayStation, Switch und andere): linker Stick = laufen und drehen, rechter Stick = zielen (Richtung und Winkel), RT (PlayStation R2, Switch ZR) halten = Kraft aufladen, loslassen = Feuer – beim Aufladen bleibt der Wurm stehen. LT (L2/ZL) antippen = Zielhilfe: dein Wurm dreht sich zum nächsten Gegner, jedes weitere Antippen zum nächsten. Bestätigen-Knopf (Xbox A, PlayStation ✕, Switch A) = Sprung nach vorn, Zurück-Knopf (B, ○, Switch B) = Salto rückwärts, linker Knopf (X, □, Y) = Waffenliste, LB/RB (L1/R1, L/R) = Waffe wechseln, oberer Knopf (Y, △, X) = Übersicht, Steuerkreuz = feinzielen, L3 = Kamera hinter den Wurm, R3 = Zoom, Select/Create/− halten = Zug beenden, Start/Options/+ = Pause. Die Tasten-Symbole passen sich dem Controller an. Der Controller vibriert bei Schüssen und Explosionen. Belegung ändern: Select + Start.",
-    "Handy und Tablet: Stick unten links = laufen (vor/zurück) und drehen. Über den Bildschirm ziehen = Blickrichtung drehen (waagerecht) und Winkel ändern (senkrecht). Einen Gegner antippen = dein Wurm dreht sich zu ihm. Zwei Finger = zoomen. FEUER halten = Kraft, loslassen = Schuss. Knöpfe: Waffe, ↗ SPRUNG, ⤺ SALTO, » PASS, 👁 Übersicht, Ⅱ Pause.",
+    "Gamecontroller (Xbox, PlayStation, Switch und andere): linker Stick = laufen und drehen, rechter Stick = zielen (Richtung und Winkel), RT (PlayStation R2, Switch ZR) halten = Kraft aufladen, loslassen = Feuer – beim Aufladen bleibt das Kommando stehen. LT (L2/ZL) antippen = Zielhilfe: dein Kommando dreht sich zum nächsten Gegner, jedes weitere Antippen zum nächsten. Bestätigen-Knopf (Xbox A, PlayStation ✕, Switch A) = Sprung nach vorn, Zurück-Knopf (B, ○, Switch B) = Salto rückwärts, linker Knopf (X, □, Y) = Waffenliste, LB/RB (L1/R1, L/R) = Waffe wechseln, oberer Knopf (Y, △, X) = Übersicht, Steuerkreuz = feinzielen, L3 = Kamera hinter das Kommando, R3 = Zoom, Select/Create/− halten = Zug beenden, Start/Options/+ = Pause. Die Tasten-Symbole passen sich dem Controller an. Der Controller vibriert bei Schüssen und Explosionen. Belegung ändern: Select + Start.",
+    "Handy und Tablet: Stick unten links = laufen (vor/zurück) und drehen. Über den Bildschirm ziehen = Blickrichtung drehen (waagerecht) und Winkel ändern (senkrecht). Einen Gegner antippen = dein Kommando dreht sich zu ihm. Zwei Finger = zoomen. FEUER halten = Kraft, loslassen = Schuss. Knöpfe: Waffe, ↗ SPRUNG, ⤺ SALTO, » PASS, 👁 Übersicht, Ⅱ Pause.",
     "PC: W/S = vor und zurück laufen, A/D = drehen (Pfeil links/rechts dreht feiner), Pfeil hoch/runter = Winkel, Leertaste halten = Kraft aufladen, loslassen = Feuer, Enter = Sprung nach vorn, Rücktaste = Salto rückwärts, 1–0 = Waffe, Tab = Waffenliste (Pfeile + Enter wählen), V = Übersicht, Esc = Pause bzw. zurück. Maus ziehen = zielen, Klick auf Gegner = hindrehen, Mausrad = Zoom.",
     "Bei Luftangriff, Teleporter und Zielsuchrakete setzt ein Tippen oder Klick auf die Karte das Ziel. Mit Controller ist das Ziel schon auf den nächsten Gegner gesetzt: Luftangriff und Teleporter verschiebst du mit dem rechten Stick, bei der Zielsuchrakete hältst du LT und bewegst das Ziel mit einem Stick. Für Luftangriff und Teleporter schaltet das Spiel dazu in die Übersicht.",
+    "Am Seil: Stick oder W/S = schwingen; Seil kürzen und verlängern mit rechtem Stick hoch/runter, Pfeil hoch/runter oder Ziehen auf dem Bildschirm; Sprung oder Feuer = loslassen. Raketenrucksack: Feuer (RT, Leertaste, FEUER) halten = Schub.",
     "Das Spiel erkennt selbst, womit du spielst: Mit Controller verschwinden die Touch-Knöpfe und unten rechts erscheint die Belegung, beim Antippen kommen die Touch-Knöpfe zurück.",
     "Wenn du die App verlässt oder den Tab wechselst, pausiert das Spiel automatisch."
    ]
@@ -82,8 +125,8 @@
   {
    "t": "Spielmodi",
    "list": [
-    "Feldzug mit Leveln: Du spielst Level 1, 2, 3 … gegen den Computer. Von Level zu Level wachsen beide Trupps, der Gegner schneller als du, dazu kommen mehr Minen und Fässer, stärkerer Wind, früherer Sudden Death und ein klügerer Computer. Die Bananenbombe gibt es im Feldzug erst ab Level 3, die Heilige Granate ab Level 6.",
-    "Schnelles Gefecht: du gegen den Computer mit 2 bis 8 Würmern pro Team, freier Kartenwahl, 6 Minen, 5 Fässern und Sudden Death ab Runde 12. Alle 14 Waffen sind dabei.",
+    "Feldzug mit Leveln: Du spielst Level 1, 2, 3 … gegen den Computer. Von Level zu Level wachsen beide Trupps, der Gegner schneller als du, dazu kommen mehr Minen und Fässer, stärkerer Wind, früherer Sudden Death und ein klügerer Computer. Den Meteorsplitter gibt es im Feldzug erst ab Level 3, den Gravitonkern ab Level 6.",
+    "Schnelles Gefecht: du gegen den Computer mit 2 bis 8 Kommandos pro Team, freier Wahl aus zehn Welten und eigenen Gefechtsregeln. Alle 22 Waffen und Werkzeuge sind dabei.",
     "Zu zweit an einem Gerät: wie das Schnelle Gefecht, nur steuert ein zweiter Mensch Team Blau. Ihr gebt das Gerät nach jedem Zug weiter."
    ]
   },
@@ -91,9 +134,17 @@
    "t": "Speichern und Fortschritt",
    "p": [
     "Das laufende Gefecht wird zu Beginn jedes Zuges im Browser gespeichert – samt zerstörtem Gelände, Lebenspunkten, Munition und Kisten. Über Pause und „Hauptmenü (Zugbeginn ist gespeichert)“ kannst du jederzeit aufhören und später mit „Gefecht fortsetzen“ am Anfang des aktuellen Zuges weitermachen.",
+    "Mit „Aufgeben“ in der Pause beendest du ein Gefecht sofort als Niederlage.",
     "Im Feldzug merkt sich das Spiel das höchste freigeschaltete Level. Nach einem Sieg kommst du mit „Nächstes Level ▶“ weiter, kannst das Level wiederholen oder ins Hauptmenü gehen. Nach einer Niederlage heißt es „Nochmal versuchen“.",
     "Das Endfenster zeigt im Schnellen Gefecht und zu zweit, wer gewonnen hat, nach wie vielen Runden, und die übrigen LP beider Teams.",
     "Ohne Anmeldung wird nur lokal auf diesem Gerät gespeichert. Mit „Mit Google speichern“ (Bereich im Hauptmenü) sicherst du den Spielstand zusätzlich in deinem Google-Konto, kannst auf anderen Geräten weiterspielen und holst ihn mit „Spielstand mit Google wiederherstellen“ zurück."
+   ]
+  },
+  {
+   "t": "Mitwirkende und Lizenzen",
+   "p": [
+    "Figuren: Quaternius (CC0). Texturen und Natur: Poly Haven (CC0). Truhe: Kenney (CC0).",
+    "Unter CC BY 4.0, für das Spiel vereinfacht: „Realistic Palm Tree 4 Free“ von Next Spring, „Realistic HD Saguaro cactus“ (28/30 und 9/30) von PlantCatalog, „Fly Agaric Mushroom“ von Timothy Hsu (alle Sketchfab). Alle Links stehen in kraterkommando/models/LIZENZ.md."
    ]
   }
  ],
@@ -103,7 +154,7 @@
    "list": [
     "Fang mit der Schwierigkeit Locker an. Die lange Flugbahn-Linie zeigt dir genau, wo Bazooka und Granate landen.",
     "Granaten sind windunabhängig und prallen ab – ideal, um Gegner hinter Hügeln zu treffen.",
-    "Tippe einen Gegner an, dann dreht sich dein Wurm automatisch zu ihm. Danach nur noch Winkel und Kraft einstellen.",
+    "Tippe einen Gegner an, dann dreht sich dein Kommando automatisch zu ihm. Danach nur noch Winkel und Kraft einstellen.",
     "Lauf nach dem Schuss weg und such dir eine Stelle mit Abstand zum Wasser.",
     "Kisten lohnen sich: +25 LP können ein Gefecht entscheiden."
    ]
@@ -111,12 +162,14 @@
   {
    "t": "Strategien für Fortgeschrittene",
    "list": [
-    "Wasser ist dein bester Freund: Ein Gegner am Ufer ist mit einem Treffer erledigt, egal wie viele LP er hat. Baseballschläger und Explosionen mit viel Rückstoß sind dafür perfekt.",
+    "Wasser ist dein bester Freund: Ein Gegner am Ufer ist mit einem Treffer erledigt, egal wie viele LP er hat. Vorschlaghammer und Explosionen mit viel Rückstoß sind dafür perfekt.",
     "Wind lesen: Bei starkem Gegenwind lieber Granate, Streubombe oder Schrotflinte nehmen. Rückenwind verlängert die Bazooka-Flugbahn.",
-    "Ölfässer und Minen neben Gegnern sind Gratis-Schaden. Ein Schuss auf ein Fass kann mehrere Würmer gleichzeitig erwischen.",
+    "Ölfässer und Minen neben Gegnern sind Gratis-Schaden. Ein Schuss auf ein Fass kann mehrere Kommandos gleichzeitig erwischen.",
     "Die Schrotflinte hat zwei Schüsse: Mit dem ersten kannst du Gelände wegschießen, mit dem zweiten den Gegner treffen.",
-    "Spar dir Heilige Granate, Bananenbombe und Dynamit für Gruppen von Gegnern auf. Ein Schaf läuft zuverlässig auf ebenem Boden – mit Feuer zündest du es genau neben dem Ziel.",
-    "Hebe einen Teleporter für den Sudden Death auf: Steigt das Wasser, rettest du damit einen Wurm auf einen hohen Punkt."
+    "Spar dir Gravitonkern, Meteorsplitter und Dynamit für Gruppen von Gegnern auf. Ein Krabbelbot läuft zuverlässig auf ebenem Boden – mit Feuer zündest du ihn genau neben dem Ziel.",
+    "Hebe einen Teleporter für den Sudden Death auf: Steigt das Wasser, rettest du damit ein Kommando auf einen hohen Punkt.",
+    "Hol dir mit Enterhaken, Raketenrucksack oder Gleitschirm erst die bessere Position und schieß danach: Werkzeuge kosten nur Zeit, nicht den Zug.",
+    "Ein Erdwall vor dem eigenen Kommando fängt Bazooka und Schrotflinte ab. Gegen Luftangriff und Granaten hilft er kaum."
    ]
   },
   {
@@ -127,14 +180,17 @@
     "Mit dem Salto rückwärts kommst du hoch und dicht hinter dich, mit dem normalen Sprung weiter nach vorn – gut, um über kleine Gräben zu springen.",
     "Auf Knifflig gibt es keine Zielhilfe. Merk dir, welche Kraft bei 30° bis 45° ungefähr welche Entfernung bringt.",
     "Die Bohrrakete trifft Gegner, die sich in Krater oder hinter Mauern verkrochen haben (Frostfestung).",
-    "Leg Minen oder Dynamit dort ab, wo der Gegner hinlaufen muss, etwa auf Brücken der Smaragdinsel oder Graten des Lava-Kraters."
+    "Leg Minen oder Dynamit dort ab, wo der Gegner hinlaufen muss, etwa auf Brücken der Smaragdinsel oder Graten des Lava-Kraters.",
+    "Brandbombe auf enge Wege oder in Krater werfen: Dort brennt der Gegner mehrmals.",
+    "Auf der Mondstation deutlich weniger Kraft geben, alles fliegt bei halber Schwerkraft viel weiter.",
+    "Im Modus „Anführer ausschalten“ den eigenen ♛ früh in Deckung bringen, zum Beispiel mit Truppwechsel und Erdwall."
    ]
   },
   {
    "t": "Häufige Fehler",
    "list": [
     "Nach dem Schuss stehen bleiben – die eigene Explosion trifft auch dich.",
-    "Am Ufer stehen: Ein Treffer in der Nähe genügt, und der Wurm landet im Wasser.",
+    "Am Ufer stehen: Ein Treffer in der Nähe genügt, und das Kommando landet im Wasser.",
     "Zu nah an eine Mine laufen. Hörst du das Piepen, sofort weg.",
     "Den Wind ignorieren und mit der Bazooka bei starkem Gegenwind schießen.",
     "Den Teleporter ins Wasser oder an den Kartenrand setzen wollen – das geht nicht („Dort kann man nicht landen“)."
@@ -145,71 +201,86 @@
   {
    "t": "Feldzug: alle Level im Überblick",
    "p": [
-    "Die Zahlen bedeuten: deine Würmer gegen die des Computers, Karte, Minen, Ölfässer und ab welcher Runde Sudden Death beginnt. Der Computer wird mit jedem Level treffsicherer (bis Level 16)."
+    "Die Zahlen bedeuten: deine Kommandos gegen die des Computers, Karte, Minen, Ölfässer und ab welcher Runde Sudden Death beginnt. Der Computer wird mit jedem Level treffsicherer (bis Level 16)."
    ],
    "list": [
     "Level 1: 2 gegen 2 · Smaragdinsel · 3 Minen · 3 Fässer · Sudden Death ab Runde 15",
     "Level 2: 2 gegen 3 · Staub-Canyon · 4 Minen · 4 Fässer · ab Runde 14",
-    "Level 3: 3 gegen 3 · Frostfestung · 5 Minen · 4 Fässer · ab Runde 14 · Bananenbombe frei",
+    "Level 3: 3 gegen 3 · Frostfestung · 5 Minen · 4 Fässer · ab Runde 14 · Meteorsplitter frei",
     "Level 4: 3 gegen 4 · Lava-Krater · 6 Minen · 5 Fässer · ab Runde 13",
-    "Level 5: 3 gegen 4 · Smaragdinsel · 7 Minen · 5 Fässer · ab Runde 13",
-    "Level 6: 4 gegen 5 · Staub-Canyon · 8 Minen · 6 Fässer · ab Runde 12 · Heilige Granate frei",
-    "Level 7: 4 gegen 5 · Frostfestung · 9 Minen · 6 Fässer · ab Runde 12",
-    "Level 8: 4 gegen 6 · Lava-Krater · 10 Minen · 7 Fässer · ab Runde 11",
-    "Level 9: 5 gegen 6 · Smaragdinsel · 11 Minen · 7 Fässer · ab Runde 11",
-    "Level 10: 5 gegen 7 · Staub-Canyon · 12 Minen · 8 Fässer · ab Runde 10",
-    "Level 11: 6 gegen 7 · Frostfestung · 13 Minen · 8 Fässer · ab Runde 10",
-    "Level 12: 6 gegen 8 · Lava-Krater · 14 Minen · 9 Fässer · ab Runde 9",
-    "Ab Level 13 geht es endlos weiter: 6 gegen 8, die Karten wechseln reihum (Smaragdinsel, Canyon, Festung, Lava), 14 Minen, 9 Fässer. Die gegnerischen Würmer bekommen pro Level 10 LP mehr (bis 150 LP ab Level 17), Sudden Death beginnt immer früher (frühestens ab Runde 7)."
+    "Level 5: 3 gegen 4 · Dschungeltempel · 7 Minen · 5 Fässer · ab Runde 13",
+    "Level 6: 4 gegen 5 · Rostwerft · 8 Minen · 6 Fässer · ab Runde 12 · Gravitonkern frei",
+    "Level 7: 4 gegen 5 · Korallenatoll · 9 Minen · 6 Fässer · ab Runde 12",
+    "Level 8: 4 gegen 5 · Pilzmoor · 10 Minen · 7 Fässer · ab Runde 11",
+    "Level 9: 4 gegen 6 · Mondstation · 11 Minen · 7 Fässer · ab Runde 11",
+    "Level 10: 5 gegen 6 · Neonviertel · 12 Minen · 8 Fässer · ab Runde 10",
+    "Level 11: 5 gegen 6 · Dschungeltempel · 13 Minen · 8 Fässer · ab Runde 10",
+    "Level 12: 5 gegen 7 · Rostwerft · 14 Minen · 9 Fässer · ab Runde 9",
+    "Level 13: 6 gegen 7 · Smaragdinsel · 14 Minen · 9 Fässer · ab Runde 9",
+    "Level 14: 6 gegen 7 · Staub-Canyon · 14 Minen · 9 Fässer · ab Runde 8",
+    "Level 15: 6 gegen 8 · Frostfestung · 14 Minen · 9 Fässer · ab Runde 8",
+    "Level 16: 7 gegen 8 · Lava-Krater · 14 Minen · 9 Fässer · ab Runde 7",
+    "Level 17: 7 gegen 8 · Korallenatoll · 14 Minen · 9 Fässer · ab Runde 7",
+    "Level 18: 7 gegen 8 · Pilzmoor · 14 Minen · 9 Fässer · ab Runde 7",
+    "Level 19: 8 gegen 8 · Mondstation · 14 Minen · 9 Fässer · ab Runde 7",
+    "Level 20: 8 gegen 8 · Neonviertel · 14 Minen · 9 Fässer · ab Runde 7",
+    "Ab Level 21 geht es endlos weiter: 8 gegen 8, die zehn Welten wechseln reihum, 14 Minen, 9 Fässer, Sudden Death ab Runde 7. Die gegnerischen Kommandos bekommen pro Level 10 LP mehr (bis 150 LP ab Level 25)."
    ]
   },
   {
    "t": "Lösungsweg für den Feldzug",
    "steps": [
-    "Level 1 bis 2: Lerne Bazooka und Granate. Der Computer zielt noch ungenau; konzentriere dich auf den nächsten Gegner.",
-    "Level 3 bis 5: Ab jetzt bist du oft in Unterzahl. Nutze die Bananenbombe für zwei nah beieinanderstehende Gegner und schubse Ufer-Würmer ins Wasser bzw. in die Lava.",
-    "Level 4 und 8 (Lava-Krater): Die Ringinsel ist schmal, überall droht Lava. Hier wirkt jeder Rückstoß doppelt – bleib selbst weg vom Rand und treib Gegner hinaus.",
-    "Level 6 bis 9: Mit der Heiligen Granate kannst du einen ganzen Pulk ausschalten. Spare sie für den Moment, in dem drei Gegner nah beieinander stehen.",
-    "Level 10 bis 12: Viele Minen machen Laufwege gefährlich. Ziehe mit Fässern und Minen Kettenreaktionen auf Gegnergruppen und sammle jede Kiste ein, die in deiner Nähe landet.",
-    "Spätestens kurz vor Sudden Death solltest du in der Überzahl sein, denn das steigende Wasser trifft beide Seiten. Stell deine Würmer dann auf hohe Punkte (Tafelberge, Burgmauern, Vulkankegel)."
+    "Level 1 und 2: Lerne Bazooka und Granate. Der Computer zielt noch ungenau; konzentriere dich auf den nächsten Gegner.",
+    "Level 3 (Frostfestung): Gegner hinter Mauern erreichst du mit Granaten und der Bohrrakete. Den Meteorsplitter für Gruppen aufheben.",
+    "Level 4 und 16 (Lava-Krater): Die Ringinsel ist schmal, überall droht Lava. Jeder Rückstoß zählt – bleib selbst weg vom Rand und treib Gegner hinaus.",
+    "Level 5 und 11 (Dschungeltempel): Wer oben auf der Pyramide steht, hat freies Schussfeld. Enterhaken oder Raketenrucksack bringen dich hinauf.",
+    "Level 6 und 12 (Rostwerft), 7 und 17 (Korallenatoll): Viel Wasser direkt neben den Wegen. Vorschlaghammer und Erdstoß sind hier besonders stark.",
+    "Level 8 und 18 (Pilzmoor): Nutze die Hügel als Deckung und die Brandbombe in den Senken.",
+    "Level 9 und 19 (Mondstation): Halbe Schwerkraft. Mit wenig Kraft anfangen und Sprünge nicht unterschätzen.",
+    "Level 10 und 20 (Neonviertel): Auf den Dächern siehst du mehr, ein Treffer wirft dich aber leicht hinunter. Gleitschirm und Teleporter aufsparen.",
+    "Ab Level 13 stehen viele Gegner auf der Karte. Spare den Gravitonkern für mindestens drei Gegner nah beieinander und löse mit Fässern und Minen Kettenreaktionen aus.",
+    "Kurz vor Sudden Death solltest du in der Überzahl sein und hoch stehen, denn das steigende Wasser trifft beide Seiten."
    ]
   },
   {
    "t": "Schadenstabelle",
    "list": [
-    "Heilige Granate: 95 (größter Radius)",
+    "Gravitonkern: 85 (größter Radius)",
     "Dynamit: 75",
-    "Schaf: 70",
-    "Bananenbombe: 55 + 5 × 42",
+    "Krabbelbot: 70",
+    "Meteorsplitter: 45 + 6 × 30",
     "Bazooka, Zielsuchrakete, Granate: je 50",
+    "Nietenschleuder: 12 × 4",
     "Mine: 45",
     "Bohrrakete: 42",
     "Ölfass: 40",
     "Streubombe: 30 + 5 × 24",
     "Luftangriff: 5 × 30",
-    "Baseballschläger: 30 (plus sehr weiter Flug)",
+    "Vorschlaghammer: 30 (plus sehr weiter Flug)",
     "Schrotflinte: 2 × 25",
-    "Ausscheidender Wurm: kleine Explosion mit 20",
-    "Der volle Schaden gilt nur im Zentrum; je weiter weg, desto weniger. Jeder Wurm startet mit 100 LP, eine Erste-Hilfe-Kiste gibt +25 (höchstens 50 über dem Startwert)."
+    "Brandbombe: 15 plus Feuer",
+    "Ausscheidendes Kommando: kleine Explosion mit 20",
+    "Der volle Schaden gilt nur im Zentrum; je weiter weg, desto weniger. Im Feldzug startet jedes Kommando mit 100 LP (ab Level 21 die Gegner mit mehr), eine Erste-Hilfe-Kiste gibt +25 (höchstens 50 über dem Startwert)."
    ]
   },
   {
    "t": "Startmunition pro Team",
    "list": [
     "Unbegrenzt: Bazooka, Granate, Schrotflinte",
-    "3×: Streubombe",
-    "2×: Zielsuchrakete, Baseballschläger, Dynamit, Mine, Schaf, Bohrrakete, Teleporter",
-    "1×: Luftangriff, Bananenbombe (Feldzug ab Level 3), Heilige Granate (Feldzug ab Level 6)",
-    "Waffenkisten können Streubombe, Bananenbombe, Zielsuchrakete, Luftangriff, Schaf, Dynamit, Teleporter, Mine, Bohrrakete, Baseballschläger oder Heilige Granate enthalten."
+    "5×: Enterhaken",
+    "3×: Streubombe, Nietenschleuder, Gleitschirm",
+    "2×: Zielsuchrakete, Vorschlaghammer, Dynamit, Mine, Krabbelbot, Brandbombe, Bohrrakete, Raketenrucksack, Erdwall, Truppwechsel, Teleporter",
+    "1×: Luftangriff, Erdstoß, Meteorsplitter (Feldzug ab Level 3), Gravitonkern (Feldzug ab Level 6)",
+    "Waffenkisten können alles außer Grundwaffen und Truppwechsel enthalten."
    ]
   },
   {
    "t": "Kleine Geheimnisse",
    "list": [
-    "Jeder Wurm hat einen Namen – Team Rot: Nova, Keks, Pixel, Bolt, Rübe, Zappa, Krümel, Wumme; Team Blau: Funk, Momo, Komet, Blitz, Boris, Fussel, Tango, Wanze.",
-    "Einige Würmer haben eigene Sprüche, die sie manchmal zu Beginn ihres Zuges sagen – Pixel etwa: „Ich ziele in 4K. Du weichst in 144p aus.“",
-    "Schlägst du mit dem Baseballschläger daneben, kommentiert das Spiel: „Luftschlag… im wörtlichen Sinn.“",
-    "Das Schaf kann nicht schwimmen – läuft es ins Wasser, ist es weg."
+    "Jedas Kommando hat einen Namen – Team Rot: Nova, Keks, Pixel, Bolt, Rübe, Zappa, Krümel, Wumme; Team Blau: Funk, Momo, Komet, Blitz, Boris, Fussel, Tango, Wanze.",
+    "Einige Kommandos haben eigene Sprüche, die sie manchmal zu Beginn ihres Zuges sagen – Pixel etwa: „Ich ziele in 4K. Du weichst in 144p aus.“",
+    "Schlägst du mit dem Vorschlaghammer daneben, kommentiert das Spiel: „Der Hammer trifft nur Luft.“",
+    "Der Krabbelbot verträgt kein Wasser: „Der Krabbelbot schließt kurz.“"
    ]
   }
  ],
@@ -220,7 +291,7 @@
   },
   {
    "q": "Warum endet mein Zug plötzlich?",
-   "a": "Wird dein Wurm in seinem eigenen Zug verletzt – etwa durch eine Mine oder einen harten Sturz, bevor du geschossen hast – endet der Zug sofort. Auch nach 45 Sekunden ist Schluss."
+   "a": "Wird dein Kommando in seinem eigenen Zug verletzt – etwa durch eine Mine oder einen harten Sturz, bevor du geschossen hast – endet der Zug sofort. Auch wenn die Zugzeit abläuft, ist Schluss."
   },
   {
    "q": "Kann ich mit einem Gamecontroller spielen?",
@@ -237,6 +308,10 @@
   {
    "q": "Der Ton nervt.",
    "a": "Im Hauptmenü die Zeile „Spielsound“ auf „Aus“ stellen oder in der Pause auf „🔊 Spielsound an“ tippen. Die Einstellung bleibt gespeichert."
+  },
+  {
+   "q": "Das Spiel ruckelt auf meinem Gerät.",
+   "a": "Stell im Hauptmenü die Zeile „Grafik“ auf „Ausgewogen“ oder „Leistung“. Dann zeichnet das Spiel weniger Gras, Schatten und Oberflächendetails."
   }
  ]
 }

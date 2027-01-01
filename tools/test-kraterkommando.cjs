@@ -30,10 +30,12 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   // three.js vom CDN ist hier gesperrt → Spiel nutzt ../vendor (wie offline in der App)
   const open = async (opts) => {
-    const ctx = await browser.newContext(opts), p = await ctx.newPage(), errors = [];
+    const ctx = await browser.newContext(SHOTS ? opts : { ...opts, deviceScaleFactor: .35 }), p = await ctx.newPage(), errors = [];
     await ctx.route(/cdnjs\.cloudflare\.com|googleapis|gstatic|firebase/, r => r.abort());
     p.on('pageerror', e => errors.push(e.message));
     await p.addInitScript(FAKE);
+    // Software-Grafik im Test: niedrige Stufe, sonst misst der Test die Bildrate statt der Steuerung
+    await p.addInitScript(() => { const k = 'easygames.kraterkommando.settings.v1'; if (!localStorage.getItem(k)) localStorage.setItem(k, JSON.stringify({ quality: 'low' })); });
     await p.goto(URL);
     await p.waitForFunction(() => document.getElementById('menu').classList.contains('active'), null, { timeout: 40000 });
     await wait(400);
@@ -76,7 +78,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     const u0 = await p.evaluate(() => { const u = KK.S.units[KK.S.current]; return [u.x, u.z, KK.S.yaw]; });
     await axis(p, [0, -1, 0, 0], 700);
     const u1 = await p.evaluate(() => { const u = KK.S.units[KK.S.current]; return [u.x, u.z]; });
-    ok(Math.hypot(u1[0] - u0[0], u1[1] - u0[1]) > .2, 'Linker Stick: Wurm läuft (' + Math.hypot(u1[0] - u0[0], u1[1] - u0[1]).toFixed(2) + ')');
+    ok(Math.hypot(u1[0] - u0[0], u1[1] - u0[1]) > .2, 'Linker Stick: Kommando läuft (' + Math.hypot(u1[0] - u0[0], u1[1] - u0[1]).toFixed(2) + ')');
     await p.evaluate(() => { pad.ax = [0, -1, 0, 0]; }); await wait(300);
     ok(await p.evaluate(() => KK.anim(KK.S.current)) === 'walk', 'Laufen-Animation beim Gehen');
     await p.evaluate(() => { pad.ax = [0, 0, 0, 0]; }); await wait(100);
@@ -111,7 +113,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     const c0 = await p.evaluate(() => { const u = KK.S.units[KK.S.current]; return [u.x, u.z]; });
     await p.evaluate(() => { pad.b.add(7); pad.ax = [0, -1, 0, 0]; }); await wait(500);
     const c1 = await p.evaluate(() => { const u = KK.S.units[KK.S.current]; return [u.x, u.z]; });
-    ok(Math.hypot(c1[0] - c0[0], c1[1] - c0[1]) < .05, 'Beim Kraft-Laden läuft der Wurm nicht weg');
+    ok(Math.hypot(c1[0] - c0[0], c1[1] - c0[1]) < .05, 'Beim Kraft-Laden läuft der Kommando nicht weg');
     await p.evaluate(() => { pad.ax = [0, 0, 0, 0]; pad.b.delete(7); }); await wait(150);
     ok(await p.evaluate(() => KK.S.phase === 'retreat' || KK.S.phase === 'wait'), 'RT halten + loslassen feuert (' + await p.evaluate(() => KK.S.phase) + ')');
     ok(await p.evaluate(() => pad.rumble) > r0, 'Rumble beim Schuss');
@@ -195,7 +197,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     for (let i = 0; i < 8; i++) { await wait(80); await touch('touchMove', st[0], st[1] - 41 - (i & 1)); }
     await touch('touchEnd');
     const after = await p.evaluate(() => { const u = KK.S.units[KK.S.current]; return [u.x, u.z]; });
-    ok(Math.hypot(after[0] - before[0], after[1] - before[1]) > .2, 'Touch-Stick: Wurm läuft');
+    ok(Math.hypot(after[0] - before[0], after[1] - before[1]) > .2, 'Touch-Stick: Kommando läuft');
     await p.tap('#weaponBtn');
     ok(await p.evaluate(() => !document.getElementById('weaponPanel').hidden), 'Waffenliste per Antippen');
     await p.tap('[data-weapon="grenade"]');
@@ -213,13 +215,13 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   {
     const { p, ctx, errors } = await open({ viewport: { width: 800, height: 600 } });
     await p.evaluate(() => { KK.autoplay = true; KK.startGame(false, 1); });
+    const scene0 = await p.evaluate(() => KK.stats().scene);   // frisches Gefecht als Vergleich (im Kampf gehen Pflanzen kaputt)
     const res = await p.evaluate(() => { let ph; for (let i = 0; i < 60 && (ph = KK.tick(600)) !== 'over'; i++); return { ph, stats: KK.stats() }; });
     ok(res.ph === 'over', 'Ganzes Gefecht endet (' + res.ph + ')');
     ok(res.stats.particles <= 161 && res.stats.projectiles === 0, 'Keine liegengebliebenen Objekte ' + JSON.stringify(res.stats));
-    const scene0 = res.stats.scene;
     await p.evaluate(() => { KK.startGame(false, 1); });
     const s1 = await p.evaluate(() => KK.stats().scene);
-    ok(s1 <= scene0 + 30, 'Neustart räumt die Szene auf (' + scene0 + ' → ' + s1 + ')');
+    ok(s1 <= scene0 + 10, 'Neustart räumt die Szene auf (' + scene0 + ' → ' + s1 + ')');
     ok(!errors.length, 'Gefecht: keine Skriptfehler ' + errors.slice(0, 3).join(' | '));
     await ctx.close();
   }

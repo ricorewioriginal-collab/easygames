@@ -453,7 +453,7 @@
   {
    "id": "kraterkommando",
    "title": "Kraterkommando 3D",
-   "desc": "Worms-artiges 3D-Artilleriespiel für Handy und PC: Feldzug mit Leveln, in denen beide Trupps wachsen und der Computer stärker wird, tödliches Wasser, Rückstoß und Fallschaden, Rückzugszeit nach dem Schuss, 14 Waffen von Bazooka bis Schaf und Heiliger Granate, Minen, Ölfässer, Kisten, Sudden Death und vier Kartentypen (Inselgruppe, Canyon, Festung, Vulkan). Animierte 3D-Figuren, Konsolen-Menü und volle Gamecontroller-Steuerung, dazu Touch und Tastatur. Gegen den Computer oder zu zweit an einem Gerät.",
+   "desc": "Rundenbasiertes 3D-Artilleriespiel für Handy, PC, TV und Controller: zehn Welten von der Smaragdinsel über Dschungeltempel und Mondstation bis zum Neonviertel, 22 Waffen und Werkzeuge mit Enterhaken, Raketenrucksack, Gleitschirm und Gravitonkern, zerstörbares Gelände, Wind, tödliches Wasser, Minen, Ölfässer, Bonus-Kisten und Sudden Death. Feldzug mit 20 Missionen und Endlosmodus, dazu Gefechte mit frei einstellbaren Regeln gegen den Computer oder zu zweit an einem Gerät.",
    "icon": "🚀",
    "img": "kraterkommando/card.svg",
    "bg": "linear-gradient(145deg,#112c53,#194e58 55%,#74efce)",
@@ -462,7 +462,7 @@
    "modes": {},
    "multiplayer": false,
    "guide": {
-    "anleitung": "Kraterkommando 3D ist ein rundenbasiertes Artilleriespiel wie Worms: Dein Trupp (Rot) kämpft gegen Blau auf einer zerstörbaren 3D-Insel. Wer dran ist, hat 45 Sekunden, um zu laufen, zu zielen und eine von 14 Waffen abzufeuern – von Bazooka und Granate über Schaf und Bananenbombe bis zur Heiligen Granate. Nach dem Schuss bleiben 4 Sekunden zum Weglaufen. Wasser (bzw. Lava) ist tödlich, Stürze kosten Lebenspunkte, und ab einer bestimmten Runde steigt im Sudden Death das Wasser. Im Feldzug schaltest du Level für Level frei, in denen beide Trupps wachsen; dazu gibt es Schnelle Gefechte gegen den Computer und Zu-zweit-Duelle an einem Gerät.",
+    "anleitung": "Kraterkommando 3D ist ein rundenbasiertes Artilleriespiel: Dein Trupp (Rot) kämpft gegen Blau auf zerstörbaren 3D-Karten in zehn Welten. Wer dran ist, läuft, schwingt am Enterhaken oder fliegt mit dem Raketenrucksack in Position und feuert dann eine von 22 Waffen und Hilfen ab. Nach dem Schuss bleiben 4 Sekunden zum Weglaufen. Wasser, Moor und Lava sind tödlich, Stürze kosten Lebenspunkte, und im Sudden Death steigt der Pegel. Im Feldzug warten 20 Missionen und danach ein Endlosmodus; im Schnellen Gefecht und zu zweit an einem Gerät stellst du die Regeln selbst ein.",
     "steuerung": [
      "Touch: Stick links = laufen und drehen, Bildschirm ziehen = drehen und Winkel, Gegner antippen = hindrehen, FEUER halten = Kraft aufladen, loslassen = Schuss; Knöpfe für Waffe, Sprung, Salto, Pass und 👁 Übersicht, zwei Finger = zoomen.",
      "PC: W/S laufen, A/D drehen, Pfeil hoch/runter = Winkel, Leertaste halten = Kraft, Enter = Sprung, Rücktaste = Salto, 1–0 = Waffe, Tab = Waffenliste, V = Übersicht, Esc = Pause; Maus ziehen = zielen, Klick auf Gegner = hindrehen, Mausrad = Zoom.",
@@ -471,11 +471,11 @@
     "tipps": [
      "Achte auf den Wind: Bazooka, Zielsuchrakete und Luftangriff werden abgetrieben, Granaten nicht.",
      "Schieße Gegner in die Nähe des Wassers – ein Schubser reicht dann für den K.o.",
-     "Nach dem Schuss sofort weglaufen – die eigene Explosion trifft auch deinen Wurm."
+     "Nach dem Schuss sofort weglaufen – die eigene Explosion trifft auch dein Kommando."
     ]
    },
-   "size": 815502,
-   "files": 20,
+   "size": 4755763,
+   "files": 41,
    "offline": true,
    "cloud": {
     "game": "kraterkommando",

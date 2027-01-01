@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "version": "00cde70e8f94",
- "generated": "2027-01-01T01:03:33+00:00",
- "commit": "3130050ac097d1adbc9f524df53bafe3389bcb13",
- "pinned": true,
+ "version": "80f2221e56e6",
+ "generated": "2027-01-01T01:04:57+00:00",
+ "commit": null,
+ "pinned": false,
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -24979,8 +24979,8 @@
   },
   {
    "p": "games.js",
-   "s": 57497,
-   "h": "89242d8dfdc0673829e3342a5b3fad2d1b998ee057ec29786f771cf9a33d4961"
+   "s": 57466,
+   "h": "e9e2394b0861daf95b6b381bac6f2c19e8102008084afd5e23a48ed83a2a454d"
   },
   {
    "p": "groove-arena/assets3d/ava/f-a-brille.glb",
@@ -25964,8 +25964,8 @@
   },
   {
    "p": "guides.js",
-   "s": 166461,
-   "h": "db28faec753eeca6ab7423bc8893c8d5977769829625ce086db4d6b1e9519b68"
+   "s": 166389,
+   "h": "1d4d3d4bb38e2227474cabffc222ce1d1bb2abdd831d01e8e6269659db94fdd1"
   },
   {
    "p": "guides/FunkhausReality.json",
@@ -26214,8 +26214,8 @@
   },
   {
    "p": "guides/kraterkommando.json",
-   "s": 19809,
-   "h": "bb3c51b8389b44f86e3bd8eeffa1e517ab7711e6fe807646b1d7612bfb51bc98"
+   "s": 25586,
+   "h": "4610d6f00b9c703252ea8f0dcdb1883224e0b4a1d94a37e999b4a67e5c8fd122"
   },
   {
    "p": "guides/krawallvoegel.json",
@@ -27274,8 +27274,8 @@
   },
   {
    "p": "kraterkommando/game.js",
-   "s": 141875,
-   "h": "34b485d9bf1092bbfe9303dddc50203e153e69d9bdbfa7cf9f6d8c00ebd9fea3"
+   "s": 199067,
+   "h": "fea6ccb2ddede5af7089814401c063252704fd473b16b2056148251f9475f6d4"
   },
   {
    "p": "kraterkommando/icon.svg",
@@ -27284,13 +27284,13 @@
   },
   {
    "p": "kraterkommando/index.html",
-   "s": 11398,
-   "h": "49b45c9f27a2d95833e4c6b1e33f0bb7ea4cb3d5b5892a4a7ca01a5b66a373ac"
+   "s": 12287,
+   "h": "076b9da79c8d3c4d8000f40567040889e6ef822600d8986c9cbae21806426591"
   },
   {
    "p": "kraterkommando/konsole.css",
-   "s": 10065,
-   "h": "c3170044b890838aabb3d2152f5b63d8e063947fc93a754d9f3a5def71a637fd"
+   "s": 11257,
+   "h": "7e2ced69b93f15faff8b495efa331833fd0eb5e9b6ec8401d4a044292f5680cc"
   },
   {
    "p": "kraterkommando/logo.svg",
@@ -27316,6 +27316,11 @@
    "p": "kraterkommando/models/chicken.glb",
    "s": 78168,
    "h": "6bd7876195bd96ab20edd3a1d76e71afc7f2994d32964a909ba40432d4648bd4"
+  },
+  {
+   "p": "kraterkommando/models/natur.glb",
+   "s": 2701352,
+   "h": "d19749a25b16ad1f745d3c6a35a55a744d11102265ccc16fc04c097cf8f47d5b"
   },
   {
    "p": "kraterkommando/models/ninja.glb",
@@ -27354,8 +27359,108 @@
   },
   {
    "p": "kraterkommando/sw.js",
-   "s": 1364,
-   "h": "68cf2e118a2703327dc081c433d28e5934a68176f18e5a21635260d33befdbb6"
+   "s": 1800,
+   "h": "dfd2920f88e2939fd4dcdf79857e5e533aa5ecbe69ffea1e6169206a410e22a7"
+  },
+  {
+   "p": "kraterkommando/tex/brick_d.jpg",
+   "s": 39988,
+   "h": "adeeb9c3e826f63073ba8e9ca01a7ee9e41643561ad5448b360f128d1c744c89"
+  },
+  {
+   "p": "kraterkommando/tex/brick_n.jpg",
+   "s": 66349,
+   "h": "c2a2f3538b764f79090bdaf49ecf94a0422a72bbe63dbc8dd7df33bf2f5d30be"
+  },
+  {
+   "p": "kraterkommando/tex/cobble_d.jpg",
+   "s": 53146,
+   "h": "0918a5d073f51384057ab60a1040bd5750a3799b44107c3f4b3dc8486057768b"
+  },
+  {
+   "p": "kraterkommando/tex/cobble_n.jpg",
+   "s": 49169,
+   "h": "029be7cde966e03a28ea4c9e2b0194e1a4edd1834b14192a6c9a701744d1452a"
+  },
+  {
+   "p": "kraterkommando/tex/forest_d.jpg",
+   "s": 69803,
+   "h": "f7382e47f43edde1ae8d37670a5268fd20e12648ac7960f2e9392fb07c5828a6"
+  },
+  {
+   "p": "kraterkommando/tex/forest_n.jpg",
+   "s": 77955,
+   "h": "d9b3549a11fbbfd2bf059b3d59da2202f85ece5fab3f4e2295c1768ab6917822"
+  },
+  {
+   "p": "kraterkommando/tex/grass_d.jpg",
+   "s": 47284,
+   "h": "747ba2c0fb91cc841c4251dbca7a90cc3cc2b6e4a2bbf7e8d19eb70a0be2d600"
+  },
+  {
+   "p": "kraterkommando/tex/grass_n.jpg",
+   "s": 81986,
+   "h": "97e4c8d23a9c39d92872e207dbffce8045042ec946e7e25f661079901317c441"
+  },
+  {
+   "p": "kraterkommando/tex/mud_d.jpg",
+   "s": 52136,
+   "h": "50c99d5503f541540d56e337cbdcd8e553eb5b38779c7cf9a9ebf725c9fa14f9"
+  },
+  {
+   "p": "kraterkommando/tex/mud_n.jpg",
+   "s": 78230,
+   "h": "4a6efaf0d5a371fade45616b868f8c880b5962339f9795183a36aafad7b0b0e1"
+  },
+  {
+   "p": "kraterkommando/tex/rock_d.jpg",
+   "s": 76991,
+   "h": "040900ebafc33e4bc0b2c2937a2af79a28f925ae1eb766c08016f368462cf781"
+  },
+  {
+   "p": "kraterkommando/tex/rock_n.jpg",
+   "s": 52424,
+   "h": "9c3b4ca04f6f7fef5f8af94a72f067dabe97cf05626849209cecde515027d4e1"
+  },
+  {
+   "p": "kraterkommando/tex/sand_d.jpg",
+   "s": 56600,
+   "h": "c7a1cfd56c161fa039687773ca4312a98fc09dad7a29bf6986b4208ab8273067"
+  },
+  {
+   "p": "kraterkommando/tex/sand_n.jpg",
+   "s": 60025,
+   "h": "ca68193851a58372ecc04483f27e7743e3b6fd56a28b8ce554ae51bc16ac87a0"
+  },
+  {
+   "p": "kraterkommando/tex/slate_d.jpg",
+   "s": 61960,
+   "h": "55b706c01c6c7fdab27b63464e10a9cd1f32003e46c120b41ef5ef6e52f5822e"
+  },
+  {
+   "p": "kraterkommando/tex/slate_n.jpg",
+   "s": 43217,
+   "h": "d5b680c6148433cc4e56453533034c0ad4d8fcb17e8237bf97b9d1346ec58372"
+  },
+  {
+   "p": "kraterkommando/tex/snow_d.jpg",
+   "s": 25549,
+   "h": "a69c45ff7b821c4a0f90f2a4bb252bb30ad51d554428e67a8bc4db806dab91b4"
+  },
+  {
+   "p": "kraterkommando/tex/snow_n.jpg",
+   "s": 54397,
+   "h": "80ad8efce1e903da2afe0c7eddd4d380f0aa9e424cbec73d701781891b23f7ab"
+  },
+  {
+   "p": "kraterkommando/tex/stone_d.jpg",
+   "s": 54452,
+   "h": "89891563f3e7543532f6e0c9ea9d02ef69aa8b17deb4573ed29586e844857c0e"
+  },
+  {
+   "p": "kraterkommando/tex/stone_n.jpg",
+   "s": 77539,
+   "h": "06f0032051705f02dfb276f135797485f1d238804ac1b66d83b8b000fc1ab8c1"
   },
   {
    "p": "krawallvoegel/audio.js",
@@ -45199,8 +45304,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 244919,
-   "h": "04f6af5e1ade34b3fc05f4ab3169aee7e5f5869b87c0a5c54fd83c5a8d34b792"
+   "s": 244817,
+   "h": "3a9d77cabc852c276d4371176e3031313c9ea0f6cb590a44bf157be812d8235e"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
