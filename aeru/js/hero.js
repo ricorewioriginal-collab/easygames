@@ -26,7 +26,7 @@ export class Hero {
     const chargeHeld = held.charge && !this.frozen && this.bonk <= 0;
     // ---------- Zustände
     if (this.st === 'ground') {
-      if (chargeHeld && this.flame <= 0) { if (!this.charging) { this.charging = 0.001; G.sfx('ansturm'); } this.charging += dt; const sp = this.superT > 0 ? P.superV : P.charge; if (mag > 0.1) this.yaw += clamp(wrap(want - this.yaw), -P.cTurn * dt, P.cTurn * dt); this.speed = damp(this.speed, sp, 6, dt); }
+      if (chargeHeld && this.flame <= 0) { if (!this.charging) { this.charging = 0.001; G.sfx('ansturm'); } this.charging += dt; const sl = (W.terrain(this.pos.x + sin(this.yaw) * 1.2, this.pos.z + cos(this.yaw) * 1.2) - W.terrain(this.pos.x, this.pos.z)) / 1.2, sp = (this.superT > 0 ? P.superV : P.charge) * (1 + clamp(-sl * 0.45, -0.12, 0.22)); if (mag > 0.1) this.yaw += clamp(wrap(want - this.yaw), -P.cTurn * dt, P.cTurn * dt); this.speed = damp(this.speed, sp, 6, dt); }
       else { if (this.charging) { this.charging = 0; this.superT = min(this.superT, 0); } const tgt = P.run * mag * (this.flame > 0 ? 0.55 : 1); if (mag > 0.08) { const d = wrap(want - this.yaw); this.yaw += clamp(d, -P.turn * dt, P.turn * dt); if (abs(d) > 2.4 && this.speed > 4) this.speed *= 0.6; } this.speed = this.speed < tgt ? min(tgt, this.speed + P.acc * dt) : max(tgt, this.speed - P.dec * dt); }
       this.vel.x = sin(this.yaw) * this.speed; this.vel.z = cos(this.yaw) * this.speed;
       if (this.buf > 0 && this.coy > -0.001 + 0) { this.jump(G); }
