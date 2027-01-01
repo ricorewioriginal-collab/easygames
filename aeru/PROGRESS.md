@@ -38,7 +38,15 @@
 - **Rundenkampf** (`js/kampf.js`): Zugleiste, Taktring, Schwächen und Haltung, Farbenfeuer. Kampfart umstellbar.
 - **Verwandlungen** (`js/wandel.js`): fünf Formen mit Meisterkunst, große Effekte je Element (Kristalle, Felsen, Kometen, Wirbel), im Rundenkampf und in der Welt.
 - Tests: `play.cjs sonnhof rollenspiel|kapitel-nadim|kapitel-mira|kapitel-borka|kapitel-sirrah`.
-- Plan für das vollständige Spiel mit sieben Reichen und rotem Faden: `WELTPLAN.md`. Spielbar sind bisher drei Reiche.
+- Plan für das vollständige Spiel mit sieben Reichen und rotem Faden: `WELTPLAN.md`. Spielbar sind bisher vier Reiche.
+
+## Januar 2027: Reich 4, das Menschenreich
+- Daten, Stimmungen, Bezirke und Szenen in `js/reich4.js`; Bauten (Lehmhäuser mit Dächern, Kuppeln, Windtürme, Zelte, Palast, Stadttor, Lampenketten) in `js/medina.js`, gesteuert über `THEMES.*.medina`.
+- **Sandsegler** (`js/segler.js`, `L.segler`), **Lichträtsel** (`js/spiegel.js`, `L.raetsel`: Reihenfolge der Liste = Lösung), **Teppichflug** (`L.teppich`), Boss **Namenhändler** (Trugbilder, `boss.js`).
+- `L.menschen`: graue Bewohner mit Fragezeichen statt Kristalldrachen, Namensschilder statt Eier. Stadtname `NURIMA` füllt sich über dem Tor.
+- Figuren: `mensch()` in `tools/aeru/drachen.py`. Musik: `oase`, `duenen`, `gassen`.
+- Nach Morbel geht es mit Wimbel weiter, auch bei alten Spielständen.
+- Tests: `play.cjs oasenstadt reich4-stadt|reich4-segler|reich4-licht|reich4-boss`.
 
 ## Offen / nicht getestet
 - Stärke der Gegner im Rundenkampf ist nur vom Automaten durchgespielt, nicht von Menschen.

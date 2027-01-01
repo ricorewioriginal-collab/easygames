@@ -60,7 +60,7 @@ const KOPF = {
 // Sitz der Kopfbedeckung je Figur (relativ zum Kopfknochen, Maßstab)
 const SITZ = { aeru: [0, 0.2, 0.0, 0.82], nadim: [0, 0.46, 0.02, 1.62] };
 // Wächter je Reich: [Art, Name, Zuschlag, Helfer]; sie sitzen neben zwei Truhen
-const WACHEN = { 1: [['eber', 'Borstenbart'], ['oger', 'Rumpelfürst', 1, ['kobold']]], 2: [['baum', 'Alter Knarz', 0, ['pilz']], ['spinne', 'Seidenmutter', 1, ['spinne', 'spinne']]], 3: [['golem', 'Graniteule', 1], ['harpye', 'Böenkönigin', 1, ['fleder', 'fleder']]] };
+const WACHEN = { 1: [['eber', 'Borstenbart'], ['oger', 'Rumpelfürst', 1, ['kobold']]], 2: [['baum', 'Alter Knarz', 0, ['pilz']], ['spinne', 'Seidenmutter', 1, ['spinne', 'spinne']]], 3: [['golem', 'Graniteule', 1], ['harpye', 'Böenkönigin', 1, ['fleder', 'fleder']]], 4: [['skorpion', 'Sandkaiser', 1, ['skorpion']], ['irrlicht', 'Namenloser Schatten', 1, ['irrlicht', 'irrlicht']]] };
 const TRUHEN = [['bonbon', 2], ['staub', 2], ['geld', 60], ['blume', 1], ['schild', 1], ['geld', 90], ['magnet', 2], ['staub', 3]];
 
 export class Tasche {

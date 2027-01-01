@@ -5,7 +5,7 @@
    "t": "Worum es geht",
    "p": [
     "Morbel der Graumacher hat mit einem grauen Blitz alle Drachen der Sterneninseln in Kristall verwandelt, und seine Krümeldiebe stehlen die Dracheneier. Nur der kleinste Drache ist übrig: Aeru. Zusammen mit dem Glühwürmchen Funkel befreit er die Drachen, sammelt die verstreuten Edelsteine, holt die Eier zurück und besiegt Morbels Helfer.",
-    "Das Spiel ist ein 3D-Plattformer in drei Reichen: Sonnwiesen, Bernsteinhain und Wolkenzinnen. Jedes Reich hat eine Heimatwelt mit Portalen, drei große Abenteuer-Gebiete, eine Flugprüfung und einen Bosskampf."
+    "Das Spiel ist ein 3D-Plattformer in vier Reichen: Sonnwiesen, Bernsteinhain, Wolkenzinnen und das Menschenreich. Jedes Reich hat eine Heimatwelt mit Portalen, drei große Abenteuer-Gebiete, eine Flugprüfung und einen Bosskampf."
    ]
   },
   {
@@ -48,7 +48,7 @@
    "list": [
     "Aeru: Feueratem aus der Nähe, Flügel, Ansturm mit den Hörnern.",
     "Nadim: Sternenstift mit größerer Reichweite, gezeichneter Gleiter, Sternensprint.",
-    "Nadims Staffeleien in den drei Heimatwelten starten seine eigenen Aufgaben."
+    "Nadims Staffeleien in den ersten drei Heimatwelten starten seine eigenen Aufgaben."
    ]
   },
   {
@@ -155,6 +155,18 @@
    ]
   },
   {
+   "t": "Das Menschenreich",
+   "p": [
+    "Hinter den Wolken liegt Nadims Heimat: eine Oasenstadt, die ihren Namen vergessen hat. Statt Kristalldrachen triffst du graue Menschen mit einem Fragezeichen über dem Kopf. Berühr sie, dann kehren Farbe und Erinnerung zurück. Je drei Bewohner bringen einen Buchstaben des Stadtnamens über das Tor.",
+    "Die Krümeldiebe tragen hier Namensschilder statt Eiern. Sobald sich zwölf Bewohner erinnern, öffnet sich das Kontor der Namen."
+   ],
+   "list": [
+    "Sandsegler: auf das Brett springen, mit dem Stick lenken. Ansturm holt eine Böe, Sprung hebt ab, Ausweichrolle steigt ab.",
+    "Lichträtsel: Feuer dreht einen Spiegel um eine Achtelrunde. Führe den Sonnenstrahl von Spiegel zu Spiegel bis zum Kristall, dann öffnet sich die Sonnenkammer.",
+    "Markisen und Trommeln werfen dich auf die Dächer, jedes Stadthaus hat ein begehbares Dach."
+   ]
+  },
+  {
    "t": "Gegner",
    "list": [
     "Krawallkobold, Quaker, Wabbel, Ranknetzer, Flatterbeutel, Sturmkreischer: Feuer oder Ansturm.",
@@ -191,7 +203,7 @@
   {
    "t": "Bosse, Reiche und Fortschritt",
    "p": [
-    "Jedes Reich hat einen Boss: Brams der Rammritter, die Knollenkönigin und zuletzt Morbel selbst. Das Bossportal öffnet sich mit 8, 9 und 10 befreiten Drachen des Reichs. Nach einem Bosssieg bringt Kapitänin Wimbel mit ihrem Luftschiff Aeru ins nächste Reich.",
+    "Jedes Reich hat einen Boss: Brams der Rammritter, die Knollenkönigin, Morbel und den Namenhändler. Das Bossportal öffnet sich mit 8, 9 und 10 befreiten Drachen, im Menschenreich mit 12 erinnerten Bewohnern. Nach einem Bosssieg bringt Kapitänin Wimbel mit ihrem Luftschiff Aeru ins nächste Reich.",
     "Der Fortschritt wird automatisch gespeichert, auch in der easygames-Cloud, wenn du angemeldet bist. Der Reiseführer zeigt für jedes Gebiet Edelsteine, Drachen und Eier."
    ]
   }
@@ -289,7 +301,7 @@
    ],
    "list": [
     "Belohnung: Flugmeisterin Wirbel.",
-    "Zeit: 75 Sekunden, je 8 Ringe, Laternen und Wolkenschafe."
+    "Zeit: 75 Sekunden, dazu je 15 Sekunden für alle Ringe, Laternen und Wolkenschafe."
    ]
   },
   {
@@ -353,7 +365,7 @@
    ],
    "list": [
     "Belohnung: Glühmeister Funzel.",
-    "Zeit: 80 Sekunden, je 8 Ringe, Laternen und Wolkenschafe."
+    "Zeit: 80 Sekunden, dazu je 15 Sekunden für alle Ringe, Laternen und Wolkenschafe."
    ]
   },
   {
@@ -417,13 +429,77 @@
    ],
    "list": [
     "Belohnung: Sturmmeisterin Orkana.",
-    "Zeit: 85 Sekunden, je 8 Ringe, Laternen und Wolkenschafe."
+    "Zeit: 85 Sekunden, dazu je 15 Sekunden für alle Ringe, Laternen und Wolkenschafe."
    ]
   },
   {
    "t": "Wolkenzinnen: Graue Zitadelle",
    "p": [
-    "Morbel schwebt über einer der vier Säulen und schießt Blitze. Wenn er landet und seine Laterne lädt, steht er still: hin und Feuer oder Ansturm. Vier Treffer, dann folgt das Ende."
+    "Morbel schwebt über einer der vier Säulen und schießt Blitze. Wenn er landet und seine Laterne lädt, steht er still: hin und Feuer oder Ansturm. Vier Treffer, dann bringt dich Kapitänin Wimbel ins Menschenreich."
+   ]
+  },
+  {
+   "t": "Menschenreich: Stadt ohne Namen",
+   "p": [
+    "Am Brunnenplatz beginnen: links der Basar, rechts die Werkstätten, geradeaus der Palast. Hinter dem Basar führt das Portal ins Dünenmeer, hinter den Werkstätten zum Spiegelpalast, in der Altstadt zu den Lampengassen und am Sternturm zum Teppichflug. Über die Markisen kommst du auf jedes Dach."
+   ],
+   "list": [
+    "Portale: Dünenmeer, Spiegelpalast, Teppichflug, Lampengassen, Das Kontor der Namen.",
+    "Bewohner: Bäckerin Zahra, Lampenmacher Farid, Erzählerin Jamila, Stadtwächter Karim, Drachenbauer Samir.",
+    "Namensschilder: Straßenschild, Türschild.",
+    "Aufgaben: Noor (7 × Wunschzettel) → Familienschild; Wüstenwind Zephir (7 Ringe in 42 Sekunden) → Windschild."
+   ]
+  },
+  {
+   "t": "Menschenreich: Dünenmeer",
+   "p": [
+    "Nimm gleich am Zeltlager den Sandsegler. Große Runde: Tempel, versunkenes Dorf, Felsburg, Oase, Säulen, Windtor, Karawane. Für das Rennen die Böe auf den langen Dünenrücken halten und in engen Kurven loslassen."
+   ],
+   "list": [
+    "Bewohner: Karawanenführer Idris, Gräberin Salma, Sterndeuter Haroun, Seglerjunge Tarik, Wasserträgerin Amal.",
+    "Namensschilder: Wegweiser, Karawanenschild.",
+    "Aufgaben: Rennleiter Basim (14 Ringe in 46 Sekunden) → Siegerschild; Gärtnerin Yasmin (7 × Wüstenrosen) → Gartenschild; Wächterin Nadira (Gegner vertreiben) → Dorfschild."
+   ]
+  },
+  {
+   "t": "Menschenreich: Spiegelpalast",
+   "p": [
+    "Vier Höfe, vier Lichträtsel mit zwei, drei, vier und fünf Spiegeln. Der Strahl läuft immer der Reihe nach: Dreh zuerst den Spiegel, den das Licht schon trifft, bis es den nächsten erreicht. In jeder Kammer wartet ein Bewohner."
+   ],
+   "list": [
+    "Bewohner: Spiegelkind Lina, Glasbläser Omar, Königin Shirin, Hofschreiber Musa, Sonnenwächterin Rabia.",
+    "Namensschilder: Thronschild, Ladenschild.",
+    "Aufgaben: Layla (7 × Kinderzeichnungen) → Laylas Namensschild; Lichtgeist Ziya (6 Feuerschalen entzünden) → Lichtschild."
+   ]
+  },
+  {
+   "t": "Menschenreich: Lampengassen",
+   "p": [
+    "Über die Dächer ist es kürzer als durch die Gassen. Zuerst Farids Lampen anzünden, dabei kommst du durch alle Viertel. Das Lichträtsel liegt im Hof der Lampen, vom obersten Viertel gleitest du über die ganze Stadt."
+   ],
+   "list": [
+    "Bewohner: Töpferin Hana, Teewirtin Samira, Lampengeist Dschafar, Schülerin Dunja, Nachtwächter Ilyas.",
+    "Namensschilder: Gassenschild, Schulschild.",
+    "Aufgaben: Lampenmacher Farid (8 Feuerschalen entzünden) → Lampenschild; Bandenchef Samir (7 × Papiersterne) → Bandenschild; Nachtschwalbe Leila (7 Ringe in 44 Sekunden) → Dachschild."
+   ]
+  },
+  {
+   "t": "Menschenreich: Teppichflug",
+   "p": [
+    "Die Ringe liegen im Kreis um den Palast, die Laternen hängen über den drei Außenvierteln. Die Wolkenschafe am Rand zum Schluss mitnehmen."
+   ],
+   "list": [
+    "Belohnung: Teppichknüpferin Aziza.",
+    "Zeit: 84 Sekunden, dazu je 15 Sekunden für alle Ringe, Laternen und Wolkenschafe."
+   ]
+  },
+  {
+   "t": "Menschenreich: Das Kontor der Namen",
+   "p": [
+    "Er steht mehrfach da. Nur der echte trägt ein goldenes Licht, die Trugbilder leuchten blau, platzen beim Treffer und schießen zurück. Triff den echten viermal mit Feuer oder Ansturm. Ab dem dritten Treffer springst du beim Verschwinden über die Stampfwelle."
+   ],
+   "list": [
+    "Nach dem Sieg: Layla Al-Najm."
    ]
   },
   {
@@ -431,7 +507,8 @@
    "list": [
     "Sonnwiesen: 8 Drachen öffnen Brams’ Turnierplatz. Sieg → Kapitänin Wimbel fliegt nach Bernsteinhain.",
     "Bernsteinhain: 9 Drachen öffnen die Knollenkuhle. Sieg → Flug in die Wolkenzinnen.",
-    "Wolkenzinnen: 10 Drachen öffnen die Graue Zitadelle. Sieg über Morbel → Abspann. Danach kannst du weiter alles sammeln."
+    "Wolkenzinnen: 10 Drachen öffnen die Graue Zitadelle. Sieg über Morbel → Kapitänin Wimbel fliegt ins Menschenreich.",
+    "Menschenreich: 12 Bewohner öffnen das Kontor der Namen. Sieg → die Stadt bekommt ihren Namen zurück. Danach kannst du weiter alles sammeln."
    ]
   }
  ],
