@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "version": "bc62f984a074",
- "generated": "2027-01-01T13:48:37Z",
- "commit": "b7bd53f3eee6808031a9dac14a6c70aa4e341ba8",
- "pinned": true,
+ "version": "07d82991cde6",
+ "generated": "2027-01-01T13:58:42+00:00",
+ "commit": null,
+ "pinned": false,
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -2054,8 +2054,8 @@
   },
   {
    "p": "aeru/js/cam.js",
-   "s": 4251,
-   "h": "a5cb5966de1635adb2f757139e2b577cb6f2d751e89f6a7abec9e9e757df2b37"
+   "s": 4442,
+   "h": "34bd6e9764112d1776e35630841eafa204795f38cfcf6c191955e5037c48a89b"
   },
   {
    "p": "aeru/js/cine.js",
@@ -2079,8 +2079,8 @@
   },
   {
    "p": "aeru/js/hero.js",
-   "s": 18028,
-   "h": "a9b4296bbc1a86d97f87f318d5fb581334b3d63740038a3ed142b893efaa8d94"
+   "s": 18197,
+   "h": "ccbc10b6eea5c9033412b564ed71c813e56dc5455418f0d77ff824395119e640"
   },
   {
    "p": "aeru/js/input.js",
@@ -2099,8 +2099,8 @@
   },
   {
    "p": "aeru/js/levels.js",
-   "s": 55374,
-   "h": "729cf48424001705fe5bcbe6b9b11b77b98a6a21da6fefb1acde856ba26dda56"
+   "s": 57179,
+   "h": "328b0ff4dba17534091253e21fd835516e53720da050e3867883779ac9966034"
   },
   {
    "p": "aeru/js/main.js",
@@ -45420,7 +45420,7 @@
   {
    "p": "sync/catalog.json",
    "s": 244836,
-   "h": "aaf76b1b5921e6c3f06e450b888922bb5a628827c00ee46f82e7965dd22f7e03"
+   "h": "6d5ec7a5568987061f502724187c0a02e18db80820a42734aa626ce6a76ec547"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
