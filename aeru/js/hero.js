@@ -57,7 +57,7 @@ export class Hero {
     const y0 = this.pos.y, nx = this.pos.x + this.vel.x * dt, nz = this.pos.z + this.vel.z * dt; let hit = false;
     const steil = this.pos.y < W.terrain(this.pos.x, this.pos.z) + 0.35 && !(this.vel.y > 0.1); if (!(steil && W.steil(this.pos.x, this.pos.z, nx - this.pos.x, 0, this.pos.y)) && !W.blocked(nx, this.pos.z, this.pos.y, P.rad, this.on ? P.step : 0.15)) this.pos.x = nx; else { hit = true; this.vel.x *= this.st === 'ground' ? 0 : 0.2; }
     if (!(steil && W.steil(this.pos.x, this.pos.z, 0, nz - this.pos.z, this.pos.y)) && !W.blocked(this.pos.x, nz, this.pos.y, P.rad, this.on ? P.step : 0.15)) this.pos.z = nz; else { hit = true; this.vel.z *= this.st === 'ground' ? 0 : 0.2; }
-    if (hit) W.raus(this.pos, P.rad - 0.02, this.on ? P.step : 0.15, dt);
+    if (hit) W.raus(this.pos, P.rad + 0.02, this.on ? P.step : 0.15, dt);
     if (hit && this.charging && this.speed > 9) { this.charging = 0; this.speed = 0; this.bonk = 0.45; this.vel.set(-sin(this.yaw) * 4, 3.2, -cos(this.yaw) * 4); this.st = 'air'; this.on = false; G.sfx('bonk'); G.shake(0.35); this.fx.spark(this.pos.x + sin(this.yaw) * 0.7, this.pos.y + 0.6, this.pos.z + cos(this.yaw) * 0.7, '#fff2c0', 10, 5); G.bonk?.(this.pos, this.yaw); }
     if (hit && this.st === 'glide') { this.st = 'air'; }
     if (this.st === 'ground') this.speed = hypot(this.vel.x, this.vel.z);

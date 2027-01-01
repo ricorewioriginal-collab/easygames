@@ -190,7 +190,42 @@ def gassen():
         if k == 2: mel(S, ['vln', 'fl'], t, n, .6); pad(S, t, H, v=.32); mel(S, 'vc', t, "eb3 4 bb2 4 c3 4 g3 4 eb3 4 f3 4 d3 8", .5)
         if k == 3: mel(S, 'ob', t, m, .56); mel(S, 'mar', t, m, .36, oct=-1); pad(S, t, H, v=.28); mel(S, 'glock', t, "g6 1 r 7 " * 4, .2)
     return S.render(-18.5)
-ALL = [titel, sonnwiesen, schlucht, flug, boss, bernstein, moor, feste, zinnen, frost, sterne, finale, oase, duenen, gassen, abspann, sieg]; LOOPS = {f.__name__ for f in ALL[:15]}
+def riff():  # Meeresdorf: Walzer, perlend und hell
+    S = Song('riff', 92, 48, 3); A = chords("D | Bm | G | A | D | F#m | G | A", 3); B = chords("Bm | F#m | G | D | Em | Bm | G | A", 3)
+    m = "a5 1.5 f#5 .5 d5 1  b4 1 d5 1 f#5 1  g5 1.5 a5 .5 b5 1  a5 3  f#5 1.5 e5 .5 d5 1  c#5 1 e5 1 a5 1  b5 1 a5 .5 g5 .5 e5 1  e5 2 r 1"
+    n = "d6 2 c#6 1  a5 2 f#5 1  g5 1 b5 1 d6 1  a5 3  g5 1.5 f#5 .5 e5 1  f#5 1 d5 1 b4 1  g4 1 b4 1 e5 1  c#5 2 e5 1"
+    for k, t in enumerate((0, 24, 48, 72, 96, 120)):
+        v = k % 3; H = B if v == 1 else A; M = n if v == 1 else m; arp(S, t, H, 'harp', .42, .5, 52, 2, 'ud'); bass(S, t, H, 'cbp', .5, [(0, 0, 2)]); ost(S, t, H, [0, 2, 3, 2, 3, 2], 'mar', .24, 62); drum(S, t, 8, {'tri': [(0, .2)], 'shk': [(1, .14), (2, .16)]}, .7)
+        if k == 0: mel(S, 'fl', t, M, .58); mel(S, 'glock', t, "a6 1 r 5 " * 4, .2)
+        if k == 1: mel(S, ['vln', 'fl'], t, M, .6); pad(S, t, H, v=.28)
+        if k == 2: mel(S, 'ob', t, M, .58); mel(S, 'glock', t, M, .2); pad(S, t, H, ('vla', 'vla', 'vc'), .28)
+        if k == 3: mel(S, 'hn', t, M, .5, oct=-1, g=.8); pad(S, t, H, v=.3); mel(S, 'fl', t, "f#6 3 d6 3 b5 3 c#6 3 f#6 3 a6 3 g6 3 e6 3", .32)
+        if k == 4: mel(S, ['vln', 'vla'], t, M, .66); mel(S, 'vc', t, "b2 3 f#3 3 g2 3 d3 3 e3 3 b2 3 g2 3 a2 3", .5); pad(S, t, H, v=.3)
+        if k == 5: mel(S, ['vln', 'fl', 'ob'], t, M, .66); mel(S, 'glock', t, M, .24); pad(S, t, H, v=.32)
+    return S.render(-18.5)
+def graben():  # Tiefsee: langsam, dunkel, einzelne Lichter
+    S = Song('graben', 66, 32); A = chords("Em | C | Am | B | Em | G | C | B", 4); B = chords("C | G | Am | Em | C | D | B | B", 4)
+    m = "r 1 b4 1 e5 1 f#5 1  g5 3 e5 1  c5 2 b4 1 a4 1  b4 4  r 1 e5 1 g5 1 a5 1  b5 3 g5 1  e5 2 f#5 1 g5 1  d#5 4"
+    n = "e5 2 g5 2  d5 3 b4 1  c5 1 e5 1 a5 2  g5 4  e5 2 g5 1 c6 1  a5 2 f#5 2  b5 2 a5 1 f#5 1  d#5 4"
+    for k, t in enumerate((0, 32, 64)):
+        H = B if k == 1 else A; pad(S, t, H, ('vla', 'vc', 'vc'), .34, g=.8); arp(S, t, H, 'harp', .3, 1, 52, 2, 'ud'); bass(S, t, H, 'cbp', .45, [(0, 0, 3)]); drum(S, t, 8, {'taiko': [(0, .2)], 'susp': [(2, .07)]}, .7); mel(S, 'glock', t, "r 2.5 b6 .5 r 2 e6 .5 r 2.5 " * 4, .2)
+        if k == 0: mel(S, 'cl', t, m, .52)
+        if k == 1: mel(S, 'solo', t, n, .58); mel(S, 'hn', t, "c4 4 b3 4 a3 4 b3 4 c4 4 d4 4 d#4 8", .36)
+        if k == 2: mel(S, ['vc', 'hn'], t, m, .56, oct=-1); mel(S, 'fl', t, "r 4 e6 2 d6 2 r 4 f#6 2 d#6 2 r 4 d6 2 b5 2 r 4 b5 2 d#6 2", .32); pad(S, t, H, v=.3)
+    return S.render(-19)
+def gezeiten():  # Gezeitenwerk: Glocken im Gegentakt, steigt und faellt wie das Wasser
+    S = Song('gezeiten', 116, 32); A = chords("Gm | Dm | Eb | Bb | Cm | Gm | Eb | F", 4); B = chords("Eb | F | Gm | Bb | Cm | Dm | Eb | D", 4)
+    m = "g5 .5 a5 .5 bb5 1 a5 .5 g5 .5 d5 1  f5 1.5 e5 .5 d5 2  eb5 .5 f5 .5 g5 1 f5 .5 eb5 .5 bb4 1  d5 4  c5 .5 d5 .5 eb5 1 g5 1 c6 1  bb5 1.5 a5 .5 g5 2  g5 .5 f5 .5 eb5 .5 d5 .5 c5 1 eb5 1  f5 4"
+    n = "bb5 2 g5 2  a5 2 c6 2  bb5 1 a5 1 g5 1 d5 1  f5 4  eb5 1 g5 1 c6 2  a5 1 f5 1 d5 2  g5 1 bb5 1 eb6 1 d6 1  d6 3 c6 1"
+    tik = {'tri': [(x / 2, .24 if x % 2 else .14) for x in range(8)], 'taiko': [(0, .4), (2.5, .26)], 'shk': [(x + .5, .2) for x in range(4)]}
+    for k, t in enumerate((0, 32, 64, 96)):
+        H = A if k != 2 else B; ost(S, t, H, [0, 2, 3, 2, 0, 3, 2, 3], 'mar', .42, 58); ost(S, t, H, [3, 0, 2, 0], 'glock', .16, 72); bass(S, t, H, 'cbp', .58, [(0, 0, 1), (1.5, 1, .5), (2.5, 0, .5), (3, 1, 1)]); drum(S, t, 8, tik, .8)
+        if k == 0: mel(S, 'cl', t, m, .6)
+        if k == 1: mel(S, ['ob', 'vln'], t, m, .64); pad(S, t, H, ('vla', 'vla', 'vc'), .28)
+        if k == 2: mel(S, ['vln', 'hn'], t, n, .7); pad(S, t, H, v=.32); arp(S, t, H, 'harp', .36, .5, 52, 2, 'ud')
+        if k == 3: mel(S, ['vln', 'fl'], t, m, .7); mel(S, 'vc', t, "g3 4 d3 4 eb3 4 bb2 4 c3 4 g3 4 eb3 4 f3 4", .5); stab(S, t, H, [(1, .55), (2.5, .55)], ('vlnp', 'vlap', 'vcp'), .42); pad(S, t, H, v=.28)
+    return S.render(-18)
+ALL = [titel, sonnwiesen, schlucht, flug, boss, bernstein, moor, feste, zinnen, frost, sterne, finale, oase, duenen, gassen, riff, graben, gezeiten, abspann, sieg]; LOOPS = {f.__name__ for f in ALL[:18]}
 if __name__ == '__main__':
     p = os.path.join(OUT, 'laenge.json'); L = json.load(open(p)) if os.path.exists(p) else {}
     for f in ALL:
