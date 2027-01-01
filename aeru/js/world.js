@@ -21,7 +21,7 @@ export class World {
     const B = this.L.base || {}, R = this.S / 2; let h = (B.h ?? 0) + (B.amp ?? 1.2) * (fbm(x * (B.f ?? 0.025) + 11, z * (B.f ?? 0.025) - 4) - 0.45) * 2;
     if (B.bowl) { const d = hypot(x - (B.cx || 0), z - (B.cz || 0)) / (B.bowl * R); h -= (1 - min(1, d * d)) * (B.dip || 0); }
     // Bergring am Rand (Weltgrenze)
-    const er = max(abs(x), abs(z)) * 0.6 + hypot(x, z) * 0.4, edge = (B.edge ?? 0.82) * R; if (er > edge && B.ring !== 0) { const q = (er - edge) / (R - edge); h += q * q * (B.ring ?? 38) * (0.75 + 0.5 * fbm(atan2(z, x) * 3 + 5, er * 0.03)); }
+    const er = max(abs(x), abs(z)) * 0.6 + hypot(x, z) * 0.4, edge = (B.edge ?? 0.82) * R; if (er > edge && B.ring !== 0) { h += this.ringH(x, z, er, edge, R, B); }
     for (const n of Object.values(this.nodes)) {
       const dx = x - n.x, dz = z - n.z, c = cos(n.rot || 0), s = sin(n.rot || 0), u = (dx * c - dz * s) / (n.rx || 1), v = (dx * s + dz * c) / (n.rz || 1), d = hypot(u, v) + (fbm(x * 0.09 + n.x, z * 0.09 + n.z) - 0.5) * (n.wob ?? 3.2);
       const f = d < n.r ? n.h + (n.dome || 0) * (1 - (d / n.r) ** 2) : n.h - (d - n.r) * (n.cliff ?? 2.4) - (n.cliff2 ? max(0, d - n.r - 2) * n.cliff2 : 0);
@@ -30,6 +30,16 @@ export class World {
     for (const l of this.links) { if (l.kind === 'glide' || l.kind === 'bridge' || l.kind === 'none') continue; const [d, t] = seg(x, z, l.a.x, l.a.z, l.b.x, l.b.z), e = l.kind === 'path' ? t : t * t * (3 - 2 * t), hy = l.a.h + (l.b.h - l.a.h) * e, w = l.w / 2 + (fbm(x * 0.1, z * 0.1) - 0.5) * 1.6; const f = d < w ? hy : hy - (d - w) * (l.side ?? 1.6); h = smax(h, f, 1.2); }
     for (const p of this.L.pits || []) { const d = hypot(x - p[0], z - p[1]); if (d < p[2]) h = min(h, p[3] + (d / p[2]) ** 4 * 2); }
     return h;
+  }
+  /* Bergring: gezackte Gipfel, Felsstufen mit Simsen (dort wachsen Bäume und Gras), kein glatter Wall */
+  ringH(x, z, er, edge, R, B) {
+    const q0 = (er - edge) / (R - edge), q = q0 < 1 ? q0 : 1 + (1 - 1 / (1 + (q0 - 1) * 2)) * 0.35, a = atan2(z, x), rg = B.ring ?? 38, vary = 0.75 + 0.5 * fbm(a * 3 + 5, er * 0.03);
+    const rid = 1 - abs(fbm(a * 7.5 + 2, q * 1.6 + 9) * 2 - 1), rid2 = 1 - abs(fbm(a * 19 + 7, q * 3 + 1) * 2 - 1);
+    const hill = rg * 0.26 * ss(0, 0.62, q) * vary, c = max(0, (q - 0.5) / 0.5);
+    let raw = rg * vary * 0.72 * c ** 1.6 + rg * c ** 2 * (rid * rid * 0.42 + rid2 * 0.12);
+    if (B.terr === 0) return hill + raw;
+    const st = (B.terr ?? 6) * (0.8 + 0.4 * fbm(a * 2 + 1, 3)), w = raw / st + (fbm(x * 0.045 + 4, z * 0.045 - 2) - 0.5) * 0.7, i = floor(w), f = w - i;
+    return hill + max(0, (i + ss(0.55, 0.95, f)) * st);
   }
   heights() {
     const N = this.N, H = this.H = new Float32Array(N * N), W = this.W = new Float32Array(N * N * 4), r = this.res, o = this.o;
@@ -81,6 +91,8 @@ export class World {
     const kinds = th.trees || ['laub1', 'laub3', 'busch1'], dens = (L.trees ?? 1) * (Q.trees || 1);
     // Waldrand am Bergring + Streuung im Inneren
     const tries = Math.round(R * R * 0.012 * dens); for (let i = 0; i < tries; i++) { const x = (r() * 2 - 1) * R * 0.92, z = (r() * 2 - 1) * R * 0.92, h = this.terrain(x, z), n = this.normal(x, z, V); if (n.y < 0.86 || h < this.waterY + 0.6) continue; const rim = max(abs(x), abs(z)) > R * 0.62, clump = fbm(x * 0.03 + 9, z * 0.03) > 0.52; if (!rim && !clump && r() > 0.25) continue; if (!free(x, z, 2.4)) continue; const k = kinds[(r() * kinds.length) | 0]; lists[k].push([x, z, r(), 0.8 + r() * 0.6, h]); }
+    // Bergsimse: Wald auf den Felsstufen des Rings
+    const edge = (L.base?.edge ?? 0.82) * R; if (L.base?.ring !== 0) for (let i = 0; i < tries * 0.9; i++) { const a = r() * PI * 2, d = edge + r() * (R - edge) * 0.85, x = cos(a) * d * 1.08, z = sin(a) * d * 1.08; if (max(abs(x), abs(z)) > R * 0.96) continue; const h = this.terrain(x, z), n = this.normal(x, z, V); if (n.y < 0.9 || h < this.waterY + 0.6) continue; const k = kinds[(r() * kinds.length) | 0]; lists[k].push([x, z, r(), 0.9 + r() * 0.7, h]); }
     for (let i = 0; i < tries * 0.35; i++) { const x = (r() * 2 - 1) * R * 0.95, z = (r() * 2 - 1) * R * 0.95, h = this.terrain(x, z), n = this.normal(x, z, V); if (n.y > 0.9 || n.y < 0.5) continue; lists.fels1.push([x, z, r(), 0.6 + r() * 1.4, h - 0.3]); }
     for (const [k, l] of Object.entries(L.plant || {})) for (const p of l) lists[k].push([p[0], p[1], r(), p[2] || 1, this.terrain(p[0], p[1])]);
     const G = this.g, sn = th.snow || 0; for (const [k, l] of Object.entries(lists)) { if (!l.length) continue; const sc = { laub1: 1.6, laub3: 2.0, tanne1: 1.15, tanne2: 1.1, busch1: 1.1, fels1: 1.0 }[k]; G.add(plant(k, l, k === 'busch1' ? (th.bush || th.leaf) : k === 'fels1' ? th.rockTint : th.leaf, sc, { snow: sn })); if (k !== 'busch1' && k !== 'fels1') for (const t of l) this.addCyl(t[0], t[1], 0.45 * t[3], t[4] + 6); else if (k === 'fels1') for (const t of l) if (t[3] > 1.2) this.addCyl(t[0], t[1], 0.6 * t[3], t[4] + t[3] * 0.9); }
@@ -103,6 +115,9 @@ export function terrainMat(th) {
         vec3 A=texture2D(tA,q*0.16).rgb*cA*(0.85+mac*0.3);
         vec3 Pp=texture2D(tP,q*0.33).rgb*cP;
         bW=pow(abs(normalize(vN)),vec3(4.0)); bW/=(bW.x+bW.y+bW.z); vec3 R=(texture2D(tR,vP.zy*0.12).rgb*bW.x+texture2D(tR,vP.xz*0.12).rgb*bW.y+texture2D(tR,vP.xy*0.12).rgb*bW.z)*cR*(0.85+mac2*0.3);
+        vec2 rq=mix(mix(vP.zy,vP.xy,step(bW.x,bW.z)),vP.xz,step(0.5,bW.y)); R=mix(R,texture2D(tR,rq*0.037+0.21).rgb*cR*(0.8+mac*0.4),0.45);
+        float strat=n2(vec2(vP.y*0.55+fb(q*0.03)*4.0,mac*2.0)); R*=0.74+strat*0.42; R=mix(R,R*vec3(1.08,0.98,0.86),smoothstep(0.55,0.8,n2(vec2(vP.y*0.18,fb(q*0.02)*3.0))));
+        float moss=smoothstep(0.45,0.8,normalize(vN).y+(mac2-0.5)*0.5)*(1.0-smoothstep(0.0,0.3,vW.x)); R=mix(R,G*0.72,moss*0.7);
         wA=smoothstep(0.35,0.75,vW.z+(mac2-0.5)*0.4); wP=smoothstep(0.25,0.6,vW.x+(dot(Pp,vec3(0.33))-0.4)*0.6); wR=smoothstep(0.3,0.7,vW.y+(mac-0.5)*0.3);
         vec3 col=mix(mix(mix(G,A,wA),Pp,wP),R,wR); col*=1.0-vW.w*0.55; diffuseColor.rgb*=col*2.2;`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mix(0.96,0.8,wP)*mix(1.0,0.86,wR);')
