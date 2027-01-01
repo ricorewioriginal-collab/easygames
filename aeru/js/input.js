@@ -1,12 +1,12 @@
 /* AERU – Eingabe: Tastatur/Maus, Touch, Controller und Fernbedienung liefern dieselben Aktionen.
    Aktionen: jump · fire · charge (gehalten) · hint (Funkel zeigt) · pause · atlas · Menü: up/down/left/right/ok/back */
 import { cfg } from './save.js';
-const KEY = { Space: 'jump', KeyJ: 'fire', KeyF: 'fire', KeyK: 'charge', ShiftLeft: 'charge', ShiftRight: 'charge', KeyL: 'charge', KeyR: 'hint', KeyC: 'wechsel', KeyX: 'rolle', KeyT: 'kommando', KeyG: 'zauber', Escape: 'pause', KeyP: 'pause', Tab: 'atlas', KeyM: 'atlas', Enter: 'ok', NumpadEnter: 'ok', Backspace: 'back', ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right' };
+const KEY = { Space: 'jump', KeyJ: 'fire', KeyF: 'fire', KeyK: 'charge', ShiftLeft: 'charge', ShiftRight: 'charge', KeyL: 'charge', KeyR: 'hint', KeyE: 'reden', KeyQ: 'tab', KeyC: 'wechsel', KeyX: 'rolle', KeyT: 'kommando', KeyG: 'zauber', Escape: 'pause', KeyP: 'pause', Tab: 'atlas', KeyM: 'atlas', Enter: 'ok', NumpadEnter: 'ok', Backspace: 'back', ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right' };
 const PAD = { 0: 'jump', 1: 'fire', 2: 'charge', 3: 'hint', 4: 'wechsel', 5: 'rolle', 8: 'atlas', 10: 'zauber', 11: 'kommando', 9: 'pause', 12: 'up', 13: 'down', 14: 'left', 15: 'right' };
 export class Input {
   constructor(cv) {
-    this.cv = cv; this.keys = {}; this.held = { jump: 0, fire: 0, charge: 0 }; this.q = []; this.on = null; this.dx = 0; this.dy = 0; this.dev = 'kb'; this.prev = {}; this.rep = {}; this.t = { id: null, x: 0, y: 0, cam: null }; this.btn = {}; this.lock = false; this.camT = 0;
-    addEventListener('keydown', e => { if (e.target.closest?.('input,textarea,select')) return; const a = KEY[e.code]; if (!a) return; if (a !== 'pause' || !e.repeat) e.preventDefault(); this.setDev('kb'); this.keys[e.code] = 1; if (e.repeat && !['up', 'down', 'left', 'right'].includes(a)) return; this.fire(a, e.repeat); if (a === 'jump') this.fire('ok'); if (a === 'pause' && !e.repeat) this.fire('back'); });
+    this.cv = cv; this.keys = {}; this.held = { jump: 0, fire: 0, charge: 0 }; this.q = []; this.on = null; this.dx = 0; this.dy = 0; this.dev = matchMedia?.('(hover: none) and (pointer: coarse)').matches ? 'touch' : 'kb'; this.prev = {}; this.rep = {}; this.t = { id: null, x: 0, y: 0, cam: null }; this.btn = {}; this.lock = false; this.camT = 0;
+    addEventListener('keydown', e => { if (e.target.closest?.('input,textarea,select')) return; const a = KEY[e.code]; if (!a) return; if (a !== 'pause' || !e.repeat) e.preventDefault(); this.setDev('kb'); this.keys[e.code] = 1; if (a === 'ok' && !e.repeat) this.fire('reden'); if (e.repeat && !['up', 'down', 'left', 'right'].includes(a)) return; this.fire(a, e.repeat); if (a === 'jump') this.fire('ok'); if (a === 'pause' && !e.repeat) this.fire('back'); });
     addEventListener('keyup', e => { delete this.keys[e.code]; }); addEventListener('blur', () => { this.keys = {}; this.btn = {}; });
     addEventListener('pointerdown', e => { if (e.pointerType === 'touch' && e.isTrusted && !document.documentElement.classList.contains('eg-pad')) { this.setDev('touch'); } else if (e.pointerType === 'mouse' && this.dev === 'touch') this.setDev('kb'); }, true);
     let md = 0, mx = 0, my = 0, moved = 0; cv.addEventListener('mousedown', e => { if (this.lock) { if (e.button === 0) this.fire('fire', 0, 1); if (e.button === 2) this.btn.mcharge = 1; return; } md = e.button + 1; mx = e.clientX; my = e.clientY; moved = 0; });
@@ -31,7 +31,7 @@ export class Input {
   // einmal je Bild: Bewegung, Kamera, gehaltene Tasten
   poll(dt) {
     let x = 0, y = 0, cx = this.dx, cy = this.dy; this.dx = this.dy = 0; const K = this.keys;
-    if (K.ArrowLeft || K.KeyA) x--; if (K.ArrowRight || K.KeyD) x++; if (K.ArrowUp || K.KeyW) y--; if (K.ArrowDown || K.KeyS) y++; if (K.KeyQ) { cx -= dt * 2.4; this.camT = performance.now(); } if (K.KeyE) { cx += dt * 2.4; this.camT = performance.now(); }
+    if (K.ArrowLeft || K.KeyA) x--; if (K.ArrowRight || K.KeyD) x++; if (K.ArrowUp || K.KeyW) y--; if (K.ArrowDown || K.KeyS) y++; if (K.KeyQ) { cx -= dt * 2.4; this.camT = performance.now(); } if (K.KeyE && !this.rede) { cx += dt * 2.4; this.camT = performance.now(); }
     if (this.t.id != null) { x = this.t.x; y = this.t.y; }
     const h = { jump: K.Space || this.btn.jump, fire: K.KeyJ || K.KeyF || this.btn.fire || performance.now() - (this.btn.mfire || 0) < 120, charge: K.KeyK || K.ShiftLeft || K.ShiftRight || K.KeyL || this.btn.charge || this.btn.mcharge, rolle: K.KeyX || this.btn.rolle };
     const p = this.pads()[0], dz = v => Math.abs(v) < 0.18 ? 0 : (v - Math.sign(v) * 0.18) / 0.82;

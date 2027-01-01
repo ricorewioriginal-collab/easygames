@@ -65,9 +65,27 @@
    ]
   },
   {
+   "t": "Karte, Menü und Ansprechen",
+   "p": [
+    "Oben rechts zeigt die kleine Karte Quests, Gegner, Schätze, Bewohner und Portale in deiner Nähe. Tippe sie an, dann öffnet sich die große Quest-Karte. Dort wählst du eine Quest, und ein gelbes Licht führt dich hin.",
+    "Gespräche, Läden und Aufgaben beginnen nur, wenn du jemanden ansprichst: mit E oder Enter, mit Y oder △, oder du tippst auf das Zeichen über dem Kopf.",
+    "Die Pause öffnet das große Menü mit Reitern: Übersicht, Karte, Ausrüstung, Items, Zauber, Fähigkeiten, Gruppe, Sammlung und System. Mit L1 und R1, Q und E oder durch Antippen wechselst du den Reiter.",
+    "Unter Gruppe stehen Stufe, Erfahrung und Kapitel aller Freunde. Unter Ausrüstung trägt jede Figur Waffe, Kopf, Körper und Ring. Grün und Rot zeigen vorher, was besser oder schwächer wird, und Bestes anlegen wählt für dich aus."
+   ]
+  },
+  {
+   "t": "Klettertürme, Kraft-Tore, Rätsel und Erfolge",
+   "p": [
+    "In jedem Gebiet steht ein Kletterturm. Lauf gegen die Ranken, dann hält sich deine Figur fest. Weiche den rollenden Stachelkugeln aus, oben wartet eine Belohnung.",
+    "Kraft-Tore erwachen, wenn du fünf Gegner besiegt hast. Wer hindurchläuft, hat kurze Zeit Superfeuer, endlosen Flug oder Kometenansturm.",
+    "Jedes Reich hat seine eigene Art von Rätsel, zum Beispiel Klangsteine in den Sonnwiesen und Muschelpaare im Tiefenblau. Die Tafel daneben erklärt die Regel.",
+    "Jedes Gebiet hat drei Erfolge für besondere Kunststücke, jeder Boss einen. Du findest sie im Menü unter Sammlung."
+   ]
+  },
+  {
    "t": "Echtzeit und Rundenkampf",
    "p": [
-    "In der Welt kämpfst du in Echtzeit. Wächter und Duelle laufen als Rundenkampf. In der Tasche unter Kampfart stellst du ein, ob das so bleibt, ob jede Begegnung ein Rundenkampf wird oder ob Wächter ebenfalls in Echtzeit kämpfen. Duelle der Gefährten sind immer Rundenkämpfe.",
+    "Alle Kämpfe laufen in Echtzeit direkt in der Welt, auch Duelle der Geschichte und Wächter. Dein Angriff und deine Magie bestimmen, wie schnell starke Gegner fallen, und deine Abwehr fängt immer wieder einen Treffer ganz ab. Wer lieber in Runden kämpft, stellt das im Menü unter System bei Kampfart um. Nur das Turnier um den Sternenpokal ist immer ein Rundenkampf.",
     "Im Rundenkampf zeigt die Leiste oben, wer als Nächstes zieht. Drück OK genau dann, wenn der Ring den Kreis trifft: So triffst du härter und wehrst besser ab."
    ],
    "list": [

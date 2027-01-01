@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "version": "e3f24ed7cda5",
- "generated": "2027-01-01T21:08:39Z",
- "commit": "2fa2faf547d85044b7c1844884733463d131d94a",
- "pinned": true,
+ "version": "2c0cea3cb18f",
+ "generated": "2027-01-01T21:08:41+00:00",
+ "commit": null,
+ "pinned": false,
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -2343,19 +2343,44 @@
    "h": "0db29fe0a41d6e0a4841b551d2d7a6f2dd2bac74d7e968ba41e907edb51dd9c0"
   },
   {
+   "p": "aeru/assets/ui/aeru.webp",
+   "s": 10402,
+   "h": "cb04aff0d22a511490b81e43fbd88e4915a9460e51ad3ae1efea062b146d3525"
+  },
+  {
+   "p": "aeru/assets/ui/borka.webp",
+   "s": 10578,
+   "h": "0de8559a313b0269af8728dfc85ea5b9cf7cebaddd55e0c841b769f0912eedd6"
+  },
+  {
+   "p": "aeru/assets/ui/mira.webp",
+   "s": 9892,
+   "h": "f78ce9e5dc685e16ef7cf6de92297e90d340c1d3d96903259a6300683eae4b1e"
+  },
+  {
+   "p": "aeru/assets/ui/nadim.webp",
+   "s": 7074,
+   "h": "00d1d8829db5886a71eac90c814e99a468f16cad904958f66d7a5d51aceb0eaf"
+  },
+  {
+   "p": "aeru/assets/ui/sirrah.webp",
+   "s": 10432,
+   "h": "8b11fd4f3e4e37e3ba7c2236ead0338695b6598929e5b95ec73c8763b6de620c"
+  },
+  {
    "p": "aeru/card.png",
    "s": 641116,
    "h": "965d94eea84e2826cddb0c1d3fbf33444d383873a0baca63c3ef875dd745e1cb"
   },
   {
    "p": "aeru/index.html",
-   "s": 9464,
-   "h": "b383100ba3b8ef61b7836ebdc6ed73b0d51305a2205fc3f1b3ab5007780cc01b"
+   "s": 9513,
+   "h": "29941d5c8bb5ff2d6ca7d8e831baf50e69834dc0cc9812cf235d7538f5382ea1"
   },
   {
    "p": "aeru/js/abenteuer.js",
-   "s": 23790,
-   "h": "2eec13b6afff714ad03e2ba3da1cab983c9ba2d2f3797b532ec88c732eee2607"
+   "s": 23835,
+   "h": "7afcbcc0039c6dad8d5157683d85acb9ca7219baef556059ceeadda171772528"
   },
   {
    "p": "aeru/js/audio.js",
@@ -2364,8 +2389,8 @@
   },
   {
    "p": "aeru/js/aufgaben.js",
-   "s": 14042,
-   "h": "942e35a441a61e851662045ed75975ee4e3d93e3601275e4eed115eafbc5fe38"
+   "s": 14083,
+   "h": "88df5f90f4d090321e02a5c5d34fdd561b73fd19f102e7e6c7ff6d9867ab3849"
   },
   {
    "p": "aeru/js/bau.js",
@@ -2394,8 +2419,8 @@
   },
   {
    "p": "aeru/js/ents.js",
-   "s": 42714,
-   "h": "53dc411e225b882715483ced4b19d537e8bdd98391480e18d9a6743cce3b8456"
+   "s": 43102,
+   "h": "7ee0ac90ba06a5f27d3f7d7872333f1e8b3591db68058645db4fce69426d194d"
   },
   {
    "p": "aeru/js/flight.js",
@@ -2404,8 +2429,8 @@
   },
   {
    "p": "aeru/js/freunde.js",
-   "s": 16528,
-   "h": "530cc7e92b4de03f49fbc9b43a195323aaa7b61506d9bf93b2a4e34e3afbce38"
+   "s": 15821,
+   "h": "43747b2e6b6cd623d2c7036cb364e893628ecece5cf5ec523e0fc2cc147a2103"
   },
   {
    "p": "aeru/js/fx.js",
@@ -2414,8 +2439,13 @@
   },
   {
    "p": "aeru/js/gefaehrten.js",
-   "s": 16357,
-   "h": "e6c5788f5f52c87d381c49a7563774606cc948414603ad9b6741b2dee2ab33fc"
+   "s": 16377,
+   "h": "9ee2fa942577aef17cb085ed22223c43eb254997803f6ac37bf35b3a49a1bdf6"
+  },
+  {
+   "p": "aeru/js/gruppe.js",
+   "s": 10556,
+   "h": "e4b2b5387d68cea912deaca3ae48051c811897f0c239dd17fb07e346bfdaa61f"
   },
   {
    "p": "aeru/js/hefte.js",
@@ -2424,8 +2454,8 @@
   },
   {
    "p": "aeru/js/hero.js",
-   "s": 28474,
-   "h": "3efab6180c6c9326cdb9481e5b58e16ba86d09deea741be4f78690f88c7b605a"
+   "s": 29695,
+   "h": "cbd6a0b0db07eb9c5850b990af1a329e2dce740315a6e676d2d2d15ff9db56bb"
   },
   {
    "p": "aeru/js/himmel.js",
@@ -2434,18 +2464,23 @@
   },
   {
    "p": "aeru/js/input.js",
-   "s": 8465,
-   "h": "d0bcfe8a642f4a8cc901cdd927385f0c2499674d9e4fc2ca173c17c3b23389d7"
+   "s": 8628,
+   "h": "ca5b3dfa2478fd693e29a6357da9f025fd050ae96e56b2db9a8e8b27440ecb8f"
   },
   {
    "p": "aeru/js/kampf.js",
-   "s": 34352,
-   "h": "1acd48e017e60f27a2e6435f21b133bcae8ef9d8d750e6e6a21b7ec417d51ff2"
+   "s": 36142,
+   "h": "70fb5db5cb610d2defeabc5a6b04da6a20f2fd6fda533194965de8eeee7b4550"
   },
   {
    "p": "aeru/js/kapitel2.js",
    "s": 15946,
    "h": "32fc54ec9df58ff82978dc8f52334d56f0ebe0e30a4a6428f2766da0930fcb20"
+  },
+  {
+   "p": "aeru/js/karte.js",
+   "s": 18292,
+   "h": "78aa70236d11db5346f99d179fa9a262a7222f9e8eef85788c6c948c67166106"
   },
   {
    "p": "aeru/js/kit.js",
@@ -2464,8 +2499,8 @@
   },
   {
    "p": "aeru/js/main.js",
-   "s": 37642,
-   "h": "d6569af637b7026370b7dbbaa3bab5543a340c0a6c94284d0c0744aa7b36ec81"
+   "s": 39007,
+   "h": "33bc9cecc829dd9b5ca1c311c7632f757b393e92a1d86a41240b5108f0bee039"
   },
   {
    "p": "aeru/js/mat.js",
@@ -2478,14 +2513,29 @@
    "h": "6aa9fac1b019234e83ae5823ed609aabce47bf74baaa966348b7ad0ede43dc52"
   },
   {
+   "p": "aeru/js/mehr.js",
+   "s": 32506,
+   "h": "3459858868c2c46fd596d7d194b8b8d884a0134a3d7e7fdf79b684bfba7a4965"
+  },
+  {
+   "p": "aeru/js/menu.js",
+   "s": 8631,
+   "h": "d9a9cb8c7e4e4740f79d8c2b197c5d0b3ae61dcc576d51c5f66ef79a6c722341"
+  },
+  {
    "p": "aeru/js/mon.js",
    "s": 13369,
    "h": "7c7a97c6ede4ee4c08a7f8716811473a7f77f2b39e7724d0cd488b67f19583a3"
   },
   {
    "p": "aeru/js/natur.js",
-   "s": 28235,
-   "h": "2213c4737dc8d44f830d2be826d5074fa9eff1e8eea52dc20dea9de83288f081"
+   "s": 28411,
+   "h": "a9ea804286a0f871faafecc08d819f03fa80164b98fdb9e1de4d06644a775968"
+  },
+  {
+   "p": "aeru/js/raetsel.js",
+   "s": 17128,
+   "h": "e215651c4a4b96d8a9eb377d77a880c38a1f65d390c5aff8dc78c48f712e5fed"
   },
   {
    "p": "aeru/js/rausch.js",
@@ -2544,8 +2594,8 @@
   },
   {
    "p": "aeru/js/tasche.js",
-   "s": 36042,
-   "h": "4f1654926099388004b0a076aa6347104b7e3e6272c9dc4ac1564d806320b6e9"
+   "s": 34935,
+   "h": "f1dd1fc2d25163a4b42aa1cc76640a29a1bd02c8791c25d3bd92a057efb07896"
   },
   {
    "p": "aeru/js/tauchen.js",
@@ -2559,8 +2609,8 @@
   },
   {
    "p": "aeru/js/ui.js",
-   "s": 10986,
-   "h": "83827ffee1ff285cc7f313a473c97964027670aa4ca5d5052c5f5a4de586cbbe"
+   "s": 11580,
+   "h": "ed89d0b893c7a4367293f91c8bfb93c879f33173f732985095301216c4817a95"
   },
   {
    "p": "aeru/js/wandel.js",
@@ -2574,8 +2624,8 @@
   },
   {
    "p": "aeru/js/world.js",
-   "s": 29174,
-   "h": "635bde8a82a00a8a9487f720914608fda230bb1e8be6c93bfb472022300bfe76"
+   "s": 29474,
+   "h": "ba811f00288826907971626e547aecdbd49ed20d9c83960bcc2f34b72931b931"
   },
   {
    "p": "aeru/js/zahnstadt.js",
@@ -2594,8 +2644,8 @@
   },
   {
    "p": "aeru/style.css",
-   "s": 28838,
-   "h": "08a9e276d033a6fe80967a6314203bc7429771c80a1d8dcde71cb6e4cb30665c"
+   "s": 45141,
+   "h": "ce7908b039d50c5506c22970e141407ffd9b22ecec0db82eddb94f05a1754c4a"
   },
   {
    "p": "aeru/sw.js",
@@ -26429,8 +26479,8 @@
   },
   {
    "p": "guides/aeru.json",
-   "s": 45390,
-   "h": "ba271ed331cd18220ac1eb1a14a7024c9f6969b9726960e4dfaa0704798f8ce7"
+   "s": 47074,
+   "h": "3f68da84b187fc386da0553379b03f52473e671e09dc554b7bc800e66da1984e"
   },
   {
    "p": "guides/anmacha-flipper.json",
@@ -45865,7 +45915,7 @@
   {
    "p": "sync/catalog.json",
    "s": 245043,
-   "h": "334c80f9346a577afcec1f29ff89fdaeb215fae2b456c3d506d426841a37a677"
+   "h": "ed19e0809cdfd00226f090ec2476a1e0ff40770b445bf72b05918310f6532c83"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",

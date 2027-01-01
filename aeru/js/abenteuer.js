@@ -49,8 +49,8 @@ export class Abenteuer {
   update(dt, H) {
     this.t += dt; const t = this.t, G = this.G, hp = H.pos;
     for (const q of this.P) { if (q.weg) continue; const d = hypot(hp.x - q.p.x, hp.z - q.p.z); q.g.visible = d < 90; if (d > 90) continue; q.b.rotation.y = t * 1.3 + q.i; q.g.position.y = q.p.y + 1 + sin(t * 1.8 + q.i) * 0.14; if (d < 1.9 && abs(hp.y - q.p.y) < 2.6 && this.frei()) this.seite(q); }
-    const S = this.start; if (S && !this.rn && !this.weg) { if (this.nah(S.p, 2.1)) { if (!S.nah && this.frei()) { S.nah = 1; this.laufMenue(); } } else if (hypot(hp.x - S.p.x, hp.z - S.p.z) > 4.5) S.nah = 0; }
-    const R = this.ring; if (R) { const d = hypot(hp.x - R.p.x, hp.z - R.p.z); R.c.g.visible = d < 90; if (d < 50) { R.c.update(dt); const z = d < 9 ? atan2(hp.x - R.p.x, hp.z - R.p.z) : R.ry; R.c.g.rotation.y += atan2(sin(z - R.c.g.rotation.y), cos(z - R.c.g.rotation.y)) * min(1, dt * 4); } if (this.nah(R.p, 2.9)) { if (!R.nah && this.frei() && !this.rn && !this.weg) { R.nah = 1; this.pokalMenue(); } } else if (d > 5) R.nah = 0; }
+    const S = this.start; if (S && !this.rn && !this.weg) { if (this.nah(S.p, 2.1)) { if (this.frei()) G.sprich(S, S.p, 'Sternenlauf', 'Starten', () => this.laufMenue()); } else if (hypot(hp.x - S.p.x, hp.z - S.p.z) > 4.5) S.nah = 0; }
+    const R = this.ring; if (R) { const d = hypot(hp.x - R.p.x, hp.z - R.p.z); R.c.g.visible = d < 90; if (d < 50) { R.c.update(dt); const z = d < 9 ? atan2(hp.x - R.p.x, hp.z - R.p.z) : R.ry; R.c.g.rotation.y += atan2(sin(z - R.c.g.rotation.y), cos(z - R.c.g.rotation.y)) * min(1, dt * 4); } if (this.nah(R.p, 2.9)) { if (this.frei() && !this.rn && !this.weg) G.sprich(R, R.p, R.K.n, 'Ansprechen', () => this.pokalMenue()); } else if (d > 5) R.nah = 0; }
     if (this.rn) this.rennen(dt, H); if (this.weg) this.unterwegs(dt, H);
   }
   /* ---------- Bilderbuch */

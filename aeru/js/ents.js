@@ -38,6 +38,7 @@ export const FOE = {
   lochmaul: { m: 'lochmaul', s: 0.95, weak: 'flame', ai: 'big', sp: 1.5, r: 9, n: 'Lochmaul', hp: 1, radiert: 1 },
   irrlicht: { m: 'wisp', s: 0.7, weak: 'charge', ai: 'fly', sp: 3, r: 12, n: 'Grauschimmer' },
 };
+const NAMEN = { wimbel: 'Kapitänin Wimbel', layla: 'Layla', gero: 'Gero', minka: 'Minka', korallina: 'Korallina', abyssa: 'Abyssa' };
 const V = new T.Vector3(), V2 = new T.Vector3(), M = new T.Matrix4(), Q = new T.Quaternion(), E = new T.Euler(), S1 = new T.Vector3(1, 1, 1);
 
 /* ---------- Geometrien */
@@ -93,7 +94,7 @@ export class Ents {
       else { o = new T.Group(); const metal = k === 'eisen', b = new T.Mesh(new T.BoxGeometry(1.2, 0.75, 0.85), metal ? new T.MeshStandardMaterial({ color: '#8a929a', metalness: 0.85, roughness: 0.35 }) : new T.MeshStandardMaterial({ map: tex('wood_d'), color: '#c88a50', roughness: 0.8 })); b.position.y = 0.38; o.add(b); const lid = new T.Mesh(new T.CylinderGeometry(0.42, 0.42, 1.2, 12, 1, false, 0, PI).rotateZ(PI / 2), b.material); lid.position.y = 0.75; o.add(lid); for (const s of [-0.4, 0.4]) { const band = new T.Mesh(new T.BoxGeometry(0.1, 0.8, 0.9), new T.MeshStandardMaterial({ color: metal ? '#5a6068' : '#d8a840', metalness: 0.9, roughness: 0.3 })); band.position.set(s, 0.42, 0); o.add(band); } }
       o.position.copy(p); o.rotation.y = (i * 1.7) % 6; o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); this.g.add(o); this.breaks.push({ id: 'b' + i, k, o, p, val, hp: k === 'truhe' ? 3 : 1, dead: false, wob: 0 }); }
     // Gegner
-    for (const [i, q] of (L.foes || []).entries()) { const d = FOE[q[0]]; if (!d) continue; const p = this.pos(q[1]); if (d.tief) p.y += (i * 1.7) % 4; const c = new Creature(d.m, { tint: d.tint, scale: d.s }); c.g.position.copy(p); c.g.rotation.y = Math.random() * 6; scene.add(c.g); this.foes.push({ i, id: 'f' + i, d, c, home: p.clone(), p: c.g.position, yaw: c.g.rotation.y, st: 'idle', t: Math.random() * 3, cd: 1 + Math.random(), r: q[2] ?? 4, hp: d.hp || 1, dead: false, val: q[3] ?? (d.weak === 'both' ? 1 : 2), fy: d.ai === 'fly' && !d.tief ? 2.6 : 0, fixed: q[4] }); }
+    for (const [i, q] of (L.foes || []).entries()) this.gegner(i, q, scene);
     // Wollis
     for (const [i, q] of (L.fodder || []).entries()) { const p = this.pos(q); const c = new Creature('wolli', { scale: 1.2 }); c.g.position.copy(p); scene.add(c.g); this.fodder.push({ c, p: c.g.position, home: p.clone(), yaw: Math.random() * 6, t: Math.random() * 4, dead: false, run: 0 }); }
     // Eierdiebe (laufen eine Runde, sobald Aeru nahe kommt)
@@ -110,6 +111,7 @@ export class Ents {
     for (const q of L.doors || []) { const p = this.pos(q[0]), ang = q[1] || 0, o = new T.Mesh(new T.BoxGeometry(q[2] || 4, 4, 0.5), new T.MeshStandardMaterial({ color: '#7a828c', metalness: 0.9, roughness: 0.4 })); o.position.set(p.x, p.y + 2, p.z); o.rotation.y = ang; o.castShadow = true; scene.add(o); const c = this.W.addBox(p.x, p.z, (q[2] || 4) / 2, 0.35, p.y + 4, ang, { th: 4.2 }); this.doors.push({ o, c, p, dead: false, id: 'tor' + this.doors.length }); }
     this.gemsDone(); scene.add(this.g);
   }
+  gegner(i, q, scene, id) { const d = FOE[q[0]]; if (!d) return; const p = q[1].isVector3 ? q[1].clone() : this.pos(q[1]); if (d.tief) p.y += (i * 1.7) % 4; const c = new Creature(d.m, { tint: d.tint, scale: d.s }); c.g.position.copy(p); c.g.rotation.y = Math.random() * 6; scene.add(c.g); this.foes.push({ i, id: id || 'f' + i, d, c, home: p.clone(), p: c.g.position, yaw: c.g.rotation.y, st: 'idle', t: Math.random() * 3, cd: 1 + Math.random(), r: q[2] ?? 4, hp: d.hp || 1, dead: false, val: q[3] ?? (d.weak === 'both' ? 1 : 2), fy: d.ai === 'fly' && !d.tief ? 2.6 : 0, fixed: q[4] }); }
   portal(q, scene) {
     const p = this.pos(q.at), ry = q.ry ?? 0, G = new T.Group(); G.position.copy(p); G.rotation.y = ry;
     const ring = new T.Mesh(new T.TorusGeometry(2.4, 0.42, 10, 32), new T.MeshStandardMaterial({ map: tex('stone_d'), normalMap: tex('stone_n', false), color: '#e8dcc8', roughness: 0.8 })); ring.position.y = 2.6; ring.castShadow = true; G.add(ring);
@@ -152,14 +154,14 @@ export class Ents {
     for (const s of this.shots) { if (!s.on) continue; const d = dt * zl; s.t += d; s.p.addScaledVector(s.v, d); s.v.y -= s.g * d; s.o.position.copy(s.p); if (s.p.distanceTo(V.set(hp.x, hp.y + 0.5, hp.z)) < 0.75) { s.on = false; s.o.visible = false; G.hit(s.p); } if (s.t > 4 || s.p.y < this.W.terrain(s.p.x, s.p.z)) { s.on = false; s.o.visible = false; f.dust(s.p.x, s.p.y, s.p.z, 3, 0.5, s.col); } }
     // Drachen: Berührung befreit
     for (const d of this.dragons) { if (fern(d.p, d.c, 100)) continue; if (d.free) d.c.update(dt); if (!d.free && hypot(hp.x - d.p.x, hp.z - d.p.z) < 2.3 && abs(hp.y - d.p.y) < 2.5 && (!this.L.zappel || G.uhr.stop) && (!this.L.halb || G.stift.an)) G.freeDragon(d); if (!d.free) { if (this.L.zappel || this.L.halb) { /* uhr.js, stift.js */ } else if (d.mensch) { d.shell.children.forEach((s, i) => { if (!i) s.position.y = 2.95 + sin(t * 2.2 + d.p.x) * 0.12; else { const a = t * 0.5 + i * 1.57; s.position.set(sin(a) * 0.75, 0.5 + (i % 2) * 0.9 + sin(t + i) * 0.15, cos(a) * 0.75); } }); d.c.update(dt * 0.25); } else if (this.L.zeugen) { d.shell.scale.set(1 + sin(t * 1.7 + d.p.x) * 0.04, 1 + cos(t * 1.9 + d.p.x) * 0.04, 1 + sin(t * 2.1) * 0.04); d.c.update(dt * 0.3); } else d.shell.material.emissiveIntensity = 0.25 + sin(t * 2 + d.p.x) * 0.1; } }
-    for (const n of this.npcs) { n.c.update(dt); const d = hypot(hp.x - n.p.x, hp.z - n.p.z); if (d < 2.6 && abs(hp.y - n.p.y) < 2) { if (!n.near) { n.near = 1; G.npc(n); } } else if (d > 4) n.near = 0; n.c.g.rotation.y = damp(n.c.g.rotation.y, d < 8 ? atan2(hp.x - n.p.x, hp.z - n.p.z) : n.q.ry ?? 0, 3, dt); }
+    for (const n of this.npcs) { n.c.update(dt); const d = hypot(hp.x - n.p.x, hp.z - n.p.z); if (d < 2.6 && abs(hp.y - n.p.y) < 2) G.sprich(n, n.p, NAMEN[n.q.id.replace(/\d+$/, '')] || '', 'Ansprechen', () => G.npc(n)); else if (d > 4) n.nah = 0; n.c.g.rotation.y = damp(n.c.g.rotation.y, d < 8 ? atan2(hp.x - n.p.x, hp.z - n.p.z) : n.q.ry ?? 0, 3, dt); }
     // Portale
     for (const p of this.portals) { const d = hypot(hp.x - p.p.x, hp.z - p.p.z); if (d < 2.2 && abs(hp.y - p.p.y) < 2.5) { if (!p.in) { p.in = 1; G.portal(p); } } else if (d > 3.5) p.in = 0; p.near = d < 14; }
     // Leuchtpfeile → Superansturm
     for (const s of this.strips) { const [d, u] = segD(hp.x, hp.z, s.a.x, s.a.z, s.b.x, s.b.z); if (d < 1.6 && h.charging && h.on) { if (h.superT <= 0) G.sfx('super'); h.superT = 2.6; } s.I.material.opacity = 0.55 + sin(t * 8) * 0.35; }
     for (const w of this.winds) if (hypot(hp.x - w.p.x, hp.z - w.p.z) < w.r && hp.y < w.p.y + w.h + 4 && hp.y > w.p.y - 1) { if (h.st === 'glide') h.wind = 7; else if (h.st === 'air') h.vel.y = max(h.vel.y, 5); if (Math.random() < 0.4) f.p(0, hp.x + (Math.random() - 0.5) * 2, hp.y, hp.z + (Math.random() - 0.5) * 2, 0, 9, 0, 0.5, 0.1, '#e8fbff', 0.7); }
   }
-  nearestGem(p) { const z = this.G.abent?.ziel(p) || this.G.auf?.ziel(p); if (z) return z; let b = null, bd = 1e9; for (const g of this.gems) { if (g.taken) continue; const d = hypot(g.x - p.x, g.z - p.z) + abs(g.y - p.y) * 0.5; if (d < bd) { bd = d; b = g; } } return b; }
+  nearestGem(p) { const z = this.G.karte?.zielPos() || this.G.abent?.ziel(p) || this.G.auf?.ziel(p); if (z) return z; let b = null, bd = 1e9; for (const g of this.gems) { if (g.taken) continue; const d = hypot(g.x - p.x, g.z - p.z) + abs(g.y - p.y) * 0.5; if (d < bd) { bd = d; b = g; } } return b; }
   /* ---------- Gegnerverhalten */
   foe(e, dt, h) {
     const c = e.c, d = e.d, G = this.G; if (e.dead) { if (e.st !== 'gone') { e.t += dt; c.update(dt); if (e.t > 1.1) { c.g.visible = false; e.st = 'gone'; } } return; }
@@ -192,7 +194,7 @@ export class Ents {
   /* ---------- Angriffe von Aeru */
   flame(from, dir, range = 3.7) { // Kegel ~35°
     const G = this.G, hitIn = (p, y0, rr = 0.6) => { V.set(p.x - from.x, 0, p.z - from.z); const d = V.length(); if (d > range + rr || abs((y0 ?? p.y) + 0.5 - from.y) > (G.H.st === 'swim' ? 3.2 : 1.8)) return false; V.normalize(); return V.dot(dir) > 0.78 || d < 0.9; };
-    for (const e of this.foes) if (!e.dead && hitIn(e.p, e.p.y + e.fy)) { if (e.d.weak === 'charge') { if (!e.ping || this.t - e.ping > 0.6) { e.ping = this.t; this.fx.spark(e.p.x, e.p.y + 0.8, e.p.z, '#ffffff', 10, 5); G.sfx('pling'); G.toast(`${e.d.n}: Feuer prallt ab – nimm Anlauf mit dem Ansturm!`, 'tip-' + e.d.m); } } else this.kill(e, 'flame'); }
+    for (const e of this.foes) if (!e.dead && hitIn(e.p, e.p.y + e.fy)) { if (e.d.weak === 'charge' && !G.H.superF) { if (!e.ping || this.t - e.ping > 0.6) { e.ping = this.t; this.fx.spark(e.p.x, e.p.y + 0.8, e.p.z, '#ffffff', 10, 5); G.sfx('pling'); G.toast(`${e.d.n}: Feuer prallt ab – nimm Anlauf mit dem Ansturm!`, 'tip-' + e.d.m); } } else this.kill(e, 'flame'); }
     for (const w of this.fodder) if (!w.dead && hitIn(w.p)) this.roast(w);
     for (const b of this.breaks) if (!b.dead && b.k === 'korb' && hitIn(b.p)) this.smash(b);
     for (const s of this.thieves) if (!s.done && hitIn(s.p, s.p.y, 0.4)) G.catchThief(s);
@@ -209,9 +211,9 @@ export class Ents {
   bash(p) { const G = this.G; for (const b of this.breaks) if (!b.dead && hypot(b.p.x - p.x, b.p.z - p.z) < 1.9 && abs(b.p.y - p.y) < 1.5) this.smash(b); for (const e of this.foes) if (!e.dead && hypot(e.p.x - p.x, e.p.z - p.z) < 2 && abs(e.p.y - p.y) < 1.5) this.kill(e, 'bash'); }
   // Treffer mit Stärke n (Zauber): Große und Wächter halten mehr aus
   treffer(e, n) { if (e.dead) return; if (e.boss) return this.kratz(e, n); this.kill(e, 'bash'); }
-  kratz(e, n = 1) { const t = this.t; if (e.kt > t) return; e.kt = t + 0.55; e.hp -= n; e.c.flash(1); e.c.play('hit'); this.G.sfx('k_wucht'); this.G.shake(0.2); this.fx.spark(e.p.x, e.p.y + 1, e.p.z, '#fff2c0', 16, 6); if (e.hp <= 0) { e.boss = 0; this.kill(e, 'bash'); } else this.G.ui.promptOn(`<b>${e.d.n}</b><span>${'◆'.repeat(Math.ceil(e.hp))}</span>`); }
+  kratz(e, n = 1) { const t = this.t; if (e.kt > t) return; e.kt = t + 0.55; e.hp -= n * (n < 3 ? this.G.tasche?.stark('atk') || 1 : 1); e.c.flash(1); e.c.play('hit'); this.G.sfx('k_wucht'); this.G.shake(0.2); this.fx.spark(e.p.x, e.p.y + 1, e.p.z, '#fff2c0', 16, 6); if (e.hp <= 0) { e.boss = 0; this.kill(e, 'bash'); } else this.G.ui.promptOn(`<b>${e.d.n}</b><span>${'◆'.repeat(Math.ceil(e.hp))}</span>`); }
   kill(e, how) { if (e.boss) return this.kratz(e); if (this.G.kampf?.statt(e, how)) return; e.dead = true; e.t = 0; e.c.play('die'); this.G.sfx(how === 'flame' ? 'verkohlt' : 'rums'); this.fx.spark(e.p.x, e.p.y + 0.8, e.p.z, how === 'flame' ? '#ff8a30' : '#fff2c0', 14, 6); if (how === 'flame') e.c.mat.userData.u.uTint.value.set('#3a2a24'); this.fx.dust(e.p.x, e.p.y, e.p.z, 6, 1); this.G.foeDown(e); this.spill(e.p.x, e.p.y + e.fy, e.p.z, e.val, e.id); }
-  roast(w) { w.dead = true; w.c.g.visible = false; this.G.sfx('puff'); this.fx.dust(w.p.x, w.p.y + 0.2, w.p.z, 8, 0.7, '#ffffff'); const o = flyMesh(); o.position.copy(w.p); this.g.add(o); this.flies.push({ o, x: w.p.x, y: w.p.y + 0.4, z: w.p.z, t: 0, ph: Math.random() * 6, got: 0 }); }
+  roast(w) { this.G.mehr?.zaehl('wolli'); w.dead = true; w.c.g.visible = false; this.G.sfx('puff'); this.fx.dust(w.p.x, w.p.y + 0.2, w.p.z, 8, 0.7, '#ffffff'); const o = flyMesh(); o.position.copy(w.p); this.g.add(o); this.flies.push({ o, x: w.p.x, y: w.p.y + 0.4, z: w.p.z, t: 0, ph: Math.random() * 6, got: 0 }); }
   smash(b) { b.dead = true; b.o.visible = false; this.G.sfx(b.k === 'krug' ? 'scherben' : b.k === 'korb' ? 'korb' : 'truhe'); this.fx.spark(b.p.x, b.p.y + 0.4, b.p.z, '#ffe8b0', 12, 5); this.fx.dust(b.p.x, b.p.y, b.p.z, 6, 0.9, b.k === 'krug' ? '#d89060' : '#c8a070'); this.spill(b.p.x, b.p.y, b.p.z, b.val, b.id); this.G.broke(b); }
   // Spielstand anwenden: genommene Steine/befreite Drachen/gefangene Diebe ausblenden
   apply(pr) { const g = new Set(pr.g), d = new Set(pr.d), e = new Set(pr.e); for (const q of this.gems) if (g.has(q.id)) q.taken = true; for (const q of this.dragons) if (d.has(q.id)) { q.free = true; q.shell.visible = false; if (q.mensch) q.c.mat.userData.u.uTint.value.set('#ffffff'); } for (const s of this.thieves) if (e.has(s.id)) { s.done = true; s.c.g.visible = false; } }
