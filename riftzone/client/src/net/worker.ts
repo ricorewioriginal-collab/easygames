@@ -64,7 +64,7 @@ function onHost(msg: HostMsg): void {
 }
 
 self.onmessage = (ev: MessageEvent) => {
-  const msg = ev.data as CreateMsg | HostMsg | { type: 'input'; data: ArrayBuffer } | { type: 'pause'; paused: boolean } | { type: 'leave' } | { type: 'test'; amount: number };
+  const msg = ev.data as CreateMsg | HostMsg | { type: 'input'; data: ArrayBuffer } | { type: 'pause'; paused: boolean } | { type: 'leave' } | { type: 'test'; amount?: number; at?: [number, number] };
   if (msg.type === 'host' || msg.type === 'hopen' || msg.type === 'hdata' || msg.type === 'hgone') return onHost(msg);
   if (msg.type === 'create') {
     useMap(msg.cfg.map);
@@ -89,9 +89,13 @@ self.onmessage = (ev: MessageEvent) => {
       if (c !== undefined) room.onBinary(c, msg.data);
     }
   } else if (msg.type === 'test') {
-    // Nur für Browser-Tests (e2e): eigene Figur treffen, um Tod und Rückkehr zu prüfen
+    // Nur für Browser-Tests (e2e): eigene Figur treffen (Tod und Rückkehr) oder an einen Ort stellen
     const me = room?.playerFor('me');
-    if (me && me.alive) room!.match.damage(me, msg.amount, -1, -1, false, 0, me.body.x, me.body.z, true);
+    if (me?.alive && msg.at) {
+      const [x, z] = msg.at;
+      Object.assign(me.body, { x, z, y: room!.match.world.terrain.height(x, z), vx: 0, vy: 0, vz: 0, mode: 3 });
+    }
+    if (me?.alive && msg.amount) room!.match.damage(me, msg.amount, -1, -1, false, 0, me.body.x, me.body.z, true);
   } else if (msg.type === 'pause') {
     paused = msg.paused;
   } else if (msg.type === 'leave') {

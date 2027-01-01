@@ -215,7 +215,7 @@ export class Session {
   }
 
   private canPredict(b: Body): boolean {
-    return b.mode !== Mode.Bus && b.mode !== Mode.Dead && b.mode !== Mode.Vehicle;
+    return b.mode !== Mode.Bus && b.mode !== Mode.Dead && b.mode !== Mode.Vehicle && b.mode !== Mode.Hide;
   }
 
   private reconcile(f: Frame): void {

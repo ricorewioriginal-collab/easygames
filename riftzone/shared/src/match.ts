@@ -27,8 +27,9 @@ import {
 import { Rng, clamp, dist2 } from './math';
 import { rulesOf, type ModeRules } from './modes';
 import { MAP, POIS } from './mapdef';
-import { Prop } from './props';
-import { Body, bodyHeight, fallDamage, newBody, stepBody, wishDir, MoveEv } from './movement';
+import { Prop, isHideout } from './props';
+import { CHAT, CHAT_GAP, CHAT_RALLY } from './chat';
+import { Body, bodyHeight, fallDamage, newBody, startZip, stepBody, wishDir, MoveEv } from './movement';
 import { Ability, HEROES, SWAP_CALM, SWAP_CD, SWAP_TIME, abilitySpeed, heroOfOutfit } from './heroes';
 import { Kind, Mat, harvestMat, isBuilt, makePiece, type Piece } from './pieces';
 import { Act, Btn, Mode, Phase, actA, actB, actCode, emptyInput, packAct, type Cosmetics, type MatchConfig, type PlacementResult, type PlayerInput, type RosterEntry } from './types';
@@ -152,6 +153,15 @@ export interface Player {
   seal: boolean;
   /** Notfallset: Fortschritt der Selbsthilfe */
   selfT: number;
+  /** Versteck: Bauteil (−1 = keins) und Einstiegspunkt, dorthin geht es wieder hinaus */
+  hide: number;
+  hideX: number;
+  hideY: number;
+  hideZ: number;
+  /** Bot: genau das will er nehmen (Gegenstand ≥ 0, Bauteil als −(id + 2), −1 = egal), wie ein Mensch, der darauf zielt */
+  focus: number;
+  /** letzter Schnellchat (Spielzeit) */
+  chatT: number;
 }
 
 export interface GroundItem {
@@ -239,6 +249,8 @@ export type MatchEvent =
   | { t: 'hero'; pid: number; hero: number }
   /** Markierung fürs Team: k 0 = Ort, 1 = Gegner, 2 = Beute (item = Gegenstand) */
   | { t: 'ping'; pid: number; team?: number; k: number; x: number; y: number; z: number; item: number }
+  /** Schnellchat (chat.ts): nur fürs Team, am Treffpunkt (all) für alle in der Nähe */
+  | { t: 'chat'; pid: number; k: number; team?: number; all?: boolean; x?: number; z?: number }
   /** Geräte-Effekt: k 0 = Stoßwelle, 1 = Rauch, 2 = Flaschenrift, 3 = Automat/Werkbank */
   | { t: 'fx'; k: number; x: number; y: number; z: number };
 
@@ -386,6 +398,12 @@ export class Match {
       reviveT: 0,
       reviveTarget: -1,
       vehicle: -1,
+      hide: -1,
+      hideX: 0,
+      hideY: 0,
+      hideZ: 0,
+      focus: -1,
+      chatT: -10,
       seat: -1,
       emote: -1,
       emoteT: 0,
@@ -472,10 +490,11 @@ export class Match {
       }
     }
     // Fahrzeuge
-    this.content.vehicles.forEach((s, i) => {
+    this.content.vehicles.forEach((s) => {
       if (!rng.chance(0.75)) return;
       const y = this.world.terrain.height(s.x, s.z);
-      this.vehicles.push(newVehicle(i, s.x, y, s.z, s.yaw));
+      // Kennung = Platz in der Liste: überall wird mit vehicles[id] nachgeschlagen (sonst steigt man in einen fremden Wagen ein)
+      this.vehicles.push(newVehicle(this.vehicles.length, s.x, y, s.z, s.yaw));
     });
     for (const p of this.players) {
       p.body.mode = Mode.Bus;
@@ -710,9 +729,16 @@ export class Match {
   pushInput(pid: number, input: PlayerInput): void {
     const p = this.byId.get(pid);
     if (!p) return;
-    if (input.seq <= p.lastSeq) return;
-    if (p.queue.length > 12) p.queue.splice(0, p.queue.length - 12);
+    // Pakete wiederholen die letzten Eingaben: auch schon wartende zählen nur einmal,
+    // sonst wirkt ein Tastendruck doppelt (einsteigen und sofort wieder aussteigen)
+    if (input.seq <= Math.max(p.lastSeq, p.queue.at(-1)?.seq ?? 0)) return;
     p.queue.push(input);
+    if (p.queue.length > 12) {
+      // Rückstand kürzen, Tastendrücke daraus behalten
+      const old = p.queue.splice(0, p.queue.length - 12);
+      const lost = old.flatMap((o) => o.actions);
+      if (lost.length) p.queue[0] = { ...p.queue[0]!, actions: [...lost, ...p.queue[0]!.actions] };
+    }
   }
 
   private nextInput(p: Player): PlayerInput {
@@ -857,6 +883,14 @@ export class Match {
       }
     }
 
+    // Versteck: Springen oder Feuern springt heraus; wird es zerstört, steht man im Freien
+    if (b.mode === Mode.Hide) {
+      const pc = this.world.pieces[p.hide];
+      if (!pc || !pc.alive || (pressed & (Btn.Jump | Btn.Fire)) !== 0) this.leaveHide(p);
+      b.prevBtn = inp.buttons;
+      return;
+    }
+
     // Emote abbrechen bei Bewegung
     if (p.emote >= 0) {
       p.emoteT -= DT;
@@ -914,7 +948,7 @@ export class Match {
       }
     }
 
-    if (b.mode === Mode.Swim || b.mode === Mode.Freefall || b.mode === Mode.Glide || b.mode === Mode.Climb) {
+    if (b.mode === Mode.Swim || b.mode === Mode.Freefall || b.mode === Mode.Glide || b.mode === Mode.Climb || b.mode === Mode.Zip) {
       p.useT = 0;
       p.burstLeft = 0;
     } else {
@@ -994,6 +1028,9 @@ export class Match {
       case Act.Ability:
         if (!downed) this.useAbility(p);
         break;
+      case Act.Chat:
+        this.chat(p, A);
+        break;
       case Act.Ping:
         this.ping(p);
         break;
@@ -1056,8 +1093,10 @@ export class Match {
   // ---------------- Interaktion ----------------
 
   /** Was würde „Interagieren“ jetzt tun? (für Hinweise) */
-  interactTarget(p: Player): { type: 'item' | 'door' | 'chest' | 'ammo' | 'vehicle' | 'exit' | 'revive' | 'vending' | 'bench'; id: number } | null {
+  interactTarget(p: Player): { type: 'item' | 'door' | 'chest' | 'ammo' | 'vehicle' | 'exit' | 'revive' | 'vending' | 'bench' | 'zip' | 'hide' | 'unhide'; id: number } | null {
     const b = p.body;
+    if (b.mode === Mode.Hide) return { type: 'unhide', id: p.hide };
+    if (b.mode === Mode.Zip) return null;
     if (b.mode === Mode.Vehicle) return { type: 'exit', id: p.vehicle };
     if (b.mode === Mode.Downed || b.mode === Mode.Dead || b.mode === Mode.Bus) return null;
     // Wiederbeleben
@@ -1065,15 +1104,34 @@ export class Match {
       if (q === p || q.team !== p.team || q.body.mode !== Mode.Downed || !q.alive) continue;
       if (dist2(q.body.x, q.body.z, b.x, b.z) < REVIVE_RANGE * REVIVE_RANGE && Math.abs(q.body.y - b.y) < 2) return { type: 'revive', id: q.id };
     }
+    if (p.bot && p.focus !== -1) {
+      const it = p.focus >= 0 ? this.items.find((i) => i.id === p.focus) : undefined;
+      if (it) return it.alive && dist2(it.x, it.z, b.x, b.z) < 2.4 * 2.4 && Math.abs(it.y - b.y) < 1.8 ? { type: 'item', id: it.id } : null;
+      const pc = p.focus < -1 ? this.world.pieces[-p.focus - 2] : undefined;
+      if (pc?.alive && pc.state === 0) {
+        if (pc.kind === Kind.Door) return { type: 'door', id: pc.id };
+        const d = Math.hypot(clamp(b.x, pc.x - pc.hx, pc.x + pc.hx) - b.x, clamp(b.z, pc.z - pc.hz, pc.z + pc.hz) - b.z);
+        return d < INTERACT_RANGE && Math.abs(pc.y - (b.y + 1)) < 2.2 ? { type: pc.kind === Kind.Chest ? 'chest' : 'ammo', id: pc.id } : null;
+      }
+      return null;
+    }
     // Fahrzeuge
     for (const v of this.vehicles) {
       if (!v.alive) continue;
       if (dist2(v.x, v.z, b.x, b.z) < 3.6 * 3.6 && Math.abs(v.y - b.y) < 2.5 && v.seats.some((s) => s < 0)) return { type: 'vehicle', id: v.id };
     }
+    // Seilrutschen: id = Rutsche × 2 + Ende
+    for (let i = 0; i < this.world.zips.length; i++) {
+      const z = this.world.zips[i]!;
+      for (let e = 0; e < 2; e++) {
+        const dy = (e ? z.y1 : z.y0) - b.y;
+        if (dist2(e ? z.x1 : z.x0, e ? z.z1 : z.z0, b.x, b.z) < 3 * 3 && dy > 0 && dy < 7) return { type: 'zip', id: i * 2 + e };
+      }
+    }
     // Blickrichtung
     const fx = -Math.sin(p.yaw),
       fz = -Math.cos(p.yaw);
-    let best: { type: 'item' | 'door' | 'chest' | 'ammo' | 'vending' | 'bench'; id: number } | null = null;
+    let best: { type: 'item' | 'door' | 'chest' | 'ammo' | 'vending' | 'bench' | 'hide'; id: number } | null = null;
     let bestScore = Infinity;
     this.world.query(b.x - INTERACT_RANGE, b.z - INTERACT_RANGE, b.x + INTERACT_RANGE, b.z + INTERACT_RANGE, (pc) => {
       if (!pc.alive) return;
@@ -1082,16 +1140,18 @@ export class Match {
         isAmmo = pc.kind === Kind.AmmoBox && pc.state === 0;
       const isVend = pc.kind === Kind.Prop && pc.style === Prop.Vending && pc.state < 3,
         isBench = pc.kind === Kind.Prop && pc.style === Prop.Bench2;
-      if (!isDoor && !isChest && !isAmmo && !isVend && !isBench) return;
+      const isHide = pc.kind === Kind.Prop && isHideout(pc.style) && b.mode === Mode.Ground;
+      if (!isDoor && !isChest && !isAmmo && !isVend && !isBench && !isHide) return;
+      if (isHide && this.players.some((q) => q.hide === pc.id && q.body.mode === Mode.Hide)) return;
       const cx = clamp(b.x, pc.x - pc.hx, pc.x + pc.hx),
         cz = clamp(b.z, pc.z - pc.hz, pc.z + pc.hz);
       const d = Math.hypot(cx - b.x, cz - b.z);
       if (d > INTERACT_RANGE || Math.abs(pc.y - (b.y + 1)) > 2.2) return;
       const facing = ((pc.x - b.x) * fx + (pc.z - b.z) * fz) / (Math.hypot(pc.x - b.x, pc.z - b.z) || 1);
-      const score = d - facing * 0.8 + (isDoor ? 0.6 : 0);
+      const score = d - facing * 0.8 + (isDoor ? 0.6 : isHide ? 1 : 0);
       if (score < bestScore) {
         bestScore = score;
-        best = { type: isDoor ? 'door' : isChest ? 'chest' : isAmmo ? 'ammo' : isVend ? 'vending' : 'bench', id: pc.id };
+        best = { type: isDoor ? 'door' : isChest ? 'chest' : isAmmo ? 'ammo' : isVend ? 'vending' : isBench ? 'bench' : 'hide', id: pc.id };
       }
     });
     for (const it of this.items) {
@@ -1114,6 +1174,36 @@ export class Match {
     if (!t) return;
     const b = p.body;
     switch (t.type) {
+      case 'zip':
+        startZip(b, this.world.zips[t.id >> 1]!, t.id & 1);
+        p.build = false;
+        p.useT = 0;
+        p.emote = -1;
+        this.sfx(Sfx.Glide, p);
+        break;
+      case 'hide': {
+        const pc = this.world.pieces[t.id]!;
+        p.hide = pc.id;
+        p.hideX = b.x;
+        p.hideY = b.y;
+        p.hideZ = b.z;
+        b.mode = Mode.Hide;
+        b.x = pc.x;
+        b.y = pc.y - pc.hy;
+        b.z = pc.z;
+        b.vx = b.vy = b.vz = 0;
+        b.crouch = true;
+        p.build = false;
+        p.useT = p.reloadT = 0;
+        p.burstLeft = 0;
+        p.emote = -1;
+        p.aiming = p.firing = false;
+        this.sfx(Sfx.Door, p);
+        break;
+      }
+      case 'unhide':
+        this.leaveHide(p);
+        break;
       case 'exit':
         this.exitVehicle(p);
         break;
@@ -1210,6 +1300,29 @@ export class Match {
       default:
         break;
     }
+  }
+
+  /** Versteck verlassen: zurück an den Einstiegspunkt */
+  private leaveHide(p: Player): void {
+    const b = p.body;
+    b.x = p.hideX;
+    b.y = p.hideY;
+    b.z = p.hideZ;
+    b.vx = b.vy = b.vz = 0;
+    b.crouch = false;
+    b.mode = Mode.Ground;
+    p.hide = -1;
+    this.sfx(Sfx.Door, p);
+  }
+
+  /** Ruf ans Team: Bots kommen zu `pid`, bis die Zeit abläuft */
+  readonly rally = new Map<number, { pid: number; until: number }>();
+
+  private chat(p: Player, k: number): void {
+    if (k >= CHAT.length || this.time - p.chatT < CHAT_GAP) return;
+    p.chatT = this.time;
+    this.events.push({ t: 'chat', pid: p.id, k, team: p.team, all: !!this.rules.peace, x: p.body.x, z: p.body.z });
+    if (CHAT_RALLY.includes(k) && !this.rules.peace) this.rally.set(p.team, { pid: p.id, until: this.time + 20 });
   }
 
   private nextRarity(p: Player): number {
@@ -1672,7 +1785,7 @@ export class Match {
         dz = q.body.z - z;
       const d = Math.hypot(dx, dy, dz);
       if (d > R) continue;
-      if (q.body.mode === Mode.Vehicle) continue;
+      if (q.body.mode === Mode.Vehicle || q.body.mode === Mode.Hide) continue;
       const k = 24 * (1 - (d / R) * 0.45);
       const h = Math.hypot(dx, dz) || 1;
       q.body.vx = (dx / h) * k * 0.9;
@@ -2044,7 +2157,7 @@ export class Match {
   useAbility(p: Player): void {
     const h = HEROES[p.hero];
     const b = p.body;
-    if (!h || p.abilCd > 0 || !p.alive || b.mode === Mode.Downed || b.mode === Mode.Dead || b.mode === Mode.Bus || b.mode === Mode.Vehicle || this.phase !== Phase.Play) return;
+    if (!h || p.abilCd > 0 || !p.alive || b.mode === Mode.Downed || b.mode === Mode.Dead || b.mode === Mode.Bus || b.mode === Mode.Vehicle || b.mode === Mode.Zip || b.mode === Mode.Hide || this.phase !== Phase.Play) return;
     const [fx, fz] = wishDir(p.yaw, 0, 1);
     const onFoot = b.mode === Mode.Ground || b.mode === Mode.Air || b.mode === Mode.Slide || b.mode === Mode.Swim;
     const team = (r: number): Player[] =>
@@ -2209,6 +2322,7 @@ export class Match {
   }
 
   private knock(p: Player, killer: number, wid: number, head: boolean, cause: Cause): void {
+    if (p.body.mode === Mode.Hide) this.leaveHide(p);
     if (p.body.mode === Mode.Vehicle) this.exitVehicle(p);
     p.body.mode = Mode.Downed;
     p.body.crouch = false;
@@ -2227,6 +2341,7 @@ export class Match {
 
   eliminate(p: Player, killer: number, wid: number, head: boolean, cause: Cause): void {
     if (!p.alive) return;
+    if (p.body.mode === Mode.Hide) this.leaveHide(p);
     if (p.body.mode === Mode.Vehicle) this.exitVehicle(p);
     p.alive = false;
     p.hp = 0;
@@ -2463,7 +2578,7 @@ export class Match {
       const sp = Math.abs(v.speed);
       if (sp > 7) {
         for (const q of this.players) {
-          if (!q.alive || q.vehicle === v.id || q.body.mode === Mode.Dead || q.body.mode === Mode.Bus || q.body.mode === Mode.Vehicle) continue;
+          if (!q.alive || q.vehicle === v.id || q.body.mode === Mode.Dead || q.body.mode === Mode.Bus || q.body.mode === Mode.Vehicle || q.body.mode === Mode.Hide) continue;
           if (dist2(q.body.x, q.body.z, v.x, v.z) < (VEHICLE_RADIUS + 0.5) ** 2 && Math.abs(q.body.y - v.y) < 1.6) {
             const drv = v.seats[0]!;
             this.damage(q, sp * 2.2, drv >= 0 ? drv : -1, 101, false, Cause.Vehicle, v.x, v.z);

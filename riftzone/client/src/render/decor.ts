@@ -1,6 +1,7 @@
 // Dekoration ohne Kollision: Windmühlenflügel, Antennen, Kran, Leuchtfeuer, Brunnen, Sonnenschirme,
 // Satellitenschüsseln, Leuchtschilder, Straßenlaternen, Rohre. Animierte Teile drehen sich.
 import * as THREE from 'three';
+import type { Zip } from '../../../shared/src/world';
 import type { Decor } from '../../../shared/src/worldgen';
 
 const lam = (c: number, e = 0): THREE.MeshLambertMaterial => new THREE.MeshLambertMaterial({ color: c, emissive: e ? c : 0, emissiveIntensity: e });
@@ -11,7 +12,27 @@ export class DecorView {
   private readonly lights: THREE.MeshLambertMaterial[] = [];
   private t = 0;
 
-  constructor(list: readonly Decor[]) {
+  constructor(list: readonly Decor[], zips: readonly Zip[] = []) {
+    // Seile der Seilrutschen mit leuchtenden Kugeln, damit man sie von weitem sieht
+    const rope = lam(0x20242f),
+      bead = lam(0x3ff2ff, 0.8);
+    this.lights.push(bead);
+    for (const z of zips) {
+      const a = new THREE.Vector3(z.x0, z.y0, z.z0),
+        b = new THREE.Vector3(z.x1, z.y1, z.z1);
+      const d = b.clone().sub(a),
+        L = d.length();
+      const g = new THREE.Group();
+      g.position.copy(a).addScaledVector(d, 0.5);
+      g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+      g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, L, 6), rope));
+      const n = Math.floor(L / 14);
+      const beads = new THREE.InstancedMesh(new THREE.SphereGeometry(0.13, 8, 6), bead, n);
+      const m = new THREE.Matrix4();
+      for (let i = 0; i < n; i++) beads.setMatrixAt(i, m.makeTranslation(0, (i + 0.5) * (L / n) - L / 2, 0));
+      g.add(beads);
+      this.group.add(g);
+    }
     for (const d of list) {
       const o = this.make(d);
       if (!o) continue;

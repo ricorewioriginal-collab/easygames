@@ -1169,6 +1169,12 @@ table.stats th {
   cursor: pointer;
 }
 
+/* Mitte wechselt zwischen Emotes und Schnellchat */
+.wheel .mid {
+  color: var(--rift, #3ff2ff);
+  font-weight: 800;
+}
+
 /* ---------- Ergebnis ---------- */
 .result-place {
   font-size: clamp(48px, 10vw, 110px);

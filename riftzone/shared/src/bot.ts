@@ -4,9 +4,11 @@
 import { BUILD_COST, DT, EYE_HEIGHT, MAP_SIZE, PLAYER_RADIUS, WATER_LEVEL } from './constants';
 import { AMMO_MAX, DropKind, GRENADE_ID, consumable, weapon } from './items';
 import { Rng, angleDiff, clamp, dist2, wrapAngle } from './math';
+import { findPath, type PathPoint } from './botpath';
 import { POIS } from './mapdef';
 import { Kind } from './pieces';
 import { Act, Btn, Mode, Phase, packAct, type PlayerInput } from './types';
+import type { Vehicle } from './vehicle';
 import { SHOULDER, SLOT_COUNT, type Match, type Player } from './match';
 
 const enum St {
@@ -80,6 +82,28 @@ interface Brain {
   nadeCd: number;
   stuckN: number;
   progT: number;
+  /** Fahrt: Fahrzeug, zu dem er läuft oder in dem er sitzt (−1 = keins), Ziel, Rückwärtsgang, Pause bis zur nächsten */
+  ride: number;
+  rideX: number;
+  rideZ: number;
+  rideT: number;
+  backT: number;
+  backN: number;
+  rideCd: number;
+  /** Gesuchter Weg (botpath.ts), nächster Punkt, Frist je Punkt, Pause bis zur nächsten Suche */
+  path: PathPoint[] | null;
+  pathI: number;
+  pathT: number;
+  pathCd: number;
+  /** Fortschritt: Punkt, den er zuletzt deutlich verlassen hat, und seit wann er dort herumläuft */
+  anX: number;
+  anZ: number;
+  anT: number;
+  /** kein Weg gefunden: Hindernis voraus mit der Spitzhacke einreißen */
+  smashT: number;
+  /** Beuteziel und seit wann er es verfolgt: nach einer Frist gibt er auf */
+  lootId: number;
+  lootT: number;
   /** Ziele, an denen der Bot hängen blieb (Gegenstände ≥ 0, Kisten als -(id+1)) */
   ignore: number[];
 }
@@ -104,7 +128,8 @@ function brainFor(m: Match, p: Player): Brain {
     const rng = new Rng((m.cfg.seed ^ (p.id * 2654435761)) >>> 0);
     const skill = clamp(Math.round(m.cfg.botSkill + rng.range(-0.6, 0.6)), 0, 2);
     b = {
-      seq: 0,
+      // neues Gehirn nach Rückkehr: weiterzählen, sonst verwirft das Match alle Eingaben als veraltet und der Bot steht still
+      seq: p.lastSeq,
       skill,
       st: St.Drop,
       rng,
@@ -161,6 +186,23 @@ function brainFor(m: Match, p: Player): Brain {
       nadeCd: rng.range(2, 8),
       stuckN: 0,
       progT: 0,
+      ride: -1,
+      rideX: 0,
+      rideZ: 0,
+      rideT: 0,
+      backT: 0,
+      backN: 0,
+      rideCd: 0,
+      path: null,
+      pathI: 0,
+      pathT: 0,
+      pathCd: 0,
+      anX: 0,
+      anZ: 0,
+      anT: 0,
+      smashT: 0,
+      lootId: -1,
+      lootT: 0,
       ignore: [],
     };
     chooseDrop(m, p, b);
@@ -315,6 +357,8 @@ function visibleEnemy(m: Match, p: Player, b: Brain): Player | null {
   const cand: [number, Player][] = [];
   for (const q of m.players) {
     if (!q.alive || q.team === p.team || q.body.mode === Mode.Bus || q.body.mode === Mode.Dead) continue;
+    // im Versteck unsichtbar – außer der Bot hat gerade gesehen, wie der Gegner hineinging
+    if (q.body.mode === Mode.Hide && !(q.id === b.enemy && m.time - b.seenT < 1)) continue;
     const d2 = dist2(q.body.x, q.body.z, ex, ez);
     if (d2 > view * view) continue;
     // Blickfeld (außer bei Angreifer oder sehr nah)
@@ -331,10 +375,79 @@ function visibleEnemy(m: Match, p: Player, b: Brain): Player | null {
   return null;
 }
 
+/** Weg suchen (höchstens zwei Bots je Tick, damit das Spiel flüssig bleibt) */
+const budget = { m: null as Match | null, tick: -1, n: 0 };
+function route(m: Match, p: Player, b: Brain, tx: number, ty: number | null, tz: number): boolean {
+  if (budget.m !== m || budget.tick !== m.tick) {
+    budget.m = m;
+    budget.tick = m.tick;
+    budget.n = 0;
+  }
+  if (budget.n >= 2) return false;
+  budget.n++;
+  const q = p.body;
+  b.path = findPath(m.world, q.x, q.y, q.z, tx, ty, tz);
+  b.pathI = 0;
+  b.pathT = 2.5;
+  b.pathCd = b.path ? 1 : 3;
+  b.detourT = b.avoidT = b.anT = 0;
+  return true;
+}
+
+/** Dem gefundenen Weg folgen: Richtung zum nächsten Punkt oder null, wenn er zu Ende ist. */
+function follow(m: Match, p: Player, b: Brain, inp: PlayerInput): number | null {
+  const path = b.path;
+  if (!path) return null;
+  const q = p.body;
+  // weitester Punkt in Reichweite, damit er Kurven nicht eckig läuft
+  for (let i = Math.min(path.length - 1, b.pathI + 3); i >= b.pathI; i--) {
+    const n = path[i]!;
+    if (Math.hypot(n.x - q.x, n.z - q.z) < 0.55 && Math.abs(n.y - q.y) < 1.2) {
+      b.pathI = i + 1;
+      b.pathT = 1.6;
+      break;
+    }
+  }
+  b.pathT -= DT;
+  const n = path[b.pathI];
+  if (!n || b.pathT <= 0) {
+    b.path = null;
+    return null;
+  }
+  const want = Math.atan2(-(n.x - q.x), -(n.z - q.z));
+  if (n.jump && b.jumpCd <= 0 && q.mode === Mode.Ground && Math.hypot(n.x - q.x, n.z - q.z) < 1) {
+    inp.buttons |= Btn.Jump;
+    b.jumpCd = 0.5;
+  }
+  if (b.interactCd <= 0 && (m.tick + p.id) % 3 === 0) {
+    const h = m.world.raycast(q.x, q.y + 0.9, q.z, -Math.sin(want), 0, -Math.cos(want), 1.6, false);
+    if (h.piece >= 0 && m.world.pieces[h.piece]!.kind === Kind.Door) {
+      p.focus = -(h.piece + 2);
+      inp.actions.push(packAct(Act.InteractPress));
+      b.interactCd = 0.6;
+    }
+  }
+  return want;
+}
+
 /** Richtung zum Ziel mit einfachem Ausweichen (Taster nach vorn, links, rechts). */
-function steer(m: Match, p: Player, b: Brain, tx: number, tz: number, inp: PlayerInput): number {
+function steer(m: Match, p: Player, b: Brain, tx: number, tz: number, inp: PlayerInput, nav = false): number {
   const bx = p.body.x,
     bz = p.body.z;
+  if (nav) {
+    const w = follow(m, p, b, inp);
+    if (w !== null) return w;
+    // kommt seit über einer Sekunde nicht vom Fleck: Weg suchen
+    if (Math.hypot(bx - b.anX, bz - b.anZ) > 2.5 || p.body.mode !== Mode.Ground) {
+      b.anX = bx;
+      b.anZ = bz;
+      b.anT = 0;
+    } else if ((b.anT += DT) > 1.2 && b.pathCd <= 0 && route(m, p, b, tx, null, tz)) {
+      if (!b.path) b.smashT = 3;
+      const w2 = follow(m, p, b, inp);
+      if (w2 !== null) return w2;
+    }
+  }
   let want = Math.atan2(-(tx - bx), -(tz - bz));
   if (b.detourT > 0) {
     b.detourT -= DT;
@@ -357,9 +470,11 @@ function steer(m: Match, p: Player, b: Brain, tx: number, tz: number, inp: Playe
     } else if (f < 3.1) {
       const l = probe(want + 0.75),
         r = probe(want - 0.75);
-      b.avoid = l >= r ? 0.75 : -0.75;
-      if (Math.max(l, r) < 1.5) b.avoid *= 2;
-      b.avoidT = 0.5;
+      // bei der einmal gewählten Seite bleiben, solange dort Platz ist (sonst zappelt er hin und her)
+      const keep = b.avoidT > 0 && (b.avoid > 0 ? l : r) > 1.8;
+      if (!keep) b.avoid = l >= r ? 0.75 : -0.75;
+      if (Math.max(l, r) < 1.5) b.avoid = Math.sign(b.avoid) * 1.5;
+      b.avoidT = 0.7;
       // Nur über niedrige Hindernisse springen/klettern
       if (f < 1.2 && b.jumpCd <= 0) {
         const dx = -Math.sin(want),
@@ -467,7 +582,8 @@ function moveRel(b: Brain, want: number, inp: PlayerInput, speed = 1): void {
 
 /** Sichtlinie zum Gegner prüfen (gestaffelt) und letzte bekannte Position merken. */
 function updateSight(m: Match, p: Player, b: Brain, e: Player): void {
-  if ((m.tick + p.id) % 3 === 0) b.los = m.world.lineOfSight(p.body.x, p.body.y + EYE_HEIGHT, p.body.z, e.body.x, e.body.y + 1.3, e.body.z) && !m.smokeBetween(p.body.x, p.body.z, e.body.x, e.body.z);
+  if (e.body.mode === Mode.Hide) b.los = false;
+  else if ((m.tick + p.id) % 3 === 0) b.los = m.world.lineOfSight(p.body.x, p.body.y + EYE_HEIGHT, p.body.z, e.body.x, e.body.y + 1.3, e.body.z) && !m.smokeBetween(p.body.x, p.body.z, e.body.x, e.body.z);
   if (b.los) {
     b.seenT = m.time;
     b.seenX = e.body.x;
@@ -575,7 +691,7 @@ function guardThink(m: Match, p: Player): PlayerInput {
     let best: Player | null = null,
       bd = 52 * 52;
     for (const q of m.players) {
-      if (!q.alive || q.npc || q.body.mode === Mode.Bus || q.body.mode === Mode.Downed || q.body.mode === Mode.Freefall || q.body.mode === Mode.Glide) continue;
+      if (!q.alive || q.npc || q.body.mode === Mode.Bus || q.body.mode === Mode.Downed || q.body.mode === Mode.Hide || q.body.mode === Mode.Freefall || q.body.mode === Mode.Glide) continue;
       const d = dist2(q.body.x, q.body.z, body.x, body.z);
       if (d < bd && dist2(q.body.x, q.body.z, p.homeX, p.homeZ) < 75 * 75) {
         bd = d;
@@ -639,6 +755,8 @@ export function botThink(m: Match, p: Player): PlayerInput {
   b.coverCd -= DT;
   b.nadeCd -= DT;
   b.crouchT -= DT;
+  b.pathCd -= DT;
+  p.focus = -1;
   // Schaden bemerkt?
   const hpNow = p.hp + p.shield;
   if (hpNow < b.lastHp - 0.5) b.hurtT = 2.5;
@@ -670,6 +788,15 @@ export function botThink(m: Match, p: Player): PlayerInput {
       return inp;
     }
     case Mode.Vehicle:
+      ride(m, p, b, inp);
+      inp.yaw = b.yaw;
+      inp.pitch = b.pitch;
+      return inp;
+    case Mode.Zip:
+      b.yaw = Math.atan2(-body.vx, -body.vz);
+      inp.yaw = b.yaw;
+      return inp;
+    case Mode.Hide:
       inp.actions.push(packAct(Act.InteractPress));
       return inp;
     case Mode.Dead:
@@ -783,10 +910,15 @@ export function botThink(m: Match, p: Player): PlayerInput {
         break;
       }
       const d = Math.hypot(q.body.x - body.x, q.body.z - body.z);
-      const want = steer(m, p, b, q.body.x, q.body.z, inp);
+      b.goalX = q.body.x;
+      b.goalZ = q.body.z;
+      b.goalY = q.body.y;
+      if (floors(m, p, b, d, inp)) break;
+      const want = steer(m, p, b, q.body.x, q.body.z, inp, true);
       lookToward(b, want, DT);
       if (d > 1.6) {
         inp.mz = 1;
+        if (d > 8) inp.buttons |= Btn.Sprint;
         stuckCheck(p, b, inp, true);
       } else inp.buttons |= Btn.Interact;
       break;
@@ -913,6 +1045,18 @@ function decide(m: Match, p: Player, b: Brain, enemy: Player | null): void {
     b.goalY = it.y;
     return;
   }
+  // Ruf im Schnellchat: zum Rufer kommen
+  const call = m.rally.get(p.team);
+  if (call && call.until > m.time && call.pid !== p.id) {
+    const q = m.byId.get(call.pid);
+    if (q?.alive && dist2(q.body.x, q.body.z, body.x, body.z) > 9 * 9) {
+      b.st = St.Wander;
+      b.goalX = q.body.x + b.rng.range(-4, 4);
+      b.goalZ = q.body.z + b.rng.range(-4, 4);
+      b.wanderT = 3;
+      return;
+    }
+  }
   // Teamführer folgen
   const lead = m.players.find((q) => q.team === p.team && q.alive && q.id < p.id && q.body.mode !== Mode.Downed);
   if (lead && dist2(lead.body.x, lead.body.z, body.x, body.z) > 35 * 35) {
@@ -936,6 +1080,185 @@ function decide(m: Match, p: Player, b: Brain, enemy: Player | null): void {
       b.goalX = clamp(z.tx + Math.cos(a) * z.tr * 0.6, 60, MAP_SIZE - 60);
       b.goalZ = clamp(z.tz + Math.sin(a) * z.tr * 0.6, 60, MAP_SIZE - 60);
     }
+  }
+}
+
+/** Ziel auf einem anderen Stockwerk: Wegsuche über Treppen und Türen, sonst mit der Spitzhacke durch Dach oder Decke.
+ *  true = diese Eingabe steht schon fest. */
+function floors(m: Match, p: Player, b: Brain, d: number, inp: PlayerInput): boolean {
+  const body = p.body;
+  const dy = b.goalY - body.y;
+  if (Math.abs(dy) < 1.8 || d > 14 || body.mode !== Mode.Ground) return false;
+  // Treppen, Türen, Absätze: findet die Wegsuche
+  if (!b.path && b.pathCd <= 0) route(m, p, b, b.goalX, b.goalY, b.goalZ);
+  if (b.path) return false;
+  // nach oben führt kein Weg: dieses Beutestück vergessen
+  if (dy > 0 && b.st === St.Loot && b.pathCd > 1) b.lootT = 0;
+  if (dy < 0 && d < 2.2) {
+    // darüber: Loch schlagen
+    const h = m.world.raycast(body.x, body.y + 0.5, body.z, 0, -1, 0, 1.2, false);
+    if (h.piece >= 0 && m.world.pieces[h.piece]!.destructible) {
+      b.wantSlot = 0;
+      b.pitch = Math.max(-1.45, b.pitch - DT * 6);
+      if (p.sel === 0 && b.pitch < -1.3) inp.buttons |= Btn.Fire;
+      return true;
+    }
+  }
+  return false;
+}
+
+/** Lange Wege abkürzen: freies Fahrzeug, Platz beim fahrenden Teamkameraden oder Seilrutsche in der Nähe. */
+function shortcut(m: Match, p: Player, b: Brain, d: number, inp: PlayerInput): [number, number] | null {
+  if (b.st !== St.Rotate && b.st !== St.Wander) return null;
+  const body = p.body;
+  b.rideCd -= DT;
+  // Ziel merken, solange er zum Fahrzeug läuft
+  if (b.ride >= 0) {
+    const v = m.vehicles[b.ride];
+    const vd = v ? Math.hypot(v.x - body.x, v.z - body.z) : Infinity;
+    if (!v || !v.alive || vd > 95 || (b.rideT += DT) > 20 || !boardable(m, p, v)) {
+      b.ride = -1;
+      b.rideCd = 15;
+      return null;
+    }
+    if (vd < 3.2 && b.interactCd <= 0) {
+      inp.actions.push(packAct(Act.InteractPress));
+      b.interactCd = 0.6;
+      b.rideX = b.goalX;
+      b.rideZ = b.goalZ;
+      b.rideT = b.backT = b.backN = 0;
+    }
+    return [v.x, v.z];
+  }
+  if (b.rideCd > 0 || body.mode !== Mode.Ground) return null;
+  b.rideCd = 1;
+  for (const v of m.vehicles) {
+    if (!v.alive || v.hp < 250) continue;
+    const vd = Math.hypot(v.x - body.x, v.z - body.z);
+    const mate = v.seats[0]! >= 0;
+    // Umweg zum Wagen nur, wenn er sich gegenüber dem Fußweg lohnt
+    if (vd > (mate ? 18 : Math.min(80, d * 0.35)) || Math.abs(v.y - body.y) > 12 || (!mate && d < 110) || Math.abs(v.speed) > 3 || !boardable(m, p, v)) continue;
+    b.ride = v.id;
+    b.rideT = 0;
+    return [v.x, v.z];
+  }
+  if (d < 90) return null;
+  for (const z of m.world.zips)
+    for (const e of [0, 1]) {
+      const ax = e ? z.x1 : z.x0,
+        az = e ? z.z1 : z.z0;
+      const zd = Math.hypot(ax - body.x, az - body.z);
+      if (zd > 45 || zd + Math.hypot((e ? z.x0 : z.x1) - b.goalX, (e ? z.z0 : z.z1) - b.goalZ) > d - 40) continue;
+      b.rideCd = 0;
+      if (zd < 2.6 && b.interactCd <= 0) {
+        inp.actions.push(packAct(Act.InteractPress));
+        b.interactCd = 0.8;
+      }
+      return [ax, az];
+    }
+  return null;
+}
+
+/** Freier Platz und niemand vom Gegner an Bord? */
+function boardable(m: Match, p: Player, v: Vehicle): boolean {
+  return v.seats.some((s) => s < 0) && v.seats.every((s) => s < 0 || m.byId.get(s)?.team === p.team);
+}
+
+/** Im Fahrzeug: fahren (mit Hindernis- und Wassertastern, Rückwärtsgang) oder als Beifahrer schießen. */
+function ride(m: Match, p: Player, b: Brain, inp: PlayerInput): void {
+  const v = m.vehicles[p.vehicle];
+  const leave = (): void => {
+    if (b.interactCd > 0) return;
+    inp.actions.push(packAct(Act.InteractPress));
+    b.interactCd = 0.6;
+    b.ride = -1;
+    b.rideCd = 20;
+    b.thinkCd = 0;
+  };
+  if (!v || b.ride !== v.id) return leave();
+  if ((m.tick + p.id) % 9 === 0) {
+    const e = visibleEnemy(m, p, b);
+    if (e && e.id !== b.enemy) b.reaction = SKILL.react[b.skill]! * 1.4;
+    b.enemy = e ? e.id : -1;
+  }
+  const e = b.enemy >= 0 ? m.byId.get(b.enemy) : undefined;
+  const ed = e ? Math.hypot(e.body.x - v.x, e.body.z - v.z) : Infinity;
+  if (p.seat > 0) {
+    // Beifahrer: mitfahren, solange jemand lenkt
+    if (v.seats[0]! < 0) return leave();
+    if (e) {
+      updateSight(m, p, b, e);
+      const s = bestWeaponSlot(p, ed);
+      if (s > 0 && p.sel !== s) inp.actions.push(packAct(Act.Slot, s));
+      b.reaction -= DT;
+      const err = aimAt(p, b, e, DT, false);
+      if (b.los) tryFire(p, b, ed, err, inp, false);
+    } else lookToward(b, v.yaw, DT);
+    return;
+  }
+  // Ziel nicht mehr im nächsten Kreis: neu entscheiden
+  const z = m.zone;
+  if (m.phase === Phase.Play && m.tick % 30 === p.id % 30 && Math.hypot(b.rideX - z.tx, b.rideZ - z.tz) > z.tr) {
+    const a = b.rng.range(0, Math.PI * 2);
+    b.rideX = clamp(z.tx + Math.cos(a) * z.tr * 0.4, 20, MAP_SIZE - 20);
+    b.rideZ = clamp(z.tz + Math.sin(a) * z.tr * 0.4, 20, MAP_SIZE - 20);
+  }
+  const dx = b.rideX - v.x,
+    dz = b.rideZ - v.z;
+  const d = Math.hypot(dx, dz);
+  const sp = Math.abs(v.speed);
+  const storm = Math.hypot(v.x - z.cx, v.z - z.cz) > z.r;
+  b.rideT += DT;
+  // Ankunft, Gefecht, fast kaputt oder festgefahren: anhalten und raus
+  if (d < 16 || (ed < 55 && !storm && weaponCount(p) > 0) || v.hp < 140 || b.backN > 4 || b.rideT > 90) {
+    if (sp < 5) leave();
+    else inp.mz = v.speed > 0 ? -1 : 1;
+    return;
+  }
+  if (b.backT > 0) {
+    b.backT -= DT;
+    inp.mz = -1;
+    inp.mx = b.avoid > 0 ? 1 : -1;
+    return;
+  }
+  // Strecke voraus: Hindernisse und tiefes Wasser
+  const look = clamp(8 + sp, 9, 24);
+  const free = (a: number): number => {
+    const fx = -Math.sin(a),
+      fz = -Math.cos(a);
+    for (let s = 4; s <= look; s += 4) if (m.world.terrain.height(v.x + fx * s, v.z + fz * s) < WATER_LEVEL - 0.6 && m.world.groundAt(v.x + fx * s, v.z + fz * s, 0.5, v.y + 1).h < WATER_LEVEL - 0.6) return s - 4;
+    let t = look;
+    for (const side of [-1.1, 1.1]) t = Math.min(t, m.world.raycast(v.x - fz * side, v.y + 1, v.z + fx * side, fx, 0.04, fz, look).t);
+    return t;
+  };
+  if ((m.tick + p.id) % 3 === 0) {
+    const want = Math.atan2(-dx, -dz);
+    let best = want,
+      bs = -Infinity;
+    for (const o of [0, 0.3, -0.3, 0.65, -0.65, 1.1, -1.1, 1.7, -1.7]) {
+      const f = free(want + o);
+      const s = f / look - Math.abs(o) * 0.28 - Math.abs(angleDiff(v.yaw, want + o)) * 0.06;
+      if (s > bs) {
+        bs = s;
+        best = want + o;
+      }
+      if (o === 0 && f >= look) break;
+    }
+    b.yaw = wrapAngle(best);
+    b.noSightT = free(v.yaw);
+  }
+  const turn = angleDiff(v.yaw, b.yaw);
+  inp.mx = clamp(-turn * 2.2, -1, 1);
+  // vor Hindernissen und in Kurven langsamer
+  const limit = Math.min(b.noSightT < look * 0.8 ? Math.max(5, b.noSightT * 0.8) : 24, Math.abs(turn) > 0.8 ? 8 : 24, d < 45 ? Math.max(6, d * 0.4) : 24);
+  inp.mz = v.speed < limit ? 1 : -0.6;
+  if (sp < 1.2) b.stuckT += DT;
+  else b.stuckT = 0;
+  if (b.stuckT > 1) {
+    b.stuckT = 0;
+    b.backT = 1.1;
+    b.backN++;
+    b.avoid = b.backN % 2 ? 1 : -1;
   }
 }
 
@@ -966,7 +1289,30 @@ function move(m: Match, p: Player, b: Brain, inp: PlayerInput, enemy: Player | n
     }
   }
   const d = Math.hypot(b.goalX - body.x, b.goalZ - body.z);
-  if (b.st === St.Loot && d < 2.1 && Math.abs(b.goalY - body.y) < 2.2) {
+  if (b.st === St.Loot) {
+    const id = b.goalItem >= 0 ? b.goalItem : -(b.goalPiece + 1);
+    if (id !== b.lootId) {
+      b.lootId = id;
+      b.path = null;
+      b.lootT = 6 + d / 3 + Math.abs(b.goalY - body.y);
+    }
+    b.lootT -= DT;
+    if (b.lootT <= 0) {
+      // zu lange vergeblich versucht: dieses Ziel vergessen
+      b.ignore.push(id);
+      if (b.ignore.length > 40) b.ignore.shift();
+      b.lootId = -1e9;
+      b.st = St.Wander;
+      b.wanderT = 0;
+      b.thinkCd = 0;
+      return;
+    }
+    if (floors(m, p, b, d, inp)) return;
+  }
+  // Munition, Material und Splitter sammelt man im Darüberlaufen ein, nur Gegenstände und Kisten per Taste
+  const auto = b.st === St.Loot && b.goalItem >= 0 && m.items.find((i) => i.id === b.goalItem)?.kind !== DropKind.Item;
+  if (b.st === St.Loot && !auto && d < 2.1 && Math.abs(b.goalY - body.y) < 1.8) {
+    p.focus = b.goalItem >= 0 ? b.goalItem : -(b.goalPiece + 2);
     if (b.interactCd <= 0) {
       inp.actions.push(packAct(Act.InteractPress));
       b.interactCd = 0.4;
@@ -1012,8 +1358,22 @@ function move(m: Match, p: Player, b: Brain, inp: PlayerInput, enemy: Player | n
     }
   }
   b.harvestT -= DT;
-  if (d > 1.2) {
-    const want = steer(m, p, b, b.goalX, b.goalZ, inp);
+  if (d > (auto ? 0.5 : 1.2)) {
+    const via = enemy ? null : shortcut(m, p, b, d, inp);
+    const want = steer(m, p, b, via ? via[0] : b.goalX, via ? via[1] : b.goalZ, inp, true);
+    if (b.smashT > 0 && !b.path) {
+      // eingeschlossen: Wand, Zaun oder Kiste im Weg kaputtschlagen
+      b.smashT -= DT;
+      const a = Math.atan2(-(b.goalX - body.x), -(b.goalZ - body.z));
+      const h = m.world.raycast(body.x, body.y + 1, body.z, -Math.sin(a), 0, -Math.cos(a), 2.2, false);
+      if (h.piece >= 0 && m.world.pieces[h.piece]!.destructible && !enemy) {
+        b.wantSlot = 0;
+        lookToward(b, a, DT, 8);
+        b.pitch = -0.2;
+        if (p.sel === 0) inp.buttons |= Btn.Fire;
+        return;
+      }
+    }
     const ed = enemy ? Math.hypot(enemy.body.x - body.x, enemy.body.z - body.z) : Infinity;
     const inStorm = Math.hypot(body.x - m.zone.cx, body.z - m.zone.cz) > m.zone.r;
     if (enemy && b.los && b.st === St.Rotate && ed < (inStorm ? 12 : 35)) {
@@ -1027,8 +1387,9 @@ function move(m: Match, p: Player, b: Brain, inp: PlayerInput, enemy: Player | n
       stuckCheck(p, b, inp, true);
       return;
     }
-    lookToward(b, want, DT);
-    inp.mz = 1;
+    // Blick ruhig nachführen, die Beine gehen schon in die neue Richtung
+    lookToward(b, want, DT, 5);
+    moveRel(b, want, inp);
     // Sprinten über weite Strecken, im Wasser oder auf Rückzug
     if (d > 25 || b.st === St.Rotate || body.mode === Mode.Swim) inp.buttons |= Btn.Sprint;
     stuckCheck(p, b, inp, true);

@@ -18,6 +18,10 @@ export interface TouchContext {
   buildEnabled: boolean;
   falling: boolean;
   vehicle: boolean;
+  /** am Steuer: keine Waffentasten */
+  driver: boolean;
+  /** im Versteck oder an der Seilrutsche */
+  hidden: boolean;
   downed: boolean;
   weapon: boolean;
   dead: boolean;
@@ -39,7 +43,7 @@ export class TouchControls {
   private readonly btns = new Map<string, HTMLElement>();
   private readonly held = new Map<number, string>();
   private fireLook = new Map<number, [number, number]>();
-  private ctx: TouchContext = { interact: null, building: false, buildEnabled: true, falling: false, vehicle: false, downed: false, weapon: false, dead: false, bus: false, piece: 0, mat: 0 };
+  private ctx: TouchContext = { interact: null, building: false, buildEnabled: true, falling: false, vehicle: false, driver: false, hidden: false, downed: false, weapon: false, dead: false, bus: false, piece: 0, mat: 0 };
   visible = false;
   private crouchLatched = false;
   /** Zusätzliche Tippziele (z. B. Schnellzugriffsleiste); true = verbraucht */
@@ -107,17 +111,20 @@ export class TouchControls {
       b.classList.toggle('hidden', !on);
     };
     const play = !c.dead && !c.bus;
-    vis('fire', play && !c.falling && !c.downed);
-    vis('fireL', play && !c.falling && !c.downed && c.weapon && !c.building);
-    vis('aim', play && c.weapon && !c.building && !c.falling && !c.downed);
+    const armed = play && !c.driver && !c.hidden;
+    vis('fire', armed && !c.falling && !c.downed);
+    vis('fireL', armed && !c.falling && !c.downed && c.weapon && !c.building);
+    vis('aim', armed && c.weapon && !c.building && !c.falling && !c.downed);
     vis('jump', play && !c.downed);
-    vis('crouch', play && !c.vehicle);
-    vis('reload', play && c.weapon && !c.building && !c.falling);
-    vis('build', play && c.buildEnabled && !c.falling && !c.vehicle && !c.downed);
+    vis('crouch', play && !c.hidden && !c.vehicle);
+    vis('reload', armed && c.weapon && !c.building && !c.falling);
+    vis('build', armed && c.buildEnabled && !c.falling && !c.vehicle && !c.downed);
     for (const id of ['wall', 'floor', 'ramp', 'roof', 'mat', 'edit']) vis(id, play && c.building);
     vis('sprint', play && (c.vehicle || (!c.falling && !settings.data.touchSprintAuto)) && !c.downed);
     vis('interact', !!c.interact);
-    vis('ability', play && !c.downed && !c.vehicle);
+    // im Fahrzeug an den Rand, damit der Wagen und die Straße frei bleiben
+    this.btns.get('interact')!.classList.toggle('side', c.vehicle);
+    vis('ability', armed && !c.downed && !c.vehicle);
     if (c.interact !== prev.interact) this.btns.get('interact')!.firstElementChild!.innerHTML = c.interact ? icon('hand') + `<em>${escapeHtml(c.interact)}</em>` : '';
     const jb = this.btns.get('jump')!;
     jb.classList.toggle('hidden', !(play || c.bus));

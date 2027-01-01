@@ -125,6 +125,7 @@ const MODELS: Record<number, () => G[]> = {
     const g = new THREE.SphereGeometry(1, 14, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2).scale(0.8, 0.75, 2).translate(0, 0.8, 0);
     return [tint(g, 0xe8f0f4), box(WOOD, 0, 0.62, 0.5, 1.4, 0.06, 0.4), box(WOOD, 0, 0.62, -0.6, 1.3, 0.06, 0.4), tint(new THREE.TorusGeometry(1, 0.05, 6, 28).rotateX(Math.PI / 2).scale(0.8, 1, 2).translate(0, 0.82, 0), 0xe04a3a), box(LIGHT, 0.3, 0.88, 0, 0.06, 0.05, 2.2, 0.15)];
   },
+  [Prop.ZipPost]: () => [cyl(DARK, 0, 0.3, 0, 0.42, 0.34, 0.6, 12), cyl(STEEL, 0, 2.75, 0, 0.16, 0.13, 5, 12), box(0xffb02e, 0, 1.5, 0, 0.36, 0.5, 0.36), box(0xffb02e, 0, 3.6, 0, 0.34, 0.3, 0.34), cyl(DARK, 0, 5.2, 0, 0.3, 0.3, 0.18, 16), cyl(0x3ff2ff, 0, 5.34, 0, 0.2, 0.2, 0.12, 12)],
   [Prop.Bench2]: () => [box(0x39445a, 0, 0.45, 0, 1.9, 0.9, 0.9), box(0x59667f, 0, 0.94, 0, 2, 0.08, 1), box(0x2b3446, 0, 1.12, 0.42, 1.9, 0.36, 0.08), box(0xffb02e, 0, 0.72, -0.46, 1.9, 0.06, 0.03), box(0x3ff2ff, -0.5, 1.12, 0.37, 0.5, 0.22, 0.02), box(0xb64bff, 0.45, 1.02, -0.05, 0.6, 0.07, 0.2), cyl(STEEL, 0.75, 1.08, 0.1, 0.06, 0.06, 0.24, 10), cyl(0xe04a3a, 0.75, 1.22, 0.1, 0.09, 0.09, 0.06, 10)],
 };
 

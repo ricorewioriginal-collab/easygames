@@ -47,6 +47,14 @@ export class ThirdPersonCamera {
       wantDist = 46;
       wantShoulder = 0;
       wantH = 10;
+    } else if (mode === Mode.Hide) {
+      // über dem Versteck, damit man die Umgebung im Blick behält
+      wantDist = 4.2;
+      wantShoulder = 0;
+      wantH = 1.3;
+    } else if (mode === Mode.Zip) {
+      wantDist = 5;
+      wantShoulder = 0;
     } else if (mode === Mode.Dead) {
       wantDist = 12;
       wantShoulder = 0;

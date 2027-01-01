@@ -95,6 +95,23 @@ export function renderMapImage(colors: ColorMap, terrain: Terrain, world: World 
       g.fillRect((p.x - p.hx) * k, (p.z - p.hz) * k, p.hx * 2 * k, p.hz * 2 * k);
     }
   }
+  // Seilrutschen: gestrichelte Linie mit Punkten an den Masten
+  for (const z of world?.zips ?? []) {
+    g.strokeStyle = '#3ff2ff';
+    g.fillStyle = '#3ff2ff';
+    g.lineWidth = Math.max(1.5, 2.5 * k);
+    g.setLineDash([5, 4]);
+    g.beginPath();
+    g.moveTo(z.x0 * k, z.z0 * k);
+    g.lineTo(z.x1 * k, z.z1 * k);
+    g.stroke();
+    g.setLineDash([]);
+    for (const [x, y] of [[z.x0, z.z0], [z.x1, z.z1]] as const) {
+      g.beginPath();
+      g.arc(x * k, y * k, 3, 0, Math.PI * 2);
+      g.fill();
+    }
+  }
   // Raster A–H / 1–8
   g.strokeStyle = 'rgba(255,255,255,0.12)';
   g.lineWidth = 1;

@@ -22,7 +22,19 @@ const cellIndex = (cx: number, cz: number): number => {
 };
 const cellOf = (v: number): number => Math.floor(v / CELL) + 1;
 
+/** Seilrutsche: Seilenden oben an den beiden Masten. Fährt in beide Richtungen. */
+export interface Zip {
+  x0: number;
+  y0: number;
+  z0: number;
+  x1: number;
+  y1: number;
+  z1: number;
+}
+
 export class World {
+  /** Seilrutschen der Insel (worldgen.ts) */
+  readonly zips: Zip[] = [];
   readonly terrain: Terrain;
   readonly pieces: Piece[] = [];
   private readonly cells: number[][] = [];

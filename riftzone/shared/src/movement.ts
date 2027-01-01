@@ -33,7 +33,7 @@ import {
 import { clamp } from './math';
 import { Kind } from './pieces';
 import { Btn, Mode, type PlayerInput } from './types';
-import type { World } from './world';
+import type { World, Zip } from './world';
 
 export interface Body {
   x: number;
@@ -138,6 +138,10 @@ const LEDGE_PROBE = 1.7;
 const LEDGE_DROP = 1.6;
 const LEDGE_JUMP_UP = 1.3;
 const LEDGE_JUMP_FWD = 1.35;
+/** Seilrutsche: Tempo, Füße unter dem Seil, Abstand der Haltepunkte vom Mast */
+export const ZIP_SPEED = 17;
+export const ZIP_HANG = 2.1;
+const ZIP_INSET = 1;
 /** Kriechen mit Sprint (niedergeschlagen) */
 const DOWNED_SPRINT_MUL = 1.8;
 
@@ -158,6 +162,29 @@ export interface MoveOpts {
 
 export const bodyHeight = (b: Body): number =>
   b.mode === Mode.Downed ? DOWNED_HEIGHT : b.mode === Mode.Slide || b.crouch ? CROUCH_HEIGHT : PLAYER_HEIGHT;
+
+/** An die Seilrutsche hängen: am Ende `end` (0/1) einsteigen, Fahrt zum anderen Ende. */
+export function startZip(b: Body, z: Zip, end: number): void {
+  const a = end ? [z.x1, z.y1, z.z1] : [z.x0, z.y0, z.z0],
+    c = end ? [z.x0, z.y0, z.z0] : [z.x1, z.y1, z.z1];
+  const k = ZIP_INSET / Math.hypot(c[0]! - a[0]!, c[1]! - a[1]!, c[2]! - a[2]!);
+  const at = (i: number, t: number): number => a[i]! + (c[i]! - a[i]!) * t;
+  b.c0x = at(0, k);
+  b.c0y = at(1, k) - ZIP_HANG;
+  b.c0z = at(2, k);
+  b.c1x = at(0, 1 - k);
+  b.c1y = at(1, 1 - k) - ZIP_HANG;
+  b.c1z = at(2, 1 - k);
+  b.climbT = 0;
+  b.mode = Mode.Zip;
+  b.x = b.c0x;
+  b.y = b.c0y;
+  b.z = b.c0z;
+  b.vx = b.vy = b.vz = 0;
+  b.crouch = false;
+  b.airTime = 0;
+  b.kicked = false;
+}
 
 const tmpPos = { x: 0, z: 0 };
 const contact = { nx: 0, nz: 0, piece: -1, top: 0 };
@@ -298,7 +325,49 @@ export function stepBody(b: Body, input: PlayerInput, dt: number, world: World, 
     case Mode.Bus:
     case Mode.Vehicle:
     case Mode.Dead:
+    case Mode.Hide:
       return res;
+
+    case Mode.Zip: {
+      // climbT = zurückgelegte Strecke in Metern
+      const dx = b.c1x - b.c0x,
+        dy = b.c1y - b.c0y,
+        dz = b.c1z - b.c0z;
+      const L = Math.hypot(dx, dy, dz) || 1;
+      const sp = Math.min(ZIP_SPEED, 5 + b.climbT * 1.5);
+      b.climbT = Math.min(L, b.climbT + sp * dt);
+      const t = b.climbT / L;
+      b.x = b.c0x + dx * t;
+      b.y = b.c0y + dy * t;
+      b.z = b.c0z + dz * t;
+      b.vx = (dx / L) * sp;
+      b.vy = (dy / L) * sp;
+      b.vz = (dz / L) * sp;
+      tmpPos.x = b.x;
+      tmpPos.z = b.z;
+      if (b.climbT > 1.5 && world.pushOut(tmpPos, PLAYER_RADIUS, b.y, PLAYER_HEIGHT, contact)) {
+        // gebaute Wand im Weg: abprallen
+        b.x = tmpPos.x;
+        b.z = tmpPos.z;
+        b.vx *= -0.2;
+        b.vz *= -0.2;
+        b.vy = 0;
+        b.mode = Mode.Air;
+        b.canGlide = true;
+      } else if ((pressed & Btn.Jump) !== 0) {
+        // unterwegs abspringen, aus großer Höhe öffnet der Gleiter
+        b.vy = 5;
+        b.mode = Mode.Air;
+        b.canGlide = true;
+        res.ev |= MoveEv.Jump;
+      } else if (b.climbT >= L) {
+        b.vx *= 0.35;
+        b.vz *= 0.35;
+        b.vy = 1;
+        b.mode = Mode.Air;
+      }
+      return res;
+    }
 
     case Mode.Climb: {
       b.climbT += dt / CLIMB_TIME;
