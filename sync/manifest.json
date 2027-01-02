@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "82a6458d284e",
- "generated": "2027-01-02T06:19:15+00:00",
+ "version": "454880fc95db",
+ "generated": "2027-01-02T06:27:47+00:00",
  "commit": null,
  "pinned": false,
  "entry": "index.html",
@@ -11293,6 +11293,11 @@
    "h": "3373e86a33605b9f61b082441c2c68cb560eb801766f3231bc0096d9d0743bfc"
   },
   {
+   "p": "anmacha-quest-rpg/assets/mon/daemon.bin",
+   "s": 399304,
+   "h": "a07c9843bc38acd20f982ddee77044a5617a552fc82babf02500c042b073f3ef"
+  },
+  {
    "p": "anmacha-quest-rpg/assets/mon/dornthron.bin",
    "s": 467196,
    "h": "678a145ff0f572f6b7a5257eff07349cdbf8f232159c5fe078c00d515800c7ea"
@@ -11306,6 +11311,16 @@
    "p": "anmacha-quest-rpg/assets/mon/eye.bin",
    "s": 301412,
    "h": "6172cdbe277c973e825479728f3f2373d1dbcac17174c22578502c7958ee516e"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/fangblume.bin",
+   "s": 269808,
+   "h": "8ff422e2e388784cc09db164de04283b43de045511de4b2c0d77006f1ee64bdc"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/fgolem.bin",
+   "s": 362100,
+   "h": "61fb92dc28914542ea6b2639eb09daa602ed0b436ea1db82a10e1451a2952e08"
   },
   {
    "p": "anmacha-quest-rpg/assets/mon/frog.bin",
@@ -11338,6 +11353,11 @@
    "h": "6173eaa66078229631339a5abce2c698ece2660b73422e7e375ededce746e367"
   },
   {
+   "p": "anmacha-quest-rpg/assets/mon/greif.bin",
+   "s": 425524,
+   "h": "a1fe2d24834b4f01af2fbe2da7b36cbe4de509ca6008c583e10096c3b1990999"
+  },
+  {
    "p": "anmacha-quest-rpg/assets/mon/harpy.bin",
    "s": 310800,
    "h": "a1659d4b02fa3a677eb7b614c9d981faba404f2a6434b7c9c2ab31c56c64d1c7"
@@ -11361,6 +11381,11 @@
    "p": "anmacha-quest-rpg/assets/mon/krake.bin",
    "s": 529408,
    "h": "b060d5b0013faff0a2f97e935330b1c6392edddd53ee9dea6159b9ec0aad670a"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/kwolf.bin",
+   "s": 436072,
+   "h": "7ac22a137bbdc51bb8c66b465b6f9966a36d12ab43bc192f3a3edc5a4f048efb"
   },
   {
    "p": "anmacha-quest-rpg/assets/mon/licht1.bin",
@@ -11446,6 +11471,11 @@
    "p": "anmacha-quest-rpg/assets/mon/seepferd.bin",
    "s": 193732,
    "h": "9b3e4988a6d1d912de110b7494e21d41cbea785cd9566b4172a8f62b2ed79f32"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/sensenmann.bin",
+   "s": 445888,
+   "h": "fc90d5602835df03fd326c30fa91286f26b820169c483e51963bd963f1734847"
   },
   {
    "p": "anmacha-quest-rpg/assets/mon/serpent.bin",
@@ -17864,8 +17894,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/data.js",
-   "s": 56839,
-   "h": "883f54366f43b3e61815bc092ff942260175acd9bcb337bce5f56799a067f235"
+   "s": 58712,
+   "h": "f1fee8c6fef1c81ddd70eb2ef59266bbd800a206d2de4225b48a418169a70a7e"
   },
   {
    "p": "anmacha-quest-rpg/js/echtzeit.js",
@@ -18054,8 +18084,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/weltdaten.js",
-   "s": 11775,
-   "h": "15ae633b2b3951240ffb885933e08309fbcb871d8e7eb6feb5173aecb07e5441"
+   "s": 11948,
+   "h": "cd41a5d116bdc472722a72d51dc79487cab563defa1b2870db4b1f18de85a276"
   },
   {
    "p": "anmacha-quest-rpg/manifest.webmanifest",
@@ -47315,7 +47345,7 @@
   {
    "p": "sync/catalog.json",
    "s": 245125,
-   "h": "3a9ab00d1281dbd0b0190d1696d008ad6935c31fcdc6e517fed622cd968fc1e6"
+   "h": "2bc031d54dff7443f3dafe1e28c406116ee9cf96a7b1974c1ecab8926a15cefb"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
