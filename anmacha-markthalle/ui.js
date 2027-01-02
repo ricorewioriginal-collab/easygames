@@ -22,5 +22,6 @@ window.MarktUI = (() => {
   let last = null, sum = 0, tm = 0; function money(c, fmt) { if (last == null || Math.abs(c - last) > 5e7) { last = c; return; } const d = c - last; last = c; if (!d) return; sum += d; clearTimeout(tm); tm = setTimeout(() => { if (Math.abs(sum) < 1) { sum = 0; return; } const e = document.createElement('div'); e.className = 'mfly ' + (sum > 0 ? 'up' : 'dn'); e.textContent = (sum > 0 ? '+' : '−') + fmt(Math.abs(sum)); sum = 0; $('money').parentNode.appendChild(e); setTimeout(() => e.remove(), 1500); const b = $('money'); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }, 180); }
   // Große Einblendung: Stufe, Erfolg, Lieferung
   const bq = []; let bo = false; function banner(ic, t, d, pc) { bq.push([ic, t, d, pc]); if (!bo) nextB(); } function nextB() { const x = bq.shift(); if (!x) { bo = false; return; } bo = true; let e = $('banner'); if (!e) { e = document.createElement('div'); e.id = 'banner'; document.body.appendChild(e); } e.innerHTML = `<div class="bi">${x[3] ? `<img src="${x[3]}" alt="">` : svg(x[0]) || ''}</div><div><b></b><small></small></div>`; e.querySelector('b').textContent = x[1]; e.querySelector('small').textContent = x[2] || ''; e.className = ''; void e.offsetWidth; e.className = 'on'; setTimeout(() => { e.className = ''; setTimeout(nextB, 350); }, 3000); }
-  return { svg, pic, mpic, put, money, banner, deco };
+  const emo = e => svg(M[e.replace(/\uFE0F/g, '')]) || e;
+  return { svg, emo, pic, mpic, put, money, banner, deco };
 })();

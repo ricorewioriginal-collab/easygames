@@ -81,7 +81,7 @@ const Data = (() => {
     radio: { name: 'Marktradio', e: '📻', w: 1, h: 1, st: [], cap: 0, price: 15000, lvl: 1, col: '#3a3a4a', radio: 1 },
     pack: { name: 'Packtisch', e: '📦', w: 2, h: 1, st: [], cap: 0, price: 40000, lvl: 2, col: '#c8a06a', info: 'Öffnet deinen Online-Shop: Aufträge einsammeln, packen, abschicken.' },
     automat: { name: 'Snackautomat', e: '🍫', w: 1, h: 1, st: [], cap: 0, price: 70000, lvl: 3, col: '#c0392b', power: 250, info: 'Verkauft Snacks und Getränke, auch nachts. Mit Kartons befüllen.' },
-    eisbar: { name: 'Eisbar', e: '🍦', w: 2, h: 1, st: [], cap: 0, price: 95000, lvl: 4, col: '#f4a6c0', power: 600, info: 'Kugeln aus Eis-Kartons. An heißen Tagen ein Renner.' },
+    eisbar: { name: 'Eisbar', e: '🍦', w: 1, h: 1, st: [], cap: 0, price: 95000, lvl: 4, col: '#f4a6c0', power: 600, info: 'Kugeln aus Eis-Kartons. An heißen Tagen ein Renner.' },
     ramp: { name: 'Rampe', e: '📦', w: 3, h: 1, st: [], cap: 0, price: 0, lvl: 1, col: '#8a6a30', fixed: 1 }
   };
   const TYPES = {

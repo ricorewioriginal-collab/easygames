@@ -8,7 +8,7 @@ const PlusData = {
     kraft: { n: 'Starke Arme', e: '💪', b: 0, max: 1, req: 'tempo', d: 'Du trägst einen Karton mehr.' }, oeko: { n: 'Stromsparer', e: '🔋', b: 0, max: 2, req: 'haende', d: 'Die Stromrechnung sinkt um 12 %.' },
     charme: { n: 'Charme', e: '😊', b: 1, max: 3, d: 'Kunden sind zufriedener (+2 %).' }, werbe: { n: 'Bekannt im Viertel', e: '📣', b: 1, max: 2, d: '+4 % Kundschaft.' },
     tip: { n: 'Trinkgeld-Glas', e: '🪙', b: 1, max: 2, req: 'charme', d: 'Glückliche Kunden geben öfter Trinkgeld.' }, versand: { n: 'Versandprofi', e: '📦', b: 1, max: 2, req: 'werbe', d: 'Online-Aufträge: 20 % mehr Zeit, 8 % mehr Geld.' },
-    handel: { n: 'Verhandler', e: '🤝', b: 2, max: 3, d: 'Der Großhandel wird 2 % günstiger.' }, chef: { n: 'Gute Chefin, guter Chef', e: '👥', b: 2, max: 3, d: 'Die Laune im Team sinkt 15 % langsamer.' },
+    handel: { n: 'Verhandler', e: '🤝', b: 2, max: 3, d: 'Der Großhandel wird 2 % günstiger.' }, chef: { n: 'Gute Führung', e: '👥', b: 2, max: 3, d: 'Die Laune im Team sinkt 15 % langsamer.' },
     lehre: { n: 'Ausbilder', e: '🎓', b: 2, max: 2, req: 'chef', d: 'Personal sammelt 50 % schneller Erfahrung.' }, auge: { n: 'Adlerauge', e: '👀', b: 2, max: 2, req: 'handel', d: '15 % weniger Diebe trauen sich herein.' }
   },
   BRANCHES: ['Anpacken', 'Verkaufen', 'Führen'],

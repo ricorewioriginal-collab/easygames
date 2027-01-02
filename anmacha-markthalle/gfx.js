@@ -10,12 +10,12 @@ const Gfx = typeof THREE === 'undefined' ? null : (() => {
   class RawColor extends T3.Color { setHex(h) { return hex0.call(this, h); } setStyle(s) { return sty0.call(this, s); } }
   const RAW = Object.assign({}, T3, { Color: RawColor });   // für EasyFiguren (rechnet selbst um)
   const V4 = (a, b, c, d) => new T3.Vector4(a, b, c, d);
-  const U = { uRoom: { value: V4(0, 0, 0, 0) }, uHall: { value: V4(0, 0, 0, 0) }, uLampC: { value: new T3.Color(1, 1, 1) }, uSunD: { value: new T3.Vector3(0, 1, 0) }, uSunC: { value: new T3.Color(1, 1, 1) }, uEnvI: { value: new T3.Vector2(1, 1) }, uSky: { value: new T3.Color(.5, .6, .8) }, uMir: { value: null }, uMirM: { value: new T3.Matrix4() }, uMirOn: { value: 0 } };
+  const U = { uStreet: { value: V4(1, 0, 0, 0) }, uRoom: { value: V4(0, 0, 0, 0) }, uHall: { value: V4(0, 0, 0, 0) }, uLampC: { value: new T3.Color(1, 1, 1) }, uSunD: { value: new T3.Vector3(0, 1, 0) }, uSunC: { value: new T3.Color(1, 1, 1) }, uEnvI: { value: new T3.Vector2(1, 1) }, uSky: { value: new T3.Color(.5, .6, .8) }, uMir: { value: null }, uMirM: { value: new T3.Matrix4() }, uMirOn: { value: 0 } };
   const LB = T3.ShaderChunk.lights_fragment_begin.replace('getDirectionalDirectLightIrradiance( directionalLight, geometry, directLight );', 'getDirectionalDirectLightIrradiance( directionalLight, geometry, directLight );\n\t\tdirectLight.color *= egDm[ i ];');
   function patch(sh) {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = 'varying vec3 vWP;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n{ vec4 egW = vec4( transformed, 1.0 );\n#ifdef USE_INSTANCING\negW = instanceMatrix * egW;\n#endif\nvWP = ( modelMatrix * egW ).xyz; }');
-    sh.fragmentShader = `varying vec3 vWP; uniform vec4 uRoom, uHall; uniform vec3 uLampC, uSunD, uSky; uniform vec2 uEnvI; uniform sampler2D uMir; uniform mat4 uMirM; uniform float uMirOn;
+    sh.fragmentShader = `varying vec3 vWP; uniform vec4 uRoom, uHall, uStreet; uniform vec3 uLampC, uSunD, uSky; uniform vec2 uEnvI; uniform sampler2D uMir; uniform mat4 uMirM; uniform float uMirOn;
 float egBox( vec4 r, vec3 p, float h ) { return step( r.x, p.x ) * step( r.y, p.z ) * step( p.x, r.z ) * step( p.z, r.w ) * step( p.y, h ); }
 ` + sh.fragmentShader.replace('#include <lights_fragment_begin>', `
   float egR = egBox( uRoom, vWP, 2.12 ), egH = egBox( uHall, vWP, 2.42 ), egIn = max( egR, egH ); float egDm[ 4 ]; egDm[ 2 ] = 1.0; egDm[ 3 ] = 1.0;
@@ -24,7 +24,8 @@ float egBox( vec4 r, vec3 p, float h ) { return step( r.x, p.x ) * step( r.y, p.
 ` + LB + `
   #if defined( RE_IndirectDiffuse )
   { vec3 wn = inverseTransformDirection( normal, viewMatrix ); float day = exp( -max( 0.0, uRoom.w - vWP.z ) * 0.42 ) * ( 0.35 + 0.65 * max( 0.0, wn.z * 0.6 + 0.4 ) );
-    irradiance = mix( irradiance, uLampC * ( 0.20 + 0.27 * ( wn.y * 0.5 + 0.5 ) + 0.07 * abs( wn.x ) ) * ( 0.86 + 0.16 * cos( ( vWP.x - 2.5 ) * 2.0944 ) * smoothstep( 0.0, 1.6, vWP.y + 0.5 ) ) * 3.1416 + uSky * day * egR * 1.5, egIn ); }
+    irradiance = mix( irradiance, uLampC * ( 0.20 + 0.27 * ( wn.y * 0.5 + 0.5 ) + 0.07 * abs( wn.x ) ) * ( 0.86 + 0.16 * cos( ( vWP.x - 2.5 ) * 2.0944 ) * smoothstep( 0.0, 1.6, vWP.y + 0.5 ) ) * 3.1416 + uSky * day * egR * 1.5, egIn );
+    if ( uStreet.w > 0.0 ) { vec2 la = vec2( mod( vWP.x - uStreet.x + 2.75, 5.5 ) - 2.75, vWP.z - uStreet.z ), lb = vec2( mod( vWP.x - uStreet.y + 2.6, 5.2 ) - 2.6, vWP.z - uStreet.z - 7.7 ); float po = exp( -dot( la, la ) * 0.16 ) + exp( -dot( lb, lb ) * 0.16 ); irradiance += vec3( 1.0, 0.74, 0.42 ) * po * uStreet.w * ( 1.0 - egIn ) * ( 0.35 + 0.65 * max( 0.0, wn.y ) ) * exp( -max( 0.0, vWP.y - 1.2 ) * 0.5 ); } }
   #endif
 `).replace('#include <lights_fragment_maps>', `#include <lights_fragment_maps>
   #if defined( USE_ENVMAP )
@@ -41,6 +42,11 @@ float egBox( vec4 r, vec3 p, float h ) { return step( r.x, p.x ) * step( r.y, p.
   T3.MeshStandardMaterial.prototype.onBeforeCompile = patch;
   // Kleidung der Figuren: fällt lockerer als die Haut, Stofffalten statt Muskelrelief
   function cloth(s) {
+    // runder Kragen mit Bündchen statt eckigem Ausschnitt, kaum Körperzeichnung unter dem Stoff
+    const F = (x, y) => { if (s.fragmentShader.includes(x)) s.fragmentShader = s.fragmentShader.replace(x, y); };
+    F('(1.0 - smoothstep(0.835 - e, 0.835 + e, h)) * (1.0 - smoothstep(0.2', '(1.0 - smoothstep(0.868 - e, 0.868 + e, h)) * (1.0 - smoothstep(0.2');
+    F('torso *= 1.0 - step(ax, 0.072) * smoothstep(neckH - e, neckH + e, h);', 'float nk = length(vec2(ax / 0.062, max(0.0, 0.862 - h) / mix(0.03, 0.05, smoothstep(-0.085, -0.03, vRest.z)))); torso *= smoothstep(0.97, 1.03, nk); float rib = (1.0 - smoothstep(1.2, 1.24, nk)) * smoothstep(0.95, 1.0, nk);');
+    F('figPat(uPat.x, vRest)) * mix(1.0, sh, 0.45)', 'figPat(uPat.x, vRest) * (1.0 - rib)) * mix(1.0, sh, 0.12) * (1.0 - 0.3 * rib)');
     s.vertexShader = 'uniform float uH; uniform vec4 uSt;\n' + s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
 { vec3 rp = ( uD * vec4( transformed, 1.0 ) ).xyz; float h = rp.y / uH, ax = abs( rp.x ), sc = 1.0 / length( uD[ 1 ].xyz ); float waist = smoothstep( .545, .585, h );
   float leg = uSt.y > .5 ? smoothstep( uSt.y > 1.5 ? .05 : .30, uSt.y > 1.5 ? .075 : .33, h ) * ( 1. - waist ) * step( ax, .3 ) : 0.; float tr = uSt.x > .5 ? waist * ( 1. - smoothstep( .76, .815, h ) ) * ( 1. - smoothstep( .2, .25, ax ) ) : 0.; float sl = uSt.x > 1.5 ? step( .74, h ) * smoothstep( .15, .2, ax ) * ( 1. - smoothstep( uSt.x > 2.5 ? .64 : .33, uSt.x > 2.5 ? .67 : .345, ax ) ) : 0.;
@@ -103,7 +109,7 @@ float egBox( vec4 r, vec3 p, float h ) { return step( r.x, p.x ) * step( r.y, p.
   // Waren: Modell + gedrucktes Etikett
   let orm = null; const lab = {};
   function ormT() { if (orm) return orm; const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); g.fillStyle = 'rgb(255,105,0)'; g.fillRect(0, 0, 64, 56); [[90, 0], [95, 0], [70, 255], [190, 0], [60, 0], [110, 0], [90, 0], [110, 0]].forEach(([r, m], i) => { g.fillStyle = `rgb(255,${r},${m})`; g.fillRect(i * 8, 56, 8, 8); }); orm = new T3.CanvasTexture(c); orm.flipY = false; return orm; }
-  function labelMat(pid) { if (lab[pid]) return lab[pid]; const m = lab[pid] = new T3.MeshStandardMaterial({ color: '#d8d8d8', roughness: 1, metalness: 1, roughnessMap: ormT(), metalnessMap: ormT() }); tex('waren/' + pid + '.webp', true, t => { m.map = t; m.color.setRGB(1, 1, 1); m.needsUpdate = true; }, false); return m; }
+  function labelMat(pid) { if (lab[pid]) return lab[pid]; const m = lab[pid] = new T3.MeshStandardMaterial({ color: '#d8d8d8', roughness: 1, metalness: 1, roughnessMap: ormT(), metalnessMap: ormT() }); if (!(W[pid] && W[pid][1])) { const i = new Image(); i.onload = () => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#f4efe2'; g.fillRect(0, 0, 256, 256); g.drawImage(i, 44, 24, 168, 168); m.map = new T3.CanvasTexture(c); m.map.flipY = false; m.map.encoding = T3.sRGBEncoding; m.color.setRGB(1, 1, 1); m.needsUpdate = true; }; i.src = 'assets/bilder/w_' + pid + '.webp'; } else tex('waren/' + pid + '.webp', true, t => { m.map = t; m.color.setRGB(1, 1, 1); m.needsUpdate = true; }, false); return m; }
   const W = typeof WAREN === 'undefined' ? {} : WAREN;
   function item(pid, low) { const w = W[pid]; if (!w) return null; const m = low && M[w[0] + '_l'] || M[w[0]]; if (!m) return null; return { dim: M[w[0]].dim, kind: w[0], parts: m.parts.map(p => ({ g: p.g, m: p.c === 'druck' ? labelMat(pid) : cls(p.c) })) }; }
   const IS = .84;   // Waren leicht vergrößert (1/1,6 × 1,35), damit man sie auf dem Handy erkennt
