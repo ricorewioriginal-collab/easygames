@@ -20,9 +20,9 @@ def beine(m, H, L, W, sk, kl, fuss, Lc, r=1.0):
             for k in (-1, 0, 1): x = ft[0] + k * .11; m.cap((x, .08, ft[2] + .2), (x + k * .02, .065, ft[2] + .34), .062 * r, .05 * r, fuss, a + '2', **Lc); m.horn([(x + k * .02, .1, ft[2] + .36), (x + k * .03, .1, ft[2] + .46), (x + k * .03, .01, ft[2] + .54)], .045, kl, a + '2', .004, 7, ro=.25)
             m.horn([(ft[0], .3, fe[2] - .08), (ft[0], .34, fe[2] - .2), (ft[0], .28, fe[2] - .26)], .04, kl, a + '2', .004, 6)
 
-def urdrache(id, sk, dk, be, hn, wg, ey, art='klassik', glanz=None, farben=None):
+def urdrache(id, sk, dk, be, hn, wg, ey, art='klassik', glanz=None, farben=None, jung=False):
     """Große, stolze Urdrachen (Schulter 1,8 m, Kopf 3 m): langer Hals, mächtige Schwingen. art = Hörner, Kamm, Schwanzspitze und Besonderheit."""
-    m = Mon(id, 'quad', .036, .1, rough=.004); m.meta['size'] = 2.6; m.meta['uv'] = 2; Y = 1.3
+    m = Mon(id, 'quad', .072 if jung else .036, .1, rough=.004); m.meta['size'] = 2.6; m.meta['uv'] = 2; Y = 1.3
     metall = art == 'uhrwerk'; kn = art == 'knochen'; Lc = dict(L='plain' if metall or kn else 'scale', m=.8 if metall else .05, ro=.3 if metall else .5, k=.03 if kn else None)
     F = (lambda t: farben[min(len(farben) - 1, int(t * len(farben)))]) if farben else (lambda t: sk)
     m.bone('root', None, (0, 0, 0)); m.bone('body', 'root', (0, Y, 0)); m.bone('neck', 'body', (0, Y + .35, .62)); m.bone('head', 'neck', (0, 2.72, 1.08)); m.bone('jaw', 'head', (0, 2.64, 1.3))
@@ -54,9 +54,9 @@ def urdrache(id, sk, dk, be, hn, wg, ey, art='klassik', glanz=None, farben=None)
     for g, s in ((1, 'l'), (-1, 'r')):
         w = 'w' + s
         if kn or metall: m.ball((g * .17, H + .05, 1.33), .07, ey, 'head', m=-.95, n=10)
-        else: m.eye((g * .15, H + .05, 1.32), .098, ey, 'head', (g * .6, .08, 1), slit=True)
-        m.horn([(g * .07, H + .115, 1.44), (g * .17, H + .165, 1.36), (g * .25, H + .17, 1.16)], .05, dk, 'head', .015, 7, 'scale', flat=.6); m.horn([(g * .055, H + .015, 1.62), (g * .075, H + .055, 1.58)], .03, dk, 'head', .012, 6)
-        for k in range(2): m.horn([(g * (.1 + k * .03), H - .15, 1.57 - k * .12), (g * (.105 + k * .03), H - .2, 1.575 - k * .12)], .018, '#fff6e0', 'head', .003, 5)
+        else: m.eye((g * .15, H + .05, 1.32), .122 if jung else .098, ey, 'head', (g * .6, .08, 1), slit=True)
+        m.horn([(g * .09, H + .2, 1.38), (g * .17, H + .2, 1.34), (g * .25, H + .15, 1.2)] if jung else [(g * .07, H + .115, 1.44), (g * .17, H + .165, 1.36), (g * .25, H + .17, 1.16)], .035 if jung else .05, dk, 'head', .015, 7, 'scale', flat=.6); m.horn([(g * .055, H + .015, 1.62), (g * .075, H + .055, 1.58)], .03, dk, 'head', .012, 6)
+        for k in range(1 if jung else 2): m.horn([(g * (.1 + k * .03), H - .15, 1.57 - k * .12), (g * (.105 + k * .03), H - .2, 1.575 - k * .12)], .018, '#fff6e0', 'head', .003, 5)
         # Hörner
         if art == 'blatt':
             m.horn([(g * .12, H + .14, 1.08), (g * .2, H + .34, .9), (g * .24, H + .46, .6), (g * .2, H + .5, .34)], .075, hn, 'head', .006, 10, 'hair', ridge=.06)
@@ -121,12 +121,32 @@ def urdrache(id, sk, dk, be, hn, wg, ey, art='klassik', glanz=None, farben=None)
     elif art == 'klassik': [m.horn([(0, y, z + .12 + k * .14), (S(a) * .12, y + .12 + .05 * k, z - .05 + k * .1), (S(a) * .2, y + .36 + .05 * Co(a), z - .22 + k * .16), (S(a) * .14, y + .6 - .08 * abs(a), z - .2 + k * .18)], .11, ('#ff7a1e', '#ffb02a', '#f0501a')[k % 3], 'tail3', .004, 9, 'plain', m=-.15, flat=.45) for k, a in enumerate((-.9, 0, .9, -.4, .4))]
     else: m.horn([(-.24, y + .06, z - .02), (0, y - .02, z + .04), (.24, y + .06, z - .02)], .05, hn if art != 'klassik' else wg, 'tail3', .05, 7, flat=.5); m.horn([(0, y, z + .1), (0, y + .05, z - .2), (0, y + .22, z - .5)], .13, hn if art != 'klassik' else wg, 'tail3', .004, 8, 'plain', m=-.7 if glanz and art == 'glut' else 0, flat=.35)
     beine(m, Y - .05, .56, .38, sk if not farben else farben[2], '#f0b838' if art == 'sonne' else '#f4ead8' if art not in ('glut',) else '#4a4048', dk if not farben else farben[3], Lc, .62 if kn else 1)
-    hz = np.array((0, 2.72, 1.02)); K = 1.46; hb = {m.bi['head'], m.bi['jaw']}; up = lambda p: hz + (np.array(p) - hz) * K
+    hz = np.array((0, 2.72, 1.02)); K = 2.15 if jung else 1.46; sh = np.array((0, -.62, -.1)) if jung else 0; hb = {m.bi['head'], m.bi['jaw']}; up = lambda p: hz + (np.array(p) - hz) * K + sh
+    if jung: jungform(m)
     for i, q in enumerate(m.pr):
         if q[5] in hb: q = list(q); q[1] = up(q[1]); q[2] = up(q[2]) if q[0] == 'c' else q[2] * K; q[3] = tuple(x * K for x in q[3]) if q[0] == 'c' else q[3]; m.pr[i] = tuple(q)
     for i, q in enumerate(m.ex):
         if q[3] in ('head', 'jaw'): q = list(q); q[0] = up(q[0]); m.ex[i] = tuple(q)
     m.build()
+
+def jungform(m):
+    """Hals stauchen, Flügel verkleinern, Schwanz kürzen; Kopfknochen mitnehmen"""
+    Y = 1.3; y0 = Y + .45
+    def f(p, b):
+        p = np.array(p, float)
+        if b == 'neck' and p[1] > y0: p = p + np.array((0, -.62, -.1)) * min(1, (p[1] - y0) / (2.7 - y0))
+        elif b in ('wl', 'wr'): c = np.array((.34 if b == 'wl' else -.34, Y + .4, .2)); p = c + (p - c) * .62
+        elif b.startswith('tail'): c = np.array((0, Y - .08, -.85)); p = c + (p - c) * np.array((1, .8, .72))
+        return p
+    N = {i: n for n, i in m.bi.items()}
+    for i, q in enumerate(m.pr):
+        n = N[q[5]]
+        if n in ('neck', 'wl', 'wr', 'tail1', 'tail2', 'tail3'): q = list(q); q[1] = f(q[1], n); q[2] = f(q[2], n) if q[0] == 'c' else q[2]; m.pr[i] = tuple(q)
+    for i, q in enumerate(m.ex):
+        if q[3] in ('neck', 'wl', 'wr', 'tail1', 'tail2', 'tail3'): q = list(q); q[0] = np.array([f(p, q[3]) for p in q[0]]); m.ex[i] = tuple(q)
+    for i, (n, p, v) in enumerate(m.bones):
+        if n in ('head', 'jaw'): m.bones[i] = (n, p, np.array(v) + np.array((0, -.62, -.1)))
+        elif n.startswith('tail'): m.bones[i] = (n, p, f(v, n))
 
 @mon
 def ur_glut(): """Sonnwiesen: Roter Urdrache mit dunklen Hörnern."""; urdrache('ur_glut', '#d0381e', '#8a2014', '#f4cf8c', '#6a4428', '#f09a3c', '#ffb82a')
@@ -272,6 +292,23 @@ def lanzer():
         m.bone('a' + s + '1', 'body', (g * .2, .68, 0)); m.bone('a' + s + '2', 'a' + s + '1', (g * .3, .5, .06)); m.cap((g * .2, .67, 0), (g * .31, .5, .05), .06, .05, sk, 'a' + s + '1', **L); m.cap((g * .31, .5, .05), (g * .32, .42, .24), .05, .045, sk, 'a' + s + '2', **L); m.ell((g * .32, .42, .28), (.06, .055, .06), sk, 'a' + s + '2', **L); m.ell((g * .21, .71, 0), (.1, .07, .1), ei, 'a' + s + '1', L='plate', m=.7, ro=.35, k=.01)
         m.bone('l' + s + '1', 'body', (g * .1, .36, 0)); m.bone('l' + s + '2', 'l' + s + '1', (g * .13, .2, .03)); m.cap((g * .1, .38, 0), (g * .14, .2, .03), .085, .06, ld, 'l' + s + '1', L='leather'); m.cap((g * .14, .2, .03), (g * .14, .06, 0), .055, .05, sk, 'l' + s + '2', **L); m.ell((g * .15, .045, .07), (.075, .05, .13), sk, 'l' + s + '2', **L)
     m.cap((-.32, .05, .3), (-.32, 1.35, .26), .022, .02, '#8a5a34', 'ar2', L='plain', k=0); m.crystal((-.32, 1.32, .26), (0, 1, 0), .3, .07, '#c8d0dc', 'ar2', m=.8, ro=.25, n=4); m.build()
+
+# ---------- Jungdrachen: je Art drei Farben (Bogen: rot/gold/schwarz, blau/weiß/nachtblau, grün/creme/rosa, violett/schwarzrot/flieder)
+JUNG = {
+    'glut': ('klassik', [('#d8401e', '#8a2014', '#f4cf8c', '#6a4428', '#f09a3c', '#ffb82a'), ('#f0b830', '#b87a1a', '#fff0b8', '#8a5a28', '#ffd870', '#e85a1a'), ('#3a3a44', '#22222a', '#8a8a98', '#6a6a78', '#5a5a6a', '#ffc83a')]),
+    'wald': ('blatt', [('#5a9a2a', '#3a6a1a', '#e8dc8a', '#d8b04a', '#9ad040', '#e8802a'), ('#f0e4c0', '#b8a070', '#fff8e0', '#b88a4a', '#8ab84a', '#6a9a2a'), ('#f4a0b8', '#c86a88', '#fff0e8', '#d8b04a', '#ffc8d8', '#5a9a3a')]),
+    'eis': ('eis', [('#4a9ae0', '#2a64b0', '#d4f0ff', '#a8e8ff', '#8ad0ff', '#3af0ff'), ('#e8eef8', '#a8b4d0', '#ffffff', '#c8e8ff', '#d0e0f8', '#6a8af0'), ('#2a3a9a', '#1a2260', '#7a9af0', '#6ab0ff', '#4a6ae0', '#8ae0ff')]),
+    'nacht': ('nacht', [('#4a3470', '#2c2048', '#7a58b8', '#2a2438', '#8a40e0', '#e08aff'), ('#2a2228', '#18141a', '#c82a2a', '#1e1a20', '#d83a2a', '#ffb03a'), ('#a890d8', '#7a62b0', '#e8dcff', '#6a5a98', '#c8b0ff', '#8a4ae0')]),
+    'sonne': ('sonne', [('#f4eee4', '#c8b898', '#f0c860', '#f0b838', '#f4dca0', '#e8a020'), ('#ffb070', '#d87a3a', '#fff0d0', '#ffd23a', '#ffd8a0', '#c85a1a'), ('#8ad0e8', '#4a98b8', '#fff4c8', '#f0b838', '#c8f0ff', '#e8a020')]),
+    'knochen': ('knochen', [('#d8ceb0', '#8a7e62', '#d8ceb0', '#7a6e54', '#4a6a58', '#4affa0'), ('#f4d0d8', '#a87a88', '#f4d0d8', '#8a5a6a', '#8a4a6a', '#ff7ab8'), ('#8a98b0', '#56607a', '#8a98b0', '#4a5268', '#3a4a7a', '#5ab8ff')]),
+    'werk': ('uhrwerk', [('#9aa8bc', '#5e6a80', '#c4d0e2', '#c8d4e4', '#5a6a88', '#4ad8ff'), ('#d8a04a', '#8a5a24', '#f0d090', '#f0d8a0', '#a8702a', '#ff8a3a'), ('#c07a5a', '#7a4430', '#e0b098', '#d8c0b0', '#6a8a7a', '#8aff9a')]),
+    'prisma': ('prisma', [('#8ad8f0', '#5a8ad8', '#fff2d8', '#ffffff', '#ffc0e8', '#ff5ab0'), ('#ffd0e8', '#d88ac0', '#fff2d8', '#ffffff', '#c0e8ff', '#5ab0ff'), ('#c8f0a0', '#7ab86a', '#fff2d8', '#ffffff', '#fff0a0', '#ff8a3a')]),
+}
+BUNT = [['#8a7af0', '#5ab0f8', '#5ae0c0', '#a0e85a', '#ffe05a', '#ffa04a', '#ff6a8a', '#d06af0'], ['#ffc8e0', '#ffb0d8', '#e8b0ff', '#c0b8ff', '#b0d8ff', '#b0f0f0', '#c8ffd8', '#fff0b0'], ['#3ac08a', '#6ad06a', '#b0e04a', '#ffe04a', '#ffc04a', '#ff9a4a', '#ff7a6a', '#e86aa0']]
+GLANZ = dict(nacht=['#b070ff', '#ff5a3a', '#f0d8ff'], knochen=['#4affa0', '#ff7ab8', '#5ab8ff'], werk=['#4ad8ff', '#ff8a3a', '#8aff9a'])
+def jungdrache(art, k): f, L = JUNG[art]; urdrache(f'jung_{art}{k}', *L[k], f, GLANZ.get(art, [None] * 3)[k], BUNT[k] if art == 'prisma' else None, jung=True)
+for _a in JUNG:
+    for _k in range(3 if _a in ('glut', 'wald', 'eis', 'nacht') else 1): REG[f'jung_{_a}{_k}'] = (lambda a=_a, k=_k: jungdrache(a, k))
 
 if __name__ == '__main__':
     for n in (sys.argv[1:] or REG): REG[n]()

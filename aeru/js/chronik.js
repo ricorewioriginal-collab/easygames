@@ -4,7 +4,7 @@
    Schritt: o Gebiet, at Ort, m Figur, n Name, z Ziel (Questtext), a Gespräch vorher, t Aufgabenart, b Gespräch danach. Zeilen: 'kürzel: Text'. */
 import * as T from 'three';
 import { Creature, preloadMon } from './mon.js'; import { Arch } from './kit.js'; import { glowTex, FOE } from './ents.js'; import { lichtsaeule } from './freunde.js'; import { DING } from './aufgaben.js';
-import { LEVELS, REALMS } from './welten.js'; import { AKTE, WER } from './chronik1.js'; import { ZWISCHEN } from './chronik4.js'; import * as SV from './save.js';
+import { LEVELS, REALMS } from './welten.js'; import { AKTE, WER } from './chronik1.js'; import { ZWISCHEN } from './chronik4.js'; import { AKTE5, WER5 } from './chronik5.js'; import * as SV from './save.js';
 const { sin, cos, PI, hypot, abs, atan2, max, min, round, floor, random } = Math, TAU = PI * 2, V = (x, y, z) => new T.Vector3(x, y, z), dreh = (a, b, k) => a + atan2(sin(b - a), cos(b - a)) * min(1, k);
 const glanz = (col, s, o = 0.7) => { const g = new T.Sprite(new T.SpriteMaterial({ map: glowTex(), color: col, blending: T.AdditiveBlending, depthWrite: false, transparent: true, opacity: o })); g.scale.setScalar(s); return g; };
 const GOLD = '#ffd060';
@@ -14,6 +14,7 @@ const TUT = { suche: s => `Finde: ${s.sache || DN[s.ding] || 'Fundstücke'}`, sp
 const tut = s => (TUT[s.t] || (() => s.z))(s);
 // Alle Schritte eines Reichs hintereinander, jeder kennt seinen Akt
 for (const [r, n, A] of ZWISCHEN) AKTE[r].splice(n, 0, A);
+AKTE[4].push(...AKTE5); Object.assign(WER, WER5); export const ALT4 = AKTE[4].slice(0, -AKTE5.length).reduce((n, A) => n + A.s.length, 0); // Schritte in Reich 4 vor dem Nachspiel
 const LISTE = {}; export const schritte = r => LISTE[r] ||= (AKTE[r] || []).flatMap((A, k) => A.s.map((s, j) => Object.assign(s, { akt: k, A, erst: !j, letzt: j === A.s.length - 1 })));
 /* ---------- Bauwerke, die Stück für Stück entstehen (Teil 0 bis n) und danach stehen bleiben */
 const BAU = {
@@ -124,7 +125,7 @@ export class Chronik {
   lies(r, k, back) { const n = this.nr(r), L = schritte(r), txt = L.filter((s, i) => s.akt === k && i < n).flatMap(s => [...(this.text(s.a) || []), ...(this.text(s.b) || [])].map(z => { const i = z.indexOf(': '), w = WER[z.slice(0, i)] || [z.slice(0, i) === 'x' ? s.n : z.slice(0, i), '#8af0c8']; return `<p><b style="color:${w[1]}">${w[0]}</b> ${z.slice(i + 2)}</p>`; })).join(''); this.G.ui.open({ title: AKTE[r][k].t, sub: REALMS[r - 1].name + ' · zum Nachlesen', cls: 'breit', html: `<div class="chrl">${txt}</div>`, items: [{ t: 'Zurück', go: back }], back }); }
   dispose() { this.weg(); this.an = false; this.fest = []; }
 }
-const WER_S = { wimbel: 1.05, layla: 1.2, farid: 1.2, samir: 1.2, jamila: 1.2, karim: 1.2, zahra: 0.9, noor: 1.2, morbel: 0.62, brams: 0.8, knolle: 0.8, dieb: 1, wolli: 1.2, safra: 1, ulara: 1, treant: 0.9, namenhaendler: 0.8, undara: 0.8, pendulin: 1 };
+const WER_S = { levin: 1.15, roxa: 1.12, malik: 1.16, yumi: 1.1, dario: 1.2, fenja: 1.12, elarion: 1.2, balduin: 1.05, amara: 1.14, rakan: 1.16, finn: 1, dornigel: 0.8,  wimbel: 1.05, layla: 1.2, farid: 1.2, samir: 1.2, jamila: 1.2, karim: 1.2, zahra: 0.9, noor: 1.2, morbel: 0.62, brams: 0.8, knolle: 0.8, dieb: 1, wolli: 1.2, safra: 1, ulara: 1, treant: 0.9, namenhaendler: 0.8, undara: 0.8, pendulin: 1 };
 // Kinderbilder zum Ausmalen
 function motiv(x, k, N) { const c = (f, X, Y, r, q = 1) => { x.fillStyle = f; x.beginPath(); x.ellipse(X * N, Y * N, r * N, r * q * N, 0, 0, TAU); x.fill(); x.stroke(); }, p = (f, P) => { x.fillStyle = f; x.beginPath(); P.forEach((q, i) => x[i ? 'lineTo' : 'moveTo'](q[0] * N, q[1] * N)); x.closePath(); x.fill(); x.stroke(); }; x.lineWidth = 4; x.lineJoin = 'round'; x.strokeStyle = '#3a3050'; const grund = (a, b) => { x.fillStyle = a; x.fillRect(0, 0, N, N); x.fillStyle = b; x.fillRect(0, N * 0.66, N, N); };
   if (k === 'haus') { grund('#8ad8ff', '#7ac85a'); c('#ffd23a', 0.76, 0.24, 0.09); p('#fff0d8', [[0.28, 0.46], [0.66, 0.46], [0.66, 0.8], [0.28, 0.8]]); p('#e0503a', [[0.2, 0.48], [0.47, 0.22], [0.74, 0.48]]); p('#3a90f0', [[0.42, 0.6], [0.53, 0.6], [0.53, 0.8], [0.42, 0.8]]); }
