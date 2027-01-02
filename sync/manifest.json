@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "529b08945e34",
- "generated": "2027-01-02T06:10:40+00:00",
+ "version": "d9411186ce19",
+ "generated": "2027-01-02T06:23:11+00:00",
  "commit": null,
  "pinned": false,
  "entry": "index.html",
@@ -11328,6 +11328,41 @@
    "h": "a6ec487aa3f47f487dc4135305d0996e03dbf9c9af9926597b071d67e8c2cd5a"
   },
   {
+   "p": "anmacha-quest-rpg/assets/held/aren.webp",
+   "s": 36488,
+   "h": "3618d5a68029196156f94c11cff3a5223d74f7363c29f9d4592a3717917aa43e"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/held/borin.webp",
+   "s": 34746,
+   "h": "0a34f0a31d5823af0454b45e7aa6d61bdc40ca867e0efbd9c808d0f1ccc89bd5"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/held/fenn.webp",
+   "s": 31570,
+   "h": "4c54aea586b4b72d80999c9c41893c6a08a0cd9d446e00f6943c8eeac617613a"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/held/isra.webp",
+   "s": 46074,
+   "h": "8236bb151f93ce76f21dd938f50c407dd1d80da8282e3f7664b9de818e63db4b"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/held/lyra.webp",
+   "s": 34496,
+   "h": "f91487b71074befe2b979b82c82527dfe78c49605b3eab839f15e2742520de69"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/held/mira.webp",
+   "s": 42564,
+   "h": "251b027551c984668ff9ff6fa7c3e8efa14c19725f0dee06b607b5930e2ea7b2"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/held/silas.webp",
+   "s": 39622,
+   "h": "2599b3746abfbf63fb4feadaf43ccd652bb5d4aada20a282a045a37af5ad78f1"
+  },
+  {
    "p": "anmacha-quest-rpg/assets/mon/angler.bin",
    "s": 292080,
    "h": "efd6419fb390ff252242e421533e87ce7da63ed8f21f39b13f381894387b7cbe"
@@ -18044,8 +18079,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/cast.js",
-   "s": 11373,
-   "h": "640cd28e0002dfe6fe439cab08ea55ada5051cde49015631b55206b7af74a175"
+   "s": 11440,
+   "h": "fd1d3cf8c7ddba976dd2a32a41f534f92e75c2c24824f14d536bb9e91b1cc5b6"
   },
   {
    "p": "anmacha-quest-rpg/js/data.js",
@@ -18129,8 +18164,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/main.js",
-   "s": 34423,
-   "h": "e2d5764371397fbfde15a2a8f0100c5747873f69c1f0c58e173a8de5b78d7d76"
+   "s": 34478,
+   "h": "3f240a2b373a234c23a7f65432390651c0a28107be0e5c6a1ab2e008d0a106e2"
   },
   {
    "p": "anmacha-quest-rpg/js/minikarte.js",
@@ -18144,8 +18179,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/nav.js",
-   "s": 9618,
-   "h": "b27c82f146de3855e0a5170ec4d37433a456a695b484995d9a8ab0889a191b95"
+   "s": 9854,
+   "h": "ae25562b7fad2ccc04895a700d6dfa0c9542fd5c8c33cbff18604dc8e06d0219"
   },
   {
    "p": "anmacha-quest-rpg/js/orte.js",
@@ -47500,7 +47535,7 @@
   {
    "p": "sync/catalog.json",
    "s": 245125,
-   "h": "2facb629236451cdc359b0b136a8db8e65420a90796d415b866d5f3e20d9a154"
+   "h": "735764a00cc1d3b1ccaae409aba7ed41c81311f8a9f2fdaa04eacca3ed5858c4"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",

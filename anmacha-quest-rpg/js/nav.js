@@ -34,3 +34,6 @@ export const zico = (id, z, c) => { const e = z?.el, k = e === 'feuer' ? (id ===
 /* Gemalte Kapselgeister (assets/geist) */
 const GB = new Set(['glut', 'welle', 'moos', 'sturm', 'schatten', 'stein']);
 export const geistMal = (id, kopf = 1) => GB.has(id) ? new URL('../assets/geist/' + id + (kopf ? '_k' : '') + '.webp', import.meta.url).href : '';
+/* Gemalte Heldenporträts (assets/held) */
+const HB = new Set(['aren', 'lyra', 'fenn', 'isra', 'silas', 'mira', 'borin']);
+export const heldMal = id => HB.has(id) ? new URL('../assets/held/' + id + '.webp', import.meta.url).href : '';
