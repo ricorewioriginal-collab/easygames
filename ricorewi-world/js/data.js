@@ -46,7 +46,7 @@
     { eg: 'anmacha-kart', ext: 'jpg', rr: 'kart-rush', title: 'Kart Rush', color: '#ff4f6d' },
     { eg: 'anmacha-quiz', ext: 'png', rr: 'quiz', title: 'Das Quiz!', color: '#ffd45a' },
     { eg: 'funkgolf', ext: 'jpg', rr: 'funkgolf', title: 'Funk-Minigolf', color: '#6cff8a' },
-    { eg: 'anmacha-gold-reels', ext: 'png', rr: 'gold-reels', title: 'AnMaCha Casino', color: '#ffcf3a' },
+    { eg: 'anmacha-gold-reels', ext: 'png', rr: 'gold-reels', title: 'Aurum Palace', color: '#ffcf3a' },
     { eg: 'anmacha-snake', ext: 'jpg', rr: 'snake', title: 'Snake 3D', color: '#22d3ee' },
     { eg: 'anmacha-radio-match', ext: 'jpg', rr: 'radio-match', title: 'Royal Radio Match', color: '#a46cff' },
     { eg: 'anmacha-flipper', ext: 'jpg', rr: 'flipper', title: 'Flipper', color: '#ff8a1e' },

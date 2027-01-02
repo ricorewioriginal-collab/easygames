@@ -1,5 +1,5 @@
 'use strict';
-/* AnMaCha Casino – reine Spiellogik ohne Grafik (Slots, Roulette, Blackjack, Video-Poker, Glücksrad, Risiko).
+/* Casino – reine Spiellogik ohne Grafik (Slots, Roulette, Blackjack, Video-Poker, Glücksrad, Risiko).
    Nur Spielgeld. Läuft im Browser und in Node (tests/logic-tests.js). */
 (function (G) {
   const L = {};

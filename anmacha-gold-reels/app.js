@@ -1,5 +1,5 @@
 'use strict';
-/* AnMaCha Casino – Lobby, Navigation zwischen den Spielen, gemeinsame Einblendungen (Big Win, Freispiele, Risiko). */
+/* Casino – Lobby, Navigation zwischen den Spielen, gemeinsame Einblendungen (Big Win, Freispiele, Risiko). */
 (function (G) {
   const THREE = G.THREE, Gfx = G.CasinoGfx, S = G.CasinoSymbols, L = G.CasinoLogic, C = G.CasinoCore, T = G.CasinoTables;
   const { $, el, fmt, wallet, sound, wait } = C;
@@ -10,6 +10,9 @@
     { id: 'poker', title: 'Video-Poker', tag: 'Jacks or Better 9/6', cls: T.Poker, theme: { a: '#60a5fa', b: '#7c3aed', c: '#22d3ee', bg: '#070b24', tile: ['#123', '#012'] } },
     { id: 'wheel', title: 'Glücksrad', tag: 'Money Wheel · bis 40 : 1', cls: T.Wheel, theme: { a: '#ffd24a', b: '#ff2d95', c: '#3b82f6', bg: '#1a0820', tile: ['#123', '#012'] } }
   ];
+  const B = G.CasinoBrand;
+  // Kennzeichen auf den Lobby-Karten (nur Anzeige)
+  const BADGE = { 'gold-reels': 'TOP', 'nugget-rush': 'HOT', 'anubis': 'NEU', 'star-fruits': 'NEU' };
   const hud = $('#hud'), lobbyEl = $('#lobby'), topTitle = $('#ttl');
   let current = null, lobbyScene = null, filter = C.data.filter || 'all';
 
@@ -32,15 +35,25 @@
   function inFrame() { try { return top !== self; } catch (e) { return true; } }
 
   // ---------- Lobby ----------
-  function cardArt(def, kind) {
-    const c = Gfx.canvas(480, 300), g = c.getContext('2d'), th = def.theme;
-    g.fillStyle = S.lg(g, 0, 0, 480, 300, th.bg, '#05030b'); g.fillRect(0, 0, 480, 300);
-    g.globalAlpha = 0.55; g.fillStyle = S.rg(g, 240, 120, 10, 300, th.b, 'rgba(0,0,0,0)'); g.fillRect(0, 0, 480, 300); g.globalAlpha = 1;
-    g.globalAlpha = 0.25; for (let i = 0; i < 12; i++) { g.strokeStyle = i % 2 ? th.a : th.c; g.lineWidth = 2; g.beginPath(); g.moveTo(240, 330); g.lineTo(i * 44 - 20, -10); g.stroke(); } g.globalAlpha = 1;
+  function cardArt(def, kind, wide) {
+    const W = wide ? 760 : 480, c = Gfx.canvas(W, 300), g = c.getContext('2d'), th = def.theme;
+    g.translate((W - 480) / 2, 0); g.save(); g.translate(-(W - 480) / 2, 0); g.scale(W / 480, 1);
+    g.fillStyle = S.lg(g, 0, 0, 0, 300, th.bg, '#04030a'); g.fillRect(0, 0, 480, 300);
+    g.globalAlpha = 0.7; g.fillStyle = S.rg(g, 240, 110, 10, 280, th.b, 'rgba(0,0,0,0)'); g.fillRect(0, 0, 480, 300); g.globalAlpha = 1;
+    // weiche Lichtstrahlen aus der Mitte
+    g.save(); g.translate(240, 130); g.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 18; i++) { g.rotate(Math.PI / 9); g.fillStyle = S.lg(g, 0, 0, 0, -320, S.hexA(i % 2 ? th.a : th.c, 0.16), 'rgba(0,0,0,0)'); g.beginPath(); g.moveTo(0, 0); g.lineTo(-22, -320); g.lineTo(22, -320); g.fill(); }
+    g.restore();
+    // Funkeln
+    g.restore();
+    for (let i = 0; i < 26; i++) { const x = (i * 97) % W - (W - 480) / 2, y = (i * 53) % 190, r = 0.6 + (i % 4) * 0.6; g.fillStyle = 'rgba(255,255,255,' + (0.25 + (i % 3) * 0.2) + ')'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
     if (kind === 'slot') {
       const m = def, pick = m.symbols.filter(s => s.pay).slice(0, 3), arts = pick.map(s => s.art || s.id);
       const show = m.cover || [arts[1] || arts[0], arts[0], arts[2] || arts[0]];
-      show.forEach((a, i) => { g.save(); const x = 70 + i * 120, y = i === 1 ? 50 : 72, sz = i === 1 ? 150 : 120; g.translate(x + (i === 1 ? -15 : 0), y); g.scale(sz / 200, sz / 200); S.drawArt(g, a); g.restore(); });
+      // Bühne mit Spiegelung unter den Symbolen
+      g.fillStyle = S.rg(g, 240, 196, 10, 200, S.hexA(th.a, 0.45), 'rgba(0,0,0,0)'); g.beginPath(); g.ellipse(240, 196, 210, 26, 0, 0, 7); g.fill();
+      [0, 2, 1].forEach(i => { const a = show[i]; g.save(); const x = 70 + i * 120, y = i === 1 ? 40 : 66, sz = i === 1 ? 160 : 124; g.translate(x + (i === 1 ? -20 : 0), y);
+        g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 18; g.shadowOffsetY = 10; g.scale(sz / 200, sz / 200); S.drawArt(g, a); g.restore(); });
     } else if (def.id === 'roulette') {
       g.save(); g.translate(240, 120); for (let i = 0; i < 37; i++) { const a0 = i / 37 * Math.PI * 2, a1 = (i + 1) / 37 * Math.PI * 2, n = L.WHEEL[i]; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 105, a0, a1); g.fillStyle = n === 0 ? '#0a8a3a' : L.RED.has(n) ? '#c8102e' : '#151515'; g.fill(); }
       g.fillStyle = S.rg(g, 0, 0, 5, 70, '#c08a3a', '#3a1c0a'); g.beginPath(); g.arc(0, 0, 66, 0, 7); g.fill(); g.lineWidth = 8; g.strokeStyle = '#d4af37'; g.beginPath(); g.arc(0, 0, 108, 0, 7); g.stroke(); g.fillStyle = '#fff'; g.beginPath(); g.arc(70, -58, 9, 0, 7); g.fill(); g.restore();
@@ -53,28 +66,35 @@
       g.lineWidth = 8; g.strokeStyle = '#d4af37'; g.beginPath(); g.arc(0, 0, 110, 0, 7); g.stroke(); g.fillStyle = '#ffd24a'; g.beginPath(); g.arc(0, 0, 30, 0, 7); g.fill();
       g.fillStyle = '#ff2d55'; g.beginPath(); g.moveTo(-14, -128); g.lineTo(14, -128); g.lineTo(0, -100); g.fill(); g.restore();
     }
-    const grad = g.createLinearGradient(0, 200, 0, 300); grad.addColorStop(0, 'rgba(0,0,0,0)'); grad.addColorStop(1, 'rgba(0,0,0,.85)'); g.fillStyle = grad; g.fillRect(0, 180, 480, 120);
-    const t = def.title.toUpperCase(); let fs = 46; g.font = 'italic 900 46px ' + S.FONT; const tw = g.measureText(t).width; if (tw > 430) fs = Math.floor(46 * 430 / tw);
-    S.text(g, t, 240, 252, fs, S.gold(g, 225, 280), '#1a0800', 7, true);
+    const grad = g.createLinearGradient(0, 190, 0, 300); grad.addColorStop(0, 'rgba(0,0,0,0)'); grad.addColorStop(1, 'rgba(0,0,0,.9)'); g.fillStyle = grad; g.fillRect(-(W - 480) / 2, 180, W, 120);
+    const t = def.title.toUpperCase(); let fs = 48; g.font = 'italic 900 48px ' + S.FONT; const tw = g.measureText(t).width; if (tw > 430) fs = Math.floor(48 * 430 / tw);
+    g.save(); g.shadowColor = th.a; g.shadowBlur = 22; S.text(g, t, 240, 254, fs, S.gold(g, 228, 282), '#1a0800', 8, true); g.restore();
+    S.text(g, t, 240, 254, fs, S.gold(g, 228, 282), null, 0, true);
+    // Innenrahmen mit Glanzkante
+    g.lineWidth = 3; g.strokeStyle = S.lg(g, 0, 0, 0, 300, 'rgba(255,255,255,.55)', 'rgba(255,255,255,.05)', 'rgba(255,255,255,.25)'); S.rr(g, 4 - (W - 480) / 2, 4, W - 8, 292, 22); g.stroke();
     return c;
   }
   function buildLobby() {
     const items = [...MACHINES.map(m => ({ def: m, kind: 'slot' })), ...TABLES.map(t => ({ def: t, kind: 'table' }))];
     lobbyEl.innerHTML = `
-      <div class="hero"><div class="logo"><span>AnMaCha</span><b>CASINO</b></div>
-        <div class="heroBtns"><button class="pill gold" data-nav id="daily">🎁 Tagesbonus</button><button class="pill" data-nav id="refill" hidden>💰 Spielgeld nachfüllen</button>
-          <button class="pill" data-nav id="cur" title="Währung der Anzeige (nur Spielgeld)"></button><button class="pill" data-nav id="autofs" title="Spiele automatisch im Vollbild öffnen"></button></div></div>
-      <div class="mjp glass"><small>💎 MYSTERY JACKPOT</small><b></b><small>für alle Automaten · fällt zufällig</small></div>
-      <div class="tabs" role="tablist"><button class="tab" data-nav data-f="all">Alle</button><button class="tab" data-nav data-f="slot">🎰 Slots</button><button class="tab" data-nav data-f="table">🃏 Tischspiele</button></div>
+      <div class="hero"><div class="brand"><canvas class="crest" width="240" height="240" aria-hidden="true"></canvas>
+          <div class="logo"><b>${B.top}</b><span>${B.sub}</span></div></div>
+        <div class="mjp"><small>💎 MYSTERY JACKPOT</small><b></b><small>für alle Automaten · fällt zufällig</small></div></div>
+      <div class="pbar glass">
+        <button class="pill gold" data-nav id="daily">🎁 Tagesbonus</button><button class="pill" data-nav id="refill" hidden>💰 Spielgeld nachfüllen</button>
+        <button class="pill" data-nav id="cur" title="Währung der Anzeige (nur Spielgeld)"></button><button class="pill" data-nav id="autofs" title="Spiele automatisch im Vollbild öffnen"></button></div>
+      <div class="tabs" role="tablist"><button class="tab" data-nav data-f="all">Alle Spiele</button><button class="tab" data-nav data-f="slot">🎰 Automaten</button><button class="tab" data-nav data-f="table">🃏 Tischspiele</button></div>
       <div class="grid"></div>
       <div id="cloudMount" class="cloudbox"></div>
-      <p class="note">Nur Spielgeld – keine Einzahlung, keine Auszahlung, keine echten Gewinne. Ab 18 empfohlen. Steuerung: Touch, Maus, Tastatur (Pfeile, Enter, Leertaste, Esc) oder Gamecontroller (A wählen/drehen, B zurück, LB/RB Einsatz, Y Info).</p>`;
+      <p class="note"><b>${B.name}</b> · Nur Spielgeld – keine Einzahlung, keine Auszahlung, keine echten Gewinne. Ab 18 empfohlen. Steuerung: Touch, Maus, Tastatur (Pfeile, Enter, Leertaste, Esc) oder Gamecontroller (A wählen/drehen, B zurück, LB/RB Einsatz, Y Info).</p>`;
     const grid = lobbyEl.querySelector('.grid');
+    { const cg = lobbyEl.querySelector('.crest').getContext('2d'); cg.scale(1.2, 1.2); S.drawArt(cg, 'emblem'); }
     items.forEach(({ def, kind }, i) => {
       const b = el('button', 'gcard ' + kind); b.setAttribute('data-nav', ''); if (i === 0) b.setAttribute('data-default', '');
       b.dataset.kind = kind; b.dataset.id = def.id; b.style.setProperty('--a', def.theme.a); b.style.setProperty('--b', def.theme.b);
-      b.appendChild(cardArt(def, kind));
-      if (def.cover && def.cover.some(a => a.startsWith('logo:'))) S.whenLogos(def.cover.filter(a => a.startsWith('logo:')).map(a => a.slice(5))).then(() => b.replaceChild(cardArt(def, kind), b.firstChild));
+      if (i === 0) b.classList.add('feat');
+      b.appendChild(cardArt(def, kind, i === 0));
+      if (BADGE[def.id]) b.appendChild(el('i', 'badge b' + BADGE[def.id].toLowerCase(), BADGE[def.id]));
       b.appendChild(el('div', 'gmeta', `<b>${def.title}</b><small>${def.tag}</small>`));
       b.onclick = () => { sound.play('click'); location.hash = (kind === 'slot' ? 'slot/' : 'table/') + def.id; };
       grid.appendChild(b);
@@ -104,7 +124,7 @@
   function lobby3d() {
     if (!Gfx.ok) return null;
     const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 100); camera.position.set(0, 0, 12);
-    const th = { a: '#ffd24a', b: '#ff2d95', c: '#8b5cf6', bg: '#160a2c' };
+    const th = { a: '#ffd24a', b: '#c27800', c: '#6d4bd8', bg: '#0f0a24' };
     const bg = Gfx.backdrop(scene, th, { dots: 90 }); Gfx.lights(scene, th);
     const N = 26, geo = new THREE.CylinderGeometry(0.5, 0.5, 0.09, 28); geo.rotateX(Math.PI / 2);
     const coins = new THREE.InstancedMesh(geo, Gfx.coinMaterials(), N); scene.add(coins);
@@ -135,7 +155,7 @@
     // Spiele im Vollbild (Hoch- und Querformat bleiben frei); klappt nur direkt nach einer Berührung/einem Klick
     if (C.data.autoFs && document.fullscreenEnabled && !document.fullscreenElement) { try { const p = document.documentElement.requestFullscreen({ navigationUI: 'hide' }); if (p && p.catch) p.catch(() => {}); } catch (e) { /* nicht erlaubt */ } }
     lobbyEl.hidden = true; document.body.classList.add('ingame'); document.body.classList.remove('inlobby');
-    topTitle.textContent = def.title; document.title = def.title + ' – AnMaCha Casino';
+    topTitle.textContent = def.title; document.title = def.title + ' – ' + B.name;
     if (lobbyScene) { lobbyScene.dispose(); lobbyScene = null; }
     current = kind === 'slot' ? new G.CasinoSlot.SlotScreen(def, App) : new def.cls(App, def);
     await current.enter(hud);
@@ -143,7 +163,7 @@
   }
   function showLobby() {
     lobbyEl.hidden = false; document.body.classList.remove('ingame'); document.body.classList.add('inlobby');
-    topTitle.textContent = 'AnMaCha Casino'; document.title = 'AnMaCha Casino';
+    topTitle.textContent = B.name; document.title = B.name;
     if (!lobbyScene) lobbyScene = lobby3d();
     if (lobbyScene) Gfx.set(lobbyScene);
     refreshLobby();

@@ -1,5 +1,5 @@
 'use strict';
-/* AnMaCha Casino – gemeinsame 3D-Technik (three.js r128): ein Renderer für alle Szenen, sparsame Bildrate,
+/* Casino – gemeinsame 3D-Technik (three.js r128): ein Renderer für alle Szenen, sparsame Bildrate,
    Kamera-Einpassung in den freien Bildschirmbereich, Hintergründe, Münzregen, Aufräumen. */
 (function (G) {
   const THREE = G.THREE;

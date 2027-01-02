@@ -1,5 +1,5 @@
 'use strict';
-/* AnMaCha Casino – Grundlagen: Speicher & Guthaben, Sound (im Browser erzeugt), Eingabe (Touch, Maus, Tastatur, Gamepad), Dialoge. */
+/* Casino – Grundlagen: Speicher & Guthaben, Sound (im Browser erzeugt), Eingabe (Touch, Maus, Tastatur, Gamepad), Dialoge. */
 (function (G) {
   const $ = (s, r) => (r || document).querySelector(s);
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
