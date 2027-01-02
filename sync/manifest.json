@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "d4abd3e2503d",
- "generated": "2027-01-01T23:44:55+00:00",
+ "version": "4f13e3d36d29",
+ "generated": "2027-01-02T00:52:50+00:00",
  "commit": null,
  "pinned": false,
  "entry": "index.html",
@@ -2375,7 +2375,7 @@
   {
    "p": "aeru/index.html",
    "s": 9543,
-   "h": "24fe6d3acb12323850fb559c97e35009bfefc76f2219f276ad333c83a1866dc1"
+   "h": "3027328118a76c494c2376f503b2fce43ae1101b731dea1311d94518eddc3757"
   },
   {
    "p": "aeru/js/abenteuer.js",
@@ -2409,8 +2409,8 @@
   },
   {
    "p": "aeru/js/cam.js",
-   "s": 4817,
-   "h": "600f3d3d1ae254cfb645339c68f35cb536120f8ad562d4183efafc504083bf88"
+   "s": 4913,
+   "h": "85de91d9be5e72d5edac8636e1c03189de651113bf2aaf157f09db90fb05fba1"
   },
   {
    "p": "aeru/js/chronik.js",
@@ -2448,9 +2448,19 @@
    "h": "c6741995e4a9da5e17633c9ebd7c97ca60affae0b3601658fb5b4d82780bb503"
   },
   {
+   "p": "aeru/js/fliegen.js",
+   "s": 6992,
+   "h": "5a980b97cd6bcd03f2394d3f6eae69a6f28c0313191810043e016c4976a10107"
+  },
+  {
    "p": "aeru/js/flight.js",
-   "s": 7961,
-   "h": "34a2c5f34195be5117f71d7da5792ef39bff9721d91eef4e2e89e94fe0a75409"
+   "s": 13348,
+   "h": "8547dc9952e743aba68ce44d220057cd03b4009978f2898fd9504f54d063fd33"
+  },
+  {
+   "p": "aeru/js/flugziele.js",
+   "s": 5208,
+   "h": "2cd6348425d710235ceaf8f54da9b06ebaa95cc34902a621002a0efc96a47dac"
   },
   {
    "p": "aeru/js/freunde.js",
@@ -2479,8 +2489,8 @@
   },
   {
    "p": "aeru/js/hero.js",
-   "s": 29695,
-   "h": "cbd6a0b0db07eb9c5850b990af1a329e2dce740315a6e676d2d2d15ff9db56bb"
+   "s": 29974,
+   "h": "f4f5cd3716d0b8e050990d96b6726857a68451287a6bd2cf362c21b3ce48806e"
   },
   {
    "p": "aeru/js/himmel.js",
@@ -2504,8 +2514,8 @@
   },
   {
    "p": "aeru/js/karte.js",
-   "s": 19044,
-   "h": "01fa92e06b6949d8edf39c700f4f827c9196652a35fa44d3ba50672f8b879eea"
+   "s": 19098,
+   "h": "6b1b47b62596f9b72c79edca502e62009579bdc1caa7de4d0c04a7fb33cba337"
   },
   {
    "p": "aeru/js/kit.js",
@@ -2524,8 +2534,8 @@
   },
   {
    "p": "aeru/js/main.js",
-   "s": 40726,
-   "h": "334ff633fe1b9df93f69694df3c014b07826fba1302c401a0a3ca1477bd965d1"
+   "s": 40954,
+   "h": "0a97c13477c0addf3fdc29883b9ae3170a5139020deecf9a04c2a94cf725f1cd"
   },
   {
    "p": "aeru/js/mat.js",
@@ -2644,8 +2654,8 @@
   },
   {
    "p": "aeru/js/ui.js",
-   "s": 11603,
-   "h": "558fe8cd7f260f128715c9ce389aad1be112a8f1ca98c2f22425d5699648a8ce"
+   "s": 11807,
+   "h": "49c1f6358dd7bb15302a0288129e69ba3ae6f9fc022e65c9fd3149d30c67eb53"
   },
   {
    "p": "aeru/js/wandel.js",
@@ -26539,8 +26549,8 @@
   },
   {
    "p": "guides/aeru.json",
-   "s": 73130,
-   "h": "1dd0379028a3f3451d5c28703946369b850dcad26daf048b8bfe4f55b9a89942"
+   "s": 74539,
+   "h": "acf119a89dfec49364bb8af7a77a62442793eb422730b570c0cbc4a825d6b519"
   },
   {
    "p": "guides/anmacha-flipper.json",
@@ -45975,7 +45985,7 @@
   {
    "p": "sync/catalog.json",
    "s": 245043,
-   "h": "de7b08fb7f139aaedf4c7f832ddb37e045efc0b9ce3b1e073e7743fcf8829145"
+   "h": "36b8428e77c5f9119fdbc7a5582ff49ec788f1be7e62b26e3a18cf8f0670ecaf"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",

@@ -308,9 +308,22 @@
    ]
   },
   {
+   "t": "Drachenflug in den Welten",
+   "p": [
+    "Aeru und Nadim können in allen Welten frei fliegen, nur nicht unter Wasser und im Duell. Springen, in der Luft noch einmal Springen zum Gleiten und dann gedrückt halten: Du hebst ab.",
+    "Die Federn neben der Figur sind deine Flugkraft. Eine Feder reicht für etwa vier Sekunden, am Boden laden sie schnell nach. Mehr Federn gibt es im Laden, als Fund und als Fähigkeit.",
+    "Springen halten steigt. Ansturm halten geht in den Sturzflug, lässt du los, trägt dich der Schwung wieder hinauf. Die Rolltaste macht eine Fassrolle mit kurzem Schutz."
+   ],
+   "list": [
+    "Rubinkreuze am Himmel: Jeder Rubin gibt etwas Flugkraft, ein volles Kreuz alle Federn.",
+    "Zwölf Kreuze bilden die Himmelsbahn eines Gebiets. Wer alle holt, bekommt beim ersten Mal 120 Edelsteine und Erfahrung."
+   ]
+  },
+  {
    "t": "Flugprüfungen",
    "p": [
-    "In der Flugprüfung fliegt Aeru frei: Stick oder Tasten lenken, Sprung halten gibt Turbo, Feuer zündet Laternen an. Ziel: alle Ringe durchfliegen, alle Laternen anzünden und alle Wolkenschafe einsammeln, bevor die Zeit abläuft. Jeder vollständige Satz bringt 15 Sekunden dazu. Läuft die Zeit ab, beginnt ein neuer Versuch – gesammelte Edelsteine bleiben."
+    "Nach dem ersten Sieg kannst du im Zeitrennen um Gold, Silber und Bronze fliegen oder im Freiflug die Aussicht genießen.",
+    "In der Flugprüfung fliegt Aeru frei: Stick oder Tasten lenken, Ansturm oder Sprung halten gibt Turbo, volle Kurven bremsen von selbst. Es gibt sechs Zielsätze: Ringe durchfliegen, tief durch die Kristallbögen, Laternen mit Feuer anzünden, Truhen und feindliche Flieger mit Turbo oder Feuer holen und die Wolkenschafe einsammeln. Jeder vollständige Satz bringt 15 Sekunden dazu, jeder Bogen, jede Truhe und jeder Flieger 2 Sekunden. Wer ohne Turbo mit einem Flieger zusammenstößt, verliert 3 Sekunden. Läuft die Zeit ab, beginnt ein neuer Versuch – gesammelte Edelsteine bleiben."
    ]
   },
   {
@@ -383,6 +396,8 @@
    "t": "Flugprüfungen meistern",
    "list": [
     "Erst die Ringe in einer Runde abfliegen, dann die Laternen – Turbo nur auf langen Strecken.",
+    "Nimm Bögen und Truhen mit, wenn du ohnehin tief fliegst. Flieger kommen im Dreierpack: von hinten anfliegen und Turbo halten.",
+    "Großen Kristallen ausweichen, sie bremsen dich aus.",
     "Schafe ziehen kleine Kreise: flieg ihnen entgegen statt hinterher."
    ]
   },

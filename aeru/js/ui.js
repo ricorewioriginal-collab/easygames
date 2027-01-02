@@ -50,6 +50,8 @@ export class UI {
     <tr><td>Feueratem · Nadim: Sternenstift</td><td>J, F oder Linksklick</td><td>B / ◯</td><td>🔥 · ✨</td></tr>
     <tr><td>Ansturm (halten) · Nadim: Sprint</td><td>Umschalt, K oder Rechtsklick</td><td>X / ▢</td><td>Ansturm</td></tr>
     <tr><td>Flügelschlag (im Gleiten, kostet Flugkraft)</td><td>Leertaste</td><td>A / ✕</td><td>Sprung</td></tr>
+    <tr><td>Drachenflug (im Gleiten halten, kostet Flugkraft)</td><td>Leertaste</td><td>A / ✕</td><td>Steigen</td></tr>
+    <tr><td>Fassrolle (im Flug)</td><td>X</td><td>RB / R1</td><td>Rolle</td></tr>
     <tr><td>Sturzflug (im Gleiten halten)</td><td>Umschalt / K</td><td>X / ▢</td><td>Ansturm</td></tr>
     <tr><td>Ausweichrolle</td><td>X</td><td>RB / R1</td><td>⟲</td></tr>
     <tr><td>Kopfstoß (in der Luft)</td><td>Umschalt / K</td><td>X / ▢</td><td>Ansturm</td></tr>
