@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "2462fc030683",
- "generated": "2027-01-02T01:10:46+00:00",
+ "version": "76a23c27cee9",
+ "generated": "2027-01-02T01:10:50+00:00",
  "commit": null,
  "pinned": false,
  "entry": "index.html",
@@ -49159,8 +49159,8 @@
   },
   {
    "p": "thumbs/thumbs.js",
-   "s": 4335,
-   "h": "959e60d04e85064d7b0c08176251203eed78184a98656796933bdf1121e6fe64"
+   "s": 2201,
+   "h": "b3309377a436b162f988d3f58177108a31546a1c0b815ecfdf372588e683c3f7"
   },
   {
    "p": "thumbs/tortenschlacht.webp",
