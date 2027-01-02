@@ -100,4 +100,32 @@ const fill = X => X.objs.filter(Sim.isShelf).forEach(o => { if (o.p) { o.qty = S
   const L2 = Sim.load(Sim.save(C)); ok(L2.p2 && L2.coop, 'Koop wird gespeichert'); Sim.coop(L2, false); ok(!L2.p2, 'Koop aus');
 }
 
+// ---------- Online-Shop, Kurier, Automat, Eisbar, Talente, Geschichten ----------
+{
+  const P = Sim.plus, Q = Sim.create(); Q.level = 20; Q.money = 5e6; Sim.expand(Q);
+  const put = k => { for (let y = 2; y < Q.H - 3; y++) for (let x = 2; x < Q.W - 3; x++) { const o = Sim.place(Q, k, x, y); if (o) return o; } return null; };
+  ok(!P.webOpen(Q) && !P.webNew(Q), 'Ohne Packtisch kein Online-Auftrag');
+  const pk = put('pack'), au = put('automat'), eb = put('eisbar'); ok(pk && au && eb, 'Packtisch, Automat und Eisbar lassen sich aufstellen');
+  const o = P.webNew(Q, 'Fan', 'https://x/y.jpg'); ok(o && o.items.length && o.fan, 'Online-Auftrag entsteht (auch von Zuschauern)');
+  const at = x => { Q.player.x = x.x + x.w / 2; Q.player.y = x.y + x.h + .5; Q.player.carry = []; }, stock0 = Q.objs.reduce((a, x) => a + x.qty, 0);
+  at(pk); let c = Sim.context(Q); ok(c && c.a === 'webtake', 'Am Packtisch: Auftrag annehmen'); Sim.act(Q);
+  let n = 0; while (o.items.some(l => l.got < l.q) && n++ < 40) { const l = o.items.find(i => i.got < i.q), sh = Q.objs.find(x => x.p === l.p && x.qty > 0); Q.objs.forEach(x => { if (x.p) { x.tag = true; x.tagp = Sim.effPrice(Q, x); } }); at(sh); c = Sim.context(Q, sh); if (c.a !== 'webget') break; Sim.act(Q, sh); }
+  ok(o.items.every(l => l.got === l.q), 'Ware landet Stück für Stück im Paket'); const units = o.items.reduce((a, l) => a + l.q, 0); ok(stock0 - Q.objs.reduce((a, x) => a + x.qty, 0) === units, 'Bestand sinkt genau um die Paketmenge');
+  const m0 = Q.money; at(pk); c = Sim.context(Q); ok(c && c.a === 'websend', 'Am Packtisch: abschicken'); Sim.act(Q); ok(Q.money > m0 && Q.tot.web === 1 && !Q.web.orders.length && Q.web.act === null, 'Paket bringt Geld, Auftrag ist erledigt');
+  const late = P.webNew(Q); late.items[0].got = 1; Q.objs.find(x => x.p === late.items[0].p && x.qty > 0).qty--; const s1 = Q.objs.reduce((a, x) => a + x.qty, 0), r0 = Q.web.rate; P.webCancel(Q, late.id); ok(Q.objs.reduce((a, x) => a + x.qty, 0) === s1 + 1 && Q.web.rate < r0, 'Storno legt Ware zurück und kostet Bewertung');
+  // Kurier
+  const ks = Sim.hire(Q, 'kurier'); ok(!!ks, 'Kurier lässt sich einstellen'); Sim.hire(Q, 'kasse'); Sim.openShop(Q); P.webNew(Q); P.webNew(Q); const w0 = Q.tot.web; Q.player.x = 2.5; Q.player.y = Q.H - 3; for (let i = 0; i < 480; i++) Sim.step(Q, .25); ok(Q.tot.web > w0, 'Kurier erledigt Aufträge allein (' + (Q.tot.web - w0) + ')');
+  // Automat & Eisbar
+  Q.objs.forEach(x => { if (x.p) { x.tag = true; x.tagp = Sim.effPrice(Q, x); } }); Q.customers = []; const fillAt = (x, p) => { at(x); Q.player.carry = [{ p, n: D.PRODUCTS[p].box, age: 0 }]; const k = Sim.context(Q); if (!k || k.a !== 'vend') return false; Sim.act(Q); return x.vq > 0; };
+  ok(fillAt(au, 'chips') && au.vq === 20, 'Automat nimmt Snacks'); ok(!fillAt(au, 'apfel'), 'Automat lehnt Obst ab'); ok(fillAt(eb, 'eis') && eb.vq === 72, 'Eisbar: 12 Packungen = 72 Kugeln');
+  const mv = Q.money; P.vendSell(Q, au, 3); ok(au.vq === 17 && Q.money > mv, 'Automat verkauft');
+  const inv = Sim.pickUp(Q, au.id) && Q.inv[Q.inv.length - 1]; ok(inv && inv.vq === 17, 'Inhalt bleibt beim Umbauen erhalten'); Q.inv.pop();
+  // Talente
+  const T = Sim.create(); ok(P.talFree(T) === 0 && !P.talBuy(T, 'tempo'), 'Stufe 1 hat keinen Talentpunkt'); T.level = 4; const p0 = Sim.wholesale(T, 'kaffee'); ok(!P.talBuy(T, 'kraft') && P.talBuy(T, 'tempo') && P.talBuy(T, 'kraft') && P.talBuy(T, 'handel') && P.talFree(T) === 0 && Sim.wholesale(T, 'kaffee') < p0, 'Talentbaum: Voraussetzung, Punkte und Wirkung');
+  // Geschichten
+  const H = Sim.create(); P.day(H); ok(H.heute.length === 1 && H.heute[0].id === 'gerda', 'Gerda kommt ab Stufe 1'); const v = { hero: 'gerda', mood: 50 }; let g = P.talk(H, v); ok(g && g.goal && H.leute.gerda.on, 'Kapitel startet im Gespräch'); H.today.units.broetchen = 30; ok(P.goal(H, 'gerda').ok, 'Verkäufe zählen fürs Ziel'); const hm = H.money; g = P.talk(H, v); ok(g.win && H.money === hm + g.win && H.leute.gerda.k === 1 && !H.leute.gerda.on, 'Belohnung und nächstes Kapitel');
+  // alte Spielstände
+  const old = JSON.parse(Sim.save(Sim.create())); ['web', 'tal', 'talX', 'sold', 'leute', 'heute'].forEach(k => delete old[k]); const L = Sim.load(JSON.stringify(old)); ok(L.web && L.tal && L.leute && P.talFree(L) === 0, 'Alter Spielstand lädt mit Standardwerten'); Sim.nextDay(L); ok(L.day === 2, 'und spielt weiter');
+}
+
 console.log(fails ? `\n${fails} Test(s) fehlgeschlagen` : '\nAlle Tests bestanden'); process.exit(fails ? 1 : 0);

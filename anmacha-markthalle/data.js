@@ -79,6 +79,9 @@ const Data = (() => {
     pc: { name: 'Bestell-PC', e: '💻', w: 1, h: 1, st: [], cap: 0, price: 25000, lvl: 1, col: '#3a4a7a', pc: 1 },
     container: { name: 'Altpapier-Container', e: '🗑️', w: 1, h: 1, st: [], cap: 0, price: 12000, lvl: 1, col: '#2f6a3a', bin: 1 },
     radio: { name: 'Marktradio', e: '📻', w: 1, h: 1, st: [], cap: 0, price: 15000, lvl: 1, col: '#3a3a4a', radio: 1 },
+    pack: { name: 'Packtisch', e: '📦', w: 2, h: 1, st: [], cap: 0, price: 40000, lvl: 2, col: '#c8a06a', info: 'Öffnet deinen Online-Shop: Aufträge einsammeln, packen, abschicken.' },
+    automat: { name: 'Snackautomat', e: '🍫', w: 1, h: 1, st: [], cap: 0, price: 70000, lvl: 3, col: '#c0392b', power: 250, info: 'Verkauft Snacks und Getränke, auch nachts. Mit Kartons befüllen.' },
+    eisbar: { name: 'Eisbar', e: '🍦', w: 2, h: 1, st: [], cap: 0, price: 95000, lvl: 4, col: '#f4a6c0', power: 600, info: 'Kugeln aus Eis-Kartons. An heißen Tagen ein Renner.' },
     ramp: { name: 'Rampe', e: '📦', w: 3, h: 1, st: [], cap: 0, price: 0, lvl: 1, col: '#8a6a30', fixed: 1 }
   };
   const TYPES = {
@@ -102,6 +105,7 @@ const Data = (() => {
     kasse: { name: 'Kassenkraft', e: '🧑‍💼', wage: 4500, lvl: 1, desc: 'Bedient eine Kasse selbstständig.' }, regal: { name: 'Regalauffüller', e: '🧑‍🏭', wage: 4000, lvl: 2, desc: 'Bringt Kartons von der Rampe ins Regal.' },
     putz: { name: 'Reinigungskraft', e: '🧹', wage: 3500, lvl: 3, desc: 'Wischt Pfützen & Chaos weg.' }, wache: { name: 'Wachmann', e: '💂', wage: 5000, lvl: 5, desc: 'Schreckt Ladendiebe ab.' },
     baecker: { name: 'Bäckerin', e: '🧑‍🍳', wage: 5500, lvl: 4, desc: 'Backt tagsüber frische Ware in der Backstation nach.' },
+    kurier: { name: 'Kurier', e: '🚴', wage: 4200, lvl: 3, desc: 'Sammelt Online-Aufträge ein, packt und verschickt sie. Braucht einen Packtisch.' },
     robo: { name: 'Regalbot', e: '🤖', wage: 0, buy: 150000, lvl: 7, desc: 'Füllt tagsüber leise Regale. Kein Lohn, nur Strom.' }
   };
   const TRAITS = [['flink', 'flink (+25 % Tempo)'], ['gruendlich', 'gründlich (+Sauberkeit)'], ['freundlich', 'freundlich (Kunden zufriedener)'], ['schusselig', 'schusselig (macht Pfützen)'], ['fleissig', 'fleißig (kein Murren)'], ['plauder', 'plaudert gern (Kunden zufriedener, etwas langsamer)'], ['eule', 'Nachteule (Spätschicht ohne Laune-Verlust)'], ['lerche', 'Frühaufsteher (Frühschicht ohne Laune-Verlust)']];
@@ -146,6 +150,7 @@ const Data = (() => {
     { id: 'idscan', name: 'Alterscheck-Scanner', e: '🪪', price: 120000, lvl: 5, desc: 'Prüft Ausweise automatisch: erkennt Fälschungen, Jugendschutz ohne Kopfrechnen.' }, { id: 'kassensys', name: 'Kassensystem', e: '🧾', price: 180000, lvl: 4, desc: 'Berechnet Wechselgeld und Kartenbetrag automatisch – kein Kopfrechnen und Tippen an der Kasse.' }, { id: 'park', name: 'Parkplatz', e: '🅿️', price: 500000, lvl: 7, desc: 'Parkplätze vor dem Laden. +6 % Kundschaft.' },
     { id: 'spaet', name: 'Spätverkauf bis 22 Uhr', e: '🌙', price: 90000, lvl: 4, desc: 'Zwei Stunden länger offen: Feierabend-Kundschaft und Nachtschwärmer. Strom und Zuschlag +€15/Tag.' }, { id: 'rette', name: 'Rette-mich-App', e: '🥡', price: 60000, lvl: 3, desc: 'Ware mit MHD heute verkauft die App abends automatisch als Rette-mich-Tüte (35 % vom Preis) statt Tonne.' },
     { id: 'pause', name: 'Pausenraum', e: '🛋️', price: 70000, lvl: 3, desc: 'Dein Personal erholt sich zwischendurch – die Laune sinkt nur halb so schnell.' }, { id: 'treue', name: 'Treuekarte', e: '💳', price: 90000, lvl: 4, desc: 'Stammkunden kommen öfter und lassen sich von Billigo kaum weglocken.' },
+    { id: 'schranke', name: 'Warensicherung', e: '🚨', price: 75000, lvl: 3, desc: 'Schranken an der Tür: 30 % weniger Diebe, und wer doch klaut, rennt langsamer.' },
     { id: 'schirm', name: 'Schirmständer & Fußmatte', e: '☂️', price: 25000, lvl: 2, desc: 'Bei Regen, Schnee und Gewitter tragen Kunden viel weniger Nässe in den Laden.' }
   ];
   // Lagerhalle neben dem Hof (Ausbaustufen) und Lager-Regale darin; Maße in Feldern (1 Feld ≈ 1,6 m)
@@ -171,7 +176,8 @@ const Data = (() => {
     ['anbau2', 'Platz da!', '🏗️', 'Baue den Laden zweimal aus.', 40000], ['radio', 'Auf Sendung', '📻', 'Kaufe das Radiostudio.', 10000], ['stamm25', 'Familienbetrieb', '❤️', 'Gewinne 25 Stammkunden.', 30000],
     ['buzz', 'Gesprächsthema', '🔥', 'Erreiche einen Online-Hype von +20 %.', 40000], ['kunden1000', 'Tausendsassa', '🧑‍🤝‍🧑', 'Bediene insgesamt 1.000 Kunden.', 50000], ['jugend5', 'Jugendschützer', '🪪', 'Lehne 5 Verkäufe an Minderjährige ab.', 20000], ['recycling', 'Recycling-Profi', '♻️', 'Entsorge 50 leere Kartons im Container.', 20000], ['reich', 'Kleiner Millionär', '💎', 'Habe 10.000 € auf dem Konto.', 50000], ['pre10', 'Lieferprofi', '📋', 'Liefere 10 Vorbestellungen aus.', 30000],
     ['retter', 'Lebensmittelretter', '🥡', 'Rette 50 Artikel vor der Tonne (Rabatt oder Rette-mich-Tüte).', 30000], ['regional', 'Regional-Held', '🧑‍🌾', 'Verkaufe 200 Artikel am Wochenmarkt-Stand.', 30000], ['kaffee', 'Kaffeeklatsch', '☕', 'Verkaufe 300 Tassen und Kuchenstücke im Café.', 30000],
-    ['wunsch', 'Wunscherfüller', '🙋', 'Erfülle 15 Kundenwünsche.', 25000], ['platzhirsch', 'Platzhirsch', '👑', 'Erreiche 65 % Marktanteil gegen Billigo.', 60000], ['siegel', 'Hygiene-Siegel', '🏅', 'Bestehe 3 Lebensmittelkontrollen ohne Mängel.', 30000], ['koop', 'Teamwork', '🤝', 'Schließe einen Tag im Koop-Modus zu zweit ab.', 15000], ['team', 'Gute Stimmung', '😊', 'Halte 3 Mitarbeiter gleichzeitig über 80 % Laune.', 20000]
+    ['wunsch', 'Wunscherfüller', '🙋', 'Erfülle 15 Kundenwünsche.', 25000], ['platzhirsch', 'Platzhirsch', '👑', 'Erreiche 65 % Marktanteil gegen Billigo.', 60000], ['siegel', 'Hygiene-Siegel', '🏅', 'Bestehe 3 Lebensmittelkontrollen ohne Mängel.', 30000], ['koop', 'Teamwork', '🤝', 'Schließe einen Tag im Koop-Modus zu zweit ab.', 15000], ['team', 'Gute Stimmung', '😊', 'Halte 3 Mitarbeiter gleichzeitig über 80 % Laune.', 20000],
+    ['versand', 'Versandhaus', '📦', 'Verschicke 25 Online-Aufträge.', 30000], ['eiszeit', 'Eiszeit', '🍦', 'Verkaufe 200 Kugeln Eis.', 30000], ['nachteule', 'Nachteule', '🌙', 'Verkaufe 200 Snacks am Automaten.', 25000], ['talent', 'Naturtalent', '🌟', 'Verteile 10 Talentpunkte.', 30000], ['freunde', 'Herz des Viertels', '💬', 'Erlebe alle Geschichten deiner Stammgäste.', 150000]
   ];
   // Jahreszeiten (je 28 Tage) mit Feiertagswochen: w = Wetter-Gewichte, prod = Nachfrage-Faktor je Ware
   const SEASONS = [
