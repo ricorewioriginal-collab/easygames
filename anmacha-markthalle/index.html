@@ -20,7 +20,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#0b1020">
+<meta name="theme-color" content="#0f1114">
 <title>Marktrausch – Supermarkt-Simulator</title>
 <meta name="description" content="Marktrausch: Supermarkt-Simulator in 3D – Kartons einräumen, kassieren, Preise machen, Personal und Ausbau. Mit Controller, Tastatur, Touch und am TV spielbar.">
 <link rel="stylesheet" href="../vendor/fonts/fredoka.css">
@@ -295,9 +295,11 @@ html.eg-pad #drop,body.tv #drop,body.mm #drop{display:none!important}
   /* Hauptmenü: Knopf-Hinweise */
   #mmFoot .gl{width:24px;height:24px;vertical-align:middle;margin-right:4px}
 </style>
+<link rel="stylesheet" href="ui.css">
 </head>
 <body class="mm">
 <div id="boot" role="dialog" aria-label="Marktrausch">
+  <div id="mmArt" aria-hidden="true"><i></i><i></i><i></i></div>
   <div id="mmLoad" class="mm-scr"><div class="mm-logo"><small>Supermarkt-Simulator</small><b>MARKT</b><i>RAUSCH</i></div><div class="mm-bar"><i id="mmBar"></i></div><div id="mmLoadT">Laden …</div><div id="mmErr" hidden><button class="btn go" onclick="location.reload()">Neu laden</button></div><div id="mmTipBox"><b>TIPP</b><span id="mmTip">Kartons stapeln sich auf der Rampe – trag sie zu den passenden Regalen.</span></div></div>
   <div id="mmTitle" class="mm-scr" hidden><div class="mm-logo"><small>Supermarkt-Simulator</small><b>MARKT</b><i>RAUSCH</i><em>Dein Supermarkt. Deine Regeln.</em></div><div class="mm-press" id="mmPress">Drücke eine beliebige Taste</div></div>
   <div id="mmMain" hidden><div class="mm-col"><div class="mm-logo"><small>Supermarkt-Simulator</small><b>MARKT</b><i>RAUSCH</i></div><span id="mmTag">HAUPTMENÜ</span><div id="mmList" role="menu"></div></div><div id="mmInfo" aria-live="polite"></div><div id="mmFoot"><span class="v">Marktrausch</span><span id="mmP"><kbd>↑↓</kbd>Auswählen</span><span id="mmA"><kbd>Enter</kbd>Bestätigen</span><span id="mmB"><kbd>Esc</kbd>Zurück</span></div></div>
@@ -340,9 +342,14 @@ html.eg-pad #drop,body.tv #drop,body.mm #drop{display:none!important}
 <script src="../figuren/figuren.js"></script>
 <script>mmStep(.55, 'Sortiment wird eingeräumt …')</script>
 <script src="data.js"></script>
+<script src="plus.js"></script>
 <script src="sim.js"></script>
 <script>mmStep(.7, 'Halle wird aufgebaut …')</script>
+<script src="waren.js"></script>
+<script src="gfx.js"></script>
 <script src="view3d.js"></script>
+<script src="assets/icons.js"></script>
+<script src="ui.js"></script>
 <script src="extras.js"></script>
 <script src="tiktok.js"></script>
 <script src="game.js"></script>
