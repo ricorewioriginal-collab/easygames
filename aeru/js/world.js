@@ -10,7 +10,7 @@ function seg(px, pz, ax, az, bx, bz) { const dx = bx - ax, dz = bz - az, L2 = dx
 export class World {
   constructor(L, Q, theme) {
     this.L = L; this.Q = Q; this.th = theme; this.g = new T.Group(); this.col = []; this.solids = []; this.zellen = new Map(); this.r = rng(L.seed || 7);
-    const S = this.S = L.size || 240; this.res = L.res || (S > 300 ? 1.25 : 1); this.N = Math.round(S / this.res) + 1; this.o = -S / 2;
+    const S = this.S = L.size || 240; this.res = L.res || (S > 300 ? 1.25 : 1); this.N = Math.round(S / this.res) + 1; this.m = L.mitte || 0; this.o = this.m - S / 2;
     this.nodes = {}; for (const [k, n] of Object.entries(L.nodes || {})) this.nodes[k] = { id: k, x: n[0], z: n[1], h: n[2], r: n[3], ...(n[4] || {}) };
     this.links = (L.links || []).map(l => ({ a: this.nodes[l[0]], b: this.nodes[l[1]], kind: l[2] || 'ramp', w: l[3]?.w || (l[2] === 'path' ? 5 : 4.6), ...(l[3] || {}) }));
     for (const l of this.links) { const len = hypot(l.b.x - l.a.x, l.b.z - l.a.z) || 1, rn = n => n.r * min(n.rx || 1, n.rz || 1) * 0.84 / len; let ta = rn(l.a), tb = rn(l.b); if (ta + tb > 0.7) { const q = 0.7 / (ta + tb); ta *= q; tb *= q; } l.ta = ta; l.tb = tb; l.len = len; }
@@ -86,7 +86,7 @@ export class World {
   normal(x, z, out) { const e = 0.6; return out.set(this.terrain(x - e, z) - this.terrain(x + e, z), 2 * e, this.terrain(x, z - e) - this.terrain(x, z + e)).normalize(); }
   inside(c, x, z, rad) { const dx = x - c.x, dz = z - c.z; if (c.r) return dx * dx + dz * dz < (c.r + rad) ** 2; const cs = cos(c.rot || 0), sn = sin(c.rot || 0), u = dx * cs - dz * sn, v = dx * sn + dz * cs; return abs(u) < c.hw + rad && abs(v) < c.hd + rad; }
   // Hindernis: Körper bei (x, z) mit Füßen auf y stößt an Felsen/Mauer/Säule
-  blocked(x, z, y, rad = 0.35, step = 0.55) { const B = this.S / 2 - 3; if (abs(x) > B || abs(z) > B) return true; if (this.terrain(x, z) > y + step) return true; for (const c of this.nah(x, z)) { const t = c.da ? this.oben(c, x, z) : c.top; if (t > y + step && (c.fest ? (c.bot ?? -1e9) : c.top - (c.th || 0.6)) < y + 1.1 && this.inside(c, x, z, rad)) return true; } return false; }
+  blocked(x, z, y, rad = 0.35, step = 0.55) { const B = this.S / 2 - 3; if (abs(x - this.m) > B || abs(z - this.m) > B) return true; if (this.terrain(x, z) > y + step) return true; for (const c of this.nah(x, z)) { const t = c.da ? this.oben(c, x, z) : c.top; if (t > y + step && (c.fest ? (c.bot ?? -1e9) : c.top - (c.th || 0.6)) < y + 1.1 && this.inside(c, x, z, rad)) return true; } return false; }
   // Hang zu steil? Fester Blick voraus, damit die Grenze bei jeder Bildrate gleich ist (etwa 50 Grad)
   steil(x, z, dx, dz, y) { const l = hypot(dx, dz); if (l < 1e-5) return false; const h = this.terrain(x, z); return y < h + 0.35 && this.terrain(x + dx / l * 0.5, z + dz / l * 0.5) - h > 0.62; }
   // Sprungpilz unter den Füßen? → Absprungtempo

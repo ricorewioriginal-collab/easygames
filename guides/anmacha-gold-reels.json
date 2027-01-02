@@ -60,6 +60,14 @@
       ]
     },
     {
+      "t": "Zeitbonus, Tagesrad und Sparschwein",
+      "list": [
+        "⏰ Zeitbonus: alle 4 Stunden gibt es im Hauptmenü Spielgeld, je höher deine Stufe, desto mehr.",
+        "🎡 Tagesrad: einmal am Tag drehen. Spielst du mehrere Tage in Folge, steigt der Serien-Bonus bis ×3 an Tag 7; nach einer Pause beginnt die Serie neu.",
+        "🐷 Sparschwein: 2 % jedes Einsatzes wandern hinein, bis es voll ist. Ab 5 € kannst du es knacken. Alles bleibt Spielgeld."
+      ]
+    },
+    {
       "t": "Bedienung",
       "list": [
         "Touch/Maus: Knöpfe antippen, an den Tischen Chip wählen und auf Felder tippen.",

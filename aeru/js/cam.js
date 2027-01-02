@@ -28,6 +28,7 @@ export class Cam {
       let f = 1; for (let i = 1; i <= 8; i++) { const u = i / 8, x = tx + (cx - tx) * u, z = tz + (cz - tz) * u, y = ty + (cy - ty) * u; if (W.terrain(x, z) + 0.7 > y || W.verdeckt?.(x, y, z)) { f = max(0.32, (i - 1) / 8); break; } }
       this.f = snap ? f : damp(this.f ?? 1, f, f < (this.f ?? 1) ? 14 : 2.5, dt); cx = tx + (cx - tx) * this.f; cz = tz + (cz - tz) * this.f; cy = ty + (cy - ty) * this.f; const g = W.terrain(cx, cz) + 0.9; if (cy < g) cy = g;
     }
+    if (this.raum) [cx, cy, cz] = this.raum(tx, ty, tz, cx, cy, cz); // Innenraum: vor Wänden und unter der Decke bleiben
     if (snap) c.position.set(cx, cy, cz); else { c.position.x = damp(c.position.x, cx, 18, dt); c.position.y = damp(c.position.y, cy, 10, dt); c.position.z = damp(c.position.z, cz, 18, dt); }
     const ld = h && !h.flying ? (h.charging ? 2.6 : h.st === 'glide' ? 2.2 : 1.2) : 1.2; this.ld = damp(this.ld ?? 1.2, ld, 2.5, dt || 1); this.look.set(tx + sin(this.yaw) * this.ld, ty - 0.1 - (h?.st === 'glide' ? 0.6 : 0), tz + cos(this.yaw) * this.ld); c.lookAt(this.look);
     if (this.sh > 0.001) { this.sh = max(0, this.sh - (dt || 0) * 1.8); const a = this.sh * this.sh * 0.35, q = performance.now() * 0.05; c.rotation.z += sin(q * 1.3) * a * 0.3; c.position.x += sin(q * 2.1) * a; c.position.y += cos(q * 1.7) * a; }
