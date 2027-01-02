@@ -3,8 +3,8 @@
 import { zeitring } from './uhr.js'; import { stifthuelle } from './stift.js';
 import * as T from 'three';
 import { Creature } from './mon.js';
-import { mat, tex, uTime } from './kit.js';
-const { sin, cos, abs, min, max, atan2, hypot, PI, sqrt, floor } = Math, clamp = (x, a = 0, b = 1) => min(b, max(a, x)), wrap = a => atan2(sin(a), cos(a)), damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
+import { mat, tex, uTime } from './kit.js'; import { feindWerte, schaden, staerke } from './feind.js';
+const { sin, cos, abs, min, max, atan2, hypot, PI, sqrt, floor, round } = Math, clamp = (x, a = 0, b = 1) => min(b, max(a, x)), wrap = a => atan2(sin(a), cos(a)), damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
 export const GEM = { 1: ['#ff2a44', 'Rot'], 2: ['#2aff6a', 'Grün'], 5: ['#3a7aff', 'Blau'], 10: ['#ffc82a', 'Gold'], 25: ['#e04aff', 'Violett'] };
 // Gegnerarten: m Modell, s Größe, weak both|charge|flame, ai walk|rush|turret|fly|big, hp, sp Tempo, r Wahrnehmung, tint
 export const FOE = {
@@ -111,7 +111,9 @@ export class Ents {
     for (const q of L.doors || []) { const p = this.pos(q[0]), ang = q[1] || 0, o = new T.Mesh(new T.BoxGeometry(q[2] || 4, 4, 0.5), new T.MeshStandardMaterial({ color: '#7a828c', metalness: 0.9, roughness: 0.4 })); o.position.set(p.x, p.y + 2, p.z); o.rotation.y = ang; o.castShadow = true; scene.add(o); const c = this.W.addBox(p.x, p.z, (q[2] || 4) / 2, 0.35, p.y + 4, ang, { th: 4.2 }); this.doors.push({ o, c, p, dead: false, id: 'tor' + this.doors.length }); }
     this.gemsDone(); scene.add(this.g);
   }
-  gegner(i, q, scene, id) { const d = FOE[q[0]]; if (!d) return; const p = q[1].isVector3 ? q[1].clone() : this.pos(q[1]); if (d.tief) p.y += (i * 1.7) % 4; const c = new Creature(d.m, { tint: d.tint, scale: d.s }); c.g.position.copy(p); c.g.rotation.y = Math.random() * 6; scene.add(c.g); this.foes.push({ i, id: id || 'f' + i, d, c, home: p.clone(), p: c.g.position, yaw: c.g.rotation.y, st: 'idle', t: Math.random() * 3, cd: 1 + Math.random(), r: q[2] ?? 4, hp: d.hp || 1, dead: false, val: q[3] ?? (d.weak === 'both' ? 1 : 2), fy: d.ai === 'fly' && !d.tief ? 2.6 : 0, fixed: q[4] }); }
+  // Kampfwerte beim ersten Näherkommen, passend zur Stufe der Gruppe; wer weglief, trifft später auf ausgeruhte Gegner
+  werte(e) { if (e.max) return e; Object.assign(e, feindWerte(this.G, e.k, e.d, e.plus, e.na)); if (e.zart) e.max = round(e.max * 0.62); e.brr = e.wall; e.hp = e.max; return e; }
+  gegner(i, q, scene, id) { const d = FOE[q[0]]; if (!d) return; const p = q[1].isVector3 ? q[1].clone() : this.pos(q[1]); if (d.tief) p.y += (i * 1.7) % 4; const c = new Creature(d.m, { tint: d.tint, scale: d.s }); c.g.position.copy(p); c.g.rotation.y = Math.random() * 6; scene.add(c.g); this.foes.push({ i, id: id || 'f' + i, k: q[0], plus: 0, d, c, home: p.clone(), p: c.g.position, yaw: c.g.rotation.y, st: 'idle', t: Math.random() * 3, cd: 1 + Math.random(), r: q[2] ?? 4, hp: 1, dead: false, val: q[3] ?? (d.weak === 'both' ? 1 : 2), fy: d.ai === 'fly' && !d.tief ? 2.6 : 0, fixed: q[4] }); }
   portal(q, scene) {
     const p = this.pos(q.at), ry = q.ry ?? 0, G = new T.Group(); G.position.copy(p); G.rotation.y = ry;
     const ring = new T.Mesh(new T.TorusGeometry(2.4, 0.42, 10, 32), new T.MeshStandardMaterial({ map: tex('stone_d'), normalMap: tex('stone_n', false), color: '#e8dcc8', roughness: 0.8 })); ring.position.y = 2.6; ring.castShadow = true; G.add(ring);
@@ -165,7 +167,9 @@ export class Ents {
   /* ---------- Gegnerverhalten */
   foe(e, dt, h) {
     const c = e.c, d = e.d, G = this.G; if (e.dead) { if (e.st !== 'gone') { e.t += dt; c.update(dt); if (e.t > 1.1) { c.g.visible = false; e.st = 'gone'; } } return; }
-    if (e.eis > 0) { e.eis -= dt; c.mat.userData.u.uTint.value.set(e.eis > 0 ? '#9ad8ff' : d.tint || '#ffffff'); return; } e.t += dt; e.cd -= dt; const dx = h.pos.x - e.p.x, dz = h.pos.z - e.p.z, dist = hypot(dx, dz), dy = h.pos.y - e.p.y, see = dist < d.r && abs(dy) < 4.5 && G.alive, face = atan2(dx, dz);
+    if (e.eis > 0) { e.eis -= dt; c.mat.userData.u.uTint.value.set(e.eis > 0 ? '#9ad8ff' : d.tint || '#ffffff'); return; } e.t += dt; e.cd -= dt; if (e.bruch > 0) { e.bruch -= dt; if (e.bruch <= 0) e.brr = e.wall; }
+    if (e.taumel > 0 || e.bruch > 0) { e.taumel -= dt; e.atk = 0; if (e.stoss > 0.2) { e.stoss *= Math.exp(-7 * dt); const nx = e.p.x + e.sx * e.stoss * dt, nz = e.p.z + e.sz * e.stoss * dt, y = e.d.ai === 'fly' ? e.p.y : this.W.ground(nx, nz, e.p.y + 1); if (abs(y - e.p.y) < 0.9 && !this.W.blocked(nx, nz, e.p.y, 0.5, 0.7)) e.p.set(nx, y, nz); else e.stoss = 0; } c.want = 0; c.update(dt); return; }
+    if (e.hp < e.max && e.zuletzt < this.t - 9) { e.hp = e.max; e.brr = e.wall; } const dx = h.pos.x - e.p.x, dz = h.pos.z - e.p.z, dist = hypot(dx, dz), dy = h.pos.y - e.p.y, see = dist < d.r && abs(dy) < 4.5 && G.alive, face = atan2(dx, dz);
     let want = 0, sp = d.sp;
     if (d.ai === 'turret') { e.yaw = damp(e.yaw, see ? face : e.yaw, 4, dt); if (see && e.cd <= 0) { e.cd = 2.4; c.play('attack'); setTimeout(() => { if (!e.dead) this.shoot(V.set(e.p.x, e.p.y + 0.9 * d.s, e.p.z), h.pos, '#c8ff6a'); }, 380); } }
     else if (d.ai === 'fly') { const a = e.t * 0.6 + e.i; let tx = e.home.x + cos(a) * e.r, tz = e.home.z + sin(a) * e.r, ty = e.home.y + 2.6 + sin(e.t * 1.3) * 0.5; if (see && e.st !== 'back') { e.st = 'swoop'; tx = h.pos.x; tz = h.pos.z; ty = h.pos.y + 0.8; if (dist < 1.2 && abs(dy) < 1.4) { G.hit(e.p); e.st = 'back'; e.cd = 2.5; } } if (e.st === 'back' && e.cd <= 0) e.st = 'idle'; if (e.st === 'back') ty += 3; e.p.x = damp(e.p.x, tx, 1.2, dt); e.p.z = damp(e.p.z, tz, 1.2, dt); e.p.y = damp(e.p.y, ty, 1.5, dt); e.yaw = atan2(tx - e.p.x, tz - e.p.z); want = 1; }
@@ -194,7 +198,7 @@ export class Ents {
   /* ---------- Angriffe von Aeru */
   flame(from, dir, range = 3.7) { // Kegel ~35°
     const G = this.G, hitIn = (p, y0, rr = 0.6) => { V.set(p.x - from.x, 0, p.z - from.z); const d = V.length(); if (d > range + rr || abs((y0 ?? p.y) + 0.5 - from.y) > (G.H.st === 'swim' ? 3.2 : 1.8)) return false; V.normalize(); return V.dot(dir) > 0.78 || d < 0.9; };
-    for (const e of this.foes) if (!e.dead && hitIn(e.p, e.p.y + e.fy)) { if (e.d.weak === 'charge' && !G.H.superF) { if (!e.ping || this.t - e.ping > 0.6) { e.ping = this.t; this.fx.spark(e.p.x, e.p.y + 0.8, e.p.z, '#ffffff', 10, 5); G.sfx('pling'); G.toast(`${e.d.n}: Feuer prallt ab – nimm Anlauf mit dem Ansturm!`, 'tip-' + e.d.m); } } else this.kill(e, 'flame'); }
+    for (const e of this.foes) if (!e.dead && hitIn(e.p, e.p.y + e.fy)) { if (e.d.weak === 'charge' && !G.H.superF) { if (!e.ping || this.t - e.ping > 0.6) { e.ping = this.t; this.fx.spark(e.p.x, e.p.y + 0.8, e.p.z, '#ffffff', 10, 5); G.sfx('pling'); G.toast(`${e.d.n}: Feuer prallt ab – nimm Anlauf mit dem Ansturm!`, 'tip-' + e.d.m); } } else this.schlag(e, 1, G.H.fig === 'nadim' ? 'light' : 'fire', 'flame', from); }
     for (const w of this.fodder) if (!w.dead && hitIn(w.p)) this.roast(w);
     for (const b of this.breaks) if (!b.dead && b.k === 'korb' && hitIn(b.p)) this.smash(b);
     for (const s of this.thieves) if (!s.done && hitIn(s.p, s.p.y, 0.4)) G.catchThief(s);
@@ -202,17 +206,22 @@ export class Ents {
   }
   charge(h, superOn) { // vorne an den Hörnern
     const G = this.G, fx = h.pos.x + sin(h.yaw) * 0.7, fz = h.pos.z + cos(h.yaw) * 0.7, near = (p, r = 1.1, y) => hypot(p.x - fx, p.z - fz) < r && abs((y ?? p.y) - h.pos.y) < (h.st === 'swim' ? 2.3 : 1.6);
-    for (const e of this.foes) if (!e.dead && near(e.p, 1.1 + e.d.s * 0.4, e.p.y + e.fy * 0.6)) { if (e.d.weak === 'flame' && !superOn) { G.bounce(e); } else this.kill(e, 'charge'); }
+    for (const e of this.foes) if (!e.dead && near(e.p, 1.1 + e.d.s * 0.4, e.p.y + e.fy * 0.6)) { if (e.d.weak === 'flame' && !superOn) { G.bounce(e); } else this.schlag(e, superOn ? 2.4 : 1.25, 'stoss', 'charge', h.pos); }
     for (const w of this.fodder) if (!w.dead && near(w.p)) this.roast(w);
     for (const b of this.breaks) if (!b.dead && near(b.p, 1.3)) { if (b.k === 'eisen' && !superOn && h.st !== 'swim') { if (!b.ping || this.t - b.ping > 1) { b.ping = this.t; b.wob = 0.4; G.sfx('pling'); G.toast('Eisentruhe: zu fest für den Ansturm. Spring hoch und mach einen Kopfstoß!', 'tip-eisen'); } } else if (b.k === 'truhe' && !superOn) { if (!b.last || this.t - b.last > 0.5) { b.last = this.t; b.hp--; b.wob = 0.5; G.sfx('holz'); G.shake(0.15); if (b.hp <= 0) this.smash(b); else G.bonk?.(h.pos, h.yaw, 1); } } else this.smash(b); }
     for (const d of this.doors) if (!d.dead && superOn && near(d.p, 2.6)) { d.dead = true; d.o.visible = false; d.c.top = -99; G.sfx('bruch'); G.shake(0.6); this.fx.spark(d.p.x, d.p.y + 2, d.p.z, '#e8e8f0', 30, 9); }
     for (const s of this.thieves) if (!s.done && near(s.p, 1.3)) G.catchThief(s);
   }
-  bash(p) { const G = this.G; for (const b of this.breaks) if (!b.dead && hypot(b.p.x - p.x, b.p.z - p.z) < 1.9 && abs(b.p.y - p.y) < 1.5) this.smash(b); for (const e of this.foes) if (!e.dead && hypot(e.p.x - p.x, e.p.z - p.z) < 2 && abs(e.p.y - p.y) < 1.5) this.kill(e, 'bash'); }
-  // Treffer mit Stärke n (Zauber): Große und Wächter halten mehr aus
-  treffer(e, n) { if (e.dead) return; if (e.boss) return this.kratz(e, n); this.kill(e, 'bash'); }
-  kratz(e, n = 1) { const t = this.t; if (e.kt > t) return; e.kt = t + 0.55; e.hp -= n * (n < 3 ? this.G.tasche?.stark('atk') || 1 : 1); e.c.flash(1); e.c.play('hit'); this.G.sfx('k_wucht'); this.G.shake(0.2); this.fx.spark(e.p.x, e.p.y + 1, e.p.z, '#fff2c0', 16, 6); if (e.hp <= 0) { e.boss = 0; this.kill(e, 'bash'); } else this.G.ui.promptOn(`<b>${e.d.n}</b><span>${'◆'.repeat(Math.ceil(e.hp))}</span>`); }
-  kill(e, how) { if (e.boss) return this.kratz(e); if (this.G.kampf?.statt(e, how)) return; e.dead = true; e.t = 0; e.c.play('die'); this.G.sfx(how === 'flame' ? 'verkohlt' : 'rums'); this.fx.spark(e.p.x, e.p.y + 0.8, e.p.z, how === 'flame' ? '#ff8a30' : '#fff2c0', 14, 6); if (how === 'flame') e.c.mat.userData.u.uTint.value.set('#3a2a24'); this.fx.dust(e.p.x, e.p.y, e.p.z, 6, 1); this.G.foeDown(e); this.spill(e.p.x, e.p.y + e.fy, e.p.z, e.val, e.id); }
+  bash(p) { const G = this.G; for (const b of this.breaks) if (!b.dead && hypot(b.p.x - p.x, b.p.z - p.z) < 1.9 && abs(b.p.y - p.y) < 1.5) this.smash(b); for (const e of this.foes) if (!e.dead && hypot(e.p.x - p.x, e.p.z - p.z) < 2 && abs(e.p.y - p.y) < 1.5) this.schlag(e, 1.5, 'stoss', 'bash', p); }
+  // Treffer mit denselben Werten wie im Rundenkampf: pw = Stärke, el = Element, how = Angriff, von = Ort des Angreifers, wer = Figur (sonst die gespielte)
+  schlag(e, pw, el, how = 'zauber', von, wer) {
+    const G = this.G, t = this.t, K = G.kampf; if (e.dead || (e.kt?.[how] ?? -9) > t) return; if (!e.boss && K?.statt(e, how)) return; (e.kt ||= {})[how] = t + 0.5; this.werte(e); const id = wer || G.H.fig, schwach = e.schw.includes(el) || e.d.weak === 'charge' && el === 'stoss' || e.d.weak === 'flame' && how === 'flame', perfekt = !wer && this.G.lupe > 0;
+    const s = schaden(e, staerke(G.gruppe.profil(id), el, how === 'zauber') * pw * (!wer && G.tasche.form ? 1.4 : 1), perfekt ? 1.5 : 1.25, schwach); e.hp -= s; e.zuletzt = t; G.anz.zahl(e, s, schwach ? '#ffd23a' : '#fff', schwach || perfekt); e.c.flash(1); this.fx.spark(e.p.x, e.p.y + 0.9, e.p.z, schwach ? '#ffd23a' : '#fff2c0', schwach ? 18 : 10, 6);
+    if (schwach && e.schw.includes(el)) { const L = (G.S.kennt ||= {})[e.k] ||= []; if (!L.includes(el)) L.push(el); } if (e.hp <= 0) { if (e.duell || e.wache) G.shake(0.35); e.boss = 0; e.rund = e.rund || 0; this.kill(e, how === 'flame' ? 'flame' : 'bash', 1); return; }
+    e.c.play('hit'); G.sfx(schwach ? 'k_krit' : 'k_wucht'); G.shake(0.15); if (schwach && !(e.bruch > 0) && --e.brr <= 0) { e.bruch = 2.6; G.anz.zahl(e, 'Haltung gebrochen!', '#ffb03a', 1); G.sfx('bruch'); G.shake(0.3); }
+    const gross = e.d.ai === 'big'; e.cd = max(e.cd, gross ? 0.4 : 0.9); if (!gross || e.bruch > 0) { e.taumel = 0.38; e.atk = 0; if (e.st === 'rush' || e.st === 'aim') e.st = 'walk'; if (von && !e.fixed && e.d.sp) { const x = e.p.x - von.x, z = e.p.z - von.z, l = hypot(x, z) || 1; e.sx = x / l; e.sz = z / l; e.stoss = { charge: 13, bash: 9 }[how] || 5; } }
+  }
+  kill(e, how, sicher) { if (e.dead || !sicher && !e.boss && this.G.kampf?.statt(e, how)) return; this.werte(e); e.boss = 0; e.hp = 0; e.dead = true; e.t = 0; e.c.play('die'); this.G.sfx(how === 'flame' ? 'verkohlt' : 'rums'); this.fx.spark(e.p.x, e.p.y + 0.8, e.p.z, how === 'flame' ? '#ff8a30' : '#fff2c0', 14, 6); if (how === 'flame') e.c.mat.userData.u.uTint.value.set('#3a2a24'); this.fx.dust(e.p.x, e.p.y, e.p.z, 6, 1); this.G.foeDown(e); this.spill(e.p.x, e.p.y + e.fy, e.p.z, e.val, e.id); }
   roast(w) { this.G.mehr?.zaehl('wolli'); w.dead = true; w.c.g.visible = false; this.G.sfx('puff'); this.fx.dust(w.p.x, w.p.y + 0.2, w.p.z, 8, 0.7, '#ffffff'); const o = flyMesh(); o.position.copy(w.p); this.g.add(o); this.flies.push({ o, x: w.p.x, y: w.p.y + 0.4, z: w.p.z, t: 0, ph: Math.random() * 6, got: 0 }); }
   smash(b) { b.dead = true; b.o.visible = false; this.G.sfx(b.k === 'krug' ? 'scherben' : b.k === 'korb' ? 'korb' : 'truhe'); this.fx.spark(b.p.x, b.p.y + 0.4, b.p.z, '#ffe8b0', 12, 5); this.fx.dust(b.p.x, b.p.y, b.p.z, 6, 0.9, b.k === 'krug' ? '#d89060' : '#c8a070'); this.spill(b.p.x, b.p.y, b.p.z, b.val, b.id); this.G.broke(b); }
   // Spielstand anwenden: genommene Steine/befreite Drachen/gefangene Diebe ausblenden
