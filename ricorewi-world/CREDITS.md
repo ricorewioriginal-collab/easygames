@@ -8,13 +8,15 @@ Alle Modelle und Texturen sind frei nutzbar (CC0 / Public Domain) – außer den
 | Gehwegplatten, Rasen | `assets/tex/paving_*`, `grass_*` | ambientCG – „PavingStones038“, „Grass001“ | CC0 1.0 |
 | Asphalt | `assets/tex/asphalt_*` | Poly Haven – „asphalt_02“ | CC0 1.0 |
 | Hausfassaden mit Nachtfenstern | `assets/tex/fac018_*`, `fac019_*`, `fac020_*` | ambientCG – „Facade018A–C“, „Facade019A–C“, „Facade020A–C“ (Nachtfenster aus den beleuchteten Varianten B/C abgeleitet) | CC0 1.0 |
-| Rinde, Laub | `assets/tex/tree_bark_*`, `leaves.png` | ambientCG – „Bark014“, „LeafSet024“ | CC0 1.0 |
+| Rinde | `assets/tex/tree_bark_*` | ambientCG – „Bark014“ | CC0 1.0 |
+| Zweige von Esche und Tanne | `assets/tex/leaf_ash.webp`, `leaf_pine.webp` | EZ-Tree von Daniel Greenheck (wie in `../ideallinie/LIZENZEN.md`), Farbränder angepasst | MIT |
+| Palmwedel, Palmenrinde | `assets/tex/leaf_palm.webp`, `bark_palm.webp` | ambientCG (aus Pride City, siehe `../pride-city/CREDITS.md`) | CC0 1.0 |
 | Marmor, Samt, Leinen | `assets/tex/marble_*`, `velvet_*`, `linen_col.jpg` | ambientCG – „Marble016“, „Fabric003“, „Fabric001“ | CC0 1.0 |
 | Holzdielen | `assets/tex/wood_*` | Poly Haven – „brown_planks_05“ | CC0 1.0 |
 | Wasserwellen (Normalenkarte) | `assets/tex/water_nor.jpg` | selbst erzeugt (aus Pride City) | CC0 1.0 |
 | Laterne, Parkbank, Pflanzkübel, Mülleimer | `assets/props/*.glb` | Poly Haven – „street_lamp_01“, „modular_street_seating“, „planter_box_02“, „metal_trash_can“ | CC0 1.0 |
 | Möbel (Sofa, Sessel, Couchtisch, Beistelltisch, Stuhl, Holzschrank, Industrielampe, Pflanzen) | `assets/furn/*.glb` | Poly Haven – „sofa_02“, „modern_arm_chair_01“, „modern_coffee_table_01“, „side_table_01“, „dining_chair_02“, „modern_wooden_cabinet“, „industrial_pipe_lamp“, „potted_plant_01/02“ | CC0 1.0 |
-| Himmel-Spiegelungen | `assets/env/sunset.hdr` | Poly Haven (über `@pmndrs/assets`) | CC0 1.0 |
+| Himmel-Spiegelungen | `assets/env/tag.hdr` | Poly Haven (wie in `../ideallinie/LIZENZEN.md`) | CC0 1.0 |
 | Autos im Straßenverkehr | `assets/cars/sedan.glb`, `hatchback.glb`, `taxi.glb`, `compact.glb` (aus Pride City übernommen) | „Generic passenger car pack“ von Comrade1280 (Sketchfab) – https://sketchfab.com/3d-models/generic-passenger-car-pack-20f9af9b8a404d5cb022ac6fe87f21f5 | CC BY 4.0 (Namensnennung) |
 | Gastfigur Zotik (Fuchs) | `assets/guests/zotik.glb` (aus dem Spiel Zotik übernommen) | „KAI – The Little Fox Warrior (Animated)“ von Realidad Aumentada Empezando Desde Cero (Sketchfab), umgefärbt nach dem Zotik-Master-Sheet | CC BY 4.0 (Namensnennung) |
 | Taschi (Haustier von Jannis) | `assets/guests/taschi.glb` (aus dem Spiel Taschi) | Quaternius – „Ultimate Monsters Bundle“ | CC0 1.0 |
