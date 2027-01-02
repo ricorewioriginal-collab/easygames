@@ -117,3 +117,9 @@
 - `js/fliegen.js` (`G.flieg`): freier Flug in allen Heimatwelten und Leveln ohne `L.tauch`. Im Gleiten Springen halten (`h.fliegt`), Vorrat sind die Federn (`h.kraft`, 4 s je Feder). Rubinkreuze (Himmelsbahn, `pr.x 'hbahn'`) zählen nicht zu den Edelstein-Summen.
 - `js/flugziele.js`: Kristallbögen, Truhen, Flieger, Riesenkristalle, je Reich eigene Farben und Piloten (`SKIN`), Plätze deterministisch aus `L.seed`. `js/flight.js`: sechs Zielsätze, Zeitrennen mit Medaillen (`pr.bz`).
 - Test: `play.cjs sonnhof flug <gebiet> …` (Testflieger `tests/flugbot.js`), für Flugprüfungen und Welten.
+
+## Januar 2027: Kampf angeglichen, Funkel neu
+- `js/feind.js`: eine Rechnung für Stufe, Leben, Schwächen, Haltung und Schaden in Echtzeit und Rundenkampf. Leben folgt dem üblichen Schaden der Stufe, ein Kampf dauert auf Stufe 1 und 25 gleich viele Treffer (vorher in Runden 2 bis 8, in Echtzeit immer einer). Gegner sind höchstens zwei Stufen über der Gruppe (plus Zuschlag).
+- Lebensanzeige über Gegnern in der Welt (Name, Stufe, Leben, Haltung, entdeckte Schwächen), Schadenszahlen, Taumeln und Zurückstoßen. Erfahrung je Gegner ist in beiden Kampfarten gleich; Gefährten helfen auch in Duellen.
+- `E.schlag(e, pw, el, how, von, wer)` ist der einzige Weg, Gegnern in der Welt Schaden zu machen; `E.kill` besiegt sofort. Test: `play.cjs sonnhof angleich`.
+- Funkel ist ein Glutkolibri (`funkel()` in `tools/aeru/drachen.py`), Spielkarte entsprechend neu.

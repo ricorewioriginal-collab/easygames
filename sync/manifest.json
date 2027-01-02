@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "109ed2d1aa18",
- "generated": "2027-01-02T01:09:50Z",
- "commit": "20bc898f86997d9cebe56c07210867bf6b966f15",
+ "version": "76a23c27cee9",
+ "generated": "2027-01-02T01:20:07Z",
+ "commit": "94217e602f7019d1740f44ca2389765cd8f76c05",
  "pinned": true,
  "entry": "index.html",
  "catalog": "sync/catalog.json",
@@ -1374,8 +1374,8 @@
   },
   {
    "p": "aeru/assets/mon/funkel.bin",
-   "s": 147560,
-   "h": "365955e27805ba8bc48cafd50eaf3225787de767e9a2469a1336ef0311e09810"
+   "s": 293588,
+   "h": "e5d7c5305ced51200741163e6d679aa3a62b95b47268c8713afeaa1ed6ad0a20"
   },
   {
    "p": "aeru/assets/mon/fusselchen.bin",
@@ -2369,13 +2369,13 @@
   },
   {
    "p": "aeru/card.png",
-   "s": 641116,
-   "h": "965d94eea84e2826cddb0c1d3fbf33444d383873a0baca63c3ef875dd745e1cb"
+   "s": 786196,
+   "h": "aefa1b071a82936ac588f76c8dea7e5195f7c3a1fe148dd87f53044cbe3a6c1e"
   },
   {
    "p": "aeru/index.html",
-   "s": 9543,
-   "h": "3027328118a76c494c2376f503b2fce43ae1101b731dea1311d94518eddc3757"
+   "s": 9586,
+   "h": "1529c9ae9993151ead3a0fe7ef6122f72eae6828073d49efde5429c2a34e82d9"
   },
   {
    "p": "aeru/js/abenteuer.js",
@@ -2414,8 +2414,8 @@
   },
   {
    "p": "aeru/js/chronik.js",
-   "s": 50461,
-   "h": "de4379f6f4e9ec920562bc048f972b19702602d9a76b55cfd7f730936aab4aee"
+   "s": 50473,
+   "h": "2c7ec8ea2851e5d4b1dd428821cc066a58adae12566607cd1ac5458dabb0695a"
   },
   {
    "p": "aeru/js/chronik1.js",
@@ -2444,8 +2444,13 @@
   },
   {
    "p": "aeru/js/ents.js",
-   "s": 43169,
-   "h": "c6741995e4a9da5e17633c9ebd7c97ca60affae0b3601658fb5b4d82780bb503"
+   "s": 45446,
+   "h": "8f2b21b33fea5bed7f430b8f9499961b75f844f1bdedc5133861c1ee7ac07bc5"
+  },
+  {
+   "p": "aeru/js/feind.js",
+   "s": 5641,
+   "h": "acb904a1c758d79d59b1e6562d1cb0ba8e893dea6b0d6fac737b54e3173e25d4"
   },
   {
    "p": "aeru/js/fliegen.js",
@@ -2474,8 +2479,8 @@
   },
   {
    "p": "aeru/js/gefaehrten.js",
-   "s": 16377,
-   "h": "9ee2fa942577aef17cb085ed22223c43eb254997803f6ac37bf35b3a49a1bdf6"
+   "s": 16576,
+   "h": "928b0bbce49cf456e0df2fbc497d349b73ccac8b856b9266f2131f54b8862c0e"
   },
   {
    "p": "aeru/js/gruppe.js",
@@ -2504,8 +2509,8 @@
   },
   {
    "p": "aeru/js/kampf.js",
-   "s": 36142,
-   "h": "70fb5db5cb610d2defeabc5a6b04da6a20f2fd6fda533194965de8eeee7b4550"
+   "s": 34782,
+   "h": "17bf4ed5607d87a077cbc29e500bae21dddad4c3e7f94e6c0ebd204b0526bdbb"
   },
   {
    "p": "aeru/js/kapitel2.js",
@@ -2534,8 +2539,8 @@
   },
   {
    "p": "aeru/js/main.js",
-   "s": 40954,
-   "h": "0a97c13477c0addf3fdc29883b9ae3170a5139020deecf9a04c2a94cf725f1cd"
+   "s": 41084,
+   "h": "7dfaf75f85575b9701047908894c5d9445f040a76752040a121656be8f1f8c8e"
   },
   {
    "p": "aeru/js/mat.js",
@@ -2634,8 +2639,8 @@
   },
   {
    "p": "aeru/js/tasche.js",
-   "s": 36507,
-   "h": "b2bc279c838716a1f8e1786f4412f38baea4d8286d953c3f2135aa9dfe1d318b"
+   "s": 36534,
+   "h": "96872d1ee043ca002f39d716a12a9aaf48125bd42f318c41bbbe3771d2aee50b"
   },
   {
    "p": "aeru/js/tauchen.js",
@@ -2689,8 +2694,8 @@
   },
   {
    "p": "aeru/style.css",
-   "s": 49184,
-   "h": "752dea317b627ac24ad4ecf07c82f9b01d76df127f27507658c067f57eff974d"
+   "s": 50593,
+   "h": "d0dbd7526eb3c28e724ee38d78bdba7c2f2bc2189b612cb753b6efa197034cce"
   },
   {
    "p": "aeru/sw.js",
@@ -26489,8 +26494,8 @@
   },
   {
    "p": "guides/aeru.json",
-   "s": 74539,
-   "h": "acf119a89dfec49364bb8af7a77a62442793eb422730b570c0cbc4a825d6b519"
+   "s": 74970,
+   "h": "4d0eaaa53990e1cdaca3fcb86c5c293950cc89f20bc172033d37cd5e85412b21"
   },
   {
    "p": "guides/anmacha-flipper.json",
@@ -45925,7 +45930,7 @@
   {
    "p": "sync/catalog.json",
    "s": 245040,
-   "h": "96c2a0f86a9284985b1420d9cac03894a18c4dc706494c8b17b7da3aeca7550f"
+   "h": "3dd973e5c869580c642f0a7879d6d681dbee821ddea1e5fd9e8c50106c18db3d"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
@@ -48834,8 +48839,8 @@
   },
   {
    "p": "thumbs/aeru.webp",
-   "s": 37060,
-   "h": "ae392f8cb84895ebfe6b6ee770d395dff0483865dd3cb03358f51186829e2de6"
+   "s": 40282,
+   "h": "62d1e36169d8f30df79d33fefe1d6a12a77f0b17e7351ed678ad07d201a7c9ff"
   },
   {
    "p": "thumbs/anmacha-flipper.webp",
@@ -49155,7 +49160,7 @@
   {
    "p": "thumbs/thumbs.js",
    "s": 2201,
-   "h": "fc5c98cba3e1987a65543ca0b3cf251733c81db58e3ac307b26b3ae15caa7ba4"
+   "h": "b3309377a436b162f988d3f58177108a31546a1c0b815ecfdf372588e683c3f7"
   },
   {
    "p": "thumbs/tortenschlacht.webp",

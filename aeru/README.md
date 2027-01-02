@@ -2,7 +2,7 @@
 
 3D-Drachen-Plattformer für Browser, Handy, TV und Controller (three.js r160, ES-Module, kein Build, offline lauffähig). Start: `index.html`, ein Gebiet direkt: `index.html?level=<id>`.
 
-Morbel der Graumacher hat alle Drachen in Kristall verwandelt, seine Krümeldiebe stehlen die Eier. Aeru, der kleinste Drache, befreit sie mit dem Glühwürmchen Funkel.
+Morbel der Graumacher hat alle Drachen in Kristall verwandelt, seine Krümeldiebe stehlen die Eier. Aeru, der kleinste Drache, befreit sie mit dem Glutkolibri Funkel.
 
 ## Inhalt
 
