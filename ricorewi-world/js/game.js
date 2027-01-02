@@ -150,7 +150,7 @@
     const ctx = { G, S, D, E, T, save, toast, spark, hud, openPanel, bubble: (o, t, s2) => bubble(o, t, s2), sfx: f => sfx(f), quest: (a, b, c) => quest(a, b, c), esc, renderCmd: () => renderCmd(), radioOff: () => { audio.pause(); audio.dataset.slug = ''; }, radioOn: () => setRadio(G.radio || areaStation(G.area)), chatLine: (w, t, me) => chatLine(w, t, me), openAvatar: () => openAvatar(), collide: (a, p, r, y) => collide(a, p, r, y), travel: d => travel(d), today, chatSay: t => sendText(t), openMap: () => openMap(), setRadio: x => setRadio(x), rebuild: () => rebuildPlayer(), showTalk: () => showTalk() };
     await RW.Life.init(ctx); RW.Build.init(ctx);
     RW.Social.init(Object.assign(ctx, { gotoArea: id => gotoArea(id), enter: (id, at) => enter(id, at), areaLabel: id => AREA_NAME(id), touch, emote: id => emote(id), lookChanged: () => ON.lookChanged(), owns }));
-    RW.Next.init(); RW.Gesicht.init(ctx); RW.Figur.init(ctx); RW.Figur.kit = openKit; RW.Tempo.init(ctx); RW.Regen.init(ctx); RW.Kino.init(ctx); RW.Film.init(ctx); RW.Fahr.init(ctx); ctx.touch = touch; RW.Zwei.init(ctx); RW.Lan.init(ctx); RW.Community.init(ctx); RW.PetLife.init(ctx); RW.LiveCity.init(Object.assign(ctx, { randLook: i => randLook(i) })); RW.Esc.init(Object.assign(ctx, { setRadio: s => setRadio(s) })); RW.EscMuseum.init(ctx); RW.Snacks.init(ctx); RW.Crowd.init(ctx); RW.Screen3D.init(ctx); RW.Fest.init(ctx); RW.Photo.init(ctx); RW.Districts.init(ctx); RW.Future.init(ctx); RW.Action.init(ctx); RW.Story.init(ctx); RW.Szene.init(ctx); RW.Pride.init(ctx); RW.Bau.init(); RW.Modern.init(ctx); RW.Rad.init(ctx); RW.Koerper.init(ctx); RW.Stil.init(ctx); RW.Volk.init(ctx); RW.Insel.init(ctx); RW.Star.init(ctx); RW.Macht.init(ctx); RW.Schiff.init(ctx); RW.Szene2.init(ctx); RW.Vice.init(ctx); RW.Sport.init(ctx); RW.Talk.init(ctx); RW.Reise.init(ctx); RW.Flug.init(ctx); RW.Stadt.init(ctx); RW.Podcast.init(ctx); RW.Koop.init(ctx); RW.Welt.init(ctx); RW.Faden.init(ctx); RW.Leben.init(ctx); RW.Strasse.init(ctx); RW.Knast.init(ctx); RW.Unter.init(ctx); RW.Handy.init(ctx); RW.Gang.init(ctx); RW.Hack.init(ctx); RW.Tuning.init(ctx); RW.Wucht.init(ctx); RW.Dumm.init(ctx); RW.Dinge.init(ctx); RW.Klau.init(ctx); RW.Umgang.init(ctx); RW.Randale.init(ctx); RW.Tasten.init(ctx); RW.Music.init(ctx); RW.Studio.init(ctx); RW.Venues.init(Object.assign(ctx, { launchGame: gm => launchGame(gm) })); RW.UI.init(ctx); RW.Disco.init(ctx);
+    RW.Next.init(); RW.Gesicht.init(ctx); RW.Figur.init(ctx); RW.Figur.kit = openKit; RW.Tempo.init(ctx); RW.Regen.init(ctx); RW.Kino.init(ctx); RW.Film.init(ctx); RW.Fahr.init(ctx); ctx.touch = touch; RW.Zwei.init(ctx); RW.Lan.init(ctx); RW.Community.init(ctx); RW.PetLife.init(ctx); RW.LiveCity.init(Object.assign(ctx, { randLook: i => randLook(i) })); RW.Esc.init(Object.assign(ctx, { setRadio: s => setRadio(s) })); RW.EscMuseum.init(ctx); RW.Snacks.init(ctx); RW.Crowd.init(ctx); RW.Screen3D.init(ctx); RW.Fest.init(ctx); RW.Photo.init(ctx); RW.Districts.init(ctx); RW.Future.init(ctx); RW.Action.init(ctx); RW.Story.init(ctx); RW.Szene.init(ctx); RW.Pride.init(ctx); RW.Bau.init(); RW.Modern.init(ctx); RW.Rad.init(ctx); RW.Koerper.init(ctx); RW.Stil.init(ctx); RW.Volk.init(ctx); RW.Insel.init(ctx); RW.Star.init(ctx); RW.Macht.init(ctx); RW.Schiff.init(ctx); RW.Szene2.init(ctx); RW.Vice.init(ctx); if (RW.Nord) RW.Nord.init(ctx); RW.Sport.init(ctx); RW.Talk.init(ctx); RW.Reise.init(ctx); RW.Flug.init(ctx); RW.Stadt.init(ctx); RW.Podcast.init(ctx); RW.Koop.init(ctx); RW.Welt.init(ctx); RW.Faden.init(ctx); RW.Leben.init(ctx); RW.Strasse.init(ctx); RW.Knast.init(ctx); RW.Unter.init(ctx); RW.Handy.init(ctx); RW.Gang.init(ctx); RW.Hack.init(ctx); RW.Tuning.init(ctx); RW.Wucht.init(ctx); RW.Dumm.init(ctx); RW.Dinge.init(ctx); RW.Klau.init(ctx); RW.Umgang.init(ctx); RW.Randale.init(ctx); RW.Tasten.init(ctx); RW.Music.init(ctx); RW.Studio.init(ctx); RW.Venues.init(Object.assign(ctx, { launchGame: gm => launchGame(gm) })); RW.UI.init(ctx); RW.Disco.init(ctx);
     progress(0.45, 'Die Stadt wird gebaut …');
     G.areas.city = await E.buildCity();
     progress(0.75, 'Bewohner ziehen ein …');
@@ -637,21 +637,21 @@
     car.air = false; if (car.fly) car.m.rotation.x = car.m.rotation.z = 0; p.y = 0;
     G.drive = null; car.v = 0; if (car.rad) RW.Rad.ab(car);
     const sx = Math.cos(car.ry), sz = -Math.sin(car.ry);   // Fahrerseite (links)
-    p.pos.set(car.pos.x + sx * 1.9, 0, car.pos.z + sz * 1.9); collide(G.area, p.pos, 0.35);
+    p.pos.set(car.pos.x + sx * 1.9, 0, car.pos.z + sz * 1.9); if (car.pos.z < -262) p.y = Math.max(0, car.pos.y); collide(G.area, p.pos, 0.35, p.y > 3 ? p.y : 0);
     p.fig.root.visible = true; p.ry = car.ry; G.cam.dist = G.cam.zuFuss || 3.4; G.cam.pitch = Math.min(G.cam.pitch, .16); sfx(260); renderCmd();
   }
   function driveCar(dt, mx, mz, mag) {
     const p = G.player, a = G.area, car = G.drive, boost = keys.ShiftLeft || keys.ShiftRight || inp.padSprint;
     if (car.fly) { RW.Future.fly(dt, mx, mz, mag, boost); return nearUpdate(); }
     const ox = car.pos.x, oz = car.pos.z; RW.Fahr.fahre(car, dt, mx, mz, mag, boost);
-    const before = car.pos.clone(); collide(a, car.pos, car.rad ? .5 : 1.3); const hit = carPush(a, car.pos, car.rad ? .1 : 1.0) || before.distanceTo(car.pos) > 0.01;
+    const nord = a.id === 'city' && RW.Nord, steil = nord && !car.rad && !RW.Nord.fahrwerk(car, dt, ox, oz); const before = car.pos.clone(); collide(a, car.pos, car.rad ? .5 : 1.3, car.pos.y > 3 ? car.pos.y : 0); const hit = carPush(a, car.pos, car.rad ? .1 : 1.0) || before.distanceTo(car.pos) > 0.01 || steil;
     RW.Action.carHits(car, ox, oz);
     if (hit && Math.abs(car.v) > 6) { bubble(p, '💥 Rums!', 1.2); RW.Action.crash(car, Math.abs(car.v)); }
     if (G.drive !== car) return;
     if (hit) car.v *= 0.4;
     if (!car.rad) car.m.position.copy(car.pos); car.m.rotation.y = car.ry;
     RW.Fahr.haltung(car, dt, hit);
-    p.pos.set(car.pos.x, 0, car.pos.z); p.ry = car.ry; p.speed = Math.abs(car.v);
+    p.pos.set(car.pos.x, 0, car.pos.z); p.ry = car.ry; p.speed = Math.abs(car.v); if (a.id === 'city') p.y = car.rad ? a.groundAt(car.pos.x, car.pos.z) < 0 ? 0 : a.groundAt(car.pos.x, car.pos.z) : car.pos.y;
     G.drivenT = (G.drivenT || 0) + Math.abs(car.v) * dt;
     if (G.drivenT > 300) { G.drivenT = 0; spark(3, 'Spritztour durch RicoReWi City'); }
     nearUpdate();
@@ -1096,7 +1096,7 @@
     if (G.drive) carOut(true); G.ride = null;
     const ry = d.door ? Math.atan2(d.door.x - doorFace(d.door).x, d.door.z - doorFace(d.door).z) + Math.PI : d.ry;
     if (!G.area || G.area.id !== 'city') await enter('city', { x: d.x, z: d.z, ry });
-    else { G.player.pos.set(d.x, 0, d.z); G.player.ry = ry; G.cam.yaw = ry + Math.PI; }
+    else { G.player.pos.set(d.x, 0, d.z); G.player.y = d.y || 0; G.player.vy = 0; G.player.ry = ry; G.cam.yaw = ry + Math.PI; }
   }
 
   // ---------------------------------------------------------------- Live-Welt (alle Spieler, nur online) – js/online.js
@@ -1206,7 +1206,7 @@
       const yw = G.cam.yaw; if (!(p.rutsch > 0)) RW.Gang.dreh(p, mag > .05 ? Math.atan2(Math.cos(yw) * mx + Math.sin(yw) * mz, -Math.sin(yw) * mx + Math.cos(yw) * mz) : Math.atan2(p.lv.x, p.lv.z), tv, dt);
       const ox = p.pos.x, oz = p.pos.z;
       p.pos.x += p.lv.x * dt; p.pos.z += p.lv.z * dt;
-      collide(a, p.pos, 0.35, p.y > 3 ? p.y : 0); if (p.y < 3) carPush(a, p.pos, 0.35);
+      collide(a, p.pos, 0.35, p.y > 3 ? p.y : 0); if (p.y < 3 || p.pos.z < -262 && p.y - a.groundAt(p.pos.x, p.pos.z) < 2) carPush(a, p.pos, 0.35);
       const moved = Math.hypot(p.pos.x - ox, p.pos.z - oz); RW.Gang.stoss(p, tv * dt, moved, dt);
       if (a.id === 'city') { p.walked += moved; if (p.walked > 10) { quest('walk', Math.floor(p.walked)); p.walked %= 1; } }
       else if (p.swimming) { RW.Life.effect({ fun: moved * 0.4, hygiene: moved * 0.3, energy: -moved * 0.1 }); p.swum = (p.swum || 0) + moved; if (p.swum > 10) { quest('swim', Math.floor(p.swum)); p.swum %= 1; } }
@@ -1267,7 +1267,7 @@
       // Kamera folgt sanft hinter die Figur
       let d = p.ry + Math.PI - c.yaw; d = Math.atan2(Math.sin(d), Math.cos(d)); c.yaw += d * Math.min(1, dt * 0.9);
     }
-    const head = 1.55 + p.y * (G.drive || G.ride || p.y > 3 ? 1 : p.y < 0 ? 0.9 : 0.6);
+    const head = 1.55 + p.y * (G.drive || G.ride || p.y > 3 || p.pos.z < -262 ? 1 : p.y < 0 ? 0.9 : 0.6);
     const tx = p.pos.x, ty = head + (G.editing ? -0.35 : 0), tz = p.pos.z;
     c.cx += (tx - c.cx) * Math.min(1, dt * 10); c.cy += (ty - c.cy) * Math.min(1, dt * 10); c.cz += (tz - c.cz) * Math.min(1, dt * 10);
     let dist = c.dist; const ox = Math.sin(c.yaw) * Math.cos(c.pitch), oz = Math.cos(c.yaw) * Math.cos(c.pitch), oy = Math.sin(c.pitch);
@@ -1291,7 +1291,7 @@
     // Schulterblick: zu Fuß steht die Figur etwas links im Bild, wie in großen Open-World-Spielen; Rennen zieht leicht auf
     const nah = a.sky && !G.drive && !G.ride && !G.build && !G.editing && !G.indoor && !p.pose && dist < 5 ? 1 : 0, ren = G.drive && !G.drive.fly ? Math.min(2.4, Math.abs(G.drive.v) / 10) : nah && (p.speed0 || 0) > 5 ? 1 : 0; c.sch += (nah * Math.min(1, dist / 2.4) - c.sch) * Math.min(1, dt * 5); c.ren = (c.ren || 0) + (ren - (c.ren || 0)) * Math.min(1, dt * 3);
     const sx = Math.cos(c.yaw) * .46 * c.sch, sz = -Math.sin(c.yaw) * .46 * c.sch, fv = ((E.split ? E.split.w / E.split.h < 1 : innerWidth < innerHeight) ? 68 : 55) + c.ren * 6; if (Math.abs(E.camera.fov - fv) > .2 && !G.shot) { E.camera.fov = fv; E.camera.updateProjectionMatrix(); }
-    E.camera.position.set(c.cx + ox * dist + sx, Math.max(0.35, c.cy + oy * dist + lang), c.cz + oz * dist + sz);
+    E.camera.position.set(c.cx + ox * dist + sx, Math.max(0.35 + (c.cz + oz * dist < -262 && a.id === 'city' ? Math.max(0, a.groundAt(c.cx + ox * dist, c.cz + oz * dist)) + .25 : 0), c.cy + oy * dist + lang), c.cz + oz * dist + sz);
     if (!a.sky) E.camera.position.y = Math.min(E.camera.position.y, (a.id.startsWith('club:') ? 7.5 : a.id === 'studio' ? 4.7 : a.id === 'arcade' ? 5.2 : a.id === 'esc' ? 19 : a.id === 'escmuseum' ? 10 : a.id === 'kino' ? 12.5 : a.id === 'karaoke' ? 6.6 : 3.4));
     E.camera.lookAt(c.cx + sx, c.cy, c.cz + sz);
   }
@@ -1384,7 +1384,7 @@
     if (!G.area || !G.player) return;
     if (RW.Figur.on && RW.Figur.frame(dt)) return;   // Figur gestalten
     if (RW.Minis.cur && RW.Minis.frame(dt)) return;   // Minispiel auf der Bühne
-    readPad(dt); RW.Reise.tick(dt); RW.Reise.pre(); RW.Stadt.tick(dt); RW.Vice.tick(dt); RW.Sport.tick(dt); RW.Disco.tick(dt); RW.UI.tick(dt); RW.Talk.tick(dt);
+    readPad(dt); RW.Reise.tick(dt); RW.Reise.pre(); RW.Stadt.tick(dt); RW.Vice.tick(dt); if (RW.Nord) RW.Nord.tick(dt); RW.Sport.tick(dt); RW.Disco.tick(dt); RW.UI.tick(dt); RW.Talk.tick(dt);
     if (dt > 0.045) { const n = Math.ceil(dt / 0.034); for (let i = 0; i < n; i++) updatePlayer(dt / n); } else updatePlayer(dt);   // langsame Bilder: in kleinen Schritten, damit man in Echtzeit läuft und an nichts vorbeirutscht
     RW.Zwei.tick(dt); RW.Life.tick(dt); RW.Community.tick(dt); RW.PetLife.tick(dt); RW.LiveCity.tick(dt); RW.Leben.tick(dt); RW.Strasse.tick(dt); RW.Modern.tick(dt); RW.Rad.tick(dt); RW.Volk.tick(dt); RW.Insel.tick(dt, G.t); RW.Star.tick(dt); RW.Macht.tick(dt); RW.Schiff.tick(dt); RW.Szene2.tick(dt); RW.Knast.tick(dt); RW.Unter.tick(dt); updateNpcs(dt); updateSparks(dt); if (G.started) ON.update(dt, G.area, placeLabel);
     RW.Action.tick(dt); RW.Story.tick(dt); RW.Szene.tick(dt); RW.Pride.tick(dt); RW.Podcast.tick(dt); RW.Koop.tick(dt); RW.Welt.tick(dt); RW.Faden.tick(dt); RW.Handy.tick(dt); RW.Hack.tick(dt); RW.Tuning.tick(dt); RW.Wucht.tick(dt); RW.Randale.tick(dt); RW.Dumm.tick(dt); RW.Dinge.tick(dt); RW.Klau.tick(dt); RW.Umgang.tick(); RW.Tasten.tick();

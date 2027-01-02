@@ -48,7 +48,7 @@
     const sign = E.neonSign('🌳 Stadtpark', '#6cff8a', null, 5, 1.1); sign.position.set(11, 4.2, -74); G.add(sign);
     for (const sx of [8.6, 13.4]) { const p = new T.Mesh(new T.CylinderGeometry(0.16, 0.2, 4.4, 10), M('#2a2d38', { metalness: 0.7 })); p.position.set(sx, 2.2, -74); G.add(p); a.colliders.push(E.rect(sx, -74, 0.5, 0.5)); }
     // See zum Schwimmen
-    const wm = waterMat('#2b7f9a', 0.92), lake = new T.Mesh(new T.CircleGeometry(1, 72), wm); lake.scale.set(LAKE.rx, LAKE.rz, 1); lake.rotation.x = -Math.PI / 2; lake.position.set(LAKE.x, 0.035, LAKE.z); G.add(lake);
+    const wm = waterMat('#2b7f9a', 0.92), lake = new T.Mesh(new T.CircleGeometry(1, 72), wm); lake.scale.set(LAKE.rx, LAKE.rz, 1); lake.rotation.x = -Math.PI / 2; lake.position.set(LAKE.x, 0.035, LAKE.z); G.add(lake); a.teich = wm;
     const shore = new T.Mesh(new T.TorusGeometry(1, 0.045, 8, 96), M('#8d8a84', { roughness: 0.95 })); shore.scale.set(LAKE.rx + 0.3, LAKE.rz + 0.3, 6); shore.rotation.x = -Math.PI / 2; shore.position.set(LAKE.x, 0.02, LAKE.z); G.add(shore);
     for (let i = 0; i < 26; i++) { const an = i / 26 * Math.PI * 2, r = 1.06 + (i % 3) * 0.03, rk = new T.Mesh(new T.DodecahedronGeometry(0.35 + (i % 4) * 0.12, 0), M('#7a7770', { roughness: 1 })); rk.position.set(LAKE.x + Math.cos(an) * LAKE.rx * r, 0.12, LAKE.z + Math.sin(an) * LAKE.rz * r); rk.rotation.set(i, i * 2, 0); G.add(rk); }
     // Schilf am Ufer
@@ -145,7 +145,7 @@
     const sandT = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#e8d3a2'; g.fillRect(0, 0, w, h); for (let i = 0; i < 4000; i++) { const l = 190 + (i * 31) % 50; g.fillStyle = `rgba(${l},${l - 25},${l - 70},.5)`; g.fillRect((i * 97) % w, (i * 57) % h, 2, 2); } }, [18, 22]);
     const sand = plane(BEACH.x1 - BEACH.x0 + 12, BEACH.z1 - BEACH.z0, new T.MeshStandardMaterial({ map: sandT, roughness: 1, color: '#b9a271' })); sand.position.set((BEACH.x0 + BEACH.x1 + 12) / 2 - 6, 0.01, 0); G.add(sand);
     // Meer mit Brandung
-    const sm = RW.Next.wasser(waterMat('#1d8fb4', 0.96, 52), SEA_X), sea = plane(700, 1200, sm); sea.position.set(SEA_X + 350, 0.04, 120); sm.normalScale.set(.55, .55); G.add(sea);   // reicht rundum bis an den Horizont, auch südlich der Isla
+    const sm = RW.Next.wasser(waterMat('#1d8fb4', 0.96, 52), SEA_X), sea = plane(700, 1200, sm); sea.position.set(SEA_X + 350, 0.04, 120); sm.normalScale.set(.55, .55); G.add(sea); a.meer = sm;   // reicht rundum bis an den Horizont, auch südlich der Isla
     const foam = new T.Mesh(new T.PlaneGeometry(2.2, BEACH.z1 - BEACH.z0 + 40), new T.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.45, depthWrite: false })); foam.rotation.x = -Math.PI / 2; foam.position.set(SEA_X, 0.05, 0); G.add(foam);
     a.updates.push((dt, t) => {  foam.position.x = SEA_X + Math.sin(t * 0.6) * 0.9; foam.material.opacity = 0.3 + Math.sin(t * 0.6) * 0.15; });
     // Promenade aus Holz

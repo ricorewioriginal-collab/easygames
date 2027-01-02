@@ -412,7 +412,7 @@
 
     // Boden: Rasen, Straßenring, Gehwege, Platz
     // Rasen mit Aussparung für die Becken des Freibads (Süden)
-    { const gm = E.pbr('grass', 1, { rough: 1 }); for (const [x0, z0, x1, z1] of [[-400, -400, 300, 89], [-400, 123, 200, 400], [-400, 89, -30, 123], [30, 89, 300, 123]]) { const gp = plane(x1 - x0, z1 - z0, gm, [(x1 - x0) / 5, (z1 - z0) / 5]); gp.rotation.x = -Math.PI / 2; gp.position.set((x0 + x1) / 2, -0.02, (z0 + z1) / 2); G.add(gp); } }
+    { const gm = E.pbr('grass', 1, { rough: 1 }); for (const [x0, z0, x1, z1] of [[-400, -262, 300, 89], [-400, 123, 200, 400], [-400, 89, -30, 123], [30, 89, 300, 123]]) { const gp = plane(x1 - x0, z1 - z0, gm, [(x1 - x0) / 5, (z1 - z0) / 5]); gp.rotation.x = -Math.PI / 2; gp.position.set((x0 + x1) / 2, -0.02, (z0 + z1) / 2); G.add(gp); } }
     const asph = E.pbr('asphalt', 1, { rough: 0.9 }), pav = E.pbr('paving', 1, { rough: 0.8 });
     const strip = (cx, cz, w, d, m, rep, y) => { const p = plane(w, d, m, rep); p.rotation.x = -Math.PI / 2; p.position.set(cx, y || 0, cz); G.add(p); return p; };
     strip(0, 0, 180, 150, pav, [36, 30], 0.005);   // Gehwegfläche der Innenstadt
@@ -520,7 +520,7 @@
     await poolDistrict(a, 0, 103);
     await RW.Fest.build(a, E);
     await RW.Districts.build(a, E);
-    paths(a); RW.Districts.link(a); await RW.Future.build(a); await RW.Regenbogen.build(a); await RW.Inseln.build(a); if (RW.Reise) await RW.Reise.build(a); if (RW.Stadt) await RW.Stadt.build(a); if (RW.Vice) RW.Vice.build(a); RW.Disco.build(a); RW.Knast.build(a); RW.Welt.build(a); RW.Leben.build(a); RW.Strasse.build(a); RW.Volk.build(a); RW.Star.build(a); if (RW.Insel) RW.Insel.build(a); RW.Macht.build(a); RW.Schiff.build(a); RW.Rad.build(a); RW.Unter.build(a); await RW.Koll.load(); RW.Koerper.build(a); RW.Stil.build(a); RW.Szene2.build(a); await RW.Districts.crowd(a);
+    paths(a); RW.Districts.link(a); await RW.Future.build(a); await RW.Regenbogen.build(a); await RW.Inseln.build(a); if (RW.Reise) await RW.Reise.build(a); if (RW.Stadt) await RW.Stadt.build(a); if (RW.Nord) await RW.Nord.build(a); if (RW.Vice) RW.Vice.build(a); if (RW.Nord) RW.Nord.spaet(); RW.Disco.build(a); RW.Knast.build(a); RW.Welt.build(a); RW.Leben.build(a); RW.Strasse.build(a); RW.Volk.build(a); RW.Star.build(a); if (RW.Insel) RW.Insel.build(a); RW.Macht.build(a); RW.Schiff.build(a); RW.Rad.build(a); RW.Unter.build(a); await RW.Koll.load(); RW.Koerper.build(a); RW.Stil.build(a); RW.Szene2.build(a); await RW.Districts.crowd(a);
     a.npcCount = [6, 12, 16][E.q];
     return a;
   };
