@@ -282,6 +282,7 @@
    "list": [
     "Krawallkobold, Quaker, Wabbel, Ranknetzer, Flatterbeutel, Sturmkreischer: Feuer oder Ansturm.",
     "Rempeleber: stürmen auf dich zu – ausweichen, dann zuschlagen.",
+    "Lanzenkobold, Dornigel, Schnappmaul, Hornisse, Kutte und die anderen neuen Gegner zeigen ihre Schwächen über der Lebensanzeige, sobald du sie einmal getroffen hast.",
     "Blechkäfer, Zangenritter, Schuppenwache, Kristallstachel, Grauschimmer: tragen Rüstung oder Glanz, Feuer prallt ab – nur der Ansturm hilft.",
     "Rumpelriese, Steinbrummer, Knorzel, Frostbold: zu schwer zum Rammen – nur Feuer hilft.",
     "Im Meer: Zahnfisch und Finsterling mit Feuer oder Ansturm. Stachelkugel und Qualle nur mit Feuer, sie stechen beim Rammen.",
@@ -363,9 +364,32 @@
    ]
   },
   {
+   "t": "Drachenhorte und Jungdrachen",
+   "p": [
+    "In jedem Reich bewacht ein großer Drache ein Ei. Sein Hort trägt zwei Fahnen und eine Lichtsäule, auf der Karte steht ein Drache. Sprich ihn an und bestehe seine Prüfung, dann schlüpft ein Jungdrache. Bei Flammenherz, Waldgeist, Frostklaue und Schattenwyrm suchst du dir eine von drei Farben aus.",
+    "Der Jungdrache läuft mit dir, holt Edelsteine in der Nähe und wächst dabei: ab 180 Steinen zum Springinsfeld, ab 600 zum stolzen Jungdrachen. Mit ihm bekommst du den Zauber Drachenruf: Der große Drache fliegt herbei und trifft alle Gegner, in der Welt und im Rundenkampf."
+   ],
+   "list": [
+    "Wechseln: im Menü unter Sammlung, Drachenhorte, oder direkt beim großen Drachen. Dort änderst du auch die Farbe.",
+    "Das Element des Drachenrufs richtet sich nach dem Jungdrachen, der gerade dabei ist.",
+    "Der achte Hort bleibt verborgen, bis die anderen sieben gefunden sind und die Geschichte der elf Fremden im Menschenreich erzählt ist."
+   ]
+  },
+  {
+   "t": "Tränke, Kisten und Pulverfässer",
+   "list": [
+    "Herztrank: heilt ganz und schützt vor zwei Treffern, im Rundenkampf für die ganze Gruppe.",
+    "Quelltrank: Zauberkraft lädt zwei Minuten lang viel schneller.",
+    "Windtrank: zwei Minuten lang drei Flügelschläge mehr.",
+    "Wandeltrank: füllt die Kraft zur Verwandlung um die Hälfte.",
+    "Kisten: Feuer oder Ansturm.",
+    "Pulverfässer mit Flammenzeichen: anzünden und Abstand halten. Der Knall trifft Gegner, Kisten und weitere Fässer."
+   ]
+  },
+  {
    "t": "Die Chronik, die lange Hauptgeschichte",
    "p": [
-    "Die Chronik ist der rote Faden durch alle sieben Reiche: 34 Akte mit 161 Aufträgen. Jedes Reich erzählt etwas anderes: der gestohlene Wind in Sonnwiesen, ein Gerichtsverfahren in Bernsteinhain, Morbels Vergangenheit in Wolkenzinnen, der Einbruch beim Namenhändler im Menschenreich, Diplomatie zwischen zwei Völkern in Tiefenblau, derselbe Abend immer wieder in der Uhrwerkstadt und das Ausmalen der leeren Seiten im Leeren Blatt.",
+    "Die Chronik ist der rote Faden durch alle sieben Reiche: 36 Akte mit 173 Aufträgen. Jedes Reich erzählt etwas anderes: der gestohlene Wind in Sonnwiesen, ein Gerichtsverfahren in Bernsteinhain, Morbels Vergangenheit in Wolkenzinnen, der Einbruch beim Namenhändler im Menschenreich, Diplomatie zwischen zwei Völkern in Tiefenblau, derselbe Abend immer wieder in der Uhrwerkstadt und das Ausmalen der leeren Seiten im Leeren Blatt.",
     "Der nächste Auftrag ist der goldene Stern auf der kleinen Karte und der erste Eintrag der Quest-Karte. Am Ort steht eine Figur oder ein leuchtender Punkt mit Stern. Die Geschichte geht erst weiter, wenn du den Knopf Ansprechen drückst.",
     "Das Bossportal eines Reichs öffnet sich, wenn die Chronik des Reichs erzählt ist und genug Drachen oder Bewohner gerettet sind. Hast du den Boss in einem alten Spielstand schon besiegt, bleibt das Portal offen, und du kannst die Chronik nachholen.",
     "Im Konsolenmenü unter Übersicht und Sammlung findest du die Chronik zum Nachlesen."
@@ -1412,6 +1436,19 @@
     "Tuschewald, Der Tintenschlund: Zählschloss. Fundstück: Feder, die lügt.",
     "Kritzelstadt, Die Buntstiftmine: Drei Truhen, eine Wahrheit. Fundstück: Farbe ohne Namen.",
     "Faltgebirge, Die Falzhöhle: Flüsterschloss. Fundstück: Kranich Nummer tausend."
+   ]
+  },
+  {
+   "t": "Alle acht Drachenhorte",
+   "steps": [
+    "Mühlhang, Flammenherz: Zünde die vier Feuerschalen in einer Runde an, sie verlöschen nach knapp zwei Minuten. Jungdrache Glutnase, Ruf Feuersturm.",
+    "Eichenrast, Waldgeist: Sammle sieben Blüten im ganzen Hain. Mooskeks, Blättersturm.",
+    "Frostgipfel, Frostklaue: Flieg oder lauf durch fünf Tore gegen die Zeit. Schneepfote, Eisatem.",
+    "Dünenmeer, Goldschwinge: Besiege den Eierräuber und seine zwei Hornissen. Krümelstrahl, Sonnenspeer.",
+    "Wrackgraben, Urgrund: Folge den drei Herzfunken. Klapper, Seelenlicht.",
+    "Zahnradwerft, Taktklaue: Zieh vier Federn auf, bei Sekunde 10, 32, 54 und 76 der Runde. Tickerchen, Blitzwerk.",
+    "Kritzelstadt, Farbenschweif: Lauf fünf Farbfolgen nach. Klecksi, Regenbogenregen.",
+    "Lampengassen, Schattenwyrm: erst nach den anderen sieben und nach dem Fest der elf Fremden. Besiege Obsidian, am besten mit Eis oder Licht. Nachtschnute, Sternenfinsternis."
    ]
   },
   {
