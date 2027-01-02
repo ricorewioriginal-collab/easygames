@@ -32,7 +32,7 @@ export class Karte {
     for (const d of E.dragons) if (!d.free) p('drache', d.p); for (const s of E.thieves) if (!s.done) p('dieb', s.p); for (const q of E.portals) p(q.q.boss ? 'boss' : 'portal', q.p, { n: q.q.name });
     if (R.turm && !R.turm.fertig) p('turm', R.turm.p); if (R.tor && !R.tor.fertig) p('tor', R.tor.p); if (G.raetsel?.p && !G.raetsel.los) p('raetsel', G.raetsel.p); for (const q of G.spiele?.orte || []) p('spiel', q.p, { n: q.n }); for (const s of G.freunde.spots) if (!s.weg) p('kapitel', s.p);
     for (const a of G.auf?.list || []) { if (a.st === 'fertig') p('leute', a.p); else p(a.st === 'an' ? 'an' : 'neu', a.p, { n: a.q.n }); if (a.st === 'an') for (const o of a.obj) if (!o.weg) p('ziel', o.p); }
-    { const z = G.chronik?.ziel(); if (z) p('haupt', z); } for (const t of G.flight?.list || []) if (!t.done && t.p) p('ziel', t.p); return M; }
+    { const z = G.chronik?.ziel(); if (z) p('haupt', z); } for (const z of G.flieg?.ziele() || []) p('ziel', z); for (const t of G.flight?.list || []) if (!t.done && t.p) p('ziel', t.p); return M; }
   // ---------- Quests dieses Gebiets: Hauptquest zuerst
   quests() {
     const G = this.G, L = G.L, E = G.E, H = G.H.pos, Q = [], r = L.realm, pr = G.pr, R = REALMS[r - 1], wort = [, 'Drachen', 'Drachen', 'Drachen', 'Bewohner', 'Zeugen', 'Bürger', 'Figuren'][r], q = (id, t, s, pos, art) => Q.push({ id, t, s, pos, art });
