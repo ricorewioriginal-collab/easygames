@@ -464,11 +464,11 @@ def geist(id,st,f,b,ac,ears='fox',tail='fox',L='hair',horn=None,wing=None,crys=N
     if crys:
         for i in range(3+st*2): z=Ln*.7-i*Ln*1.5/(2+st*2); m.crystal((0,H+W*1.3,z),(0,1,-.5),q(.1,.32),q(.035,.07),crys,'body',m=-.45,n=5)
     m.build()
-for n,kw in dict(glut=dict(f='#e2682c',b='#ffe2b0',ac='#ffd04a',tail='fox',glow='#ffb030',mane='#ff9a2a',eyec='#7a2a10'),
-    welle=dict(f='#3f8fd0',b='#e2f6ff',ac='#7ae8e0',ears='fin',tail='lizard',L='scale',crys='#8af0ff',eyec='#123a7a'),
-    moos=dict(f='#6a9a4a',b='#e6dfae',ac='#a8d860',ears='drop',tail='leaf',shell='#7a5a38',eyec='#3a3010'),
-    sturm=dict(f='#f0d25a',b='#fffbe4',ac='#6ac0f0',ears='long',tail='star',wing='#bfe8ff',glow='#8ae0ff',eyec='#1a3a5a'),
+for n,kw in dict(glut=dict(f='#e8602a',b='#fff2e4',ac='#ffb040',tail='fox',glow='#ffb030',mane='#ff8a2a',crys='#ff3a2a',eyec='#8a3a10'),
+    welle=dict(f='#e4f0fc',b='#ffffff',ac='#5aaef0',ears='long',tail='fox',crys='#7ad4ff',mane='#9ad0f8',eyec='#1a5ac8'),
+    moos=dict(f='#ece2c8',b='#faf4e6',ac='#5aa040',ears='fox',tail='leaf',horn='#7a5a34',mane='#6ab048',crys='#ff9ac4',eyec='#3a8a3a'),
+    sturm=dict(f='#3c4668',b='#f2f2f6',ac='#ffe040',ears='fox',tail='fox',glow='#ffe860',mane='#f2f2f6',crys='#4ab0ff',eyec='#e8b020'),
     licht=dict(f='#f6efe0',b='#ffffff',ac='#f0b8d8',ears='fox',tail='star',horn='#ffd870',wing='#ffe8b0',glow='#ffe890',eyec='#5a3a8a'),
-    schatten=dict(f='#4a3a6a',b='#a890d0',ac='#e060a0',ears='fox',tail='fox',horn='#e8dcc8',mane='#2a1f42',eyec='#c02a5a'),
-    stein=dict(f='#8a8078',b='#c8bca8',ac='#e0a040',ears='drop',tail='lizard',L='leather',horn='#5a5048',crys='#ffb850',shell='#6a625a',eyec='#6a3a10')).items():
+    schatten=dict(f='#3a2a4a',b='#7a4a9a',ac='#c050e0',ears='none',tail='fox',wing='#8a3ab8',mane='#b050e0',crys='#d070ff',eyec='#e040a0'),
+    stein=dict(f='#7a7068',b='#a89880',ac='#5ad040',ears='none',tail='lizard',L='leather',crys='#7af05a',shell='#6a625a',eyec='#3ad040')).items():
     for st in(1,2,3): REG[f'{n}{st}']=(lambda n=n,st=st,kw=kw:geist(n,st,**kw))
