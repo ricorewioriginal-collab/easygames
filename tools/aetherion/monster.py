@@ -72,6 +72,8 @@ class Mon:
             for j in range(n): x=i*(n+1)+j; F+=[[x,x+1,x+n+1],[x+1,x+n+2,x+n+1]]
         s.raw(P,F,col,b,L,m,ro)
     def eye(s,c,r,col,b,d=(0,0,1),glow=False,pup='#0a0710',white='#f4efe2',slit=False,n=12):
+        o=STIL.get(s.id)
+        if o: r*=o.get('auge',1.35); n=max(n,22)
         c=V(*c);d=V(*d);d=d/np.linalg.norm(d)
         if glow: s.ball(c,r,col,b,m=-.9,ro=.1); return
         s.ball(c,r,white,b,ro=.12,n=n); s.ball(c+d*r*.3,r*.8,col,b,ro=.08,n=n); s.ball(c+d*r*.62,(r*(.2 if slit else .5),r*.55,r*.52),pup,b,ro=.04,n=n); s.ball(c+d*r*.98+V(r*.22,r*.3,0),r*.14,'#ffffff',b,ro=.02,n=n)
@@ -97,7 +99,7 @@ class Mon:
         for g in(1,-1): f(g,'l' if g>0 else 'r')
     # --- bauen
     def build(s):
-        lo=np.full(3,9.);hi=-lo
+        groesse(s); aerupass(s); lo=np.full(3,9.);hi=-lo
         for q in s.pr:
             if q[-1]: continue
             if q[0]=='c': r=max(q[3]);lo=np.minimum(lo,np.minimum(q[1],q[2])-r);hi=np.maximum(hi,np.maximum(q[1],q[2])+r)
@@ -134,6 +136,47 @@ class Mon:
         pad=lambda b:b+b'\0'*((4-len(b)%4)%4); wide=len(P)>65535
         data=[struct.pack('<I',len(hb)),hb,pad(np.round((P-c0)/sc).astype('<i2').tobytes()),pad(np.round(N*127).astype('i1').tobytes()),pad(np.round(sr(C)*255).astype('u1').tobytes()),pad(np.stack([M[:,0],np.round((M[:,1]+1)*100),np.round(M[:,2]*200)],1).astype('u1').tobytes()),pad(np.round(np.clip(U,-15,15)*2000).astype('<i2').tobytes()),o.astype('u1').tobytes(),wq.astype('u1').tobytes(),F.astype('<u4' if wide else '<u2').tobytes()]
         os.makedirs(OUT,exist_ok=True); open(os.path.join(OUT,s.id+'.bin'),'wb').write(b''.join(data)); print(f'{s.id:14s} {len(P):6d} v {len(F):6d} f {sum(map(len,data))/1024:.0f} KB')
+# AERU-Stil für ältere Modelle: feineres Raster, größerer Kopf, größere runde Augen, weniger Rauschen, AO passend zur Größe
+STIL={}
+try: HOEHE=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'hoehen.json')))
+except Exception: HOEHE={}
+def groesse(s):
+    """Neu gebaute Gegner auf die Größe des alten Modells bringen (Höhe/Reichweite aus hoehen.json)."""
+    if not getattr(s,'gleich',0) or s.id not in HOEHE or s.meta.get('skal'): return
+    lo=np.full(3,9.);hi=-lo
+    for q in s.pr:
+        if q[-1]: continue
+        if q[0]=='c': r=max(q[3]);lo=np.minimum(lo,np.minimum(q[1],q[2])-r);hi=np.maximum(hi,np.maximum(q[1],q[2])+r)
+        else: r=q[2].max();lo=np.minimum(lo,q[1]-r);hi=np.maximum(hi,q[1]+r)
+    for q in s.ex: lo=np.minimum(lo,q[0].min(0));hi=np.maximum(hi,q[0].max(0))
+    h,r,_=HOEHE[s.id]; k=max(h,r)/max(hi[1],np.abs([lo[0],hi[0],lo[2],hi[2]]).max()); s.meta['skal']=round(float(k),3)
+    for i,q in enumerate(s.pr):
+        q=list(q); q[1]=q[1]*k
+        if q[0]=='c': q[2]=q[2]*k; q[3]=(q[3][0]*k,q[3][1]*k)
+        elif q[0]=='e': q[2]=q[2]*k
+        else: q[2]=q[2]*k; q[3]=(q[3][0],q[3][1]*k)
+        if q[9] is not None: q[9]=q[9]*k
+        s.pr[i]=tuple(q)
+    for i,q in enumerate(s.ex): q=list(q); q[0]=q[0]*k; s.ex[i]=tuple(q)
+    s.bones=[(n,p,v*k) for n,p,v in s.bones]; s.vox*=k; s.k*=k; s.rough*=k; s.grain/=k
+    if 'size' in s.meta: s.meta['size']*=k
+def aerupass(s):
+    o=STIL.get(s.id)
+    if not o or s.meta.get('aeru'): return
+    s.meta['aeru']=1; K=o.get('kopf',1.2); hb={s.bi[n] for n in('head','jaw') if n in s.bi}
+    if hb and K!=1:
+        hz=s.bones[s.bi['head']][2].copy(); up=lambda p:hz+(np.asarray(p,float)-hz)*K
+        for i,q in enumerate(s.pr):
+            if q[5] in hb:
+                q=list(q); q[1]=up(q[1])
+                if q[0]=='c': q[2]=up(q[2]); q[3]=tuple(x*K for x in q[3])
+                else: q[2]=q[2]*K
+                s.pr[i]=tuple(q)
+        for i,q in enumerate(s.ex):
+            if s.bi[q[3]] in hb: q=list(q); q[0]=up(q[0]); s.ex[i]=tuple(q)
+        for i,(n,par,v) in enumerate(s.bones):
+            if i in hb and n!='head': s.bones[i]=(n,par,up(v))
+    s.vox*=o.get('vox',.55); s.rough*=o.get('rough',.35)
 REG={}
 def mon(f): REG[f.__name__]=f; return f
 if __name__=='__main__':
