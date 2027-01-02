@@ -3,7 +3,8 @@
 const Sim = (() => {
   const D = typeof Data !== 'undefined' ? Data : require('./data.js');
   const DAYLEN = 600, MIN_PER_SEC = 1.2, DOW = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], RAMP_MAX = 18, rampMax = S => RAMP_MAX + 10 * S.objs.filter(o => o.k === 'lager').length, dayLen = S => S.up && S.up.spaet ? 700 : DAYLEN;
-  let R = Math.random;
+  const PlusF = typeof Plus !== 'undefined' ? Plus : require('./plus.js').Plus, PlusData_ = typeof PlusData !== 'undefined' ? PlusData : require('./plus.js').PlusData;
+  let R = Math.random, PL = null;
   const ri = (a, b) => a + Math.floor(R() * (b - a + 1)), pick = a => a[Math.floor(R() * a.length)], clamp = (v, a, b) => v < a ? a : v > b ? b : v;
   const wpick = (items, wf) => { let t = 0; const w = items.map(i => { const x = Math.max(0, wf(i)); t += x; return x; }); if (t <= 0) return null; let x = R() * t; for (let i = 0; i < items.length; i++) { x -= w[i]; if (x <= 0) return items[i]; } return items[items.length - 1]; };
   const P = D.PRODUCTS, lvlNeed = l => Math.round(150 * Math.pow(l, 1.7));
@@ -43,7 +44,7 @@ const Sim = (() => {
   const cap = (S, o) => { const t = D.OBJ[o.k]; if (!t.cap) return 0; const sz = o.p ? P[o.p].size : 1; return Math.max(2, Math.floor(t.cap * (S.up.regalpl ? 1.25 : 1) / sz)); };
   const fits = (o, p) => { const t = D.OBJ[o.k]; if (!t.cap) return false; if (!t.st.includes(P[p].st)) return false; if (t.only && !t.only.includes(P[p].cat)) return false; return true; };
   const ref = (S, p) => Math.max(5, Math.round(P[p].ref * S.mkt[p]));
-  const wholesale = (S, p) => Math.max(5, Math.round(P[p].cost * S.cf[p] * (S.deals && S.deals[p] ? S.deals[p] : 1)));
+  const wholesale = (S, p) => Math.max(5, Math.round(P[p].cost * S.cf[p] * (S.deals && S.deals[p] ? S.deals[p] : 1) * PL.mul.buy(S)));
   const trend = (S, p) => S.mktPrev && S.mktPrev[p] ? S.mkt[p] / S.mktPrev[p] - 1 : 0;
   const rival = (S, p) => Math.round(ref(S, p) * S.riv[p] * (S.rivalSale && S.rivalSale === P[p].cat ? .82 : 1) * (S.rv && S.rv.k === 'kopie' && S.rv.p === p ? .85 : 1));
   const effPrice = (S, o) => Math.max(1, Math.round(S.price[o.p] * (o.disc ? .7 : 1) * (S.promo[o.p] ? .8 : 1)));
@@ -107,7 +108,7 @@ const Sim = (() => {
     if (!S.lic[P[p].cat] || boxes < 1) return false; const cost = Math.round(wholesale(S, p) * P[p].box * boxes * (express ? 1.25 : 1)); if (S.money < cost) { if (!quiet) note(S, 'Nicht genug Geld für die Bestellung.', 'bad'); return false; }
     S.money -= cost; if (express && S.up.drohne) { S.orders.push({ p, boxes, when: 'express', eta: S.simT + 40 }); } else S.orders.push({ p, boxes, when: 'day' }); return true;
   }
-  const power = S => 400 + S.objs.reduce((a, o) => a + (D.OBJ[o.k].power || 0), 0) + (S.up.klima ? 300 : 0) + S.staff.filter(s => s.k === 'robo').length * 600 + (S.up.neon ? 150 : 0);
+  const power = S => Math.round((400 + S.objs.reduce((a, o) => a + (D.OBJ[o.k].power || 0), 0) + (S.up.klima ? 300 : 0) + S.staff.filter(s => s.k === 'robo').length * 600 + (S.up.neon ? 150 : 0)) * PL.mul.power(S));
   const rent = S => (S.day < 3 ? 1000 : 2500 + 200 * S.level) + 150 * S.exp * S.level;
   function endDay(S) {
     const T = S.today, bills = [], waste = []; let wasteVal = 0, expN = 0; extRette(S);
@@ -125,7 +126,7 @@ const Sim = (() => {
     S.customers = []; S.messes = S.messes.slice(0, 2);
   }
   const stars = S => Math.round(S.rep / 20 * 10) / 10;
-  const ACHK = { tag1: S => S.day >= 1 && S.hist.length >= 1, stufe5: S => S.level >= 5, stufe10: S => S.level >= 10, umsatz500: S => S.bestRev >= 50000, umsatz2000: S => S.bestRev >= 200000, team3: S => S.staff.length >= 3, ruf4: S => S.rep >= 80, rezept10: S => S.tot.recipes >= 10, dieb5: S => S.tot.caught >= 5, anbau2: S => S.exp >= 2, radio: S => !!S.up.radio, stamm25: S => S.regs.length >= 25, buzz: S => S.buzz >= .2, jugend5: S => S.tot.refused >= 5, recycling: S => S.tot.paper >= 50, kunden1000: S => S.tot.served >= 1000, reich: S => S.money >= 1000000, pre10: S => (S.tot.pre || 0) >= 10, retter: S => S.tot.saved >= 50, regional: S => S.tot.stall >= 200, kaffee: S => S.tot.cafe >= 300, wunsch: S => S.tot.wishes >= 15, platzhirsch: S => S.rv.share >= .65, siegel: S => S.tot.siegel >= 3, koop: S => S.tot.koop >= 1, team: S => S.staff.filter(s => s.k !== 'robo' && s.mood > 80).length >= 3 };
+  const ACHK = { tag1: S => S.day >= 1 && S.hist.length >= 1, stufe5: S => S.level >= 5, stufe10: S => S.level >= 10, umsatz500: S => S.bestRev >= 50000, umsatz2000: S => S.bestRev >= 200000, team3: S => S.staff.length >= 3, ruf4: S => S.rep >= 80, rezept10: S => S.tot.recipes >= 10, dieb5: S => S.tot.caught >= 5, anbau2: S => S.exp >= 2, radio: S => !!S.up.radio, stamm25: S => S.regs.length >= 25, buzz: S => S.buzz >= .2, jugend5: S => S.tot.refused >= 5, recycling: S => S.tot.paper >= 50, kunden1000: S => S.tot.served >= 1000, reich: S => S.money >= 1000000, pre10: S => (S.tot.pre || 0) >= 10, retter: S => S.tot.saved >= 50, regional: S => S.tot.stall >= 200, kaffee: S => S.tot.cafe >= 300, wunsch: S => S.tot.wishes >= 15, platzhirsch: S => S.rv.share >= .65, siegel: S => S.tot.siegel >= 3, koop: S => S.tot.koop >= 1, team: S => S.staff.filter(s => s.k !== 'robo' && s.mood > 80).length >= 3, versand: S => S.tot.web >= 25, eiszeit: S => S.tot.eis >= 200, nachteule: S => S.tot.vend >= 200, talent: S => PL.talSpent(S) >= 10, freunde: S => Object.keys(PlusData_.LEUTE).every(id => !PL.cur(S, id)) };
   function checkAch(S) { const out = []; D.ACH.forEach(a => { if (!S.ach[a[0]] && ACHK[a[0]](S)) { S.ach[a[0]] = true; S.money += a[4]; out.push(a[2] + ' ' + a[1] + ' (+' + D.fmt(a[4]) + ')'); } }); return out; }
   const achDone = S => D.ACH.filter(a => S.ach[a[0]]).length;
 
@@ -138,7 +139,7 @@ const Sim = (() => {
     const off = offered(S), n = Object.keys(off).length; if (!n) return 0; let sum = 0, cnt = 0; Object.keys(off).forEach(p => { sum += S.price[p] / ref(S, p); cnt++; }); const idx = sum / cnt;
     const ap = clamp(1 + (1.05 - idx) * 1.5, .5, 1.35), as = clamp(.45 + .05 * n, .45, 1.9), dow = [1, 1, 1, 1.05, 1.15, 1.4, .85][(S.day - 1) % 7], deko = 1 + Math.min(10, byKind(S, 'deko').length) * .02, size = .85 + S.W * S.H / 216 * .15;
     const ev = S.ev.find(e => e.k === 'ausflug' && S.t >= e.t0 && S.t <= e.t1) ? 1.5 : 1; const clean = 1 - Math.min(.3, S.messes.length * .04);
-    return (.16 + .016 * S.level) * curve(S.t) * (.55 + S.rep / 100 * .9) * ap * as * dow * deko * size * D.WEATHER[S.weather].spawn * (S.up.neon ? 1.15 : 1) * (1 + (D.FLOORS[S.floor || 'fliese'].appeal || 0)) * (S.up.tuer ? 1.03 : 1) * (S.up.park ? 1.06 : 1) * (1 + clamp(S.buzz, -.25, .5)) * (1 + .03 * Object.keys(S.promo).length) * (season(S).hol ? 1.1 : 1) * (1 + Math.min(.12, byKind(S, 'ofen').filter(o => o.qty > 0).length * .06)) * ev * clean * (S.radio.on && S.up.radio ? 1.05 : 1) * extSpawn(S);
+    return (.16 + .016 * S.level) * curve(S.t) * (.55 + S.rep / 100 * .9) * ap * as * dow * deko * size * D.WEATHER[S.weather].spawn * (S.up.neon ? 1.15 : 1) * (1 + (D.FLOORS[S.floor || 'fliese'].appeal || 0)) * (S.up.tuer ? 1.03 : 1) * (S.up.park ? 1.06 : 1) * (1 + clamp(S.buzz, -.25, .5)) * (1 + .03 * Object.keys(S.promo).length) * (season(S).hol ? 1.1 : 1) * (1 + Math.min(.12, byKind(S, 'ofen').filter(o => o.qty > 0).length * .06)) * PL.mul.spawn(S) * ev * clean * (S.radio.on && S.up.radio ? 1.05 : 1) * extSpawn(S);
   }
   function makeList(S, type, age) {
     const T = D.TYPES[type], unl = Object.values(P).filter(p => S.lic[p.cat]), n = ri(T.n[0], T.n[1]), list = [], off = offered(S); let recipe = null;
@@ -151,7 +152,7 @@ const Sim = (() => {
     const ausflug = S.ev.some(e => e.k === 'ausflug' && S.t >= e.t0 && S.t <= e.t1), type = forceType || wpick(types, t => D.TYPES[t].w * (music && D.TYPES[t].music === music ? 1.35 : 1) * (ausflug && t === 'stud' ? 4 : 1) * todMul(S, t)); if (!type) return null;
     let reg = -1; if (S.regs.length && R() < (S.up.treue ? .55 : .4)) { const cand = S.regs.map((r, i) => i).filter(i => S.regs[i].t === type); const i = wpick(cand, i => 1 + S.regs[i].loy); if (i != null) reg = i; }
     const name = reg >= 0 ? S.regs[reg].n : pick(D.FIRST) + ' ' + pick(D.LAST)[0] + '.', age = ri(D.TYPES[type].age[0], D.TYPES[type].age[1]), L = makeList(S, type, age), door = doorTile(S);
-    const c = { id: S.ccount++, type, age, name, reg, x: door[0] + .5, y: door[1] + .5, path: [], pi: 0, spd: D.TYPES[type].spd * (.9 + R() * .2), st: 'shop', list: L.list, li: 0, recipe: L.recipe, basket: [], mood: 80, wait: 0, tim: 0, shelf: null, thief: R() < (.03 + .002 * S.level) * thiefMul(S) && type !== 'krit' && type !== 'sen' && type !== 'insp', stole: 0, hits: 0, miss: 0, reg_q: null, slot: -1, bub: null, bt: 0, svc: 0, pay: 0, found: 0, want: 0 };
+    const c = { id: S.ccount++, type, age, name, reg, x: door[0] + .5, y: door[1] + .5, path: [], pi: 0, spd: D.TYPES[type].spd * (.9 + R() * .2), st: 'shop', list: L.list, li: 0, recipe: L.recipe, basket: [], mood: 80, wait: 0, tim: 0, shelf: null, thief: R() < (.03 + .002 * S.level) * thiefMul(S) * PL.mul.thief(S) && type !== 'krit' && type !== 'sen' && type !== 'insp', stole: 0, hits: 0, miss: 0, reg_q: null, slot: -1, bub: null, bt: 0, svc: 0, pay: 0, found: 0, want: 0 };
     spawnExt(S, c); c.list.forEach(l => { c.want += l.q; }); S.customers.push(c); S.today.spawned++; return c;
   }
   function follow(c, d) { if (c.pi >= c.path.length) return true; const tx = c.path[c.pi][0] + .5, ty = c.path[c.pi][1] + .5, dx = tx - c.x, dy = ty - c.y, dist = Math.hypot(dx, dy), step = c.spd * d; if (dist <= step) { c.x = tx; c.y = ty; c.pi++; return c.pi >= c.path.length; } c.x += dx / dist * step; c.y += dy / dist * step; return false; }
@@ -195,13 +196,13 @@ const Sim = (() => {
     const T = S.today, T0 = D.TYPES[c.type]; let total = 0, units = 0; c.basket.forEach(b => { total += b.q * b.price; units += b.q; });
     if (!abandoned && units) { S.money += total; T.rev += total; T.items += units; T.served++; c.basket.forEach(b => { const cg = wholesale(S, b.p) * b.q; T.cogs += cg; T.units[b.p] = (T.units[b.p] || 0) + b.q; T.revBy[b.p] = (T.revBy[b.p] || 0) + b.q * b.price; }); S.xp += 2; }
     const done = c.list.reduce((a, l) => a + l.got, 0), found = c.want ? done / c.want : 1, qs = 1 - clamp(c.wait / T0.pat, 0, 1), ps = 1 - clamp(c.hits / Math.max(1, c.list.length), 0, 1), clean = 1 - Math.min(1, S.messes.length * .12);
-    let sat = clamp(.45 * found + .2 * qs + .15 * ps + .1 * clean + .1 * clamp(c.mood / 100, 0, 1), 0, 1); if (S.staff.some(s => !s.off && (s.trait === 'freundlich' || s.trait === 'plauder'))) sat = Math.min(1, sat + .04); if (abandoned || !units) sat = Math.min(sat, .3); if (c.type !== 'insp') rateUpd(S, { preis: ps, auswahl: found, sauber: clean, service: qs, frische: c.fbad ? Math.max(0, 1 - c.fbad * .5) : 1 }); if (!abandoned && units && c.type !== 'insp') cafeVisit(S, 1);
+    let sat = clamp(.45 * found + .2 * qs + .15 * ps + .1 * clean + .1 * clamp(c.mood / 100, 0, 1), 0, 1); if (S.staff.some(s => !s.off && (s.trait === 'freundlich' || s.trait === 'plauder'))) sat = Math.min(1, sat + .04); sat = Math.min(1, sat + PL.mul.sat(S)); if (abandoned || !units) sat = Math.min(sat, .3); if (c.type !== 'insp') rateUpd(S, { preis: ps, auswahl: found, sauber: clean, service: qs, frische: c.fbad ? Math.max(0, 1 - c.fbad * .5) : 1 }); if (!abandoned && units && c.type !== 'insp') cafeVisit(S, 1);
     const w = c.type === 'krit' ? 4 : c.type === 'insp' ? 0 : 1; S.rep = clamp(S.rep + (sat * 100 - S.rep) * .045 * w, 5, 100); if (sat > .8) { T.happy++; if (c.reg >= 0) S.regs[c.reg].loy = Math.min(100, S.regs[c.reg].loy + 6); else if (S.regs.length < 120 && R() < .35 && c.type !== 'insp') S.regs.push({ n: c.name, t: c.type, loy: 10, fav: favOf(c) }); } if (sat < .45 && c.reg >= 0) S.regs[c.reg].loy = Math.max(0, S.regs[c.reg].loy - 8);
     if (abandoned || !units) T.lost++; if (c.recipe && !abandoned && c.recipe.need.every(i => c.list.some(l => l.p === i && l.got > 0))) { const bonus = Math.round(total * .12); S.money += bonus; T.rev += bonus; T.recipes++; S.xp += 6; bub(c, '🎉'); }
-    c.sat = sat; S.tot.served += abandoned || !units ? 0 : 1; if (c.recipe && !abandoned && c.recipe.need.every(i => c.list.some(l => l.p === i && l.got > 0))) S.tot.recipes++; review(S, c, sat, abandoned);
+    c.sat = sat; S.tot.served += abandoned || !units ? 0 : 1; if (!abandoned && units && c.type !== 'insp') PL.served(S, c, sat); if (c.recipe && !abandoned && c.recipe.need.every(i => c.list.some(l => l.p === i && l.got > 0))) S.tot.recipes++; review(S, c, sat, abandoned);
   }
   const WANTED = ['flee', 'stun', 'held', 'arrest', 'flee2', 'change', 'card', 'id'], cost = (S, list) => list.reduce((a, b) => a + wholesale(S, b.p) * b.q, 0);
-  function startFlee(S, c) { c.loot = true; leaveFor(S, c); c.st = 'flee'; c.spd *= 1.5; c.stole = 0; bub(c, S.up.kamera ? '🚨' : '🏃'); c.bt = 3; S.fx.push({ t: 'flee' }); note(S, '🚨 Ladendieb! Schnapp ihn dir – schubsen mit E, oder der Wachmann jagt ihn!', 'bad'); }
+  function startFlee(S, c) { c.loot = true; leaveFor(S, c); c.st = 'flee'; c.spd *= S.up.schranke ? 1.25 : 1.5; c.stole = 0; bub(c, S.up.kamera ? '🚨' : '🏃'); c.bt = 3; S.fx.push({ t: 'flee' }); note(S, '🚨 Ladendieb! Schnapp ihn dir – schubsen mit E, oder der Wachmann jagt ihn!', 'bad'); }
   function hold(S, c, by) { giveBack(S, c); c.loot = false; c.st = 'held'; c.held = 0; c.stun = 0; c.stars = 1; bub(c, '🚔'); c.bt = 4; S.xp += by === 'player' ? 10 : 6; S.tot.caught++; S.money += by === 'player' ? 1500 : 800; S.fx.push({ t: 'cuff' }); note(S, by === 'player' ? '🚔 Dieb festgehalten! Fangprämie +' + D.fmt(1500) : '💂 Der Wachmann hat den Dieb! Fangprämie +' + D.fmt(800), 'good'); callPolice(S, c); }
   function callPolice(S, c) { const d = doorTile(S); S.police.push({ id: S.nid++, x: d[0] + .5, y: d[1] + .6, path: [], pi: 0, tgt: c.id, st: 'in', t: 0 }); S.fx.push({ t: 'police' }); }
   function tickPolice(S, p, d) {
@@ -300,12 +301,13 @@ const Sim = (() => {
     s.lv = 1; s.bspd = s.spd; S.staff.push(s); return s;
   }
   const wageOf = s => Math.round(D.STAFF[s.k].wage * (1 + .12 * ((s.lv || 1) - 1)) * ((D.SHIFTS[s.shift] || D.SHIFTS.ganz).f));
-  function train(S, id) { const s = S.staff.find(x => x.id === id); if (!s) return false; const lv = s.lv || 1, cost = 15000 * lv; if (lv >= 5 || S.money < cost) return false; S.money -= cost; s.lv = lv + 1; const f = (s.trait === 'flink' ? 1.25 : 1); s.rate = f * (1 + .12 * (s.lv - 1)); s.spd = (s.k === 'robo' ? 2.4 * .9 : 2.4) * f * (1 + .1 * (s.lv - 1)); s.bspd = s.spd; s.mood = clamp((s.mood == null ? 80 : s.mood) + 8, 0, 100); note(S, `🎓 ${s.name} ist jetzt Stufe ${s.lv}.`, 'good'); return true; }
+  function lvUp(S, s) { s.lv = (s.lv || 1) + 1; s.sx = 0; const f = (s.trait === 'flink' ? 1.25 : 1); s.rate = f * (1 + .12 * (s.lv - 1)); s.spd = (s.k === 'robo' ? 2.4 * .9 : 2.4) * f * (1 + .1 * (s.lv - 1)); s.bspd = s.spd; s.mood = clamp((s.mood == null ? 80 : s.mood) + 8, 0, 100); note(S, `🎓 ${s.name} ist jetzt Stufe ${s.lv}.`, 'good'); }
+  function train(S, id) { const s = S.staff.find(x => x.id === id); if (!s) return false; const lv = s.lv || 1, cost = 15000 * lv; if (lv >= 5 || S.money < cost) return false; S.money -= cost; lvUp(S, s); return true; }
   function togglePromo(S, p) { if (S.promo[p]) { delete S.promo[p]; return true; } if (Object.keys(S.promo).length >= 2) { note(S, 'Höchstens 2 Tagesangebote gleichzeitig.', 'bad'); return false; } S.promo[p] = true; return true; }
   function fire(S, id) { const s = S.staff.find(x => x.id === id); if (!s) return; if (s.carry) S.ramp.push(s.carry); S.staff = S.staff.filter(x => x !== s); }
   function sfollow(s, d) { if (s.pi >= s.path.length) return true; const tx = s.path[s.pi][0] + .5, ty = s.path[s.pi][1] + .5, dx = tx - s.x, dy = ty - s.y, dist = Math.hypot(dx, dy), step = s.spd * d * moodF(s); if (dist <= step) { s.x = tx; s.y = ty; s.pi++; return s.pi >= s.path.length; } s.x += dx / dist * step; s.y += dy / dist * step; return false; }
   function tickStaff(S, s, d) {
-    if (staffGate(S, s, d)) return;
+    if (staffGate(S, s, d)) return; if (S.phase === 'open') PL.staffXp(S, s, d); if (s.k === 'kurier') { PL.kurier(S, s, d); return; }
     if (s.k === 'kasse') { const mine = S.objs.filter(o => o.k === 'kasse'); if (!obj(S, s.reg)) s.reg = null; if (!s.reg) { const free = mine.find(r => !S.staff.some(x => x.reg === r.id)); if (free) s.reg = free.id; } if (s.reg) { const r = obj(S, s.reg), st = serviceTile(r); if (!s.path.length && Math.hypot(s.x - (st[0] + .5), s.y - (st[1] + .5)) > .4) setPath(s, path(S, s.x, s.y, st[0], st[1]) || []); sfollow(s, d); } return; }
     if (s.k === 'putz') { if (!s.path.length || s.pi >= s.path.length) { const m = S.messes.slice().sort((a, b) => Math.hypot(a.x - s.x, a.y - s.y) - Math.hypot(b.x - s.x, b.y - s.y))[0]; if (m && !s.task) { const p = path(S, s.x, s.y, m.x, m.y); if (p) { setPath(s, p); s.task = m; } } else if (s.task && s.pi >= s.path.length) { S.messes = S.messes.filter(x => x !== s.task && x.id !== s.task.id); s.task = null; s.path = []; } } sfollow(s, d); if (s.trait === 'schusselig' && R() < .0008 && S.messes.length < 12) S.messes.push({ x: Math.floor(s.x), y: Math.floor(s.y), id: S.nid++ }); return; }
     if (s.k === 'baecker') { const ov = S.objs.filter(o => D.OBJ[o.k].bake && o.p).sort((a, b) => ratio(S, a) - ratio(S, b))[0]; if (!ov) return; const tg = accessTiles(S, ov)[0]; if (!tg) return; const dist = Math.hypot(s.x - tg[0] - .5, s.y - tg[1] - .5); if (dist > .6 && (!s.path.length || s.pi >= s.path.length)) setPath(s, path(S, s.x, s.y, tg[0], tg[1]) || []); sfollow(s, d); if (dist <= .9 && ratio(S, ov) < .5) { s.bk = (s.bk || 0) + d * (s.rate || 1) * moodF(s); if (s.bk > 6) { s.bk = 0; bakeOne(S, ov); } } return; }
@@ -326,12 +328,12 @@ const Sim = (() => {
   // ---------- Spieler ----------
   const pl_run = S => !!S.player.run;
   function movePlayer(S, d, p) {
-    const pl = p || S.player, sp = 3.4 * (pl_run(S) ? 1.55 : 1); let vx = pl.vx, vy = pl.vy; const l = Math.hypot(vx, vy); if (l > 1) { vx /= l; vy /= l; }
+    const pl = p || S.player, sp = 3.4 * PL.mul.speed(S) * (pl_run(S) ? 1.55 : 1); let vx = pl.vx, vy = pl.vy; const l = Math.hypot(vx, vy); if (l > 1) { vx /= l; vy /= l; }
     const mv = (dx, dy) => { const nx = pl.x + dx, ny = pl.y + dy, r = .28; for (const [cx, cy] of [[nx - r, ny - r], [nx + r, ny - r], [nx - r, ny + r], [nx + r, ny + r]]) if (pBlocked(S, cx, cy)) return false; pl.x = nx; pl.y = ny; return true; };
     mv(vx * sp * d, 0); mv(0, vy * sp * d);
   }
   const rectDist = (px, py, o) => { const dx = Math.max(o.x - px, 0, px - (o.x + o.w)), dy = Math.max(o.y - py, 0, py - (o.y + o.h)); return Math.hypot(dx, dy); };
-  const carryCap = S => S.up.wagen ? 3 : 1;
+  const carryCap = S => (S.up.wagen ? 3 : 1) + PL.tal(S, 'kraft');
   // ---------- Hof, Lagerhalle, lose Kartons (nur der Spieler läuft hier; Kunden und Personal bleiben im Laden-Gitter) ----------
   // Welt-Koordinaten in Feldern: Laden x 1..W-1, y 1..H-1 · Hof nördlich (y < 1) hinter dem Tor an der Rampe · Lagerhalle westlich vom Hof (x < 0).
   const BH = .32, YARD_Y = -8, DZ = { x: 4.4, y: -3.4, w: 5.4, h: 2.9 }, TRUCK = { x: 5, y: -7.6, w: 5, h: 2.3 }, RACK = { w: 2, d: .6, lv: [0, .55, 1.1], n: 4 };
@@ -393,7 +395,7 @@ const Sim = (() => {
     for (const r of S.objs) { if (r.k !== 'kasse') continue; const st = serviceTile(r); if (Math.hypot(pl.x - (st[0] + .5), pl.y - (st[1] + .5)) > 1.25) continue; const c = S.customers.find(x => x.st === 'pay' && x.reg_q === r.id); if (c) { const left = Math.ceil((c.svc - 1.1) / .75 - 1e-6); return { a: 'scan', c, label: left > 0 ? `📟 Scannen (${left} Artikel)` : '💶 Kassieren' }; } }
     const ab = boxById(S, pl._aim); if (ab && pl.carry.length < carryCap(S)) { const bp = boxPos(S, ab); if (Math.hypot(bp.x - pl.x, bp.y - pl.y) < 2.4) return { a: 'pickb', b: ab, label: ab.empty ? '📦 Leeren Karton nehmen' : `📦 ${P[ab.p].e} ${P[ab.p].name.split(' ').slice(0, 2).join(' ')} nehmen` }; }
     const no = nearOut(S); if (no) { const b = pl.carry.find(x => !x.empty); if (no.k === 'stall') { const st = S.out.stalls[no.i]; if (b && st && st.p === b.p && st.qty < D.STALL_CAP) return { a: 'stallput', i: no.i, label: `🧺 Am Marktstand auslegen (${b.n})` }; if (!b || !pl.carry.length) return { a: 'out', label: st && st.p ? `🧺 Marktstand: ${P[st.p].e} ${st.qty}/${D.STALL_CAP}` : '🧺 Marktstand einrichten' }; } else { if (b && D.CAFE_FILL[b.p]) return { a: 'cafefill', label: `☕ Café auffüllen (${P[b.p].e} ${b.n})` }; if (!pl.carry.length) return { a: 'out', label: `☕ Café · ${S.out.cup} Tassen · ${S.out.cake} Stück` }; } }
-    const near = S.objs.filter(o => rectDist(pl.x, pl.y, o) < 1.5), fd = o => rectDist(pl.x, pl.y, o) - (focus && o.id === focus.id ? 5 : 0);
+    const near = S.objs.filter(o => rectDist(pl.x, pl.y, o) < 1.5), fd = o => rectDist(pl.x, pl.y, o) - (focus && o.id === focus.id ? 5 : 0); const px = PL.context(S, fd); if (px) return px;
     const exs = near.filter(o => o.exp && o.qty > 0).sort((a, c) => fd(a) - fd(c))[0]; if (exs) return { a: 'sort', o: exs, label: `🗑️ Abgelaufenes aussortieren (${P[exs.p].e} ${exs.qty})` };
     const eb = pl.carry.find(b => b.empty); if (eb) { const ct = near.find(o => o.k === 'container'); if (ct) return { a: 'trash', o: ct, label: S.paper >= CONT_MAX ? '🗑️ Container voll!' : '🗑️ Leeren Karton entsorgen' }; }
     const nb = pl.carry.find(b => !b.empty); if (nb) { const b = nb, sh = near.filter(o => isShelf(o) && !o.exp && ((o.p === b.p && o.qty < cap(S, o)) || (!o.p && fits(o, b.p)) || (o.p && o.qty === 0 && fits(o, b.p) && o.p !== b.p))).sort((a, c) => fd(a) - fd(c))[0]; if (sh) return { a: 'stock', o: sh, label: `${P[b.p].e} einräumen (${b.n} im Karton)` }; }
@@ -431,7 +433,7 @@ const Sim = (() => {
   function assistTick(S, d) {
     if (S.assist === false || S.phase === 'summary') return; const pl = S.player; let busy = false, eb = pl.carry.find(b => b.empty), nb = pl.carry.find(b => !b.empty);
     if (eb) { const ct = S.objs.find(o => o.k === 'container'); if (ct && rectDist(pl.x, pl.y, ct) < 1.4) { busy = true; pl.dw = (pl.dw || 0) + d; if (pl.dw > .3) { trashBox(S); pl.dw = 0; } } }
-    else if (nb) { const sh = shelfFor(S, nb); if (sh && rectDist(pl.x, pl.y, sh) < 1.4) { busy = true; pl.dw = (pl.dw || 0) + d; if (pl.dw > .3) { pl.acc = (pl.acc || 0) + d * 7; while (pl.acc >= 1) { pl.acc -= 1; if (!stockInto(S, sh, nb, 1) || pl.carry.indexOf(nb) < 0) { pl.acc = 0; break; } } } } }
+    else if (nb) { const sh = shelfFor(S, nb); if (sh && rectDist(pl.x, pl.y, sh) < 1.4) { busy = true; pl.dw = (pl.dw || 0) + d; if (pl.dw > .3) { pl.acc = (pl.acc || 0) + d * 7 * PL.mul.stock(S); while (pl.acc >= 1) { pl.acc -= 1; if (!stockInto(S, sh, nb, 1) || pl.carry.indexOf(nb) < 0) { pl.acc = 0; break; } } } } }
     else if (!pl.carry.length && !boxById(S, pl._aim) && Math.hypot(pl.vx, pl.vy) < .15 && S.simT > (pl._dropT || 0)) { if (S.ramp.length && atRamp(S) && S.ramp.some(b => isNew(S, b) || S.objs.some(o => isShelf(o) && o.p === b.p && ratio(S, o) < .75))) { busy = true; pl.dw = (pl.dw || 0) + d; if (pl.dw > 1.2) { pickBox(S); pl.dw = 0; } } }   // nur wenn kein Karton angezielt ist – sonst wählt der Spieler selbst
     if (!busy) { const tg = S.objs.find(o => needsTag(S, o) && rectDist(pl.x, pl.y, o) < 1.2); if (tg) { busy = true; pl.dw = (pl.dw || 0) + d; if (pl.dw > .9) { tagShelf(S, tg); pl.dw = 0; } } }
     if (!busy) pl.dw = 0;
@@ -442,6 +444,7 @@ const Sim = (() => {
     if (S.phase === 'open' || S.phase === 'closing') { const r = S.objs.find(o => o.k === 'kasse' && S.customers.some(c => (c.st === 'pay' || c.st === 'queue') && c.reg_q === o.id)); if (r && !S.staff.some(s => s.k === 'kasse' && s.reg === r.id)) { const st = serviceTile(r); if (Math.hypot(pl.x - st[0] - .5, pl.y - st[1] - .5) > 1.2) return { txt: '💶 Kunden warten! Geh hinter die Kasse – dort scannst du mit E', x: st[0] + .5, y: st[1] + .5, e: '💶' }; } }
     if (pl.carry.some(b => b.empty)) { const ct = S.objs.find(o => o.k === 'container'); if (ct) { const t = ctr(ct); return { txt: '🗑️ Leeren Karton in den Altpapier-Container werfen (einfach hinlaufen)', x: t.x, y: t.y, e: '🗑️' }; } }
     if (pl.carry.some(b => !b.empty)) { const b = pl.carry.find(b => !b.empty), sh = shelfFor(S, b); if (sh) { const t = ctr(sh); return { txt: `${P[b.p].e} Bring den Karton zum markierten Regal – einfach hinlaufen, es räumt sich von selbst ein`, x: t.x, y: t.y, e: P[b.p].e }; } return { txt: '🔧 Kein Regal dafür frei – baue ein passendes Regal oder stell den Karton ab (R / RB / ⬇️), z. B. in der Lagerhalle', x: null, y: null }; }
+    const wh = PL.hint(S); if (wh) return wh;
     const exo = S.objs.find(o => o.exp && o.qty > 0); if (exo) { const t = ctr(exo); return { txt: `🤢 Abgelaufen: ${P[exo.p].name} – hingehen und mit E aussortieren`, x: t.x, y: t.y, e: '🤢' }; }
     const tgs = S.objs.filter(o => needsTag(S, o)).sort((a, c) => Math.hypot(a.x - pl.x, a.y - pl.y) - Math.hypot(c.x - pl.x, c.y - pl.y)); if (tgs.length) { const o = tgs[0], t = ctr(o); return { txt: `🏷️ Preisschild ${o.tag ? 'ist veraltet' : 'fehlt'}: ${P[o.p].e} ${P[o.p].name} – hinlaufen (von selbst oder E)`, x: t.x, y: t.y, e: '🏷️' }; }
     const low = S.objs.filter(o => isShelf(o) && o.p && ratio(S, o) < (S.phase === 'prep' ? .7 : .45));
@@ -452,7 +455,7 @@ const Sim = (() => {
     return null;
   }
   function act(S, focus) {
-    const c = context(S, focus); if (!c) return null; const pl = S.player;
+    const c = context(S, focus); if (!c) return null; const pl = S.player; if (PL.act(S, c)) return c;
     if (c.a === 'stop') { const t = c.c; if (t.st === 'flee') { giveBack(S, t); t.loot = false; t.st = 'stun'; t.stun = 4.5; t.stars = 1; bub(t, '💥'); t.bt = 1.3; S.xp += 3; S.fx.push({ t: 'smack' }); } else if (t.st === 'stun') hold(S, t, 'player'); }
     else if (c.a === 'scan') { c.c.svc = Math.max(0, c.c.svc - .78); S.xp += .05; }
     else if (c.a === 'stock') stockInto(S, c.o, pl.carry.find(b => !b.empty), 1);
@@ -480,11 +483,11 @@ const Sim = (() => {
     for (const o of S.objs) if (x < o.x + o.w && x + w > o.x && y < o.y + o.h && y + h > o.y) return null; if (S.messes.some(m => m.x >= x && m.x < x + w && m.y >= y && m.y < y + h)) S.messes = S.messes.filter(m => !(m.x >= x && m.x < x + w && m.y >= y && m.y < y + h));
     const pl = S.player; if (pl.x > x - .3 && pl.x < x + w + .3 && pl.y > y - .3 && pl.y < y + h + .3) return null;
     const o = { id: S.nid++, k, x, y, w, h, p: null, qty: 0, age: 0, disc: false, q: [], svc: 0 }; S.objs.push(o); if (!layoutOK(S)) { S.objs.pop(); rebuild(S); return null; }
-    if (fromInv) { const it = fromInv; if (it.p && fits(o, it.p)) { o.p = it.p; o.qty = Math.min(it.qty, cap(S, o)); o.age = it.age; } } else S.money -= t.price; return o;
+    if (fromInv) { const it = fromInv; if (it.p && fits(o, it.p)) { o.p = it.p; o.qty = Math.min(it.qty, cap(S, o)); o.age = it.age; } if (it.vq) { o.vq = it.vq; o.vp = it.vp; o.vc = it.vc; } } else S.money -= t.price; return o;
   }
   function pickUp(S, id) {
     const o = obj(S, id); if (!o || D.OBJ[o.k].fixed) return false; if ((o.k === 'kasse' || o.k === 'sco') && (o.q.length || S.customers.some(c => c.reg_q === o.id))) return false; S.objs = S.objs.filter(x => x !== o); S.staff.forEach(s => { if (s.reg === id) s.reg = null; });
-    S.inv.push({ k: o.k, p: o.p, qty: o.qty, age: o.age }); rebuild(S); return true;
+    S.inv.push({ k: o.k, p: o.p, qty: o.qty, age: o.age, vq: o.vq, vp: o.vp, vc: o.vc }); rebuild(S); return true;
   }
   function sell(S, id) { const o = obj(S, id); if (!o || D.OBJ[o.k].fixed || !pickUp(S, id)) return false; S.inv.pop(); S.money += Math.round(D.OBJ[o.k].price * .6); if (o.qty) S.ramp.push({ p: o.p, n: o.qty, age: o.age }); return true; }
   function setPrice(S, p, c) { S.price[p] = clamp(Math.round(c), Math.max(5, Math.round(wholesale(S, p) * .5)), P[p].ref * 4); }
@@ -503,7 +506,7 @@ const Sim = (() => {
     S.rv = Object.assign({ rep: 50, share: .5, k: null, until: 0, p: null, fly: 0, guar: false, wk: 0, wins: 0 }, S.rv || {});
     S.tot = Object.assign({ saved: 0, stall: 0, cafe: 0, wishes: 0, siegel: 0, koop: 0, insp: 0 }, S.tot || {});
     S.staff.forEach(s => { if (s.mood == null) s.mood = s.k === 'robo' ? 100 : 80; if (!s.shift) s.shift = 'ganz'; });
-    if (S.coop && !S.p2) coop(S, true); if (!S.coop) S.p2 = null; return S;
+    if (S.coop && !S.p2) coop(S, true); if (!S.coop) S.p2 = null; return PL.defaults(S);
   }
   // Frische: o.age = Ø Alter in Tagen, life = Haltbarkeit. 'bald' = MHD morgen, 'mhd' = MHD heute, 'exp' = abgelaufen (bleibt liegen, bis aussortiert)
   const fresh = (S, o) => { if (!o || !o.p || !P[o.p] || !P[o.p].life || !o.qty) return null; if (o.exp) return 'exp'; const l = P[o.p].life - o.age; return l < 1 ? 'mhd' : l < 2 ? 'bald' : 'ok'; };
@@ -538,7 +541,7 @@ const Sim = (() => {
     const dt = doorTile(S);
     if (!onShift(S, s)) { if (!s.off) { s.off = true; if (s.carry) { S.ramp.push(s.carry); s.carry = null; } s.task = null; s.path = []; s.pi = 0; if (s.k === 'kasse') s.reg = null; s.x = dt[0] + .5; s.y = dt[1] - .5; } return true; }
     if (s.off) { s.off = false; s.x = dt[0] + .5; s.y = dt[1] - .5; s.path = []; s.pi = 0; if (S.phase === 'open') note(S, `${D.STAFF[s.k].e} ${s.name} beginnt die ${D.SHIFTS[s.shift].n}.`, 'info'); }
-    if (S.phase === 'open' && s.k !== 'robo') { const sh = s.shift || 'ganz', tr = s.trait, k = .011 * (sh === 'ganz' ? 1.4 : .8) * (S.up.pause ? .5 : 1) * (tr === 'fleissig' ? .5 : 1) * ((tr === 'eule' && sh === 'spaet') || (tr === 'lerche' && sh === 'frueh') ? .25 : 1) * (S.weather === 'heiss' && !S.up.klima ? 1.5 : 1) * (S.t > DAYLEN ? 1.4 : 1); s.mood = clamp(s.mood - d * k, 0, 100); }
+    if (S.phase === 'open' && s.k !== 'robo') { const sh = s.shift || 'ganz', tr = s.trait, k = .011 * PL.mul.mood(S) * (sh === 'ganz' ? 1.4 : .8) * (S.up.pause ? .5 : 1) * (tr === 'fleissig' ? .5 : 1) * ((tr === 'eule' && sh === 'spaet') || (tr === 'lerche' && sh === 'frueh') ? .25 : 1) * (S.weather === 'heiss' && !S.up.klima ? 1.5 : 1) * (S.t > DAYLEN ? 1.4 : 1); s.mood = clamp(s.mood - d * k, 0, 100); }
     return false;
   }
   const staffBy = (S, id) => S.staff.find(x => x.id === id && x.k !== 'robo');
@@ -585,7 +588,7 @@ const Sim = (() => {
     if (S.weather === 'gewitter' && R() < .45 && !S.ev.some(e => e.k === 'stromausfall')) { const t0 = ri(150, 400); S.ev.push({ k: 'stromausfall', t0, t1: t0 + 50 }); }
     S.wx2 = null; if (R() < .25) { const w = D.SEASONS[sz.i].w, to = wpick(Object.keys(w).filter(k => k !== S.weather), k => w[k]); if (to) { const t = ri(180, 420); S.wx2 = { t, to }; S.ev.push({ k: 'wetter', t0: t, t1: t }); } }
     S.staff.slice().forEach(s => { s.off = false; if (s.k === 'robo') { s.mood = 100; return; } s.mood = clamp((s.mood == null ? 80 : s.mood) + 6, 0, 100); if (s.mood < 12) { fire(S, s.id); note(S, `😤 ${s.name} hat gekündigt – zu schlechte Laune. Lob, Prämien, passende Schichten und ein Pausenraum helfen.`, 'bad'); } });
-    rivalDay(S); outDay(S);
+    rivalDay(S); outDay(S); PL.day(S);
   }
   function extTick(S, d) {
     S.ev.forEach(e => {
@@ -595,7 +598,7 @@ const Sim = (() => {
       else if (e.k === 'wetter') { e.done = 1; if (S.wx2) { S.weather = S.wx2.to; note(S, `🌦️ Wetterumschwung: jetzt ${D.WEATHER[S.weather].e} ${D.WEATHER[S.weather].name}.`, 'info'); if (S.weather === 'heiss' && !S.ev.some(x => x.k === 'hitze')) S.ev.push({ k: 'hitze', t0: S.t, t1: dayLen(S), done: 1 }); } }
       else if (e.k === 'bande' || e.k === 'hitze' || e.k === 'ansturm' || e.k === 'bruecke') { e.done = 1; note(S, `${E.e} ${E.n}: ${E.d}`, e.k === 'bande' ? 'bad' : 'info'); }
     });
-    outTick(S, d);
+    outTick(S, d); PL.tick(S, d);
   }
   function extEnd(S, bills, waste, addWaste) {   // abends: Rechnungen, Kundenwünsche, Stände, Marktanteil, Wochenduell
     const T = S.today, X = T.ext = T.ext || {};
@@ -612,7 +615,7 @@ const Sim = (() => {
     const rv = S.rv, idx = priceIdx(S), me = S.rep * (1 + clamp(S.buzz, -.25, .5)) * clamp(1.6 - idx * .6, .7, 1.3) * (rv.guar ? 1.08 : 1) * (S.up.treue ? 1.05 : 1), them = rv.rep * (rv.k === 'skandal' ? .6 : rv.k ? 1.08 : 1);
     rv.share = clamp(rv.share + (me / (me + them) - rv.share) * .35, .05, .95); rv.wk += T.served;
     if (S.day % 7 === 0) { const win = rv.share >= .5; X.duel = { win, share: rv.share, cust: rv.wk }; if (win) { rv.wins++; S.money += 10000; S.rep = clamp(S.rep + 1, 5, 100); } rv.wk = 0; }
-    S.lastTop = Object.keys(T.units).sort((a, b) => T.units[b] - T.units[a])[0] || null; if (S.coop) S.tot.koop++;
+    S.lastTop = Object.keys(T.units).sort((a, b) => T.units[b] - T.units[a])[0] || null; if (S.coop) S.tot.koop++; PL.end(S);
   }
   // Billigo: Marktanteil, Aktionen, Gegenmaßnahmen
   function priceIdx(S) { const off = Object.keys(offered(S)); if (!off.length) return 1; return off.reduce((a, p) => a + S.price[p] / ref(S, p), 0) / off.length; }
@@ -667,6 +670,8 @@ const Sim = (() => {
   }
   function as2(S, fn) { if (!S.p2) return null; const p = S.player; S.player = S.p2; try { return fn(); } finally { S.player = p; } }
 
+  PL = PlusF({ D, P, R: () => R(), ri, pick, clamp, note, obj, isShelf, cap, effPrice, wholesale, ref, offered, rectDist, pathToObj, setPath, sfollow, moodF, bub, spawn, curve, dayLen, lvUp });
+
   // ---------- Hauptschritt ----------
   function openShop(S) { if (S.phase !== 'prep') return false; if (!S.objs.some(o => o.k === 'kasse' || o.k === 'sco')) { note(S, 'Ohne Kasse kein Geschäft!', 'bad'); return false; } if (!Object.keys(offered(S)).length) { note(S, 'Fülle erst ein Regal mit Ware.', 'bad'); return false; } S.phase = 'open'; S.t = 0; S.spawnAcc = 0; return true; }
   function tick(S, d) {
@@ -686,6 +691,6 @@ const Sim = (() => {
   const clock = S => { const m = Math.floor(8 * 60 + Math.min(S.t, dayLen(S)) * MIN_PER_SEC); return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
   const save = S => JSON.stringify(S, (k, v) => k[0] === '_' ? undefined : v);
   const load = js => { const S = JSON.parse(js); if (S.buzz == null) S.buzz = 0; if (S.shopName === 'Markthalle 24') S.shopName = 'Marktrausch'; if (!S.shopName) { S.shopName = 'Marktrausch'; S.slogan = 'Frisch · Fair · Freundlich'; S.signCol = '#0f2b5a'; S.named = true; } S.cart = S.cart || {}; S.rules = S.rules || {}; if (!S.floor) { S.floor = 'fliese'; S.wall = 'beige'; S.own = { floor: { fliese: true }, wall: { beige: true } }; } if (S.assist == null) S.assist = true; if (S.hints == null) S.hints = true; S.reviews = S.reviews || []; S.ach = S.ach || {}; S.tot = Object.assign({ recipes: 0, caught: 0, served: 0, refused: 0, viol: 0, paper: 0, mis: 0 }, S.tot || {}); S.paper = S.paper || 0; S.loose = S.loose || []; S.wh = S.wh || { lvl: 0, list: [0, 1] }; S.pre = S.pre || []; if (!S.deals) rollDeals(S); if (S.cardManual == null) S.cardManual = true; S.customers.forEach(c => { if (c.st === 'card') c.chW = 99; }); S.objs.forEach(o => { if (isShelf(o) && o.p && o.tag == null) { o.tag = true; o.tagp = effPrice(S, o); } }); S.promo = S.promo || {}; S.staff.forEach(s => { if (!s.lv) s.lv = 1; }); S.police = S.police || []; S.fx = []; S.customers.forEach(c => { if (c.st === 'arrest' || c.st === 'held') { c.dead = true; } }); S.police = []; rebuild(S); if (!S.objs.some(o => o.k === 'radio')) for (const [x, y] of [[15, 5], [15, 8], [3, 8], [9, 9], [6, 9], [4, 4], [16, 9]]) if (place(S, 'radio', x, y, false, {})) break; if (!S.objs.some(o => o.k === 'container')) for (const [x, y] of [[4, 1], [4, 2], [3, 3], [16, 3], [16, 8], [1, 9]]) if (place(S, 'container', x, y, false, {})) break; if (!S.objs.some(o => o.k === 'pc')) for (const [x, y] of [[2, 4], [3, 6], [2, 8], [4, 9], [13, 9], [15, 9]]) if (place(S, 'pc', x, y, false, {})) break; extDefaults(S); const pl = S.player; if (pBlocked(S, pl.x, pl.y)) { pl.x = 3.5; pl.y = Math.min(9.5, S.H - 2.5); } if (S.p2 && pBlocked(S, S.p2.x, S.p2.y)) { S.p2.x = pl.x; S.p2.y = pl.y; } return S; };
-  return { create, step, openShop, nextDay, order, hire, fire, place, pickUp, sell, setPrice, assign, buyLic, buyUp, expand, borrow, repay, act, context, layoutOK, rebuild, spawn, path, cap, fits, ref, rival, wholesale, effPrice, offered, isShelf, byKind, obj, clock, stars, save, load, rent, power, lvlNeed, loanMax, solid, doorTile, serviceTile, questVal, spawnRate, setRng: f => { R = f; }, pending, pendingCard, cardPay, pendingId, idDecision, trend, preDeliver, preStock, rollDeals, giveChange, setIdentity, cartSet, cartCost, cartOrder, suggest, unitsOf, capOf, rule, setRule, nearPC, buyFloor, buyWall, stockInto, season, train, togglePromo, wageOf, nextStep, shelfFor, DAYLEN, RAMP_MAX, rampMax, achDone, DOW, endDay, note, addStock, whLayout, pBlocked, boxById, boxPos, rampSpot, rackSlot, spotOf, pickBox, dropBox, whUp, whRack, boxIds, DZ, TRUCK, BH, RACK, YARD_Y, dayLen, fresh, needsSticker, sortOut, sticker, markRette, rateStars, buyStall, setFarm, stallProd, stallPrice, buyCafe, stallPut, cafeFill, stallRect, cafeRect, tablesOf, nearOut, OUT_D, wxOut, coop, as2, praise, bonus, setShift, onShift, moodF, flyer, guarantee, evIcons, evActive, priceIdx };
+  return { create, step, openShop, nextDay, order, hire, fire, place, pickUp, sell, setPrice, assign, buyLic, buyUp, expand, borrow, repay, act, context, layoutOK, rebuild, spawn, path, cap, fits, ref, rival, wholesale, effPrice, offered, isShelf, byKind, obj, clock, stars, save, load, rent, power, lvlNeed, loanMax, solid, doorTile, serviceTile, questVal, spawnRate, setRng: f => { R = f; }, pending, pendingCard, cardPay, pendingId, idDecision, trend, preDeliver, preStock, rollDeals, giveChange, setIdentity, cartSet, cartCost, cartOrder, suggest, unitsOf, capOf, rule, setRule, nearPC, buyFloor, buyWall, stockInto, season, train, togglePromo, wageOf, nextStep, shelfFor, DAYLEN, RAMP_MAX, rampMax, achDone, DOW, endDay, note, addStock, whLayout, pBlocked, boxById, boxPos, rampSpot, rackSlot, spotOf, pickBox, dropBox, whUp, whRack, boxIds, DZ, TRUCK, BH, RACK, YARD_Y, dayLen, fresh, needsSticker, sortOut, sticker, markRette, rateStars, buyStall, setFarm, stallProd, stallPrice, buyCafe, stallPut, cafeFill, stallRect, cafeRect, tablesOf, nearOut, OUT_D, wxOut, coop, as2, praise, bonus, setShift, onShift, moodF, flyer, guarantee, evIcons, evActive, priceIdx, plus: PL, PD: PlusData_ };
 })();
 if (typeof module !== 'undefined') module.exports = Sim;

@@ -196,7 +196,9 @@
   // ew:EMOJI = Emoji mit WILD-Schriftzug, eb:EMOJI|TEXT = Emoji mit eigenem Schriftzug (z. B. BONUS)
   function labelled(g, e, label) {
     g.fillStyle = rg(g, 100, 92, 10, 96, 'rgba(255,255,255,.35)', 'rgba(255,255,255,0)'); g.beginPath(); g.arc(100, 92, 92, 0, 7); g.fill();
-    g.save(); g.translate(100, 84); g.scale(.82, .82); g.translate(-100, -108); emoji(g, e, 132); g.restore();
+    const k = G.CasinoSymbols.EMOJI_ART && G.CasinoSymbols.EMOJI_ART[e];
+    if (k) { g.save(); g.translate(100, 80); g.scale(.74, .74); g.translate(-100, -100); ART[k](g); g.restore(); }
+    else { g.save(); g.translate(100, 84); g.scale(.82, .82); g.translate(-100, -108); emoji(g, e, 132); g.restore(); }
     text(g, label, 100, 168, label.length > 5 ? 30 : 38, gold(g, 148, 188), '#2a0a00', 8, true);
   }
   function sparkle(g, x, y, r) { g.save(); g.fillStyle = 'rgba(255,255,255,.95)'; g.shadowColor = '#fff'; g.shadowBlur = r; star(g, x, y, r, r * .18, 4); g.fill(); g.restore(); }
@@ -206,7 +208,7 @@
   // Nur die Zeichnung (transparent) in ein 200er-Raster
   function drawArt(g, art, extra) {
     if (!art) return;
-    if (art.startsWith('emoji:')) return emoji(g, art.slice(6), 132);
+    if (art.startsWith('emoji:')) { const k = G.CasinoSymbols.EMOJI_ART && G.CasinoSymbols.EMOJI_ART[art.slice(6)]; return k ? ART[k](g, extra) : emoji(g, art.slice(6), 132); }
     if (art.startsWith('ew:')) return labelled(g, art.slice(3), 'WILD');
     if (art.startsWith('eb:')) { const [e, t] = art.slice(3).split('|'); return labelled(g, e, t || 'BONUS'); }
     if (art.startsWith('gem:')) return ART.gem(g, art.slice(4));

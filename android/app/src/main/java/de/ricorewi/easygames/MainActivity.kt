@@ -107,6 +107,7 @@ class MainActivity : ComponentActivity(), Actions {
     override fun install(id: String) = repo.install(id)
     override fun cancel(id: String) { if (pendingLaunch?.first == id) pendingLaunch = null; repo.cancel(id) }
     override fun uninstall(id: String) = repo.uninstall(id)
+    override fun favorite(id: String) = repo.toggleFavorite(id)
     override fun refresh() { lastRefresh = SystemClock.elapsedRealtime(); repo.refresh(manual = true) }
     override fun setAuto(on: Boolean) { repo.autoUpdate = on }
     override fun setWifiOnly(on: Boolean) { repo.wifiOnly = on }

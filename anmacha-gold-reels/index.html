@@ -27,24 +27,36 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
 </head>
 <body class="inlobby">
 <div id="sbg" hidden aria-hidden="true"></div>
+<div id="boot" aria-live="polite"><div class="bglow"></div><div class="bbox">
+  <div class="bcrest"><span>A</span></div>
+  <div class="logo"><b>AURUM</b><span>PALACE</span></div>
+  <div class="bbar"><i></i></div><p class="btip">Automaten werden poliert …</p>
+  <button class="pill gold bgo" hidden>ANTIPPEN ZUM STARTEN</button>
+  <small class="bnote">Nur Spielgeld · keine echten Gewinne</small></div></div>
 <canvas id="gl" aria-hidden="true"></canvas>
 <canvas id="fx" aria-hidden="true"></canvas>
 <header id="top">
   <button class="ib glass" id="back" data-nav aria-label="Zurück" title="Zurück">←</button>
   <div id="ttl">Aurum Palace</div>
+  <button class="glass" id="lvl" data-nav aria-label="Stufe"></button>
   <div id="bal" class="glass" title="Spielgeld"><i class="coin"></i><b>0</b></div>
   <button class="ib glass" id="snd" data-nav aria-label="Ton an/aus" title="Ton (M)">🔊</button>
   <button class="ib glass" id="fs" data-nav aria-label="Vollbild" title="Vollbild">⛶</button>
 </header>
+<main id="menu" hidden></main>
 <main id="lobby" hidden></main>
 <div id="hud"></div>
 <noscript><p style="padding:80px 20px;text-align:center">Aurum Palace braucht JavaScript.</p></noscript>
 <script src="../vendor/three-r128.min.js"></script>
 <script src="brand.js"></script>
+<script src="levels.js"></script>
+<script src="missions.js"></script>
 <script src="logic.js"></script>
 <script src="machines.js"></script>
 <script src="symbols.js"></script>
+<script src="symbols2.js"></script>
 <script src="core.js"></script>
+<script src="music.js"></script>
 <script src="gfx.js"></script>
 <script src="scenes.js"></script>
 <script src="slot3d.js"></script>

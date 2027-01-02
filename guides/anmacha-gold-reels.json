@@ -52,6 +52,14 @@
       ]
     },
     {
+      "t": "Aufgaben und Erfolge",
+      "list": [
+        "Im Hauptmenü unter 📋 Aufgaben gibt es jeden Tag drei neue Tagesaufgaben, zum Beispiel 50 Drehungen, 3 verschiedene Automaten oder eine Freispielrunde. Jede bringt Spielgeld und XP.",
+        "Sind alle drei abgeholt, öffnet sich die Tagestruhe mit einem Extra-Bonus.",
+        "15 Erfolge begleiten dich dauerhaft, von „Erster Gewinn“ bis „Royal“ (Stufe 50). Die rote Zahl am Menü zeigt, wie viele Belohnungen bereitliegen."
+      ]
+    },
+    {
       "t": "Bedienung",
       "list": [
         "Touch/Maus: Knöpfe antippen, an den Tischen Chip wählen und auf Felder tippen.",
@@ -112,7 +120,7 @@
       "list": [
         "Royal Gold Reels (20 Linien, Schatzkammer): 3+ Bonus-Symbole = 10 Freispiele mit doppeltem Gewinn (+5 erneut auslösbar). 3 Schatztruhen auf Walze 1, 3 und 5 = Schatzkammer-Bonus: 3 von 12 Schätzen wählen, Gewinne von 2× bis 100× Einsatz.",
         "Nugget Rush (20 Linien): 5+ Goldnuggets starten das Nugget-Feature mit 3 Respins (jedes neue Nugget setzt sie auf 3). Volle Mittelwalze öffnet ein zweites Feld (DOPPEL), dort genauso ein drittes (DREIFACH). Jackpots: MINI 10×, MINOR 25×, MAXI 75×, SUPER 250× und GRAND 1000× Einsatz bei drei vollen Feldern.",
-        "Fruit Blaze (5 Linien, Klassik): kein Wild, Kirschen zahlen schon ab 2, Sterne zahlen überall.",
+        "Fruit Blaze (10 Linien, Klassik): kein Wild, Kirschen zahlen schon ab 2, Sterne zahlen überall.",
         "Triple Diamond 7 (3 Walzen): Der Diamant ist Wild und verdoppelt jeden Gewinn (zwei Diamanten = ×4). 3 Diamanten zahlen den Höchstgewinn.",
         "Book of Funk (10 Linien): Das Buch ist Wild und Scatter. 3 Bücher = 10 Freispiele mit einem Sondersymbol, das sich über ganze Walzen ausdehnt und auf allen Linien zahlt.",
         "Golden Dragon (243 Wege): 3, 4 oder 5 Gongs = 8, 12 oder 20 Freispiele mit dreifachem Gewinn.",
@@ -121,8 +129,8 @@
         "Lucky Clover (25 Linien): Gewinne mit Regenbogen-Wild zählen doppelt. 3, 4 oder 5 Goldtöpfe = 10, 15 oder 20 Freispiele.",
         "Red Hot Respin (3 Walzen): Feuer-Wild auf der mittleren Walze füllt sie ganz und bringt einen Gratis-Respin, bei dem sie stehen bleibt.",
         "Eye of Ra (10 Linien): Das Auge ist Wild. 3 Pyramiden = 12 Freispiele; jedes Freispiel mit Auge wertet das niedrigste Symbol auf (10 → B → D → K) und bringt ein Freispiel extra.",
-        "Tempel des Anubis (10 Linien): Anubis ist Wild und dehnt sich auf Walze 2 bis 4 über die ganze Walze aus. 3 Pyramiden = 10 Freispiele mit Symbol-Upgrade.",
-        "Lady Luna (10 Linien): Der Mond ist Wild und verdoppelt. 3+ Kristallkugeln = 15 Freispiele mit dreifachem Gewinn, erneut auslösbar.",
+        "Tempel des Anubis (20 Linien): Anubis ist Wild und dehnt sich auf Walze 2 bis 4 über die ganze Walze aus. 3 Pyramiden = 10 Freispiele mit Symbol-Upgrade.",
+        "Lady Luna (20 Linien): Der Mond ist Wild und verdoppelt. 3+ Kristallkugeln = 15 Freispiele mit dreifachem Gewinn, erneut auslösbar.",
         "Pirate Treasure (20 Linien): 3 Schatzkisten auf Walze 1, 3 und 5 = 4 von 12 Kisten wählen, je bis 200× Einsatz. Der Totenkopf ersetzt alles außer der Kiste.",
         "Fortune Wheel 7 (20 Linien): 3 Bonusräder auf Walze 1, 3 und 5 drehen das Rad: 5×, 10×, 20×, 25×, 50× oder 100× Einsatz oder 8, 10, 12 bzw. 15 Freispiele mit steigendem Multiplikator bis ×10.",
         "Sticky Fire Fruits (20 Linien): 3, 4 oder 5 Bonus-Symbole = 10, 12 oder 15 Freispiele; jedes Feuer-Wild klebt bis zum Ende.",

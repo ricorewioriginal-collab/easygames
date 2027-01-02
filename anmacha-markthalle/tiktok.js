@@ -102,6 +102,15 @@
     { id: 'minus', icon: '💸', label: 'Minus −100 €', cd: 3, v: { up: ['💶', '💸'], n: 20, flash: 'rgba(255,40,40,.45)', stamp: ['−100 €', '#ff4d4d'] }, f: S => { S.money -= 10000; S.fx.push({ t: 'bad' }); return ['klaut dir 100 €!', 'Das Geld fliegt davon …']; } },
     { id: 'bankrott', icon: '💀', label: 'Bankrott! Kasse auf 0', cd: 120, v: { stamp: ['BANKROTT', '#ff4d4d'], up: ['💶', '💸', '🪙'], n: 34, flash: 'rgba(0,0,0,.7)', shake: 1 }, f: S => { if (S.money <= 0) return false; const was = S.money; S.money = 0; S.fx.push({ t: 'bad' }); return ['macht dich bankrott! 💀', G().fmt(was) + ' sind weg – die Kasse ist leer.']; } },
     { id: 'loeschen', icon: '💥', label: 'Spielstand löschen 😱', cd: 300, v: { stamp: ['GELÖSCHT', '#ff4d4d'], big: '💥', rain: ['💥', '🔥', '😱'], n: 30, flash: 'rgba(255,255,255,.9)', shake: 1.5 }, f: (S, u) => { wipe(u); return ['hat deinen Spielstand gelöscht! 😱', 'Der Streamer kann ihn in den TikTok-Einstellungen wiederherstellen.']; } },
+    { id: 'bestellung', icon: '📦', label: 'Online-Bestellung vom Zuschauer', cd: 4, open: 1, v: { drive: '🚚', rain: ['📦', '🛍️'], n: 12 },
+      f: (S, u, pf) => { const X = G().Sim.plus; if (!X.webOpen(S)) return ['möchte online bestellen!', 'Dafür fehlt noch ein Packtisch (unter „Bauen“).']; const o = X.webNew(S, nm(u), pf && /^https:\/\//.test(pf.pic || '') ? pf.pic : null); return !!o && ['bestellt online: ' + o.items.map(l => l.q + '× ' + G().D.PRODUCTS[l.p].e).join(' '), 'Pack das Paket, bevor die Zeit abläuft!']; } },
+    { id: 'eisrunde', icon: '🍦', label: 'Eis für alle Kunden', cd: 30, open: 1, v: { big: '🍦', rain: ['🍦', '🍨', '🍓'], n: 26, flash: 'rgba(255,170,200,.4)' },
+      f: S => { if (!S.customers.length) return false; S.customers.forEach(c => { c.mood = Math.min(100, c.mood + 25); c.bub = '🍦'; c.bt = 3; }); S.money += S.customers.length * 150; S.fx.push({ t: 'eis' }); return ['spendiert allen ein Eis! 🍦×' + S.customers.length, 'Alle im Laden haben sofort bessere Laune.']; } },
+    { id: 'helfer', icon: '🦸', label: 'Helfer füllt 5 Regale auf', cd: 45, v: { big: '🦸', rain: ['📦', '✨'], n: 24, flash: 'rgba(90,160,255,.35)' },
+      f: S => { const Sim = G().Sim, sh = S.objs.filter(o => Sim.isShelf(o) && o.p && !o.exp && o.qty < Sim.cap(S, o)).sort((a, b) => a.qty / Sim.cap(S, a) - b.qty / Sim.cap(S, b)).slice(0, 5); if (!sh.length) return false; sh.forEach(o => { const c = Sim.cap(S, o); o.age = o.age * o.qty / c; o.qty = c; }); return ['räumt dir ' + sh.length + ' Regale voll!', 'Frische Ware, ganz ohne Schleppen.']; } },
+    { id: 'teamlaune', icon: '🥳', label: 'Motivation: Team in Bestform', cd: 45, v: { up: ['💪', '🎉', '⭐'], n: 24, flash: 'rgba(255,216,74,.35)' },
+      f: S => { const t = S.staff.filter(s => s.k !== 'robo'); if (!t.length) return false; t.forEach(s => { s.mood = 100; }); return ['feuert dein Team an! 🥳', t.length + (t.length > 1 ? ' Leute sind' : ' Person ist') + ' in Bestform und arbeitet schneller.']; } },
+    { id: 'talentpunkt', icon: '🌟', label: 'Schenkt einen Talentpunkt', cd: 180, v: { big: '🌟', rain: ['🌟', '✨'], n: 30, flash: 'rgba(255,216,74,.5)', shake: .3 }, f: S => { S.talX = (S.talX || 0) + 1; return ['schenkt dir einen Talentpunkt! 🌟', 'Im Befehlsmenü unter „Talente“ einsetzen.']; } },
     { id: 'umbenennen', icon: '🪧', label: 'Markt umbenennen', cd: 30, v: { big: '🪧', rain: ['🪧', '✨', '🎉'], n: 18, flash: 'rgba(255,216,74,.4)' },
       f: (S, u) => { const n = nm(u).slice(0, 12), names = [n + 's Ramschladen', n + '-Discount', 'Chez ' + n, n + 's Resterampe', 'Billig-' + n, n + ' Mega-Markt', 'Kaufhaus ' + n, n + 's Tante-Emma']; G().Sim.setIdentity(S, { name: pick(names) }); return ['benennt deinen Markt um: „' + S.shopName + '“', 'Steht jetzt am Schild über der Tür.']; } },
     { id: 'kotzen', icon: '🤮', label: 'In den Laden kotzen', cd: 15, v: { splat: 1, big: '🤮', rain: ['🤢', '🤮'], n: 10, flash: 'rgba(130,190,30,.45)', shake: .4 },
@@ -126,7 +135,7 @@
     if (a.open && !open(S)) { alert('🔒', nm(user), 'wollte „' + a.label + '“', 'Geht erst, wenn der Laden offen ist.', pf); return false; }
     if (a.cd && now() - (last[a.id] || 0) < a.cd * 1000) return false;
     if (a.max) { perMin = perMin.filter(t => now() - t < 60000); if (perMin.length >= a.max) return false; }
-    const r = a.f(S, user); if (!r) return false;
+    const r = a.f(S, user, pf); if (!r) return false;
     last[a.id] = now(); if (a.max) perMin.push(now());
     g.Sim.note(S, a.icon + ' TikTok: ' + nm(user) + ' ' + r[0], 'info'); alert(a.icon, nm(user), r[0], r[1], pf); vfx(a.v); return true;
   }
@@ -136,10 +145,10 @@
     actions: ACTS.map(a => ({ id: a.id, icon: a.icon, label: a.label, run: (u, pf) => run(a, u, pf) })),
     defaults: {
       cooldown: 8,
-      commands: [['kaufen', 'game:kunde'], ['einkaufen', 'game:kunde'], ['wetter', 'game:wetter'], ['sonne', 'game:sonne'], ['regen', 'game:regen'], ['schnee', 'game:schnee'], ['werbung', 'game:werbung'], ['kotzen', 'game:kotzen']],
+      commands: [['kaufen', 'game:kunde'], ['einkaufen', 'game:kunde'], ['wetter', 'game:wetter'], ['sonne', 'game:sonne'], ['regen', 'game:regen'], ['schnee', 'game:schnee'], ['werbung', 'game:werbung'], ['kotzen', 'game:kotzen'], ['bestellen', 'game:bestellung'], ['eis', 'game:eisrunde']],
       gifts: [G1('Rose', '🌹', 'kunde', 'Du kommst als Kunde'), G1('Finger Heart', '🫰', 'trinkgeld', 'Trinkgeld +20 €'), G1('Doughnut', '🍩', 'rabatt', 'Tagesangebot'),
         G1('Hand Hearts', '🫶', 'lieferung', 'Gratis-Lieferung'), G1('Confetti', '🎊', 'ansturm', 'Kundenansturm'), G1('Corgi', '🐕', 'testerin', 'Testerin kommt'),
-        G1('Money Gun', '💸', 'geldregen', 'Geldregen +250 €'), G1('Rosa', '🌸', 'plus', '+100 €'), G1('Perfume', '🧴', 'minus', '−100 €'), G1('Paper Crane', '🕊️', 'kotzen', 'Jemand kotzt'), G1('Little Crown', '👑', 'umbenennen', 'Markt umbenennen'),
+        G1('Money Gun', '💸', 'geldregen', 'Geldregen +250 €'), G1('GG', '🎮', 'bestellung', 'Deine Online-Bestellung'), G1('Ice Cream Cone', '🍦', 'eisrunde', 'Eis für alle'), G1('Heart Me', '💗', 'teamlaune', 'Team in Bestform'), G1('Hat and Mustache', '🎩', 'helfer', '5 Regale voll'), G1('Fireworks', '🎆', 'talentpunkt', 'Talentpunkt'), G1('Rosa', '🌸', 'plus', '+100 €'), G1('Perfume', '🧴', 'minus', '−100 €'), G1('Paper Crane', '🕊️', 'kotzen', 'Jemand kotzt'), G1('Little Crown', '👑', 'umbenennen', 'Markt umbenennen'),
         G1('Cap', '🧢', 'pluendern', 'Regal plündern'), G1('Swan', '🦢', 'bankrott', 'Bankrott!'), G1('Galaxy', '🌌', 'diebe', 'Diebesbande'), G1('Lion', '🦁', 'strom', 'Stromausfall'), { gift: 'Universe', icon: '🪐', action: 'game:gewitter+game:pfuetze+game:ansturm', label: 'Unwetter + Ansturm' }, G1('TikTok Universe', '🌠', 'loeschen', 'Spielstand löschen 😱')],
       likes: { every: 150, action: 'game:kunde', label: 'Ein Kunde mehr' }
     }

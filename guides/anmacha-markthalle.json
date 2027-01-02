@@ -110,6 +110,50 @@
         "Chat-Befehle: !kaufen (als Kunde in den Laden), !wetter (zufälliges Wetter), !sonne, !regen, !schnee, !werbung und !kotzen. Jeder Befehl und jede Aktion hat eine Abklingzeit, damit der Laden spielbar bleibt; Kunden-Aktionen wirken nur bei offenem Laden. Ein gelöschter Spielstand wird vorher gesichert und lässt sich in den TikTok-Einstellungen mit „Wiederherstellen“ zurückholen.",
         "Die Zuordnung änderst du in der Windows-App in den TikTok-Einstellungen (Belegung „nur Marktrausch“) – dort stehen alle Marktrausch-Aktionen unter „⭐ Highlights dieses Spiels“."
       ]
+    },
+    {
+      "t": "Online-Shop, Packtisch und Kurier",
+      "p": [
+        "Mit dem Packtisch (ab Stufe 2, unter „Bauen“) eröffnest du deinen Online-Shop. Während der Öffnungszeit kommen Aufträge aus dem Viertel herein, zu sehen im Befehlsmenü unter „Online-Shop“."
+      ],
+      "list": [
+        "Stell dich an den Packtisch und drück die Aktionstaste: Auftrag annehmen.",
+        "Der Wegweiser zeigt dir die Regale. Dort legt die Aktionstaste die Ware Stück für Stück ins Paket (ohne Karton in der Hand).",
+        "Zurück am Packtisch: Paket zukleben und abschicken. Fehlt Ware, geht auch eine Teillieferung.",
+        "Volle, schnelle Pakete bringen 8 Prozent Zuschlag und eine bessere Shop-Bewertung, also mehr Aufträge. Läuft die Zeit ab, wird storniert.",
+        "Ein Kurier (Personal, ab Stufe 3) erledigt Aufträge ganz allein."
+      ]
+    },
+    {
+      "t": "Snackautomat und Eisbar",
+      "list": [
+        "Snackautomat (ab Stufe 3): mit einem Karton Snacks oder Getränke unter 3 € Marktpreis hingehen und befüllen. Er verkauft tagsüber und nachts mit Aufschlag.",
+        "Eisbar (ab Stufe 4): ein Karton Eis ergibt 72 Kugeln zu je 1,50 €. An heißen Tagen greift jeder zweite Kunde zu."
+      ]
+    },
+    {
+      "t": "Talente",
+      "p": [
+        "Jede Stufe bringt einen Talentpunkt, manche Geschichten schenken weitere. Im Befehlsmenü unter „Talente“ verteilst du sie auf drei Äste: Anpacken, Verkaufen und Führen. Für 200 € kannst du alle Punkte neu verteilen."
+      ]
+    },
+    {
+      "t": "Stammgäste und ihre Geschichten",
+      "p": [
+        "Sechs Leute aus dem Viertel kommen mit eigenen Anliegen vorbei, erkennbar an der Sprechblase über dem Kopf. Sprich sie mit der Aktionstaste an, erfülle ihr Ziel und sprich sie beim nächsten Besuch wieder an. Jede Geschichte hat drei Kapitel. Den Stand siehst du unter „Stammgäste“."
+      ]
+    },
+    {
+      "t": "Personal entwickelt sich",
+      "p": [
+        "Wer arbeitet, sammelt Erfahrung und steigt von selbst bis Stufe 5 auf. Schulungen beschleunigen das. Im Fenster „Personal“ kannst du allen einen eigenen Namen geben."
+      ]
+    },
+    {
+      "t": "Grafik und Vibration",
+      "p": [
+        "Unter „Optionen“ wählst du Automatisch, Sparsam, Ausgewogen oder Next-Gen. Automatisch startet passend zum Gerät und geht zurück, wenn es ruckelt. Controller und Handy vibrieren beim Scannen, Packen und bei Alarm, das lässt sich abschalten."
+      ]
     }
   ],
   "ratgeber": [
@@ -167,6 +211,16 @@
         "Erfülle Kundenwünsche: Jeder erfüllte Wunsch gibt Ruf und Sterne.",
         "Bei Regen lohnt sich der Schirmständer: weniger Pfützen, weniger Putzen.",
         "Wenn Billigo einen Lieferdienst startet, hilft ein Flyer-Tag, Marktanteil zurückzuholen."
+      ]
+    },
+    {
+      "t": "Mehr verdienen mit den neuen Bereichen",
+      "list": [
+        "Stell den Packtisch nah an die Regale mit den meistverkauften Waren, dann sind Aufträge in einer Runde eingesammelt.",
+        "Fülle die Eisbar am Abend vor einem heißen Tag. Die Wettervorhersage steht oben neben der Uhr.",
+        "Talente am Anfang: Flinke Füße und Verhandler zahlen sich ab dem ersten Tag aus. Starke Arme bringt einen zusätzlichen Karton.",
+        "Bei Vorbestellungen lohnt sich Nachverhandeln: Meist zahlt der Kunde 12 Prozent mehr, selten springt er ab.",
+        "Die Warensicherung (Ausbau, ab Stufe 3) hält 30 Prozent der Diebe fern und bremst den Rest."
       ]
     }
   ],
@@ -358,6 +412,18 @@
         "Stufe 6–7: dritter Stand und Bistro – jetzt trägt das Café spürbar zum Gewinn bei.",
         "Jederzeit: Koop einschalten, wenn jemand mitspielen will – Spieler 2 kann einräumen, scannen und kassieren."
       ]
+    },
+    {
+      "t": "Alle Geschichten der Stammgäste",
+      "steps": [
+        "Gerda Lindner (ab Stufe 1): 30 Brötchen verkaufen, 3 Zimmerpflanzen aufstellen, 40 Tassen oder Kuchen im Café.",
+        "Jonas Petri (ab Stufe 2): 25 Chips verkaufen, 5 Online-Aufträge verschicken, 60 Snacks am Automaten.",
+        "Rosa Bianchi (ab Stufe 3): 40 Tomaten verkaufen, 12 Rezept-Einkäufe, 40 Artikel vor der Tonne retten.",
+        "Kommissarin Voss (ab Stufe 4): 3 Ladendiebe fangen, Warensicherung kaufen, 4 Verkäufe an Minderjährige ablehnen.",
+        "Aylin Demir (ab Stufe 5): 50 Milch verkaufen, 60 Kugeln Eis, 6 Kundenwünsche.",
+        "Ben Sauer (ab Stufe 7): Ruf auf 4 Sterne, 250 glückliche Kunden, 2 gewonnene Wochenduelle.",
+        "Jedes letzte Kapitel schenkt zusätzlich einen Talentpunkt, das von Ben sogar zwei."
+      ]
     }
   ],
   "faq": [
@@ -396,6 +462,14 @@
     {
       "q": "Kann mein TikTok-LIVE-Publikum mitspielen?",
       "a": "Ja. In der easygames Windows-App mit verbundenem TikTok LIVE lösen Geschenke, Likes und Chat-Befehle wie !kaufen oder !wetter Ereignisse im Laden aus – Kundenansturm, Lieferung, Wetter, Angebote, Diebe und mehr. Die Belegung stellst du in den TikTok-Einstellungen der App ein."
+    },
+    {
+      "q": "Warum kommen keine Online-Aufträge?",
+      "a": "Du brauchst einen Packtisch im Laden, geöffnete Türen und mindestens eine Ware mit Bestand im Regal. Eine schlechte Shop-Bewertung verlangsamt neue Aufträge."
+    },
+    {
+      "q": "Das Spiel ruckelt. Was hilft?",
+      "a": "Stell unter „Optionen“ die Grafik auf Automatisch oder Sparsam."
     }
   ]
 }
