@@ -15,6 +15,7 @@
       const dpr = Math.min(G.devicePixelRatio || 1, 2);
       renderer = new THREE.WebGLRenderer({ canvas, antialias: dpr < 1.5, alpha: false, powerPreference: 'high-performance' });
       renderer.setClearColor(0x07060f, 1);
+      renderer.localClippingEnabled = true;
       Gfx.ok = true;
     } catch (e) { Gfx.ok = false; return false; }
     Gfx.renderer = renderer; Gfx.resize();
