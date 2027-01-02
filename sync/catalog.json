@@ -790,8 +790,8 @@
      "Eisentruhen öffnet nur der Kopfstoß, Eisentore nur der Superansturm von den leuchtenden Pfeilen."
     ]
    },
-   "size": 118117803,
-   "files": 311,
+   "size": 118417289,
+   "files": 312,
    "offline": true,
    "cloud": {
     "game": "aeru",
@@ -1037,7 +1037,7 @@
      "Alle zehn Erinnerungssplitter führen zum wahren Ende."
     ]
    },
-   "size": 91193287,
+   "size": 91200710,
    "files": 1383,
    "offline": true,
    "cloud": {
@@ -2653,8 +2653,8 @@
      "Mit ☁ (Google) in der Lobby bleibt dein Spielgeld auf allen Geräten erhalten."
     ]
    },
-   "size": 369670,
-   "files": 15,
+   "size": 466243,
+   "files": 18,
    "offline": true,
    "cloud": {
     "game": "gold-reels",
@@ -2665,11 +2665,11 @@
   {
    "id": "anmacha-markthalle",
    "title": "Marktrausch",
-   "desc": "Supermarkt-Simulator in 3D für PC, Handy, Controller und TV: Kartons einräumen, Preise machen, an der Kasse scannen, Rückgeld geben und Kartenbeträge tippen, Großhandel-Angebote, Vorbestellungen, Personal, Ausbau – mit eigenem Radiosender, Preis-Duell und Wetter.",
+   "desc": "Supermarkt-Simulator in 3D für PC, Handy, Controller und TV: Kartons einräumen, Preise machen, an der Kasse scannen, Rückgeld geben und Kartenbeträge tippen, Großhandel-Angebote, Vorbestellungen, Online-Shop mit Kurier, Snackautomat, Eisbar, Talente, Stammgäste mit Geschichten, Personal, Ausbau – mit eigenem Radiosender, Preis-Duell und Wetter.",
    "icon": "🛒",
    "img": "anmacha-markthalle/card.jpg",
-   "bg": "linear-gradient(145deg,#43e08a,#00e5ff 50%,#ff9a1f)",
-   "glow": "rgba(67,224,138,.5)",
+   "bg": "linear-gradient(145deg,#e4202f,#8d1420 55%,#14171c)",
+   "glow": "rgba(228,32,47,.5)",
    "path": "anmacha-markthalle/",
    "modes": {},
    "multiplayer": false,
@@ -2687,8 +2687,8 @@
      "Der Marktpreis plus 8 % gilt als fair; zu teure Preise vertreiben Kunden."
     ]
    },
-   "size": 1044191,
-   "files": 62,
+   "size": 21835091,
+   "files": 334,
    "offline": true,
    "cloud": {
     "game": "markthalle",
@@ -2816,7 +2816,7 @@
   {
    "id": "ricorewi-world",
    "title": "RicoReWi World – die 3D-Welt von RicoReWi Radio",
-   "desc": "Neu: Kreuzfahrtschiff mit fünf Decks, Kaserne, Schloss, Wahlkampf, Mafia und Reviere, Streiche, Filmset und zwei Herzgeschichten. Dazu Urlaubsinsel mit Live-Bühne, Kino, Theater, Hotel und Bungalows, Superstar-Karriere, sechs Berufe, Friseur und Tattoostudio. Fahrrad, Motorrad, Roller und E-Scooter, moderner Flughafen und Bahnhof, Menschen mit echten Körperformen. Gefängnis mit Befreiung, clevere Bewohner, Paare, Familien, Demos, Straßenhunde und Katzen, Gangs, Spätis, Einsatzfahrzeuge und der große Coup. Dazu Menschen aus aller Welt, 17 bekannte Tänze für alle Clubs, echte Bühnenshows, Badesachen am Strand und Training im Fitnessstudio. Großstadt-Look mit Palmen, Neon und Sonnenuntergang am Sunset Drive, eigene Figur gestalten, Hauptbahnhof mit begehbaren Zügen, Flughafen mit Flug zur Isla Frequenza und 13 Minispiele in 3D. Dazu die Hauptgeschichte „Dreizehn Frequenzen“ quer durch die ganze Welt, Crew-Coups zum Zusammenspielen, das AnMaCha Podcast Studio mit 17 Kapiteln, ein Handy, Spielzeug und 13 Geheimnisse. Dazu das Regenbogenviertel mit eigener Geschichte, Jobs, Geschäften, Dating, Drag-Liga, Kiez-Meile und CSD-Parade, dazu ein Märchengarten. Die gemeinsame Live-Welt von RicoReWi Radio in 3D: Alle, die gerade spielen, sind automatisch in derselben Welt und sehen sich live – mit Namen, Emotes und Sprechblasen. Eigene realistische Figur, RicoReWi City mit Funkturm, Charts-Tafel und Hörer-Wand, 13 Sender-Clubs mit Live-Radio, DJ und Tanzfläche. Alles von der Homepage im Spiel: 🌐 Chat über die Hörer-Wand, Wünschen, Hörer-Voting, Charts-Voting, Frage des Tages, Quiz, Song-Duell und Magazin. Dazu AnMaCha City mit Andrew & Marco, Spielhalle mit easygames-Automaten, Raum-Chat, Mall, Freibad und Autos. Neu: das Leben aus RicoLife – Bedürfnisse, Fähigkeiten, Berufe, Ereignisse, Freundschaften und ein eigenes Grundstück zum Bauen und Einrichten wie bei den Sims. Dazu Neo City mit fliegenden Autos, Nexus Lounge mit Style-Battle und Raritäten, Abzeichen sowie ein freiwilliger Action-Modus mit Story (ab 18). Für Handy, PC, TV und Controller – braucht Internet.",
+   "desc": "Neu: Die Welt ist doppelt so groß! Skyline Bay mit begehbarem Skydeck, der befahrbare Mount Frequenz, Hafen, Aurora-Brücke und Insel. Dazu vier Rennen, 24 Master-Tapes, eine zoombare Weltkarte mit Navi, neuer Himmel und neue Menüs. Außerdem: Kreuzfahrtschiff mit fünf Decks, Kaserne, Schloss, Wahlkampf, Mafia und Reviere, Streiche, Filmset und zwei Herzgeschichten. Dazu Urlaubsinsel mit Live-Bühne, Kino, Theater, Hotel und Bungalows, Superstar-Karriere, sechs Berufe, Friseur und Tattoostudio. Fahrrad, Motorrad, Roller und E-Scooter, moderner Flughafen und Bahnhof, Menschen mit echten Körperformen. Gefängnis mit Befreiung, clevere Bewohner, Paare, Familien, Demos, Straßenhunde und Katzen, Gangs, Spätis, Einsatzfahrzeuge und der große Coup. Dazu Menschen aus aller Welt, 17 bekannte Tänze für alle Clubs, echte Bühnenshows, Badesachen am Strand und Training im Fitnessstudio. Großstadt-Look mit Palmen, Neon und Sonnenuntergang am Sunset Drive, eigene Figur gestalten, Hauptbahnhof mit begehbaren Zügen, Flughafen mit Flug zur Isla Frequenza und 13 Minispiele in 3D. Dazu die Hauptgeschichte „Dreizehn Frequenzen“ quer durch die ganze Welt, Crew-Coups zum Zusammenspielen, das AnMaCha Podcast Studio mit 17 Kapiteln, ein Handy, Spielzeug und 13 Geheimnisse. Dazu das Regenbogenviertel mit eigener Geschichte, Jobs, Geschäften, Dating, Drag-Liga, Kiez-Meile und CSD-Parade, dazu ein Märchengarten. Die gemeinsame Live-Welt von RicoReWi Radio in 3D: Alle, die gerade spielen, sind automatisch in derselben Welt und sehen sich live – mit Namen, Emotes und Sprechblasen. Eigene realistische Figur, RicoReWi City mit Funkturm, Charts-Tafel und Hörer-Wand, 13 Sender-Clubs mit Live-Radio, DJ und Tanzfläche. Alles von der Homepage im Spiel: 🌐 Chat über die Hörer-Wand, Wünschen, Hörer-Voting, Charts-Voting, Frage des Tages, Quiz, Song-Duell und Magazin. Dazu AnMaCha City mit Andrew & Marco, Spielhalle mit easygames-Automaten, Raum-Chat, Mall, Freibad und Autos. Neu: das Leben aus RicoLife – Bedürfnisse, Fähigkeiten, Berufe, Ereignisse, Freundschaften und ein eigenes Grundstück zum Bauen und Einrichten wie bei den Sims. Dazu Neo City mit fliegenden Autos, Nexus Lounge mit Style-Battle und Raritäten, Abzeichen sowie ein freiwilliger Action-Modus mit Story (ab 18). Für Handy, PC, TV und Controller – braucht Internet.",
    "icon": "🌍",
    "img": "ricorewi-world/card.jpg",
    "bg": "linear-gradient(145deg,#ff3d8b,#7b3cff 50%,#22d3ee)",
@@ -2843,8 +2843,8 @@
      "Mit der Radio-Box im Shop spielt dein Lieblingssender auch in deiner Wohnung."
     ]
    },
-   "size": 72592179,
-   "files": 686,
+   "size": 72534815,
+   "files": 691,
    "offline": true,
    "cloud": {
     "game": "ricorewi-world",

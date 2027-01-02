@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "76a23c27cee9",
- "generated": "2027-01-02T01:10:50+00:00",
+ "version": "abfaa2feea66",
+ "generated": "2027-01-02T06:03:49+00:00",
  "commit": null,
  "pinned": false,
  "entry": "index.html",
@@ -4484,8 +4484,8 @@
   },
   {
    "p": "anmacha-gold-reels/app.js",
-   "s": 17484,
-   "h": "e97b02d8b466a804586aa7e53684871364d07d15c1e3cd71c49502e2c956c17b"
+   "s": 28574,
+   "h": "b05a21ff956bd12aaf5901fc7870709e603a1ac6749275c0e42e73573abaa89b"
   },
   {
    "p": "anmacha-gold-reels/brand.js",
@@ -4499,23 +4499,28 @@
   },
   {
    "p": "anmacha-gold-reels/casino.css",
-   "s": 29777,
-   "h": "1b141537e8c361d0239f2a418de6766267d99b3c79939d30834575facdcc6d1f"
+   "s": 53870,
+   "h": "4ffbfceaa7249e8b06a986a1202d5882708b6c3d5e7e2bbd793969e10e1d1d46"
   },
   {
    "p": "anmacha-gold-reels/core.js",
-   "s": 16386,
-   "h": "4a21fded1fed83f219d43eb458d45f742f5f0e8f9d103e75f4abc2b0d0b1acff"
+   "s": 16742,
+   "h": "d19b9fa86e17ed0b6f27f495d9939c2a0ae79b733fb77e36491b28d55b5c91e7"
   },
   {
    "p": "anmacha-gold-reels/gfx.js",
-   "s": 10650,
-   "h": "0cef5aaee03e3d773e033d6f0b84158b0b9cf8a2c44d54b168913b0cc1c6fa97"
+   "s": 10711,
+   "h": "b8fc520f763e348a9fd2fdd43022154855c4e354652c66333271ebc89be41c81"
   },
   {
    "p": "anmacha-gold-reels/index.html",
-   "s": 5886,
-   "h": "4f859c24173a8f89d396f21fbaaa74042f795bc06c44571cf912661f906f742a"
+   "s": 6547,
+   "h": "b6b93ae426d7eedb26e1df34b2b01898a2a139fe8cab326d03a1284cfb89a4fa"
+  },
+  {
+   "p": "anmacha-gold-reels/levels.js",
+   "s": 1704,
+   "h": "e9f758095328af5b3155e4cd9dab2176ec632f46a66057652bd6c81aec9a8f36"
   },
   {
    "p": "anmacha-gold-reels/logic.js",
@@ -4533,14 +4538,24 @@
    "h": "08a5fbf9c5fe6c328855e3e75596bc5c3e27483d2ad8df28e5708671af5277e4"
   },
   {
+   "p": "anmacha-gold-reels/music.js",
+   "s": 16693,
+   "h": "0d463980f871757511e943673e1ef59f87b5ec2f21c82e1f88460d183c2420fc"
+  },
+  {
    "p": "anmacha-gold-reels/overlay.js",
-   "s": 18127,
-   "h": "1803632e471453aad43b94b730c9df41a0aa54209c821396f65fd43b77eaff5b"
+   "s": 24336,
+   "h": "6fda9213f81b23260cbcf0b6c0259b7a971562f5f420fc60a5dded296360dedc"
+  },
+  {
+   "p": "anmacha-gold-reels/scenes.js",
+   "s": 17301,
+   "h": "feb3340125a580d1993b8476c0c496f39c3136aab0b9a2b6f4a4487db0edcfdf"
   },
   {
    "p": "anmacha-gold-reels/slot3d.js",
-   "s": 55325,
-   "h": "2ac3a60109cc1c9eb438a714c9b21056642869525e2110c89a98d539d2a17530"
+   "s": 64916,
+   "h": "9c2655702a213bc838c2bfd445188eb608a19af89333870573958ebbc018bc0d"
   },
   {
    "p": "anmacha-gold-reels/sw.js",
@@ -4549,8 +4564,8 @@
   },
   {
    "p": "anmacha-gold-reels/symbols.js",
-   "s": 25644,
-   "h": "898f29b10dca455de26326137d1441fa68d59008ea04a95dac11c6e0e8fa161a"
+   "s": 34458,
+   "h": "1e14645203e58d9788c0306e9dbdfa3b131e3704b7a8a32a9b79d7d441dae633"
   },
   {
    "p": "anmacha-gold-reels/tables.js",
@@ -6638,59 +6653,729 @@
    "h": "92a676d688d0a82a0712c9173290f85b4c60f6470c7ac3c9d202c2a96eeec445"
   },
   {
-   "p": "anmacha-markthalle/assets/env/warehouse.jpg",
-   "s": 22027,
-   "h": "fecec639a67b829c057df32570fc8fa32135be259d07893ad5ae16753d5f7ea9"
+   "p": "anmacha-markthalle/assets/bilder/m_automat.webp",
+   "s": 12178,
+   "h": "ad8a0cfe46777f5b9124cff4ed2abcfd424c69fd13eb1687e2eb4dbf7f16a0fc"
   },
   {
-   "p": "anmacha-markthalle/assets/models/cars/Textures/colormap.png",
-   "s": 10219,
-   "h": "02bb3fb87365927d16e265d27caae405aeef5819b6bde5a989ff5e435318de4d"
+   "p": "anmacha-markthalle/assets/bilder/m_backtheke.webp",
+   "s": 7138,
+   "h": "0a330ed71bb1a478004091960ff7b50b6e82857d8d0de68caee2fc95690429f9"
   },
   {
-   "p": "anmacha-markthalle/assets/models/cars/vehicle-truck-red.glb",
-   "s": 92436,
-   "h": "eca99bd9ab0a2b02125f915e65d1ec8f1c5a93be7c6d4840efdac6633f47772c"
+   "p": "anmacha-markthalle/assets/bilder/m_container.webp",
+   "s": 5824,
+   "h": "bb950ca0aec31a9d1c09c40c6238b2f5ad1eccd11645f647ec189afa3dcce582"
   },
   {
-   "p": "anmacha-markthalle/assets/models/cars/vehicle-truck-yellow.glb",
-   "s": 93480,
-   "h": "1ebd83174eab6d2fdf69eb5d8e32bd06a23a86d9edc4fe915a4160430a7c36a5"
+   "p": "anmacha-markthalle/assets/bilder/m_deko.webp",
+   "s": 7178,
+   "h": "507c1fd4b02f72024501539cf40d3d234994790c809083681fa06b260fb55a81"
   },
   {
-   "p": "anmacha-markthalle/assets/models/city/Textures/colormap.png",
-   "s": 10108,
-   "h": "106cf02e0d6dccded6d9f90c2ae6a51eb94c6301645fea159e834c44ed4708a3"
+   "p": "anmacha-markthalle/assets/bilder/m_eisbar.webp",
+   "s": 10368,
+   "h": "98356c5aeefd1873ba38a39e2319b95b9a4d6947e191790796babcda0b92944d"
   },
   {
-   "p": "anmacha-markthalle/assets/models/city/building-small-a.glb",
-   "s": 39660,
-   "h": "22ce989013bd16b1732e81798e343cf85f947e92b6c93825b18131feded48e07"
+   "p": "anmacha-markthalle/assets/bilder/m_frost.webp",
+   "s": 6938,
+   "h": "71977a6ecf6bd54719c4817f95fd38c7113066dd6ae490235f2b2ae060b90810"
   },
   {
-   "p": "anmacha-markthalle/assets/models/city/building-small-b.glb",
-   "s": 49764,
-   "h": "0bc8459045975158524753d6b648ff77e5f91fe8c033bc4886930b6d55543a2b"
+   "p": "anmacha-markthalle/assets/bilder/m_frost3.webp",
+   "s": 6048,
+   "h": "e061afb1439dcc5f1179340a6960013da3d79264e9ddfebff1a183eb7ff6d8da"
   },
   {
-   "p": "anmacha-markthalle/assets/models/city/building-small-c.glb",
-   "s": 70088,
-   "h": "3ea0f46fbed4e0acba7fda365cd968b3f23a6e02b9fee79dd54c99c42ffadf2f"
+   "p": "anmacha-markthalle/assets/bilder/m_kasse.webp",
+   "s": 6820,
+   "h": "e7ca2e829d304d528f21105ad21d88f2674ce52d42b3c67461d1264e1f406d9a"
   },
   {
-   "p": "anmacha-markthalle/assets/models/city/building-small-d.glb",
-   "s": 39348,
-   "h": "0ab476fbd7956cea52e590a8e68e351ce2f6fc04df158aa3f5a76b7744bf37a0"
+   "p": "anmacha-markthalle/assets/bilder/m_kuehl.webp",
+   "s": 5026,
+   "h": "f4daaf64f1e5266678a3f062e9d2a3be118b94b7cd745bae07659ae1e2f32de5"
   },
   {
-   "p": "anmacha-markthalle/assets/models/city/grass-trees-tall.glb",
-   "s": 47016,
-   "h": "d23e3b722453236bf6f4f8922b7bf64f81a7f3f804848a89c4b100ccbf13abef"
+   "p": "anmacha-markthalle/assets/bilder/m_kuehl3.webp",
+   "s": 4212,
+   "h": "2c95edbb88d5192c03ed16892fc15eecfaeb674bb4979cbd2cc29f81973bb405"
   },
   {
-   "p": "anmacha-markthalle/assets/models/city/grass-trees.glb",
-   "s": 38160,
-   "h": "cb06d03cc1c64ca7e7692c0aef3628d8e7cd4afee69093025f9ddd668653a4ce"
+   "p": "anmacha-markthalle/assets/bilder/m_lager.webp",
+   "s": 11434,
+   "h": "af858a550fab465a6d9857dbbcf98aa8b6b99ac3559d57c0b6733adfa8334e35"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/m_mini.webp",
+   "s": 9842,
+   "h": "a41ea371dec77a2348a0b600325c363126de1e2789dd7c1d71a90ecbfdea35fb"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/m_obst.webp",
+   "s": 10772,
+   "h": "05c09a5e2d59389061dfb933ff3f04b10f2b46b9f89ff1e353c4dfe513aa47bf"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/m_ofen.webp",
+   "s": 6600,
+   "h": "7afcd74681e05e94327d2a85e9ca37b4d00c1355534d9a6cbd2b00f42f261438"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/m_pack.webp",
+   "s": 18986,
+   "h": "df44c4ba587da7edb4840ac25a66e65ee251ec292f8125df13790c5651877fae"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/m_palette.webp",
+   "s": 8086,
+   "h": "6153ac4881996b31c0221545742ddd9a70413341653f875f2fbd5e12218cd41a"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/m_pc.webp",
+   "s": 7056,
+   "h": "13c4119eb2ed4afc819d33f1e234644177b45e27e89bbcd7ba2a40a0ad224aad"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/m_presse.webp",
+   "s": 5790,
+   "h": "1b04b4153338c6935dca5df2db715bdc9298c8fa3905fe98cce9fdf5d855c16f"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/m_quengel.webp",
+   "s": 7714,
+   "h": "8a3c91f9d4004ec97e9040571a220936b32b0c622fb0bfba40f93df1d196655e"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/m_radio.webp",
+   "s": 5500,
+   "h": "792828e6d88596b166f898571f224a4145609d97704a0e7b4fbf09c4364bf1e8"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/m_regal.webp",
+   "s": 8186,
+   "h": "6c4eecb2bc20082924252133d66911cf7d7f0285247555cdcf8451fe01ad6d77"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/m_regal3.webp",
+   "s": 6114,
+   "h": "8acfbe5cd11cabb4730581a54c306d7a55422bd827ddfdcf16c0bd44e257fc26"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/m_sco.webp",
+   "s": 4648,
+   "h": "8883745c4e4a6b27315428e3c39d616ad40c413b8583f0c3418d7cf18dcf4f8c"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/m_wand.webp",
+   "s": 7828,
+   "h": "d0e7bc3f8fd264ba3ab44a3f0d71bb49ac7f71db0c47eda4f748b68f54eba3d7"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/p_ben.webp",
+   "s": 4126,
+   "h": "059816e9696b7fad60db35525ba61a58d58d2d9a3e20eaa45b7a826107992d46"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/p_familie.webp",
+   "s": 3848,
+   "h": "6c7324c2ce5e9215d4b64b918f170ff639363d02ec3042cd0524bffb3dc919b0"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/p_gerda.webp",
+   "s": 2972,
+   "h": "9303c0060f0a6e6a64a8cfec56403d5e4e2ea0ffd590ebaab5d532d8e531f74c"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/p_jonas.webp",
+   "s": 4310,
+   "h": "ce07d64e9366f5d9a053ef7251526ebba8ba78bb46c8c50ca0f13638ba7c7783"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/p_rosa.webp",
+   "s": 3274,
+   "h": "f889ea0f3f9e8eb69fae8e8ca7f60372f5810e55e76f4dfd244b70e848976c62"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/p_voss.webp",
+   "s": 3602,
+   "h": "9ea586f89e74e960207b4a968b99aefcadfb6a311c31e0460831dfd08d9c9630"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_ananas.webp",
+   "s": 6676,
+   "h": "2f336df2dd41b59c17c3651cd84a7f618d4d60f12717761738b5d77d7dd2c641"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_apfel.webp",
+   "s": 3786,
+   "h": "52fb4ef31a29d38098b532a3001ef1d2303819543a99785a9ab4cb241394ada5"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_bagel.webp",
+   "s": 3120,
+   "h": "830061f1123027365e49f661e46e7d7c73413449e19c52ea5c9a6a921db20cfd"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_ball.webp",
+   "s": 3638,
+   "h": "709a524e1d72f3c64f309ee5c4ca24026a73d9366f483ed2a3b03b68c74deeee"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_banane.webp",
+   "s": 3788,
+   "h": "b08cb286fdb11ebb91ab822c5f2f0e9ff0317bf5b4b2efd1b3add99ca00938b5"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_batterie.webp",
+   "s": 5788,
+   "h": "cf5928924ae1f41f0d07f60625eaa66bd6f179bb5731a6b27c81aba817e1e079"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_bausteine.webp",
+   "s": 7704,
+   "h": "69bd110e0bcd9c559349649ae9e62873ae1f02f85650765609c34bc89f4ac459"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_bier.webp",
+   "s": 3758,
+   "h": "bac4ecb021a4e5a2dcc9f4f5abae354dd0040004b5ca686267facdf60e2d2a2f"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_biobrot.webp",
+   "s": 3752,
+   "h": "1f32e5c0e9c406cbb1f5d45dff758ff04d5aa7aaa10f28381ce74ee115b91809"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_bioeier.webp",
+   "s": 4312,
+   "h": "17dd74d70df617fcd62577d6674677351b65ed9b540116907ef80fb7750f6f81"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_biomilch.webp",
+   "s": 3596,
+   "h": "9153aee0063791d1c4614f656475c510042374e5af10d56bafae84f202866a40"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_biosaft.webp",
+   "s": 5040,
+   "h": "ff47025f334db08ffa1cc87c592210eeee22c5ebb4e9c88d2dfb914fcba25475"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_blasen.webp",
+   "s": 3912,
+   "h": "a6ef6ed07bace0920f9f1849fa17fbda40ebd79d8a60bb1955f91fdfe17162d7"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_bohnen.webp",
+   "s": 6016,
+   "h": "6cd4bb5c5cf06a4be9bee56c16e052c62c82a3a8a8d3c3afff98e71b6acdd808"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_brettspiel.webp",
+   "s": 6570,
+   "h": "bbdaee59eac7d241eb2006570f5942528243109370bb09ba8f9e2c4b01214407"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_brezel.webp",
+   "s": 3868,
+   "h": "a18d0eb27d620485167f9b92ce71ee59d26819d835616f5c00b9195c0a665ab2"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_broetchen.webp",
+   "s": 3480,
+   "h": "b11389fb22d4d2c7d055fb7a53142acc14fcc8a2e68808f5b5b0a37531eb36bb"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_brot.webp",
+   "s": 3752,
+   "h": "1f32e5c0e9c406cbb1f5d45dff758ff04d5aa7aaa10f28381ce74ee115b91809"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_butter.webp",
+   "s": 5362,
+   "h": "c8348a8fa1a3c45a651f4814c076fc8ce19c03ccc55acab4b7b1d5b1f767176e"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_chips.webp",
+   "s": 6188,
+   "h": "af28492718b4b832f3b96d1cc61eda205ad5914efbb3eef5bb86353d85602d66"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_comic.webp",
+   "s": 7032,
+   "h": "963c5c8e004163d9505d4d513c13c31bbc79def1e4c962895bbaf8786bf1d079"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_croissant.webp",
+   "s": 3532,
+   "h": "01085916de38e7b5e653502a6df49635750b674834f78c241906917d86bfe508"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_donut.webp",
+   "s": 3262,
+   "h": "012d8abbb5de8b2fe9d9d49a9937dfc7aff4fd2dd71cacbc952a4c21765adedd"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_eier.webp",
+   "s": 4212,
+   "h": "8fc1dd452cd0f1bd363d09baa603511a4f8ec8ae8fc9f00df035bcb2b489db98"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_eimer.webp",
+   "s": 5066,
+   "h": "ac8114a8ec6460a21444306740185986fdd136b1f145a60450e23a0ab0e4ce1f"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_eis.webp",
+   "s": 5046,
+   "h": "f27f8fe2cc3f75ef595ea388d72b8058e319dd7845c0afb911d401ef517d4f26"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_erde.webp",
+   "s": 5566,
+   "h": "eb4671c89f07c37d8faffc76d7aa26d3b657f85b397e01654b25978d68a5c976"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_essig.webp",
+   "s": 4574,
+   "h": "1e484e67d47ff3e364b3d5d5377e2656a4edcd96609d40354c995a6d2a71fe57"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_farbe.webp",
+   "s": 6172,
+   "h": "f8dbaf44b2dc5433a00ed467f25dec12b9c486311f1843e6ae6419f27eb6f8ba"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_fisch.webp",
+   "s": 7158,
+   "h": "77540f96d36e03f79b4df027f622834704c64be09b20c5a075b0e7b022d553c7"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_fladen.webp",
+   "s": 2932,
+   "h": "afe23741039de2b70cd0da798479d44b479a225e915e828e6760e88971164ca6"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_gewuerz.webp",
+   "s": 5300,
+   "h": "37c70de79f00b2b30352356f59d1fe6493eb4a717f8d64b96852aba61287a792"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_gummi.webp",
+   "s": 6706,
+   "h": "a78e4e981734f1492169d1084d637e9910936cf727ed04831182ba75a5c055ce"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_gurke.webp",
+   "s": 3130,
+   "h": "036080e0fbfe5db74a94d9b9a01384ddcec3ae7a89c8ab7e67130ae0da1fba7a"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_hack.webp",
+   "s": 7358,
+   "h": "3ace54c59bd33ebdb19d549a285ff4746f3e4f9b644fce5f75cede384293b6b4"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_haehnchen.webp",
+   "s": 6790,
+   "h": "c6f702e41e9101c5d779c08b6b0ed878611ad97a61143f160cb7f719f712b2ef"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_hafer.webp",
+   "s": 3712,
+   "h": "1b290d413ea0ea76d9e3319c1c67cf0a2d6d7de88ddc1ff899de8137c4de5f23"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_hammer.webp",
+   "s": 2710,
+   "h": "78af64eff4ebd7be3e15b3561264d1e95579b2979bcd70ddb517f3bcda4565e3"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_honig.webp",
+   "s": 5706,
+   "h": "db8b7eab25e4aade6c1de4f57e4512afd57db014b6cabfd8d15cbc51be92c569"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_hundefutter.webp",
+   "s": 5662,
+   "h": "5cf55f4c07e78e733935de5807a76573bb5aec06551a95a08d9d73bf30f96b8a"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_joghurt.webp",
+   "s": 5370,
+   "h": "fc60c27197f76af48a4cefd03859bee37648f855409535d7eb76196d13a71cd4"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_kabel.webp",
+   "s": 6322,
+   "h": "2659ee9b01ab2e11fe9d89f26eb9ab76d3646dbf76388eeca7af9cb4ac16b59b"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_kaese.webp",
+   "s": 7786,
+   "h": "fba646661a80320c28d68d42a44aadd8670a31f7a52be8bfdd7ea042c9550939"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_kaffee.webp",
+   "s": 5694,
+   "h": "02e5344fad604cb26383a53cb3ee36bd8c922095061720502690e6850d46762c"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_kalender.webp",
+   "s": 5184,
+   "h": "aae56b44bcece629ae852cc2f0ed74fc8774dbe1b911e3b4c312e35cf2b272c3"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_karotte.webp",
+   "s": 5082,
+   "h": "509ce8a3bb5e82f91b5d827fbf0c475596c162a78688c6c8a2aa80a9cb213951"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_katzenfutter.webp",
+   "s": 5390,
+   "h": "12d7fe3003f19ac3fd338d96cf6774d2ddbfc9273caf63030d00a38a85b0abd8"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_kekse.webp",
+   "s": 6488,
+   "h": "c37f77064486bad176b9f6d26b3a1c99a6d91f82ac7578365026f834b615f2a8"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_kerze.webp",
+   "s": 4698,
+   "h": "c9f7699b98b3afc75b3a88f1662789660823f8d45b72789552ca44af0f6561a9"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_klopapier.webp",
+   "s": 5376,
+   "h": "507cd88cdc6ed152223b1ab5e27439fe0e3a05f8cce88ffe435828f41c62bc03"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_kochheft.webp",
+   "s": 5442,
+   "h": "59daeccb7efea8c0b529f705185032f15b9c9f38917ea25c05b71ddb93b5a05f"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_kohle.webp",
+   "s": 5938,
+   "h": "0e0f002cfd1cf940c5ef9a30fd1e31e9232bf7131a836c654e601b1fafe48800"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_kopfh.webp",
+   "s": 5116,
+   "h": "c694e6eb560165cb013406477aaecfbe1b5bdde79d7be33de9e79142fac63277"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_korn.webp",
+   "s": 4258,
+   "h": "061f1009bc7d41d6d0348847667cf6c33818b20be6e994a4d9160011848dc27a"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_kratzer.webp",
+   "s": 5860,
+   "h": "5acaf60a8191bbeec0f8b53185d71de5cff99e24f464115bb4177bef2675fbcb"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_kuchen.webp",
+   "s": 5676,
+   "h": "c109dfb1323df8071eb864083bcb762c3d3173721a15abd07eb33a25badaa187"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_lampe.webp",
+   "s": 6050,
+   "h": "3a929b907aa7b6f1e05242d7b4314d77a4d4142727a2f2facf45ddfd65e00760"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_likoer.webp",
+   "s": 5154,
+   "h": "e6d68d7b285f4b627df54824405c991a7558c4c8c4445f414f0ed03a6f22d94f"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_limo.webp",
+   "s": 4398,
+   "h": "8737e0abc9c1fb9197d0ac9212d9d63ce16a96e3c066ef1be1cc152cf0bc4924"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_mais.webp",
+   "s": 5886,
+   "h": "c06426bfe3998e5e674c70e6fec1bf45dc1f40bac2a9e2c1428c1e67ed243ea1"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_maus.webp",
+   "s": 5058,
+   "h": "096cb6737baa58128306a4126147f9cd65be592770ed8f58b6e214e6e40f1121"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_mehl.webp",
+   "s": 4948,
+   "h": "3cc321075c4b3c0364985a28a746d5dd615f88d06009e784eb9c971001e29137"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_milch.webp",
+   "s": 3978,
+   "h": "b0dde808d5676b5988f9aa644e751831f79731543f7191ed17854af5d197f626"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_mix.webp",
+   "s": 5360,
+   "h": "cdaea18ca1c6b8c87c3444958f12dad9a1dc46b87bfbdd21abb50463edecf312"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_muellsack.webp",
+   "s": 6226,
+   "h": "2c70078e993d11ae28d6b715d8c4e392c16c00f5a41e6c0b156d4606047afc2d"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_muffin.webp",
+   "s": 4308,
+   "h": "837cc52674d2d538deacf58351d74c586deda4609547ba047be0baf34ab7dd38"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_nudeln.webp",
+   "s": 3996,
+   "h": "ff60404df5cf17210fae96a51d22958a5745b22ee1364e32103508b077477b2d"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_nuesse.webp",
+   "s": 5284,
+   "h": "63b74aca52357b25a480f08c709d2a2f16cf1149ed1df17d8cf44eab5941f4df"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_oel.webp",
+   "s": 4162,
+   "h": "df41ebc39c0cde8f0330035bc71778707ffe888f3a34079941b58fce9963b7da"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_pizza.webp",
+   "s": 6198,
+   "h": "1e6959b87221fd7beadca2088dc83f20b5484651d44153aa697f66cb92320b4e"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_pommes.webp",
+   "s": 6054,
+   "h": "c780eb8a8462d4635768e562ca0ce93c6dcdcde5364467ca5d7a40fe4bcfdd80"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_powerb.webp",
+   "s": 5954,
+   "h": "f44d3075af06fa0ef294d77d0b16a85970922ae21b1fecd723a4228b5826fca9"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_radler.webp",
+   "s": 3824,
+   "h": "e56647fd533ee139c2f1d367423bff6ebb895b4ed7e915cd69df1be844937469"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_raetsel.webp",
+   "s": 5912,
+   "h": "f1eaf751cc84ac2342ae570709fd83d4fbda030218ca440fce914fed456cd6b3"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_reis.webp",
+   "s": 6006,
+   "h": "e85a97ac38bdff01de7178687a4f0aa6e37538c2d6eb5080f546defacf984234"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_saft.webp",
+   "s": 3718,
+   "h": "91aef705b7ebf69bb90a478f8cf74a0fe6e94e463031e8f392342ab38aed42f8"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_salz.webp",
+   "s": 4480,
+   "h": "d92342c5b2a09b163e97becd4654218b6ab4201b8742c83d09b4d017eb93985c"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_samen.webp",
+   "s": 6980,
+   "h": "e2ff6710c570884a16f68f36a80ba83edb0dae4f0c4263756eb4e200a9116ad7"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_sauce.webp",
+   "s": 5978,
+   "h": "2be9e30cf4eea912b71ec36efab302a51220a397e7cc7e5e2d8de86afd962ab7"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_schinken.webp",
+   "s": 7522,
+   "h": "7dcc3e3a490e9118781b0ca502b3a9e45f8722fbb687a629412e3116848bca73"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_schirm.webp",
+   "s": 2836,
+   "h": "fc9425a940af862eac9758f9750645b90e3353ee33ee774f131d8728c6330946"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_schoko.webp",
+   "s": 4830,
+   "h": "b805b5fd6f2c28f2c9e062796f30e72f7a843495bf0625e556fc9cbc6eef87e8"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_schrauben.webp",
+   "s": 6448,
+   "h": "88098887547afdc3c5f488bfa07bcb181db35e4032af48dd2f5ad59442e8f2ee"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_seife.webp",
+   "s": 5768,
+   "h": "73f70e1610e7459ae64760ea33317761cd60327188d7e5105fdbd462030c4893"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_sekt.webp",
+   "s": 4002,
+   "h": "bb57c4fbe19373d6a5b5cc341fae19caa23796a268f0e3b5634d25b6eb639321"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_shampoo.webp",
+   "s": 4868,
+   "h": "c33af2b2d3aae1dcd20c2869f04c42ac4fe8b38caf038b313a6dd7900626166d"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_sonnencreme.webp",
+   "s": 4516,
+   "h": "4c79a0e1b0b7e7dd89c98d17ccec46037b79e83b0f841ccd1fd99ffccfa033c3"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_spuelmittel.webp",
+   "s": 4584,
+   "h": "18dd84016e1aa45934833f4ff3e34a172a8cffd8d5b92967593431058d7d12e0"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_stick.webp",
+   "s": 6344,
+   "h": "d8d287cc7c8717d0816299cd49517c53a9d8e91b33a4fbb65c2c7976170e3551"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_stifte.webp",
+   "s": 7714,
+   "h": "db718a15807275c07ca2f3777b0347f93790d0094841713f6671070d686f9b0a"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_suppe.webp",
+   "s": 6078,
+   "h": "cb0f9368ba1d7417fddc6fbba1d6a1f316546c53550fb9e9f8f81aeab1ab70e8"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_teddy.webp",
+   "s": 5870,
+   "h": "8396aef153ce911a17a689a2b6498f7daee9f4f7f55a5b88ec30490ca7162941"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_tee.webp",
+   "s": 5412,
+   "h": "c5d288759186ad0fbecbd1837f71605bc95bad6f5d63060fc0a5c70d1df2c671"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_thun.webp",
+   "s": 5480,
+   "h": "659c75331a3e67bdc0fc1ee8a82bac47e4df97c940afdd52d8a40fb8564e9d97"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_tofu.webp",
+   "s": 4480,
+   "h": "28a59e411aa8ace166d3876db646026a1ab32587427950587e0098410f54d397"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_tomate.webp",
+   "s": 3594,
+   "h": "a8e78288238cdfc0a9918242309ad35c5a827c0c92a0b2b7ec2cee803455b0db"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_torte.webp",
+   "s": 4792,
+   "h": "5480b776001f99c80d9a2f0aaadb426132ad2e8ad81c7055b45cddaa424850ba"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_tvheft.webp",
+   "s": 6054,
+   "h": "5e4b230754eaf5ff71c51a2fcece97153a1924bea47387eee1250702e90da60d"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_waffel.webp",
+   "s": 3588,
+   "h": "edf0cb8200688164046daa493f76cf0e8f118882ae3b3d9076c894baab7dd8e4"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_wasser.webp",
+   "s": 3890,
+   "h": "fdc696483f51a495ca24a74b2e7069d0a61251c99c90bd6afa69c1ef6a150843"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_wein.webp",
+   "s": 3602,
+   "h": "6f8d4b97463ce2ec490058f554300f407774975039d9c5a8c73a0a99611dba79"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_wurst.webp",
+   "s": 7546,
+   "h": "b0c1114b6d34620fd6e78f129dfa7378ef20140e5bf0719b1c2fb11dd6fdd9fe"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_zahnpasta.webp",
+   "s": 5404,
+   "h": "cfdd03f75604b2bdda29e8e7ac4ca49f1ce671fb31fcd5716167d5040a1041c9"
+  },
+  {
+   "p": "anmacha-markthalle/assets/bilder/w_zeitung.webp",
+   "s": 5910,
+   "h": "56086bfe4427d6e527fee4cedca18e0fb8f2e0b9de770b38dcdc645406bda7fa"
+  },
+  {
+   "p": "anmacha-markthalle/assets/figuren/frau_l.glb",
+   "s": 288272,
+   "h": "148853d92fd9ed1c676fe816f97e35797cf32ba7db6dc98862844dede7198d8a"
+  },
+  {
+   "p": "anmacha-markthalle/assets/figuren/mann_l.glb",
+   "s": 280236,
+   "h": "3192afb278bcfd799f4d47448c50a7687fd18caaabeeb544fbdd2f2a800b10b7"
+  },
+  {
+   "p": "anmacha-markthalle/assets/fonts/poppins-latin-500-normal.woff2",
+   "s": 7372,
+   "h": "3e14a453093d342888de7c6b4bf2ca8ee465f66c0326600bf4bd735a9b520a47"
+  },
+  {
+   "p": "anmacha-markthalle/assets/fonts/poppins-latin-600-normal.woff2",
+   "s": 7640,
+   "h": "6d2d974fdba85aa1d2380d4a6038a72a1b7a4e7c72ac17cf99c84b39a9a91e61"
+  },
+  {
+   "p": "anmacha-markthalle/assets/fonts/poppins-latin-700-normal.woff2",
+   "s": 7448,
+   "h": "7a3e458978c7f2e88f1d5bbaa180bcb8f11090a6bf8983f473e272ec96fa9c1b"
+  },
+  {
+   "p": "anmacha-markthalle/assets/fonts/poppins-latin-800-normal.woff2",
+   "s": 7440,
+   "h": "dbe2ef733fadceefa30f935c9043a4c4e8b2ad133c12cffe1fb052f4da64a385"
+  },
+  {
+   "p": "anmacha-markthalle/assets/fonts/poppins-latin-900-italic.woff2",
+   "s": 8076,
+   "h": "30fd667236ca1e1ca73ce6817dc44a6f572304c4104ab5c3e02db39f4914807c"
+  },
+  {
+   "p": "anmacha-markthalle/assets/icons.js",
+   "s": 29731,
+   "h": "ac70188b2dd358e748f3665d6140f379f9b2ca603248f853597ce8623bf10fa7"
+  },
+  {
+   "p": "anmacha-markthalle/assets/models/moebel.glb",
+   "s": 4086868,
+   "h": "0846e287a370b6bc88a97034769d56ebc5e771d0359d3b8225ff1d14d8f20c0b"
+  },
+  {
+   "p": "anmacha-markthalle/assets/models/waren.glb",
+   "s": 2527888,
+   "h": "0d9bd39364e9548f57c36ec56d5527e882d3002eb20f5a8ba5e2b2184b645fe3"
+  },
+  {
+   "p": "anmacha-markthalle/assets/models/welt.glb",
+   "s": 3774144,
+   "h": "10a6c11a1270c153ad83e3256cede2ba89f34fed15912c89bc176445e3ae7c6f"
   },
   {
    "p": "anmacha-markthalle/assets/prompts/ps_circle.svg",
@@ -6883,44 +7568,714 @@
    "h": "81670bef01ddccec040e42cb27223c987d49734bbc854d7c32a8da442203bddc"
   },
   {
+   "p": "anmacha-markthalle/assets/tex/asphalt_c.webp",
+   "s": 271898,
+   "h": "01c292bb7ae83c6b1a1188cb9bfb695a533f0ed69fadb04cbce05f3f39b081e9"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/asphalt_n.webp",
+   "s": 787084,
+   "h": "682fc58342423088dd11bae7446ce7084686d7fc80877bc320f2f5d5b9eb4698"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/asphalt_r.webp",
+   "s": 198500,
+   "h": "6bf6724123e1ca517ab5b2aa7b2136f1e6af09c300701bc866e4332410fd72b1"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/beton_c.webp",
+   "s": 106108,
+   "h": "70c7eb1b7b90050fa8b72b2d8519c31b087f173f63261eb46c422c21d5c9a9dd"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/beton_n.webp",
+   "s": 572070,
+   "h": "41345d24086a5b8a9f64db65251fd432e0fb834d77371cfc4e470f8feab35cb9"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/beton_r.webp",
+   "s": 28532,
+   "h": "18d552aad175f36b3c5ee6a8417432db4d00e5afa3066ec2bc84acd3343b426a"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/decke_c.webp",
+   "s": 47848,
+   "h": "4742c5604bc3360f7e47709c578c79f12072ddf5be21fa07b785d0ae1e889762"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/decke_n.webp",
+   "s": 92026,
+   "h": "daf396c9940b492be7de4856f1c687d8a84bda58d14356d84c3c81fd1b93da4c"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/decke_r.webp",
+   "s": 1640,
+   "h": "3c44f99b82525a271be9cb74812ceb62c7e4ccec3aed7215658045ae16c852db"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/fassade_c.webp",
+   "s": 44894,
+   "h": "45a52754961e1171893789494211010d2c4805a5d0054b33a1d9c0ef0344e819"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/fassade_n.webp",
+   "s": 169044,
+   "h": "33cdb6851f0b8343683f39f72012ed90d4380489baad9f549105df415b93e861"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/fassade_r.webp",
+   "s": 42306,
+   "h": "748fea327ea92c3c78df549aca12536d654e72654117f5d454d76ea6bbd89c75"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/fliese_c.webp",
+   "s": 37746,
+   "h": "2e76d76241b0ef9cfbf9779b26085a4bdb66cb8bca7e8ebbaab0e7bdc959c648"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/fliese_n.webp",
+   "s": 10492,
+   "h": "06236650f0e8b0733efa316bc6665611705ea5e2c7a5591c2f9949c3e452ac32"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/fliese_r.webp",
+   "s": 23164,
+   "h": "44c034c5eb67468515eacb015f23d855d8f6008347d54636aa2048e8e1c7c6dd"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/gras_c.webp",
+   "s": 384716,
+   "h": "5576377b2b3f46a194af2fc1ee7b1051f7828964a8f38f1a656e4fec63c85168"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/gras_n.webp",
+   "s": 825960,
+   "h": "a0b07ed84d5455559dc54e7a93141eabc6d1c4724c35d4535ca2ca7277cd23af"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/gras_r.webp",
+   "s": 177966,
+   "h": "7aff3f753f20a00998b6a7a1f334b15ddbb1fc0276393179c3cde081f7744ea7"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/holz_c.webp",
+   "s": 35692,
+   "h": "18e957c962aa90f5db1ed5db73b6aae05e963f9ba1431b3ec65b8e02db43a336"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/holz_n.webp",
+   "s": 118782,
+   "h": "2c7a186276a28ab152509f1fd229626ead2bbacbd87285667bc238f8fac4b727"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/holz_r.webp",
+   "s": 1784,
+   "h": "6afd06bea6b640095d90bf775b7400e5a5abdb50147ed3d668f8acde5bc4cd46"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/lochblech_c.webp",
+   "s": 21130,
+   "h": "7ddeddcc635e792c8f2823aff65c438efeffb46890e5f2f6816ffdbf274a4729"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/lochblech_n.webp",
+   "s": 58352,
+   "h": "b1a4721853e252b68b51abd9fc68157223ee184d5512afd32892c5db87220733"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/lochblech_r.webp",
+   "s": 12874,
+   "h": "8a19604bdbf330e16f299be75f088cc4e2de616ce3427c8887e24cc783089155"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/marmor_c.webp",
+   "s": 52394,
+   "h": "1bd0623594a4fb8c2aa7ea29b3052812e51627629ff3a97335aad7b9843c132b"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/marmor_n.webp",
+   "s": 3804,
+   "h": "fb944476cdc13fbcf7fe53b075fc9a2bb343e1342f9e4a4acb87f8b7522dff76"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/marmor_r.webp",
+   "s": 8928,
+   "h": "2ab6944c463b102e9efaa52640bad865f3762e9d40ce1066944629298df817b6"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/metall_c.webp",
+   "s": 24182,
+   "h": "5bf89bab011c369cc751d36fa50902f5f77a1e48f01a71ddd6d4c003c7e9010c"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/metall_n.webp",
+   "s": 87590,
+   "h": "efe4ef48a4bae15e9eaeb54adcd798a63eaa5eb8b2e90ac531cbdf6e838be6d1"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/metall_r.webp",
+   "s": 16278,
+   "h": "89f16e0507d311f65be348fb13dbb04f7d29fc95aa1d394efeea56583e5d93cb"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/pappe_c.webp",
+   "s": 17180,
+   "h": "ca7a9bc7622254ce671490e4f2f6b1e202ea949342409928c17bf0e6d5163270"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/pappe_n.webp",
+   "s": 121830,
+   "h": "24059a7579a566c5aeb9f079427f1a1d3fe83b54c2adeb44ebeae94e06aa4b7b"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/pappe_r.webp",
+   "s": 5630,
+   "h": "ba63149c85998df1dd8205421aff780f68f5ba794d57552498dae4f03db6219a"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/parkett_c.webp",
+   "s": 213288,
+   "h": "29cfa6e002db8f632267815a7d5c6590de567c4d8339f056bcc3439300f084a9"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/parkett_n.webp",
+   "s": 578762,
+   "h": "3f1442908183c6e815e4921dc966e1e0ad97110f00d8477e606bbcec20a1479f"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/parkett_r.webp",
+   "s": 139448,
+   "h": "e783cf2fafbe9f6c6090261c392e717264c1ebeed647b71234a68b662e55c099"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/pflaster_c.webp",
+   "s": 182196,
+   "h": "52b51b5c06aa88705332eed27196db18a4cc3f33e417e4d264610fd9e5daf4ca"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/pflaster_n.webp",
+   "s": 699858,
+   "h": "890a7adee7d7ea75aecb6da77930e98f640ab329065c7d8eb41b9e13f33a73d4"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/pflaster_r.webp",
+   "s": 5974,
+   "h": "235287145f280cf8c661590cc1dbb56aab08b6748109ca7994e2ca56c0a8da6c"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/putz_c.webp",
+   "s": 7698,
+   "h": "59969df8586d4d23950764371339246309f05830b299915354cfcee479835308"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/putz_n.webp",
+   "s": 136974,
+   "h": "0068be3a0625a8fe0fd762483fa5e7c5fd9fe884e7a27896176e0997cc9277fb"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/putz_r.webp",
+   "s": 9710,
+   "h": "854cc0c01f578442dfa0c86e9a7b92e64f51d6699c0b365659dcdca5a6c0179c"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/trapez_c.webp",
+   "s": 49526,
+   "h": "0ecb621b6b5351b736721b60bcc9f5a63cacbd1cf72403daf3e18a836245cad0"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/trapez_n.webp",
+   "s": 5642,
+   "h": "f1ec6cc234e6dc2404e90057bbf1b8f5129e027c4ee04c616c7e1859254749c8"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/trapez_r.webp",
+   "s": 13230,
+   "h": "115b095c71ba88433bfac2045a972683205826b0584d178a19dd6819b1b065f4"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/ziegel_c.webp",
+   "s": 258804,
+   "h": "f4073c1abdec798df61945cbb07cf8f8113fec04c87239714cbe9c64ae321d4e"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/ziegel_n.webp",
+   "s": 737134,
+   "h": "67b4f3bdc8608e796901dbee679051da086f09d81a3d8f664a4865228d03edb9"
+  },
+  {
+   "p": "anmacha-markthalle/assets/tex/ziegel_r.webp",
+   "s": 9314,
+   "h": "f528f1e4c027794c7529ec44ffca13a3359ab77c2bc299d53aa090e4cc11f77c"
+  },
+  {
+   "p": "anmacha-markthalle/assets/titel/titel1.webp",
+   "s": 171254,
+   "h": "e9a739773c661c1d0168d03f03c297ccc4faf29883db8959199d2c2b2573569d"
+  },
+  {
+   "p": "anmacha-markthalle/assets/titel/titel2.webp",
+   "s": 174370,
+   "h": "7d1b48bb8bc23498deb932501a93071d2f843182a86fc85be22c150f0576b8fb"
+  },
+  {
+   "p": "anmacha-markthalle/assets/titel/titel3.webp",
+   "s": 171820,
+   "h": "8ec352e17b7c303f30357660f9792b59ab37e72745317981034fe5f05d772560"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/batterie.webp",
+   "s": 19498,
+   "h": "d2313078ce984d1d89359b562040e5c974cfcbcaa27a4e72f4ac781a51696495"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/bausteine.webp",
+   "s": 21270,
+   "h": "4b6f80ebb87d7e2dc8ecd5de2b16faac03d77e8a976fa4c81d101f16a02347fb"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/bier.webp",
+   "s": 16098,
+   "h": "ff79fa0f30380332131d90458f70075316f7fd6965331f1201bef49385f43024"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/bioeier.webp",
+   "s": 11630,
+   "h": "c0d683d9d1ece8c096f79940f710faf7b682e7bc7b0c9a14c8b2c6c589e76064"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/biomilch.webp",
+   "s": 15860,
+   "h": "64127be01423585c1f3e96443f9073195bcd5af47f8e9395203a399e552cbd1d"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/biosaft.webp",
+   "s": 15708,
+   "h": "72ec45869d3ccf361dd558752c76599ab5296aeb0736a9363dc503197cdbc2a3"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/blasen.webp",
+   "s": 15650,
+   "h": "7d0aa141e53d3531d98d2277671aebfaf73db5dd1d600f83a36adefb1ed0203f"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/bohnen.webp",
+   "s": 15016,
+   "h": "5a07187dfb1e92885c79c62d5744f26b4acd40f8278c2655bb04b9068924091f"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/brettspiel.webp",
+   "s": 17706,
+   "h": "76777c3558f413ee9bacb20846b86ad0f0fab6140419a556ad46965167222195"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/butter.webp",
+   "s": 12136,
+   "h": "c0a25bd24073165bcb2a4b652ee6197572ae6119727f9776e5a76eb9d423912b"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/chips.webp",
+   "s": 22922,
+   "h": "e3cfba6712a88ebe9b846958edf45f9743f7b9012774ba2ef9fe8c03e15003b7"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/comic.webp",
+   "s": 23210,
+   "h": "2181005179c666e71d8608868156e79fe5a573079db79a42cd631f7484bf1661"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/eier.webp",
+   "s": 11684,
+   "h": "6979ea1ebb71529c60b06338df4ad0ea0cbe5b2ecc5732b55035a22a52e09a48"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/eis.webp",
+   "s": 13272,
+   "h": "b12e81e3a3e56175f8e2b8cb798c1d083c66060a291ccf98813ba16a47664cae"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/erde.webp",
+   "s": 17854,
+   "h": "53ea2a993cbe9e0d9090300bf0ea6550ed7d6d9745ee7bc9202ae77fb67f1f6e"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/essig.webp",
+   "s": 16650,
+   "h": "b5e55e125ddf04b5cb8fc41728c9c434a84fb40ee03355c042db6b83375b9e60"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/farbe.webp",
+   "s": 20490,
+   "h": "6b1ccbd1c358ed1ccecf4b71957bbeee7538fe9bb8b716e934ba49aae20bf178"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/fisch.webp",
+   "s": 18258,
+   "h": "55998f52bbf671d2014c8c8844e1712c7f3c6d8e773d329de144e22a461fabdb"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/gewuerz.webp",
+   "s": 15562,
+   "h": "9d6debd58324fbb6716813b793b740eb2772c5509dbea7065f3db9c60b4fc058"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/gummi.webp",
+   "s": 26164,
+   "h": "2f53374a65693824425def3865c34eebe314b2cad06db2a14683130050c388d6"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/hack.webp",
+   "s": 15826,
+   "h": "e0f8d09ca8eb067ed24a66384e83f27923c1cea3bd7693d098f2446a7b023cc3"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/haehnchen.webp",
+   "s": 16520,
+   "h": "e87dbdc313d1c58df950d6a90b48223c49d9e3074a028602b524c49124b2ae51"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/hafer.webp",
+   "s": 14130,
+   "h": "ce0602c5fd5298c5dffbf10147e223d9d33b1b16e057f53fd848129b2e68410c"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/honig.webp",
+   "s": 16394,
+   "h": "620bd822f1f38f5cf0c4054bc29e1d09fc4399b899201a1a67261ce251692f87"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/hundefutter.webp",
+   "s": 17102,
+   "h": "bfb4a0624f7e3403cbe17ed9b4c794648787677f3dac530c02a199c4f37f0548"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/joghurt.webp",
+   "s": 14846,
+   "h": "5ac0d4e51216dabee7e236dcc831b1eac25c5a81f42c54f68ec09f31aa56ff39"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/kabel.webp",
+   "s": 20622,
+   "h": "1ebedb3872dcfa1d4db9463c2a9186c9e31bf66364c1816dd9f64594fd129324"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/kaese.webp",
+   "s": 15982,
+   "h": "45ae552db0ada124e776179226811657bdaf2784efda5bba238b03e48a60b11d"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/kaffee.webp",
+   "s": 15318,
+   "h": "1b4acad2cd2a17d041a2faa4f4f9fb49ae50b985fc014abaaaf3d37fc71295c2"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/kalender.webp",
+   "s": 14540,
+   "h": "9bc5e768124a1b6c7862118634a1dc9dcafea083baeb868cfb81264c5ed0d9b6"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/katzenfutter.webp",
+   "s": 15118,
+   "h": "3033347479a94db08812a430c85feff6e0782a71c878d95785b7f3f3db86c60b"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/kekse.webp",
+   "s": 17102,
+   "h": "dd7b511c54a55c86d66743df2026391e28ec7a83392718a0505d125ec79214fd"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/kerze.webp",
+   "s": 10734,
+   "h": "7d41b58738ec48d1ab3660f4d649951e2be4e7c0f28364ee3266875bcac35f25"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/klopapier.webp",
+   "s": 14726,
+   "h": "e6a6d5429f2f0c829407fa3efa015f0913c425ae7fe8478d860a1a67edeab984"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/kochheft.webp",
+   "s": 14720,
+   "h": "3883fdc217de884bfa7266c0983a1af8b9fcff840b559696c5b52f3728c9eef1"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/kohle.webp",
+   "s": 19624,
+   "h": "8903e464196132519627a600bce6fda44b2946ce40b1e60b35a571c4787ccfc3"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/kopfh.webp",
+   "s": 18898,
+   "h": "2725461fcb28c958f38b6f8e88761796a56203c4a4e937f342bb738890d2c42f"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/korn.webp",
+   "s": 18414,
+   "h": "7e8e29bd7533b88271fcccdf8896182e66c2942a0e0c7d3a7a4ef61406d24a4e"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/kratzer.webp",
+   "s": 18658,
+   "h": "01420361211d1c1f68f625e3a18537d27cb0dd83db072d2397600a38080425c0"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/lampe.webp",
+   "s": 15310,
+   "h": "122eb791a90b15efa5809e424294b4bd6a0a5741bfc55b9fed1e5aea961f3b15"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/likoer.webp",
+   "s": 15278,
+   "h": "3972bfcff97de8a5d00a521fe8ab96a42e9fbc485afdf14ba5589d1658069c49"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/limo.webp",
+   "s": 22246,
+   "h": "9380fdb68ab3338e166a428563523a6db7905074bb87da03b5e362aeb838156f"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/mais.webp",
+   "s": 19148,
+   "h": "550654f369976cc0a6a8e2b3e8d68e4ffad93f4e7a000e90c0e962491acc1f86"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/maus.webp",
+   "s": 15906,
+   "h": "0665de38f252473c3b00dc87fbe9c593bc31ba41c74301587338a6d8349d0851"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/mehl.webp",
+   "s": 17166,
+   "h": "94d191c45c7f34812c82feeddc70526e52acb315f4d78fd8555cddb0c6dd44af"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/milch.webp",
+   "s": 13586,
+   "h": "24cb8fd9bd444bd36c9043670ed481f065ca4d8b0dba1fc238f67c6e0487bd4f"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/mix.webp",
+   "s": 18902,
+   "h": "d7a23348c48b3905fff1490b50899d7cdeb9e1d40b462bbcb24709a5d6813531"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/muellsack.webp",
+   "s": 13056,
+   "h": "daf5b07fb73dd71969fad04f2e58a3cf58e4aaf6d06f8dc1a2ab8c6c9a830c5e"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/nudeln.webp",
+   "s": 17230,
+   "h": "8a9f7a559b32a3e019d803a6ed502568f0a448bf39fa4945e9931e7310b250f3"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/nuesse.webp",
+   "s": 17034,
+   "h": "eb5d576f7b10196e86ab00458ee4cce8bb5d74849ef608284c571c472ecb89da"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/oel.webp",
+   "s": 18398,
+   "h": "31733df2161f221617937351d24144ae192c144b72fd544793d52a062b5fe032"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/pizza.webp",
+   "s": 12326,
+   "h": "2ccd914bcf8f43c261fd8b9d5c8dd4556b59e759d1f7e944efd7da0561450b21"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/pommes.webp",
+   "s": 20012,
+   "h": "3d9ad70a31537e831fbfc932b5e1279610ff3c7471c8b21755f03ed22b7519e3"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/powerb.webp",
+   "s": 19634,
+   "h": "3ba786f113345595b406e433309dc70c3d655ce1e0e08ff25b732943cda3db00"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/radler.webp",
+   "s": 16604,
+   "h": "b8d91fb16b6f7af6ab29fec3aae10651f60a2fc8450a2fa29ece42b1c4e756ba"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/raetsel.webp",
+   "s": 17124,
+   "h": "d4c1a03933b417065b2e282948917ef19124c4a1709a827fa672f91f4be9aacc"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/reis.webp",
+   "s": 14128,
+   "h": "e283b7816d828c9310b1f922a888420df531ada5913dada3f4210cc0c955801a"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/saft.webp",
+   "s": 14614,
+   "h": "7ff100e7528335d56e9c4e34c0621553b45027b5f2fb57d970ac0a0fad5cc1fe"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/salz.webp",
+   "s": 13670,
+   "h": "718fe9c4dee97aa271dd4d87dc249e7e241091d8c98a1e0993f83eddc374111d"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/samen.webp",
+   "s": 15622,
+   "h": "799d3af317a82db968a3b4d609056da92185a62f325d5983f4e05c68921dbe30"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/sauce.webp",
+   "s": 17214,
+   "h": "d1d16b3c2404d12bc47b11b197a994496a4c2214c3b9cf5c267bba048a8e63ef"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/schinken.webp",
+   "s": 16284,
+   "h": "f0fa741cf644ad6376313eac17cf302ecf60453d25c563a068058ee76d1162c9"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/schirm.webp",
+   "s": 12498,
+   "h": "def98d5f82eec181798ed0ec7d4d83e4569abaf052b0660dd8d15c01655f846d"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/schoko.webp",
+   "s": 15878,
+   "h": "3c653e250cda0f1606e6b125ad54ab84b4b690448e37a4c30b5672c80dea929d"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/schrauben.webp",
+   "s": 25052,
+   "h": "f3fbff6f8da0e3ea41037226c95e598fcff6d0b878ac3157eba053825d520041"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/seife.webp",
+   "s": 15546,
+   "h": "24694ad77729744e5ae9310cd6ca3601b9e0faa8dc96500f516a9cb4e59bcd52"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/sekt.webp",
+   "s": 13868,
+   "h": "39829baf3c58c8f05f1c1b0e8cbbaefbe1473280e9e0ab58d2214096090b8b63"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/shampoo.webp",
+   "s": 16076,
+   "h": "56a4626d3f378cebe2f1d06a7ca419118ef1acfaff6749c29c939c917314ae5f"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/sonnencreme.webp",
+   "s": 15626,
+   "h": "b8ef079b799c7b3447ada7afd9f49b51b680afcb2e43bf7a332b107876e43953"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/spuelmittel.webp",
+   "s": 21036,
+   "h": "b9dc667e28dd9db5ca2f10636070d4b910c6f232929b7f2d3b4268c3464e8203"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/stick.webp",
+   "s": 21370,
+   "h": "8f6f547b392e786639086a13fab4a1c8c8c606b04cbefb8e211ba0dae224e44b"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/stifte.webp",
+   "s": 24596,
+   "h": "cbd3051e71f359ecd9ede0ea8b556c03e31a939434172a8e4e355a071a2304cb"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/suppe.webp",
+   "s": 15376,
+   "h": "1f1677f589553c95181a29df232008ded0bbdb722ed15bdc89981c99670bf544"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/tee.webp",
+   "s": 13910,
+   "h": "9dae5daa834ce90aea2092663e85680c29de440a5824ebbd2d97088ba10b170e"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/thun.webp",
+   "s": 15326,
+   "h": "0f3cd745955d4ace3000d54db907963858582812fa44deb3f75d417457462b10"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/tofu.webp",
+   "s": 14460,
+   "h": "ebc9aaa1668fe126f4da5d6d41127e8ff6b3f87b3a2b12fe6b76a6b37e2b09cf"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/tvheft.webp",
+   "s": 13534,
+   "h": "4f7b3a39627ff1917ed1e09aacd004f0d3fba5b44fa8eb6e17079813ea5cb693"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/wasser.webp",
+   "s": 16292,
+   "h": "1c56ce12754a559584c72f7b58e32fd4d9079f0a84ff64871bd8865e68a7af22"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/wein.webp",
+   "s": 14944,
+   "h": "7098f2ff8e5d327346a6c6db657edcaaa7f10e0a68ed82b9f47356e66b2d468f"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/wurst.webp",
+   "s": 17292,
+   "h": "fd06608bd6adcc0278067f2454f44eb705cbfe7972e45e78807af5f6d430e9e8"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/zahnpasta.webp",
+   "s": 16292,
+   "h": "cacaf56664c5d9987bce7c915398d8f438fb4f06fabe7592b6b4d2e7e26ed513"
+  },
+  {
+   "p": "anmacha-markthalle/assets/waren/zeitung.webp",
+   "s": 12598,
+   "h": "ebae9be6ac8282dc7d2db19a51a64733b14524355e314c52a786e00e216b8ef3"
+  },
+  {
    "p": "anmacha-markthalle/card.jpg",
-   "s": 43827,
-   "h": "83a41098d7101a24c58e90c38268dce2525078b2fa15dbc96e5c7ca10d3d185c"
+   "s": 114562,
+   "h": "6fc30d41db3f22a035985eaf8c2daeb957added86ec7bf6e5ecaae117fb1c68a"
   },
   {
    "p": "anmacha-markthalle/data.js",
-   "s": 31926,
-   "h": "56825b129ef4094a5ebcf646bb2f181c84fb009adba061f884fd2a3bb30b97c9"
+   "s": 33222,
+   "h": "823f7ec2b3999cb2df40f1a5ab119b8fcbc6c90e78cd58c7f34db970d7ecc84f"
   },
   {
    "p": "anmacha-markthalle/extras.js",
-   "s": 18476,
-   "h": "3ff638da41ef0028b7d7b18ae73b520c8341e9018d56841ae47bd0b7c4716c9f"
+   "s": 25694,
+   "h": "adefe4c44549b571d0f4e3cbd152a567417c27bfdfb6afe2a03ef639b417e6f2"
   },
   {
    "p": "anmacha-markthalle/game.js",
-   "s": 118159,
-   "h": "214580d365510e9c3e8de060f05c1bfd84bea6a85c4be60f315e20290e8bc861"
+   "s": 124684,
+   "h": "cdfc92283b3ce444a1ebb7e936838fcc10c2e0b4b2d04bac55d5edb16ec97b60"
+  },
+  {
+   "p": "anmacha-markthalle/gfx.js",
+   "s": 29152,
+   "h": "1846fa2f39c53e5125b64374161a726be2b9cf75a2bcaa2abef864f7a412948d"
   },
   {
    "p": "anmacha-markthalle/index.html",
-   "s": 41546,
-   "h": "0c92908dbbec204d2b3ae4d8637b190bd570d126dc2850bf1ee79dbbd866a455"
+   "s": 41815,
+   "h": "32d9b56f80ac8cd22cd7b98ae2f58ad12473081ae0ba4db7c44d8cdbced58ee9"
   },
   {
    "p": "anmacha-markthalle/logo.svg",
-   "s": 1717,
-   "h": "93611822b629b69d04298fdf494d22da9c176012f4526e04c7bb463342053187"
+   "s": 616,
+   "h": "2bbb08a8818b3eb7818347554cd3954ad811497b810d2cc6b3d9e5f3ea4e1cbc"
   },
   {
    "p": "anmacha-markthalle/manifest.webmanifest",
    "s": 780,
-   "h": "6b79c5adedabd8766c1ee5cceeb4f0400518e6cbef48e95c0af25e410b26dcfc"
+   "h": "834378dd40a1630b16a29058effda886233bad7b6fcfadadea3dae58b3ea137c"
   },
   {
    "p": "anmacha-markthalle/menu.js",
-   "s": 8303,
-   "h": "43ba480e59dabd956165ff453eba6e11eb5d217e680803c66c70b0e354f24229"
+   "s": 8688,
+   "h": "25f5a236489f60ca6125635abea6e602dcdf1e5146cc2f3d1d2583d0f63dd5be"
   },
   {
    "p": "anmacha-markthalle/nav.js",
@@ -6928,9 +8283,14 @@
    "h": "7dc53951e28825484a8e94e28ccca36d2e2855be41e480da6f527d518afeffcf"
   },
   {
+   "p": "anmacha-markthalle/plus.js",
+   "s": 23516,
+   "h": "a4a77e25345f65ad355ddb1acd9967cee41155f89955d82896101f8e83054f3e"
+  },
+  {
    "p": "anmacha-markthalle/sim.js",
-   "s": 103743,
-   "h": "663359afb64e891cb0e9a16378a4dcfd110ee367cb0aee04372c673f0be05072"
+   "s": 105054,
+   "h": "6945ae81631d0dbc47a507c576eaea70a95195623a961d0c70b381e91694709a"
   },
   {
    "p": "anmacha-markthalle/sw.js",
@@ -6939,13 +8299,28 @@
   },
   {
    "p": "anmacha-markthalle/tiktok.js",
-   "s": 21009,
-   "h": "26512cd199e35f3cd122b33615f5806a1f11a594a6d932de7ecdd866cbd601c1"
+   "s": 23724,
+   "h": "2edbb6149e6d018d920ef5a177d83ab2c6a12d5a3c3bea64ed082cd250f50737"
+  },
+  {
+   "p": "anmacha-markthalle/ui.css",
+   "s": 22293,
+   "h": "427053422d4d65e161fe484728316b03e76e717fa299a7ebaa8b9a0b3bfc1ff7"
+  },
+  {
+   "p": "anmacha-markthalle/ui.js",
+   "s": 4197,
+   "h": "27154ffeebfc254724f45cf6cdffe04215f934fd047bb9947e1010ee9933d80d"
   },
   {
    "p": "anmacha-markthalle/view3d.js",
-   "s": 94289,
-   "h": "dc7f5b1b4f48046ab3eb58a3b24547a79997a767b2ba12f7477997f299473cc8"
+   "s": 111259,
+   "h": "48bcf39ba2376ef915f8ae953cd75efe01ee7c8e46fca2d56a8b2ed6fbf03af7"
+  },
+  {
+   "p": "anmacha-markthalle/waren.js",
+   "s": 2336,
+   "h": "f3424f9cfe87a40a4d5cb7fbd4ef5e59bc392835082120fb8056d5ec76576da6"
   },
   {
    "p": "anmacha-memory/card.jpg",
@@ -16454,8 +17829,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/battleview.js",
-   "s": 47789,
-   "h": "27005fb838d03208fc5f7d6102fcc0d74a243f9ca32537c120366c9913b0cb1a"
+   "s": 48863,
+   "h": "57339102376c15d30f5045f0000e49895fc2ec85fbb27698009eb658f7f1e4e6"
   },
   {
    "p": "anmacha-quest-rpg/js/bau.js",
@@ -16479,8 +17854,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/data.js",
-   "s": 55275,
-   "h": "cc5a8e5ff95b22fb0b9385b9b2fe181627894ff58961352f94ca55e7b99685cc"
+   "s": 56839,
+   "h": "883f54366f43b3e61815bc092ff942260175acd9bcb337bce5f56799a067f235"
   },
   {
    "p": "anmacha-quest-rpg/js/echtzeit.js",
@@ -16554,13 +17929,13 @@
   },
   {
    "p": "anmacha-quest-rpg/js/logic.js",
-   "s": 26792,
-   "h": "21b9ee289f1c36de30885eef5886848b4339311a4af1c06b912ed10502719265"
+   "s": 28769,
+   "h": "60edf821ed7f494d0f0354b51761268721fec04fd0de27496e9051fdad5081d8"
   },
   {
    "p": "anmacha-quest-rpg/js/main.js",
-   "s": 33974,
-   "h": "dbec98e7d129b0e48dadb2384f913d4369e71bc71c40d9b985c287e403d7b51d"
+   "s": 34333,
+   "h": "1cc22fb5779084dd961ce68fb37396a43373fb98ce546fff76f21deaeadeb2c0"
   },
   {
    "p": "anmacha-quest-rpg/js/minikarte.js",
@@ -16654,8 +18029,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/ui.js",
-   "s": 53969,
-   "h": "ffb4a73a4e63ddb7791c98d9258633d17a3f113331b555cae8ba842ee1eb33d6"
+   "s": 55904,
+   "h": "3d41c5a91cf19606cf877ad51885a75cec20019dfb2142ad59e7d1d5b16a54ca"
   },
   {
    "p": "anmacha-quest-rpg/js/unsinn.js",
@@ -16679,8 +18054,8 @@
   },
   {
    "p": "anmacha-quest-rpg/style.css",
-   "s": 51520,
-   "h": "4b6c958c0f03e4e705b906fca2df3b05e346014e2d3d09283beeaeac796f6a9c"
+   "s": 52034,
+   "h": "64df409c3a73ede3b284058b5a6b96dffaeceabe3ae087684bb9031a2de0d904"
   },
   {
    "p": "anmacha-quest-rpg/sw.js",
@@ -25494,8 +26869,8 @@
   },
   {
    "p": "games.js",
-   "s": 57665,
-   "h": "383190303674021dde2a1dbb29b7d66c884642eefed4943eeb82d8f34634c59f"
+   "s": 57989,
+   "h": "6091ce8903e1931a9efe797d47466df5d98c9c839c7f53898d072f4961d7ed10"
   },
   {
    "p": "groove-arena/assets3d/ava/f-a-brille.glb",
@@ -26544,8 +27919,8 @@
   },
   {
    "p": "guides/anmacha-markthalle.json",
-   "s": 33439,
-   "h": "419e4998d48b4fcf4734ee3c1d8ac3d5cdc15ab8a55e4b5ac68328e0617579f7"
+   "s": 37857,
+   "h": "40d9c830e19d3a644f8f11bd7a3e411e1eca670d8d4ff30ff1b0fc8061aae0f0"
   },
   {
    "p": "guides/anmacha-memory.json",
@@ -26564,8 +27939,8 @@
   },
   {
    "p": "guides/anmacha-quest-rpg.json",
-   "s": 61173,
-   "h": "04967d0ff3714d67dea4533189106f52c9a969ba6b562c94c7e057195f06ab01"
+   "s": 62574,
+   "h": "ccd2a1136bf7c9f42e0e5a9304a231ed5341b07aa9b4d8a98d0286286f4c9536"
   },
   {
    "p": "guides/anmacha-quiz.json",
@@ -26809,8 +28184,8 @@
   },
   {
    "p": "guides/ricorewi-world.json",
-   "s": 96400,
-   "h": "738e56cfd3c75f89ef53461277e65e8acd15c72c8cf25e169e3c1e3cc01ead83"
+   "s": 100161,
+   "h": "5e0a7f0aaab9a23c41975919b99152ce3450c5f8a1e3ec6c82bfa0ec8d8d2c17"
   },
   {
    "p": "guides/riftzone.json",
@@ -37224,8 +38599,8 @@
   },
   {
    "p": "ricorewi-world/assets/keyart.jpg",
-   "s": 389713,
-   "h": "b410e41e5680208948ddf33f48c81d15d5bc2f2805479a4dd54ee52f0ac83a56"
+   "s": 240242,
+   "h": "ece0a93a5759f29a403bbeccd458f9bfd22cd13bf36812cc1993be76ead0a4fc"
   },
   {
    "p": "ricorewi-world/assets/led/aufklaerung.webp",
@@ -39959,8 +41334,8 @@
   },
   {
    "p": "ricorewi-world/card.jpg",
-   "s": 127197,
-   "h": "692ab93d3ef75b64a19da4913a35558c6e2a09bc207a8984d72e08945bb9d2ea"
+   "s": 102715,
+   "h": "8e83d8b178849a514b0d6bd671e061c73c9f5bb62c5675b7f1a55dfe9066229d"
   },
   {
    "p": "ricorewi-world/data/kollision.json",
@@ -40013,14 +41388,19 @@
    "h": "8043d7ebddc8cf84192faed852abdbf6d319d082dfb8dbed7aa5056ace7abb41"
   },
   {
+   "p": "ricorewi-world/haupt.css",
+   "s": 15990,
+   "h": "da75b0fc221beffc791f30406959c10ea68a9f60212f17a98dc55fa8bf34b4ba"
+  },
+  {
    "p": "ricorewi-world/index.html",
-   "s": 43840,
-   "h": "f46e938ac7060cc5da93de8ac9486c4d1ddec4327f586cd86ac31e9465c11ad1"
+   "s": 44084,
+   "h": "6079cc9dfa31e39b2ebc9ee79db226e4f45042b4fc4483d31ed242bdcd6f06f9"
   },
   {
    "p": "ricorewi-world/js/action.js",
-   "s": 77737,
-   "h": "9ebc697cedc244db08528a1ad27a35fec7941de04dd27ac97bb6997906af0995"
+   "s": 79778,
+   "h": "7ac1789b216e69fe20e81f1ce46207f2d1cab1b756a3b6c8d7180b2280b68615"
   },
   {
    "p": "ricorewi-world/js/bau.js",
@@ -40069,8 +41449,8 @@
   },
   {
    "p": "ricorewi-world/js/districts.js",
-   "s": 44259,
-   "h": "1a70638fdb485c649d7452db5a2a5469ba3ddb7ddf9d4eb3beb1f0ef4e6fbe66"
+   "s": 44286,
+   "h": "8d1b4c53302841a0d38a1f88776a433794ae8731cfbe62fb5e8a258d2abee27c"
   },
   {
    "p": "ricorewi-world/js/dumm.js",
@@ -40099,8 +41479,8 @@
   },
   {
    "p": "ricorewi-world/js/fahr.js",
-   "s": 11364,
-   "h": "c23a051a911158f85b28ff8dbfc3f175dd6fb73eaec9a8f6d175f05f89498c0d"
+   "s": 11588,
+   "h": "55edd9ad008df4caa2775de334060952a47729d4204834915981788356c5e029"
   },
   {
    "p": "ricorewi-world/js/fest.js",
@@ -40134,8 +41514,8 @@
   },
   {
    "p": "ricorewi-world/js/game.js",
-   "s": 148576,
-   "h": "f1ab80aaca64e278cc330b70013f8d428dffdf4f3b58df8420f2e6e52122740d"
+   "s": 146803,
+   "h": "5ef87449603faf1921c7c36c174744294196accd6c5f58db6670ab5780ba8bcf"
   },
   {
    "p": "ricorewi-world/js/gang.js",
@@ -40168,6 +41548,11 @@
    "h": "2b2ac125bff45b5f5fc6f09bd3437a84916f044e6d92ae774c546626749f3644"
   },
   {
+   "p": "ricorewi-world/js/haupt.js",
+   "s": 3936,
+   "h": "50deb0b380f2adf5f5c9679ba63a92644477faa18a1298c438cf22d4e88e7949"
+  },
+  {
    "p": "ricorewi-world/js/icons.js",
    "s": 36207,
    "h": "551f7053ae902c158fc1f2f3290d7dc778be2a367b773a0a777ff35d5cbbd41f"
@@ -40196,6 +41581,11 @@
    "p": "ricorewi-world/js/karriere.js",
    "s": 39604,
    "h": "6f47bfb40bdd97e73373dd2d2d202c7eafc2b4bd1ce1c9634fad9dd4b0cae6c3"
+  },
+  {
+   "p": "ricorewi-world/js/karte.js",
+   "s": 17164,
+   "h": "c2d419dec21071a15d00949e7410e134d6cc2727d24a2a9820b4a467dd547ef1"
   },
   {
    "p": "ricorewi-world/js/kino.js",
@@ -40249,8 +41639,8 @@
   },
   {
    "p": "ricorewi-world/js/livecity.js",
-   "s": 29475,
-   "h": "ee34ad983de99047b43a1f2bf12f2f5038cadea0bceae36bcb317a2e6a8e2562"
+   "s": 29438,
+   "h": "a201035e3e45612b310c7ca9c1b7a2017b309f4a17707acca5d9ba29797148c0"
   },
   {
    "p": "ricorewi-world/js/macht.js",
@@ -40269,8 +41659,13 @@
   },
   {
    "p": "ricorewi-world/js/next.js",
-   "s": 23082,
-   "h": "e0e3e8ec42dfaf37bd93390a27a1db014ef7b96c79815ab6231ab5f75b878bbf"
+   "s": 23458,
+   "h": "f4abd691e1d264677584d963d7bba3fe1dc127bd13199bbd698b69d62156ce0c"
+  },
+  {
+   "p": "ricorewi-world/js/nord.js",
+   "s": 56997,
+   "h": "d0bd060863c80e44af97f993134c2c0c4942ca5c9ebb769c9955218a96c41fba"
   },
   {
    "p": "ricorewi-world/js/objmesh.js",
@@ -40348,6 +41743,11 @@
    "h": "c015493f02fe6dcca3400e653be2a768311758b6f2423d3fa879e3cc5d0ebb96"
   },
   {
+   "p": "ricorewi-world/js/rennen.js",
+   "s": 15937,
+   "h": "e1d5852a68ee02048babe1f36b15ebe8eaa3ff171ce2d7156f0f70a375ae0403"
+  },
+  {
    "p": "ricorewi-world/js/ruhe.js",
    "s": 4168,
    "h": "d58f22d4659c8a7caa56996859c0772fecc7848bdaba006848427e7bc443b770"
@@ -40394,8 +41794,8 @@
   },
   {
    "p": "ricorewi-world/js/stadt.js",
-   "s": 60423,
-   "h": "bdda27ac464e1bcf7afdedba31896670145da3ae34b353942a824e904145522b"
+   "s": 61632,
+   "h": "be5fa8d87e334f3a58ae421ef14801ba187be908f3bf725aa2bb5afb9f3c6436"
   },
   {
    "p": "ricorewi-world/js/stil.js",
@@ -40459,8 +41859,8 @@
   },
   {
    "p": "ricorewi-world/js/ui.js",
-   "s": 10384,
-   "h": "62cac1894195bd4f01d1a43836ffede0cb48b470ddce8808ea35ec688dd6a486"
+   "s": 10439,
+   "h": "5bf423737610086adc72e6ba9460c892473fda361cff65aac18255074610523c"
   },
   {
    "p": "ricorewi-world/js/umgang.js",
@@ -40494,8 +41894,8 @@
   },
   {
    "p": "ricorewi-world/js/world.js",
-   "s": 157530,
-   "h": "0045d90ecf8fa0e7a188e7d118a4eba8aa52f8ae6f63a1ab812ea813ab25e4db"
+   "s": 161729,
+   "h": "8dc939a5debde0292afdd7807af43f6ce9da1871b89348515b30f9b2e8223c0f"
   },
   {
    "p": "ricorewi-world/js/wucht.js",
@@ -45929,8 +47329,8 @@
   },
   {
    "p": "sync/catalog.json",
-   "s": 245040,
-   "h": "3dd973e5c869580c642f0a7879d6d681dbee821ddea1e5fd9e8c50106c18db3d"
+   "s": 245366,
+   "h": "95b5b175654b6dc7b992d5772899f7d7b03f171ca9a326532fd7fcfde16edb19"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
@@ -48879,8 +50279,8 @@
   },
   {
    "p": "thumbs/anmacha-markthalle.webp",
-   "s": 15258,
-   "h": "e784d7c587a64b7467841a5d60656480274ef77a1dab65555713672132e7638c"
+   "s": 28912,
+   "h": "65fe2eee15820cfe94d83f80214228a670e0a03524654a6f27acef2717d84cd2"
   },
   {
    "p": "thumbs/anmacha-memory.webp",
@@ -49109,8 +50509,8 @@
   },
   {
    "p": "thumbs/ricorewi-world.webp",
-   "s": 90422,
-   "h": "efa34e3d444daeba0713046660c56dea3dba5d41dbed12c8415e66b594541826"
+   "s": 29896,
+   "h": "3c03276ed642c1994c52b5ee5dd73a339ab9b71786c45fde27b5a8874cc4f509"
   },
   {
    "p": "thumbs/riftzone.webp",
@@ -49160,7 +50560,7 @@
   {
    "p": "thumbs/thumbs.js",
    "s": 2201,
-   "h": "b3309377a436b162f988d3f58177108a31546a1c0b815ecfdf372588e683c3f7"
+   "h": "e8e9811024e3c2a971e4ed2703053a7a52c7e28f416d31afa23abe22f17383ad"
   },
   {
    "p": "thumbs/tortenschlacht.webp",
