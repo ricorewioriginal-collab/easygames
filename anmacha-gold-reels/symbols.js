@@ -197,7 +197,8 @@
   function labelled(g, e, label) {
     g.fillStyle = rg(g, 100, 92, 10, 96, 'rgba(255,255,255,.35)', 'rgba(255,255,255,0)'); g.beginPath(); g.arc(100, 92, 92, 0, 7); g.fill();
     const k = G.CasinoSymbols.EMOJI_ART && G.CasinoSymbols.EMOJI_ART[e];
-    if (k) { g.save(); g.translate(100, 80); g.scale(.74, .74); g.translate(-100, -100); ART[k](g); g.restore(); }
+    if (IMG[IMG_EMOJI[e]]) { g.save(); g.translate(100, 78); g.scale(.78, .78); g.translate(-100, -100); pic(g, IMG_EMOJI[e]); g.restore(); }
+    else if (k) { g.save(); g.translate(100, 80); g.scale(.74, .74); g.translate(-100, -100); ART[k](g); g.restore(); }
     else { g.save(); g.translate(100, 84); g.scale(.82, .82); g.translate(-100, -108); emoji(g, e, 132); g.restore(); }
     text(g, label, 100, 168, label.length > 5 ? 30 : 38, gold(g, 148, 188), '#2a0a00', 8, true);
   }
@@ -205,9 +206,16 @@
   function shade(hex, f) { const n = parseInt(hex.slice(1), 16); let r = n >> 16, gg = (n >> 8) & 255, b = n & 255; const t = f < 0 ? 0 : 255, p = Math.abs(f); r = Math.round((t - r) * p) + r; gg = Math.round((t - gg) * p) + gg; b = Math.round((t - b) * p) + b; return '#' + ((1 << 24) + (r << 16) + (gg << 8) + b).toString(16).slice(1); }
   function emoji(g, e, size) { g.font = size + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 10; g.shadowOffsetY = 6; g.fillText(e, 100, 108); g.shadowColor = 'transparent'; }
 
-  // Nur die Zeichnung (transparent) in ein 200er-Raster
+  // Gemalte Symbole (sym/*.webp, 200×200, freigestellt): ersetzen die Zeichnung, sobald geladen
+  const IMG = {}, IMG_ART = { seven: 'seven', bell: 'bell', diamond: 'diamond', crown: 'crown', clover: 'clover', cherry: 'cherry', grapes: 'grapes', melon: 'melon', lemon: 'lemon', orange: 'orange', plum: 'plum', chest: 'chest', book: 'book', A: 'A', K: 'K', Q: 'Q', J: 'J', 10: '10', star: 'star', ring: 'ring', scepter: 'scepter', wild: 'wild', bonus: 'bonus' };
+  const IMG_EMOJI = { '🏮': 'lantern', '🐉': 'dragon', '🐯': 'tiger', '💰': 'moneybag', '🦅': 'eagle', '🐈‍⬛': 'bastet', '🐺': 'wolfp', '🌙': 'moon', '🔮': 'crystalball', '☠️': 'pirate' };
+  const ready = typeof Image === 'undefined' ? Promise.resolve() : Promise.all([...new Set([...Object.values(IMG_ART), ...Object.values(IMG_EMOJI)])].map(n => new Promise(r => { const im = new Image(); im.onload = () => { IMG[n] = im; r(); }; im.onerror = () => r(); im.src = 'sym/' + n + '.webp'; })));
+  function pic(g, n) { const im = n && IMG[n]; if (!im) return false; g.drawImage(im, 0, 0, 200, 200); return true; }
+  // Nur die Zeichnung (transparent) in ein 200er-Raster; true = gemaltes Bild
   function drawArt(g, art, extra) {
     if (!art) return;
+    if (pic(g, IMG_ART[art])) return true;
+    if (art.startsWith('emoji:') && pic(g, IMG_EMOJI[art.slice(6)])) return true;
     if (art.startsWith('emoji:')) { const k = G.CasinoSymbols.EMOJI_ART && G.CasinoSymbols.EMOJI_ART[art.slice(6)]; return k ? ART[k](g, extra) : emoji(g, art.slice(6), 132); }
     if (art.startsWith('ew:')) return labelled(g, art.slice(3), 'WILD');
     if (art.startsWith('eb:')) { const [e, t] = art.slice(3).split('|'); return labelled(g, e, t || 'BONUS'); }
@@ -236,14 +244,15 @@
     g.restore();
     if (art && art !== 'blank') {
       // Zeichnung auf eigene Ebene
-      const [A, ga] = layer('a', size); ga.scale(size / 200, size / 200); ga.translate(100, 100); ga.scale(.9, .9); ga.translate(-100, -100); drawArt(ga, art, opt.val);
+      const [A, ga] = layer('a', size); ga.scale(size / 200, size / 200); ga.translate(100, 100); ga.scale(.9, .9); ga.translate(-100, -100); const painted = drawArt(ga, art, opt.val) === true;
       // Silhouette für Kontur
       const [B, gb] = layer('b', size); gb.drawImage(A, 0, 0); gb.globalCompositeOperation = 'source-in'; gb.fillStyle = '#000'; gb.fillRect(0, 0, size, size);
       const o = Math.max(1.5, size * 0.016);
       g.save(); g.shadowColor = 'rgba(0,0,0,.85)'; g.shadowBlur = size * 0.07; g.shadowOffsetY = size * 0.035; g.globalAlpha = .9; g.drawImage(B, 0, 0); g.restore();
-      g.save(); g.globalAlpha = .9; for (let i = 0; i < 8; i++) { const an = i * Math.PI / 4; g.drawImage(B, Math.cos(an) * o, Math.sin(an) * o); } g.restore();
+      if (!painted) { g.save(); g.globalAlpha = .9; for (let i = 0; i < 8; i++) { const an = i * Math.PI / 4; g.drawImage(B, Math.cos(an) * o, Math.sin(an) * o); } g.restore(); }
       if (opt.hot) { g.save(); g.shadowColor = theme.a; g.shadowBlur = size * 0.12; g.drawImage(A, 0, 0); g.restore(); }
       g.drawImage(A, 0, 0);
+      if (painted) { g.restore(); return; }
       // Glanz oben, Tiefe unten, Lichtkante
       const [D, gd] = layer('d', size); gd.drawImage(A, 0, 0); gd.globalCompositeOperation = 'source-atop';
       const q = gd.createLinearGradient(0, size * .08, 0, size * .92); q.addColorStop(0, 'rgba(255,255,255,.5)'); q.addColorStop(.36, 'rgba(255,255,255,.1)'); q.addColorStop(.5, 'rgba(255,255,255,0)'); q.addColorStop(.62, 'rgba(0,0,0,0)'); q.addColorStop(1, 'rgba(0,0,0,.42)');
@@ -257,5 +266,5 @@
   }
   function hexA(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; }
 
-  G.CasinoSymbols = { ART, drawArt, tile, paintTile, text, rr, lg, rg, gold, star, hexA, shade, FONT };
+  G.CasinoSymbols = { ART, drawArt, ready, IMG, tile, paintTile, text, rr, lg, rg, gold, star, hexA, shade, FONT };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

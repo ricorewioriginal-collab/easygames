@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "25989b141c97",
- "generated": "2027-01-02T06:09:20+00:00",
+ "version": "3717dfd2aa85",
+ "generated": "2027-01-02T06:50:30+00:00",
  "commit": null,
  "pinned": false,
  "entry": "index.html",
@@ -2348,9 +2348,39 @@
    "h": "cb04aff0d22a511490b81e43fbd88e4915a9460e51ad3ae1efea062b146d3525"
   },
   {
+   "p": "aeru/assets/ui/baum.webp",
+   "s": 18726,
+   "h": "1b9d8fb23e914debee1b1c548698472f98c4d5f2227ad53aa3c66e7c915ad638"
+  },
+  {
+   "p": "aeru/assets/ui/bombe.webp",
+   "s": 9496,
+   "h": "a1a2d0577e028dc0feddbc48a15d0bf7d16927290ab719389059e1d38d8bee6d"
+  },
+  {
    "p": "aeru/assets/ui/borka.webp",
    "s": 10578,
    "h": "0de8559a313b0269af8728dfc85ea5b9cf7cebaddd55e0c841b769f0912eedd6"
+  },
+  {
+   "p": "aeru/assets/ui/edelstein.webp",
+   "s": 12014,
+   "h": "99fca32df17f177acbf44d30722f3c424522457507505bacc12332349994017c"
+  },
+  {
+   "p": "aeru/assets/ui/kristalle.webp",
+   "s": 11584,
+   "h": "290be841dfb1cb7204f463697be91633e6ecfbb1472755052f52a69e64975b95"
+  },
+  {
+   "p": "aeru/assets/ui/laterne.webp",
+   "s": 11100,
+   "h": "8087f55020c7878cc080af93f64b4047dd5951b8d5f3079f97f73e0da14de23d"
+  },
+  {
+   "p": "aeru/assets/ui/leiste.webp",
+   "s": 18906,
+   "h": "ab819eac5b15b9f91dd3c16baa84a7a7b4e8ec2a632e38a19f7e81cdf801cb75"
   },
   {
    "p": "aeru/assets/ui/mira.webp",
@@ -2363,9 +2393,24 @@
    "h": "00d1d8829db5886a71eac90c814e99a468f16cad904958f66d7a5d51aceb0eaf"
   },
   {
+   "p": "aeru/assets/ui/rahmen.webp",
+   "s": 35304,
+   "h": "80651b4c8f344c71d0ce1c5ac5abd75332861e6a3cfc072521e3ad92847f1fff"
+  },
+  {
    "p": "aeru/assets/ui/sirrah.webp",
    "s": 10432,
    "h": "8b11fd4f3e4e37e3ba7c2236ead0338695b6598929e5b95ec73c8763b6de620c"
+  },
+  {
+   "p": "aeru/assets/ui/sternring.webp",
+   "s": 19620,
+   "h": "701c64a4d7fd61cabbfae4758b71dff098d78ac144ca261f4b4ba3d551fd7777"
+  },
+  {
+   "p": "aeru/assets/ui/truhe.webp",
+   "s": 13372,
+   "h": "b7e83ff421717fad7180091917c3ad7c66086dae827bbfc94b47dd643e597cdf"
   },
   {
    "p": "aeru/card.png",
@@ -2374,8 +2419,8 @@
   },
   {
    "p": "aeru/index.html",
-   "s": 9586,
-   "h": "1529c9ae9993151ead3a0fe7ef6122f72eae6828073d49efde5429c2a34e82d9"
+   "s": 9468,
+   "h": "89178fc5b8932239c4c74af05bad5b0155595f2f4ff37f301332f492afb0b502"
   },
   {
    "p": "aeru/js/abenteuer.js",
@@ -2384,8 +2429,8 @@
   },
   {
    "p": "aeru/js/audio.js",
-   "s": 6236,
-   "h": "d1805dca3451cccf1006e41432cb8cf470c97260022a4237fa1391d466adf42c"
+   "s": 6252,
+   "h": "4a41fc6d5e13bfa9378f1a7b7b8a35d0050fe21d8b7fbd959b688f579cce5990"
   },
   {
    "p": "aeru/js/aufgaben.js",
@@ -2394,8 +2439,8 @@
   },
   {
    "p": "aeru/js/bau.js",
-   "s": 59806,
-   "h": "e47a5de55da5fa080cee1e16b0c805c4dcd88dc94018ab18a512489a95844983"
+   "s": 60132,
+   "h": "c1afb2db863a56a3b8c591a8785a7c9cc675575de7f8d27ab18f00610aa1177e"
   },
   {
    "p": "aeru/js/blatt.js",
@@ -2409,8 +2454,8 @@
   },
   {
    "p": "aeru/js/cam.js",
-   "s": 4913,
-   "h": "85de91d9be5e72d5edac8636e1c03189de651113bf2aaf157f09db90fb05fba1"
+   "s": 5036,
+   "h": "8bbde41fa20e2d49bd109d05a2957bb482ff1197b7c082b1ded3844c1d3a91ec"
   },
   {
    "p": "aeru/js/chronik.js",
@@ -2444,13 +2489,13 @@
   },
   {
    "p": "aeru/js/ents.js",
-   "s": 45446,
-   "h": "8f2b21b33fea5bed7f430b8f9499961b75f844f1bdedc5133861c1ee7ac07bc5"
+   "s": 45638,
+   "h": "ab869bbc7b3e873dea0c39aea607443c38f4a797c22e7c5aaef8d0dcec30fa5f"
   },
   {
    "p": "aeru/js/feind.js",
-   "s": 5641,
-   "h": "acb904a1c758d79d59b1e6562d1cb0ba8e893dea6b0d6fac737b54e3173e25d4"
+   "s": 5667,
+   "h": "a41c6ca8c386839f7ea78f51d2302e70637d6064ca9333dbddcd445e8a545c0b"
   },
   {
    "p": "aeru/js/fliegen.js",
@@ -2503,14 +2548,24 @@
    "h": "f72146fdda2ff8aa403aae23d3a9d46107e249cf066d0bfeacffe58489342403"
   },
   {
+   "p": "aeru/js/innen-daten.js",
+   "s": 31220,
+   "h": "21927c14787031fbb999804fa3453f582548227840ef02cc218ad92e894a0f42"
+  },
+  {
+   "p": "aeru/js/innen.js",
+   "s": 82623,
+   "h": "60e998060492f086bcd83dd24a7a307649d73217a4dbb065555ac7e65d5f92b9"
+  },
+  {
    "p": "aeru/js/input.js",
    "s": 8749,
    "h": "ace5b837cb2ac1f614ce3fe7569d83b9f6e1ac190d449c64bc21d4e5cae8e430"
   },
   {
    "p": "aeru/js/kampf.js",
-   "s": 34782,
-   "h": "17bf4ed5607d87a077cbc29e500bae21dddad4c3e7f94e6c0ebd204b0526bdbb"
+   "s": 34829,
+   "h": "1596a2134770fd4585ef3391b09ceabe47032c9d444d75ffaabc2926cbcdd294"
   },
   {
    "p": "aeru/js/kapitel2.js",
@@ -2519,13 +2574,18 @@
   },
   {
    "p": "aeru/js/karte.js",
-   "s": 19098,
-   "h": "6b1b47b62596f9b72c79edca502e62009579bdc1caa7de4d0c04a7fb33cba337"
+   "s": 20386,
+   "h": "f69dd9c0eb2926e9137acc0228e3ea9a2451a49596b1ca0db2fbf14059ca5261"
   },
   {
    "p": "aeru/js/kit.js",
    "s": 20617,
    "h": "6105231e3ea5080e11452c04c769c296d92e93fcd9de1f4b9fd6c6561cbedd08"
+  },
+  {
+   "p": "aeru/js/kleinod.js",
+   "s": 7051,
+   "h": "19571434b39d3a4987630876054d639f41539dfdfbb9cb38ade52498a74f5634"
   },
   {
    "p": "aeru/js/leben.js",
@@ -2539,8 +2599,8 @@
   },
   {
    "p": "aeru/js/main.js",
-   "s": 41084,
-   "h": "7dfaf75f85575b9701047908894c5d9445f040a76752040a121656be8f1f8c8e"
+   "s": 41811,
+   "h": "2a3d40acb1755dc54a5781fdff95f713a65346ca4e66e77e021a620dd1651049"
   },
   {
    "p": "aeru/js/mat.js",
@@ -2549,8 +2609,8 @@
   },
   {
    "p": "aeru/js/medina.js",
-   "s": 20690,
-   "h": "6aa9fac1b019234e83ae5823ed609aabce47bf74baaa966348b7ad0ede43dc52"
+   "s": 20715,
+   "h": "370ddddf8c23e61854aa6664e58ba964c77247e51dd980e9dad504c63d05d970"
   },
   {
    "p": "aeru/js/mehr.js",
@@ -2561,6 +2621,11 @@
    "p": "aeru/js/menu.js",
    "s": 8928,
    "h": "4fe52cbd0fd417cd083d2afbcb11c05d80b31e85606a89b32b42160617376e9e"
+  },
+  {
+   "p": "aeru/js/moebel.js",
+   "s": 27923,
+   "h": "8c8ff11cde7bd4e0aa514a03b41cc6fce49e2697b0fa98cf2eb45fb4912f2526"
   },
   {
    "p": "aeru/js/mon.js",
@@ -2576,6 +2641,11 @@
    "p": "aeru/js/raetsel.js",
    "s": 17128,
    "h": "e215651c4a4b96d8a9eb377d77a880c38a1f65d390c5aff8dc78c48f712e5fed"
+  },
+  {
+   "p": "aeru/js/raetsel2.js",
+   "s": 46593,
+   "h": "b9fc29a0610dd79582c636db0f93b049aba807424c81efa15206f122cca73085"
   },
   {
    "p": "aeru/js/rausch.js",
@@ -2604,8 +2674,8 @@
   },
   {
    "p": "aeru/js/riff.js",
-   "s": 28392,
-   "h": "b19821cf19d6d5e867f43d8b985f69940d5245d326080e33d8c5db8bf57a1c4f"
+   "s": 28440,
+   "h": "08fe6c0243be2d53c718e87edf8bddd86e1685dbdecf86bee23f6ddad4cd71ed"
   },
   {
    "p": "aeru/js/save.js",
@@ -2639,8 +2709,8 @@
   },
   {
    "p": "aeru/js/tasche.js",
-   "s": 36534,
-   "h": "96872d1ee043ca002f39d716a12a9aaf48125bd42f318c41bbbe3771d2aee50b"
+   "s": 44167,
+   "h": "c271ba9d12cfbb8f533bf13ebf8aef26c4992aeecd87b2801d544b68e64b0177"
   },
   {
    "p": "aeru/js/tauchen.js",
@@ -2659,8 +2729,8 @@
   },
   {
    "p": "aeru/js/ui.js",
-   "s": 11807,
-   "h": "49c1f6358dd7bb15302a0288129e69ba3ae6f9fc022e65c9fd3149d30c67eb53"
+   "s": 11982,
+   "h": "9bbe4fbb04407a911345932c01033b19509d220faaa8cdc478651b7a7c0e4255"
   },
   {
    "p": "aeru/js/wandel.js",
@@ -2674,13 +2744,13 @@
   },
   {
    "p": "aeru/js/world.js",
-   "s": 30636,
-   "h": "f371d592273c00500512cd67e0f169db6f76ba708d644c15552d007efa9b2fe1"
+   "s": 30685,
+   "h": "8c675ac1374e8555a528fc61f0f8d4e0f29de1c04579834a045ce0f69c43419e"
   },
   {
    "p": "aeru/js/zahnstadt.js",
-   "s": 25919,
-   "h": "87a5e924f1ac433f0a89ee1197703015e899dcc9e8133efe17ef8a7e597ffc48"
+   "s": 25944,
+   "h": "e3e33e4169113ba2ac01e4a1879930d8aa1d6661932fe2b1c05e64e5f0cd9866"
   },
   {
    "p": "aeru/manifest.webmanifest",
@@ -2694,8 +2764,8 @@
   },
   {
    "p": "aeru/style.css",
-   "s": 50593,
-   "h": "d0dbd7526eb3c28e724ee38d78bdba7c2f2bc2189b612cb753b6efa197034cce"
+   "s": 52363,
+   "h": "4a997396b57802f975f567fcf1dd8603d109980aa2bbd0fb681637cad277af5f"
   },
   {
    "p": "aeru/sw.js",
@@ -4484,8 +4554,13 @@
   },
   {
    "p": "anmacha-gold-reels/app.js",
-   "s": 28574,
-   "h": "b05a21ff956bd12aaf5901fc7870709e603a1ac6749275c0e42e73573abaa89b"
+   "s": 37737,
+   "h": "20f53fe201d664a1c6c881a1ca46b97085cf53db5c0ba7bf8f243fc5aaab010e"
+  },
+  {
+   "p": "anmacha-gold-reels/bonus.js",
+   "s": 2678,
+   "h": "25c81f39a1fb8849617fa859cf283c957b1eb95760b101eb66a5d37aee4b1770"
   },
   {
    "p": "anmacha-gold-reels/brand.js",
@@ -4499,8 +4574,8 @@
   },
   {
    "p": "anmacha-gold-reels/casino.css",
-   "s": 53870,
-   "h": "4ffbfceaa7249e8b06a986a1202d5882708b6c3d5e7e2bbd793969e10e1d1d46"
+   "s": 59705,
+   "h": "8adb69acab34686030cb6fc85f8e345aaadfc3e33b8bc7347c21085b86ca0795"
   },
   {
    "p": "anmacha-gold-reels/core.js",
@@ -4514,8 +4589,8 @@
   },
   {
    "p": "anmacha-gold-reels/index.html",
-   "s": 6583,
-   "h": "793bd94016db5e0fc47aedcd5339182e69d544ae32aa459459c34adbd8442349"
+   "s": 6652,
+   "h": "9c151fb8aada0ccbcf3987ce61402312156aa5f11961ae5fae210a0f970ae0c4"
   },
   {
    "p": "anmacha-gold-reels/levels.js",
@@ -4538,14 +4613,19 @@
    "h": "08a5fbf9c5fe6c328855e3e75596bc5c3e27483d2ad8df28e5708671af5277e4"
   },
   {
+   "p": "anmacha-gold-reels/missions.js",
+   "s": 6401,
+   "h": "6375343ee8aa8a1dd0458b17e026f8476be69560a908db41b6a2e5c0f0c67f8c"
+  },
+  {
    "p": "anmacha-gold-reels/music.js",
    "s": 16693,
    "h": "0d463980f871757511e943673e1ef59f87b5ec2f21c82e1f88460d183c2420fc"
   },
   {
    "p": "anmacha-gold-reels/overlay.js",
-   "s": 24336,
-   "h": "6fda9213f81b23260cbcf0b6c0259b7a971562f5f420fc60a5dded296360dedc"
+   "s": 24429,
+   "h": "02009ed8608f26ad8d4775640f225d3a37e24f0c12633441c3f116cb3a6171a7"
   },
   {
    "p": "anmacha-gold-reels/scenes.js",
@@ -4554,8 +4634,8 @@
   },
   {
    "p": "anmacha-gold-reels/slot3d.js",
-   "s": 66157,
-   "h": "bfa3c49944e8ac163c13a73addab8a43754ca6b3e159cd2848dd7e33d644727f"
+   "s": 66440,
+   "h": "def11b0e57591fdcded6e480d8dd0bb924b9d59a227b23e4bbd712c87ab2585c"
   },
   {
    "p": "anmacha-gold-reels/sw.js",
@@ -4563,9 +4643,179 @@
    "h": "43c51cc64dda17b48554eace755c3903710a361f7d88c31b8fa04d7fd11e40b9"
   },
   {
+   "p": "anmacha-gold-reels/sym/10.webp",
+   "s": 9958,
+   "h": "7770bb09e754163b020c5b5f9affd64f23ee40cc37f4ccf2a9e4a2e79c0771c0"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/A.webp",
+   "s": 7922,
+   "h": "917760b8481ee2f9980dca5c3c6268fdb943af4bc02fda0634c75635e6a409e3"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/J.webp",
+   "s": 6436,
+   "h": "be75bfdb8376dc94482a631f155e10776d567a29fbfd320352fc85757535e77f"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/K.webp",
+   "s": 8322,
+   "h": "402e8cba930c5f821b99ef3205eb777c97379ab7616b4ea73018523e2e268dc7"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/Q.webp",
+   "s": 9796,
+   "h": "442f781b6ae3c7e3c7d028b2cc97d19f72428f4583c68270f724f008f6e418f9"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/bar.webp",
+   "s": 11204,
+   "h": "478de6dceabf54096f3988795d557d613710c9af4a22f8b3c9822d47cb5556d1"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/bastet.webp",
+   "s": 11058,
+   "h": "3b822b0acf5c4577234f4e5352257143d52e3dfb2b03e23a8043bce1688475f5"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/bell.webp",
+   "s": 11036,
+   "h": "9c5bd467ab3924d8aaaba7318601c58fbdc352bedabfdc60266cc0d9a1279203"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/bonus.webp",
+   "s": 11736,
+   "h": "1e74bb3d906830fa14fb60f68ddef19efd9478770530458985bb5b9d46bc7166"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/book.webp",
+   "s": 13508,
+   "h": "ee0f830cba2ff069f4677f56fb4b20141fa8c4ffcf9f1ba82290fd04d51a5f93"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/cherry.webp",
+   "s": 10738,
+   "h": "1c7255a163de11662528aed0d4af596adaeb5246c6ea50e62243b3ddad678828"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/chest.webp",
+   "s": 14214,
+   "h": "bb800495422a69a2a997bd8c37abf9fcc63244cec5336ce56c6f35e1a82aebd1"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/clover.webp",
+   "s": 12406,
+   "h": "7424ce1fda35235249301d60047b1f45c47c5907334de1931ea5ec968155321a"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/crown.webp",
+   "s": 12218,
+   "h": "bd23c92e7f721144d869020c72654f05d97f076d5a4f4660ce70043a0b490da5"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/crystalball.webp",
+   "s": 12576,
+   "h": "94fb2c8758929f65a7b1055c845b4031d38bc283d15319a81900a247f602f297"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/diamond.webp",
+   "s": 10172,
+   "h": "2f44c6f3fe03425102c83fc07b588a92a69afbf2953c0ba16629d4c915b2b9f7"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/dragon.webp",
+   "s": 11648,
+   "h": "ed8cd3a73be00216254b2728a72c1a35ed791501a99ada4abbb51743aa0be7f6"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/eagle.webp",
+   "s": 10548,
+   "h": "308397050534225067e9ef9c5222294122cec664a7a3a98f5145816a413ea156"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/grapes.webp",
+   "s": 11404,
+   "h": "061a45228942ed4e0da414d809992b910c721961a7413d37fe5748943444d441"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/lantern.webp",
+   "s": 8680,
+   "h": "5c7c50502d27fa154dbaa5c7d23bd07c78b57739bfb7b622617a7eef7449e927"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/lemon.webp",
+   "s": 11846,
+   "h": "9b263fd97d1e2bac6e0fdfbbc27e56ae2a952e8ac5394d728924b05f2cf0bf09"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/melon.webp",
+   "s": 9202,
+   "h": "033c0da06ece838b3eecae88604d09f8bb2eeb43c3cafb3fd37c18527ed201c4"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/moneybag.webp",
+   "s": 11370,
+   "h": "94df109ac952a3178f7fc230fd8a3b311c53ed3cdf406cf2054242f5fc291ede"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/moon.webp",
+   "s": 7294,
+   "h": "da4622f02a75141fb855bbee620822cb1be501a41ed21b74b1e43c88825e2981"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/orange.webp",
+   "s": 11116,
+   "h": "9e6a937374cd7a7167b87033aaf96f6bf423b2da389568e9dbec97685b6d4b97"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/pirate.webp",
+   "s": 10720,
+   "h": "ad1a5766c8c788041a8f27486dc7d9ffba91f0debecd9d344b1a96dcff6c0fdc"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/plum.webp",
+   "s": 9794,
+   "h": "7478ce689de63c5e24bb15c1bf15dea26feecc5ddc7cffe56d02f141cd13b39a"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/ring.webp",
+   "s": 12370,
+   "h": "635247c5a00170f9b7ed55b98a71f2e0248a36f160b00d9e91e32f82f91c2d1b"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/scepter.webp",
+   "s": 9964,
+   "h": "7e310b8a6ef52e0cda13b55a6e58f1ebffba68c1761b50ab18f80d3f5323aeea"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/seven.webp",
+   "s": 11736,
+   "h": "66941144dd92b6120c0f1387ba5568379ea989672a78ea3ecaaa374ac5e5269b"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/star.webp",
+   "s": 8598,
+   "h": "6f06e3e372a7672efca8e95ce1ce7823171fd496d30aebd228cad092f70bacec"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/tiger.webp",
+   "s": 11846,
+   "h": "18ede2261f33831e42938a11625ab6ed95d14b228760dd027b9e19e80048032d"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/wild.webp",
+   "s": 11560,
+   "h": "bc879be997ced87fd0109075fe3d55d8cb2e72909310da4f0cd1124e0ed5793a"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/wolfp.webp",
+   "s": 11200,
+   "h": "e17573a57ccd6894f451575ca04508a281cd5e4670b65cf276fd32dbaa1dd9ed"
+  },
+  {
    "p": "anmacha-gold-reels/symbols.js",
-   "s": 34762,
-   "h": "bb00ebf5668d56751a17e438bbcc0947418d71ac5361ab622f437eaf40ee3a35"
+   "s": 36256,
+   "h": "c098ce3ecbc0c5e7ba6a3a370e5e8639fa69bb39b156a61dc9276a05926c7b3b"
   },
   {
    "p": "anmacha-gold-reels/symbols2.js",
@@ -11263,6 +11513,101 @@
    "h": "b9b730cf1daab967d9e2dfb7494ba689933621396bbf0ba4c818071e50526712"
   },
   {
+   "p": "anmacha-quest-rpg/assets/geist/glut.webp",
+   "s": 38540,
+   "h": "e2556013c30bf34e331b69ba90d2409c87a6e5d6c8ec0835e9f9d07b607cfa83"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/geist/glut_k.webp",
+   "s": 10806,
+   "h": "34de6ba756c8cbf3b3e6aae3f79a625baab829537ef2a3f86bcf509af9b4939c"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/geist/moos.webp",
+   "s": 46264,
+   "h": "c8f69b78c251ff40bc5d14105970b17650d4c5448c78386662c16d494fb77e2c"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/geist/moos_k.webp",
+   "s": 9934,
+   "h": "7a2a1d82d4e45dd933c9b4e87ed7c5b0c3c288e1796761948bab8ef730fd3748"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/geist/schatten.webp",
+   "s": 55078,
+   "h": "f06086e55896589994ab6cc3eec024a8375f8c7e856423c0c62bc0aff7199ecc"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/geist/schatten_k.webp",
+   "s": 11726,
+   "h": "d06184e5aec6a97a4ec9cb5f38da9b93c72f7feadca1fc0e05cf412207ba4b88"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/geist/stein.webp",
+   "s": 39100,
+   "h": "a28f19fd4e36d4dd70aeae0cd8324c5b8521b545c944958fac72d75c896b8781"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/geist/stein_k.webp",
+   "s": 8354,
+   "h": "ad96ae4a296903f62aea1f3367f6e77fb9e4f4c4869bb5d9f068c81455fa23c0"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/geist/sturm.webp",
+   "s": 47454,
+   "h": "18d66806e26780079177632936e316a435dcb58deeddd5f7c9d2b06b5a1c5eb7"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/geist/sturm_k.webp",
+   "s": 9674,
+   "h": "52b5a38aabef713cd0b68ad923a3ccc77b2a158889b425880740dc19bd29cbc9"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/geist/welle.webp",
+   "s": 42104,
+   "h": "60466fe9be14f18d887c8d96c7584cb376d50d9f0cf3a37f8cf4ea4fbf369a6d"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/geist/welle_k.webp",
+   "s": 9876,
+   "h": "a6ec487aa3f47f487dc4135305d0996e03dbf9c9af9926597b071d67e8c2cd5a"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/held/aren.webp",
+   "s": 36488,
+   "h": "3618d5a68029196156f94c11cff3a5223d74f7363c29f9d4592a3717917aa43e"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/held/borin.webp",
+   "s": 34746,
+   "h": "0a34f0a31d5823af0454b45e7aa6d61bdc40ca867e0efbd9c808d0f1ccc89bd5"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/held/fenn.webp",
+   "s": 31570,
+   "h": "4c54aea586b4b72d80999c9c41893c6a08a0cd9d446e00f6943c8eeac617613a"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/held/isra.webp",
+   "s": 46074,
+   "h": "8236bb151f93ce76f21dd938f50c407dd1d80da8282e3f7664b9de818e63db4b"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/held/lyra.webp",
+   "s": 34496,
+   "h": "f91487b71074befe2b979b82c82527dfe78c49605b3eab839f15e2742520de69"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/held/mira.webp",
+   "s": 42564,
+   "h": "251b027551c984668ff9ff6fa7c3e8efa14c19725f0dee06b607b5930e2ea7b2"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/held/silas.webp",
+   "s": 39622,
+   "h": "2599b3746abfbf63fb4feadaf43ccd652bb5d4aada20a282a045a37af5ad78f1"
+  },
+  {
    "p": "anmacha-quest-rpg/assets/mon/angler.bin",
    "s": 292080,
    "h": "efd6419fb390ff252242e421533e87ce7da63ed8f21f39b13f381894387b7cbe"
@@ -11288,6 +11633,11 @@
    "h": "3373e86a33605b9f61b082441c2c68cb560eb801766f3231bc0096d9d0743bfc"
   },
   {
+   "p": "anmacha-quest-rpg/assets/mon/daemon.bin",
+   "s": 399304,
+   "h": "a07c9843bc38acd20f982ddee77044a5617a552fc82babf02500c042b073f3ef"
+  },
+  {
    "p": "anmacha-quest-rpg/assets/mon/dornthron.bin",
    "s": 467196,
    "h": "678a145ff0f572f6b7a5257eff07349cdbf8f232159c5fe078c00d515800c7ea"
@@ -11303,6 +11653,16 @@
    "h": "6172cdbe277c973e825479728f3f2373d1dbcac17174c22578502c7958ee516e"
   },
   {
+   "p": "anmacha-quest-rpg/assets/mon/fangblume.bin",
+   "s": 269808,
+   "h": "8ff422e2e388784cc09db164de04283b43de045511de4b2c0d77006f1ee64bdc"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/fgolem.bin",
+   "s": 362100,
+   "h": "61fb92dc28914542ea6b2639eb09daa602ed0b436ea1db82a10e1451a2952e08"
+  },
+  {
    "p": "anmacha-quest-rpg/assets/mon/frog.bin",
    "s": 294412,
    "h": "6f57d6903542f922dd12ca37ff880a77377fcd85cfcb13fadc17016e6ecac8f5"
@@ -11314,23 +11674,28 @@
   },
   {
    "p": "anmacha-quest-rpg/assets/mon/glut1.bin",
-   "s": 337840,
-   "h": "015239030e5da32df7100161f6c15b44e379ad4ca5710f777ed16e5ad560b822"
+   "s": 346540,
+   "h": "2f39c5ddee0ed6b635e17588a4b12faf35e8004d3db192f0938a9bd648a13163"
   },
   {
    "p": "anmacha-quest-rpg/assets/mon/glut2.bin",
-   "s": 415156,
-   "h": "270175a82b93f6c75bc9b9ff014b64b0995311ff17055dc4c937b4487f4e2233"
+   "s": 427336,
+   "h": "51b8b20935c4aac91401c14a3c1cf99e8f34253a712107d84f8530c5df937dda"
   },
   {
    "p": "anmacha-quest-rpg/assets/mon/glut3.bin",
-   "s": 400008,
-   "h": "3aecd2f0760901ff6caf4ea000b7d6ded1efb2281ffd8925d7fec77c06a6d077"
+   "s": 415668,
+   "h": "768603a976b40e8138541e9b9a90250bec23beb1192bf7dac11ea5705fcba4ce"
   },
   {
    "p": "anmacha-quest-rpg/assets/mon/golem.bin",
    "s": 357652,
    "h": "6173eaa66078229631339a5abce2c698ece2660b73422e7e375ededce746e367"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/greif.bin",
+   "s": 425524,
+   "h": "a1fe2d24834b4f01af2fbe2da7b36cbe4de509ca6008c583e10096c3b1990999"
   },
   {
    "p": "anmacha-quest-rpg/assets/mon/harpy.bin",
@@ -11356,6 +11721,11 @@
    "p": "anmacha-quest-rpg/assets/mon/krake.bin",
    "s": 529408,
    "h": "b060d5b0013faff0a2f97e935330b1c6392edddd53ee9dea6159b9ec0aad670a"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/kwolf.bin",
+   "s": 436072,
+   "h": "7ac22a137bbdc51bb8c66b465b6f9966a36d12ab43bc192f3a3edc5a4f048efb"
   },
   {
    "p": "anmacha-quest-rpg/assets/mon/licht1.bin",
@@ -11389,18 +11759,18 @@
   },
   {
    "p": "anmacha-quest-rpg/assets/mon/moos1.bin",
-   "s": 344996,
-   "h": "3667bd6b7b5343e3ad70f4c323e7ecc84fa1dc6979498071e3716c2bb2f48f7e"
+   "s": 336020,
+   "h": "a1d4731cb82b9e5e88cb0b0c7c260dd49e6ebc25f1592b57b9c80fb4107c8676"
   },
   {
    "p": "anmacha-quest-rpg/assets/mon/moos2.bin",
-   "s": 394628,
-   "h": "ac4d3fb19504c0a6515d65d318ee7e483c3bf353b8f421e74a82b9818150147d"
+   "s": 423616,
+   "h": "0317c8b5bf60496d9ebd1d854bc3b59986d9c027ce86750134d8f6261dffeee6"
   },
   {
    "p": "anmacha-quest-rpg/assets/mon/moos3.bin",
-   "s": 384388,
-   "h": "d602d6cee267bc2937ea223abaa7666514154befe488e122e6a1e28d8675d069"
+   "s": 413268,
+   "h": "e0380e879d6381a5dd339d3edb5fa27bd05caf75a60f72b3c0437eb983ea12b1"
   },
   {
    "p": "anmacha-quest-rpg/assets/mon/nihl.bin",
@@ -11419,18 +11789,18 @@
   },
   {
    "p": "anmacha-quest-rpg/assets/mon/schatten1.bin",
-   "s": 339120,
-   "h": "2eb19533e071b178997cb78fc625441b7708484ac8dad543ebcab4cd1307e172"
+   "s": 330476,
+   "h": "0ac13fd00dc73e809ebdcdde1f1dca813740fb5b4a0752111a8d96fdd1ad14fb"
   },
   {
    "p": "anmacha-quest-rpg/assets/mon/schatten2.bin",
-   "s": 424952,
-   "h": "48360f84a50f009e19f10799dd0ca6fb1f50cde83663a8db331f9deffa1a1e65"
+   "s": 519924,
+   "h": "9c10837b5631de6453fd0a004c393a1ab0589e6647cd00681708f2e5b12e694c"
   },
   {
    "p": "anmacha-quest-rpg/assets/mon/schatten3.bin",
-   "s": 409804,
-   "h": "0131ba04833bdc045219c1f18a7cf6fced19e2c829189e7e890dc799cb38efff"
+   "s": 511996,
+   "h": "32927d08785c8f4a89c4ad7a03619559a52667d62f36e8881e8a4847e0b0ae6f"
   },
   {
    "p": "anmacha-quest-rpg/assets/mon/scorpion.bin",
@@ -11441,6 +11811,11 @@
    "p": "anmacha-quest-rpg/assets/mon/seepferd.bin",
    "s": 193732,
    "h": "9b3e4988a6d1d912de110b7494e21d41cbea785cd9566b4172a8f62b2ed79f32"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/mon/sensenmann.bin",
+   "s": 445888,
+   "h": "fc90d5602835df03fd326c30fa91286f26b820169c483e51963bd963f1734847"
   },
   {
    "p": "anmacha-quest-rpg/assets/mon/serpent.bin",
@@ -11464,33 +11839,33 @@
   },
   {
    "p": "anmacha-quest-rpg/assets/mon/stein1.bin",
-   "s": 352964,
-   "h": "07d80c8c39f5fea8a3a15ec21ddab991487ce8041489d8b439345a9d16b5fd52"
+   "s": 332884,
+   "h": "04c970b10d269f93815763fb77b9b6d74ff10b2590a34f18d85e1e8f9aade53e"
   },
   {
    "p": "anmacha-quest-rpg/assets/mon/stein2.bin",
-   "s": 420980,
-   "h": "8d2df8e5266ff7032d720049d770e797d1cd62f4c0d1970a9de7133ae7c72207"
+   "s": 398704,
+   "h": "4bf132e4a49ce5243af9b01c10730611973f81b5ce679659e2141cc8544b6df1"
   },
   {
    "p": "anmacha-quest-rpg/assets/mon/stein3.bin",
-   "s": 416016,
-   "h": "970c8072f9cfd10ed43948f5bb5f167e93e8168c04143c08791201f83627f15d"
+   "s": 397800,
+   "h": "de0e2104dc6798cb1689e17fb2d97d2df8f124a62f71c47043a0131dc6f17a65"
   },
   {
    "p": "anmacha-quest-rpg/assets/mon/sturm1.bin",
-   "s": 339812,
-   "h": "04bc25c9bf13eca70b6f23c0fe73b33260e21622a29afa0a1775a8704fedf04e"
+   "s": 346540,
+   "h": "ac88c468982507d41d0d37abfa8817793ff048c7d5b052cf6eb23c48378888a1"
   },
   {
    "p": "anmacha-quest-rpg/assets/mon/sturm2.bin",
-   "s": 457832,
-   "h": "3978b8fced4bd28d01fc65583cc16ae06b67025ae8274d3f447844e896c5b098"
+   "s": 427340,
+   "h": "13a59aa91c34b78324161c68d5c4832a1cbca0b1f71579f821203bb55224e393"
   },
   {
    "p": "anmacha-quest-rpg/assets/mon/sturm3.bin",
-   "s": 440568,
-   "h": "cfbcee9f1abdae4ed8e3d73ce30a2237a51faedb3d9274356a8f84e8f36dab62"
+   "s": 415668,
+   "h": "71dd0aaf2ebfa5ee3b0f5724070dd2dec73aeee0e06cae46e1122a9969b1c6e9"
   },
   {
    "p": "anmacha-quest-rpg/assets/mon/treant.bin",
@@ -11504,18 +11879,18 @@
   },
   {
    "p": "anmacha-quest-rpg/assets/mon/welle1.bin",
-   "s": 389584,
-   "h": "f02926dd22693a806441a90f611d1b7683caeaa8a7de676f5408da9ea9847a80"
+   "s": 362924,
+   "h": "158a478faec24d44ed7982ed3002d771d1c0f7f86e92cc4b13e8097df029c8d5"
   },
   {
    "p": "anmacha-quest-rpg/assets/mon/welle2.bin",
-   "s": 427796,
-   "h": "510ec93c8136a9ee6df23dd5367b62facc318ac1b3acb3e8c59ee3cb4a6d8332"
+   "s": 434588,
+   "h": "b52e08ab014db8819fa77dbf10ad66e5793d9d3a0935666a65c0a5f5713552c0"
   },
   {
    "p": "anmacha-quest-rpg/assets/mon/welle3.bin",
-   "s": 422280,
-   "h": "6155691db90be99014ca3a1526c76e1f0b6762232da221ddf2fce03a2feb35ea"
+   "s": 419172,
+   "h": "b789042156f946caa4541257acff5f5217f521a384cf5b33f0084dafdaf7b5d9"
   },
   {
    "p": "anmacha-quest-rpg/assets/mon/wisp.bin",
@@ -12331,6 +12706,131 @@
    "p": "anmacha-quest-rpg/assets/tex/wood_n.webp",
    "s": 13960,
    "h": "0db29fe0a41d6e0a4841b551d2d7a6f2dd2bac74d7e968ba41e907edb51dd9c0"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/ui/brief.webp",
+   "s": 5388,
+   "h": "673b14cd10e557ca9bd280c1e382ea3b94a0917259e9b86921b92d1eb276aff9"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/ui/gold.webp",
+   "s": 5424,
+   "h": "017e3a6b4df2e752143b63da463afa6af64f1ffd76e69a8a440dc688af1b4367"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/ui/i_bombe.webp",
+   "s": 5164,
+   "h": "d80feab9296fb549c295bc6567cf84b0fa4ad38ea228efe596a750f86558e400"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/ui/i_donnerb.webp",
+   "s": 5086,
+   "h": "6a1bacfe276651e3682b43e56766f3b4129dae8be469b71374a879e75d852a7c"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/ui/i_elixier.webp",
+   "s": 5402,
+   "h": "d5a11862f2e58dec8161ab5f711ee6278a6f06c358ff420608a930e5f57cde20"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/ui/i_feder.webp",
+   "s": 7566,
+   "h": "c536a5ce55004e69618513d9a5a5786c4f157581dc9834c324cf5c0a7fe3be9b"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/ui/i_frostb.webp",
+   "s": 5276,
+   "h": "c7f032904323aadebbf759f7b485814a29cb958aaf7b20c960a8ace1886e1702"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/ui/i_rauch.webp",
+   "s": 5158,
+   "h": "fdcd2392227c79e71cdcb0c258aa2559a2e3e60f2b76f713aeced75b4524c7fc"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/ui/i_sfrucht.webp",
+   "s": 5186,
+   "h": "2f9d688ad6e761fdbf2d7e490eb1a108b333c4cf346dfaa27e48fb908244292f"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/ui/i_trank.webp",
+   "s": 4264,
+   "h": "9685f00dfd950b789c420d4a058ad1d1a329f16d7959dab3cff92b5bf32f7f7e"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/ui/i_trank2.webp",
+   "s": 5490,
+   "h": "8978ebcf78d78ace3434c6245bad057e123b2a91125b433c2b7f18a835fd0d17"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/ui/i_trank3.webp",
+   "s": 5294,
+   "h": "a5064cf7447f59e745cd08658687fba18f86b25166b0b4c103ad689ba0dd7e39"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/ui/i_wein.webp",
+   "s": 4796,
+   "h": "9f9ac0c53158e8d2b7f07606e41726ece9dd267f682aa31c51369b681792e7f0"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/ui/i_wein2.webp",
+   "s": 5392,
+   "h": "2ea599b915b066c69b9be08620354038532ec6294bb78cea2ffca5d57efc93cc"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/ui/i_zelt.webp",
+   "s": 8100,
+   "h": "a0036d782fe82d70adef891c3945c21d345cb3e218281604d58847caeb04793b"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/ui/schl.webp",
+   "s": 4774,
+   "h": "a4f2c741c3ce794a9d8ed4f7af9d582a7b0decda4e12ed379bb2d0acc900d31b"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/ui/splitter.webp",
+   "s": 3736,
+   "h": "1e018859ae0dde2a1656ee702d479bdd9546bc45c092bb58a1640cfbd0ddc557"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/ui/truhe.webp",
+   "s": 5634,
+   "h": "b405da017e621c57bc6675370f5d245e403603002604d1f6eec2a4bf7c22d621"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/ui/z_blitz.webp",
+   "s": 3126,
+   "h": "2e1798bc86cefb14ff25eb64ce8914355bb02e82318092f5feb8ae7545dbf195"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/ui/z_feuer.webp",
+   "s": 2948,
+   "h": "6f414c0ace310025efc7aa73ffcc5db8237c6fbbb9daa30bc98d6c8499388eca"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/ui/z_feuer3.webp",
+   "s": 3090,
+   "h": "7f7453ca9af11d3f12372f96cfb0ebc106a55a453a2bf23d5e110214c81f270f"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/ui/z_licht.webp",
+   "s": 2916,
+   "h": "d4abc4bce567d01b0d1bd3b6b0df07094cbd3962147e82aeaae40b4102fda5e1"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/ui/z_schatten.webp",
+   "s": 2984,
+   "h": "e90fd653be3b4591c730ac842ba303bb17377c349e5b0e743be0c4755e26121a"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/ui/z_wasser.webp",
+   "s": 3350,
+   "h": "541faa22e53f218acea7808de3ea05a89c2c160b1874506a0892e2b69a1ba52b"
+  },
+  {
+   "p": "anmacha-quest-rpg/assets/ui/z_wind.webp",
+   "s": 3068,
+   "h": "667a110c0abb9560dccbbc5860d7c7fe6ba79a8c95525920a5754062c8a97287"
   },
   {
    "p": "anmacha-quest-rpg/assets/vo/102txjo.mp3",
@@ -17834,8 +18334,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/battleview.js",
-   "s": 48863,
-   "h": "57339102376c15d30f5045f0000e49895fc2ec85fbb27698009eb658f7f1e4e6"
+   "s": 48953,
+   "h": "d6eca3e3023f66ca17fea29a567c8e36f18d52563a208c643d3cfd2816e85508"
   },
   {
    "p": "anmacha-quest-rpg/js/bau.js",
@@ -17849,18 +18349,18 @@
   },
   {
    "p": "anmacha-quest-rpg/js/casino.js",
-   "s": 14490,
-   "h": "bb01d58f224837e726cd6969f0650aa3772d9786ac5caca226002d99f2328f6f"
+   "s": 14498,
+   "h": "a0b5a41caa7e42955a5aacde44f365b73ffca2f42111aa317516d5ebc43470c0"
   },
   {
    "p": "anmacha-quest-rpg/js/cast.js",
-   "s": 11373,
-   "h": "640cd28e0002dfe6fe439cab08ea55ada5051cde49015631b55206b7af74a175"
+   "s": 11440,
+   "h": "fd1d3cf8c7ddba976dd2a32a41f534f92e75c2c24824f14d536bb9e91b1cc5b6"
   },
   {
    "p": "anmacha-quest-rpg/js/data.js",
-   "s": 56839,
-   "h": "883f54366f43b3e61815bc092ff942260175acd9bcb337bce5f56799a067f235"
+   "s": 58712,
+   "h": "f1fee8c6fef1c81ddd70eb2ef59266bbd800a206d2de4225b48a418169a70a7e"
   },
   {
    "p": "anmacha-quest-rpg/js/echtzeit.js",
@@ -17939,8 +18439,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/main.js",
-   "s": 34333,
-   "h": "1cc22fb5779084dd961ce68fb37396a43373fb98ce546fff76f21deaeadeb2c0"
+   "s": 34478,
+   "h": "3f240a2b373a234c23a7f65432390651c0a28107be0e5c6a1ab2e008d0a106e2"
   },
   {
    "p": "anmacha-quest-rpg/js/minikarte.js",
@@ -17954,8 +18454,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/nav.js",
-   "s": 8213,
-   "h": "89b35eb8ec59e7fbc7e737b2ca58a3d483304db234e6803282d72373db15d9b0"
+   "s": 9854,
+   "h": "ae25562b7fad2ccc04895a700d6dfa0c9542fd5c8c33cbff18604dc8e06d0219"
   },
   {
    "p": "anmacha-quest-rpg/js/orte.js",
@@ -18034,8 +18534,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/ui.js",
-   "s": 55904,
-   "h": "3d41c5a91cf19606cf877ad51885a75cec20019dfb2142ad59e7d1d5b16a54ca"
+   "s": 56017,
+   "h": "b0f03e10a870780176bd700cd6d6a3b0939f4444cf30be37a2e18bff4ab1f4b5"
   },
   {
    "p": "anmacha-quest-rpg/js/unsinn.js",
@@ -18049,8 +18549,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/weltdaten.js",
-   "s": 11775,
-   "h": "15ae633b2b3951240ffb885933e08309fbcb871d8e7eb6feb5173aecb07e5441"
+   "s": 11948,
+   "h": "cd41a5d116bdc472722a72d51dc79487cab563defa1b2870db4b1f18de85a276"
   },
   {
    "p": "anmacha-quest-rpg/manifest.webmanifest",
@@ -18059,8 +18559,8 @@
   },
   {
    "p": "anmacha-quest-rpg/style.css",
-   "s": 52034,
-   "h": "64df409c3a73ede3b284058b5a6b96dffaeceabe3ae087684bb9031a2de0d904"
+   "s": 52852,
+   "h": "f3cad46caea35327c4f6e73e38c7c6c2f761e1ace107772419f99baa8c23bfdf"
   },
   {
    "p": "anmacha-quest-rpg/sw.js",
@@ -27874,8 +28374,8 @@
   },
   {
    "p": "guides/aeru.json",
-   "s": 74970,
-   "h": "4d0eaaa53990e1cdaca3fcb86c5c293950cc89f20bc172033d37cd5e85412b21"
+   "s": 82682,
+   "h": "a3a5fcb5a1028489b521a69f6bb319b1e03ae5c6ec29bb2a4f09c5758f842123"
   },
   {
    "p": "guides/anmacha-flipper.json",
@@ -27899,8 +28399,8 @@
   },
   {
    "p": "guides/anmacha-gold-reels.json",
-   "s": 15703,
-   "h": "9086ff5f16006a7593021a944e421a6ab7f51e048530fab0fb22f888f53e9aca"
+   "s": 16719,
+   "h": "d6a1b0aafdfec4643f63ebb3b82a43c429cd9fc1b69a6c7b42bdecae5d8487f0"
   },
   {
    "p": "guides/anmacha-hoererwahl.json",
@@ -41919,8 +42419,8 @@
   },
   {
    "p": "ricorewi-world/js/world.js",
-   "s": 162787,
-   "h": "bb41ec8cc1c236b5a13cf04251c571c9b23d3041a04d4f2afa031c667998f6eb"
+   "s": 162860,
+   "h": "db0e202e12e51d157f005cbb873253cdadbfc47015887a7cc9e19a7a01d0a6ae"
   },
   {
    "p": "ricorewi-world/js/wucht.js",
@@ -47355,7 +47855,7 @@
   {
    "p": "sync/catalog.json",
    "s": 245366,
-   "h": "2e2d3a1c1730c4a86a4037b1085fff7a1fcc507a5acab94d52aa3a1afb72dde9"
+   "h": "cb294259883cf88c0ac902bdb9b95d267449e25dea8358a784c55e6a67e6a549"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",

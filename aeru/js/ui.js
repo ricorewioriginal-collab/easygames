@@ -15,6 +15,8 @@ export class UI {
   tick(dt, paused) { if (this.hudT > 0 && !paused) { this.hudT -= dt; if (this.hudT <= 0) this.hud.classList.remove('zeigen'); } if (paused) this.hud.classList.add('zeigen'); }
   kraft(h) { const e = $('#kraft'), v = h.flying || (h.on && h.kraft >= h.kraftMax); e.classList.toggle('an', !v && h.st !== 'ground' || (!v && h.kraft < h.kraftMax)); const n = Math.round(h.kraftMax); if (e.childElementCount !== n) e.innerHTML = '<i></i>'.repeat(n); [...e.children].forEach((c, i) => c.style.setProperty('--v', Math.min(1, Math.max(0, h.kraft - i)).toFixed(2))); }
   toast(t, ms = 3400) { const e = this.toastE; e.textContent = t; e.classList.add('an'); clearTimeout(this.tt); this.tt = setTimeout(() => e.classList.remove('an'), ms); }
+  // Karte mit Bild darüber (Truhe, Edelstein …)
+  bild(n) { const i = new Image(); i.src = `assets/ui/${n}.webp`; i.alt = ''; i.className = 'kb'; this.cardE.prepend(i); }
   card(title, sub, ms = 3200) { const e = this.cardE; e.innerHTML = `<small>${sub || ''}</small><strong>${title}</strong>`; e.classList.remove('an'); void e.offsetWidth; e.classList.add('an'); clearTimeout(this.ct); this.ct = setTimeout(() => e.classList.remove('an'), ms); }
   promptOn(html) { if (!html) { this.prompt.hidden = true; return; } this.prompt.innerHTML = html; this.prompt.hidden = false; }
   // ---------- Dialog (Name, Text, weiter mit Sprung/OK/Tippen)

@@ -484,3 +484,44 @@ body.inmenu #sbg canvas,body.inlobby #sbg canvas{filter:brightness(.55) saturate
 @media (orientation:landscape) and (max-height:560px){.mtile{padding:8px 10px;flex-direction:row;align-items:center;gap:8px}.mtile i{font-size:20px}.mtile b{font-size:14px}.mcol{gap:8px}.mbig.slots{min-height:96px}#menu .pcard{padding:6px 12px}#menu .pcard .pl{width:46px;height:46px}}
 .mbig .mtx{z-index:2}.mbig .mart{left:38%}
 @media (orientation:landscape) and (max-height:560px){.mrow{grid-template-columns:repeat(2,1fr);gap:8px}.mtile{min-width:0}.mtile b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mbig.slots{min-height:84px}.mbig.slots b{font-size:clamp(30px,9vh,44px)}}
+
+/* Schritt 7: Aufgaben und Erfolge */
+.mtile{position:relative}.mbadge{position:absolute;top:8px;right:10px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#ff2d55;color:#fff;font:900 13px/22px var(--font);font-style:normal;text-align:center;box-shadow:0 0 12px #ff2d55;animation:tpulse 1.2s ease-in-out infinite}
+.mismodal .mbox{width:min(560px,calc(100vw - 20px));max-height:calc(100vh - 30px);overflow:auto}
+.mistabs{display:flex;gap:6px;margin-bottom:8px}.mistabs .tab{flex:1}
+.mislist{display:grid;gap:8px;margin:8px 0}
+.misrow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:linear-gradient(180deg,rgba(40,20,60,.85),rgba(10,5,20,.9)) padding-box,linear-gradient(160deg,rgba(255,225,140,.8),rgba(140,80,10,.5)) border-box;border:2px solid transparent;text-align:left}
+.misrow .mt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.misrow .mt b{font:800 14px var(--font)}.misrow small{color:var(--mut);font-size:12px}
+.misrow .xpbar{--t:#ffd24a;height:8px}.misrow.got{opacity:.6}.misrow.lock{filter:grayscale(.7);opacity:.75}
+.misrow .pill{flex:none;padding:8px 14px}.misrow .pill[disabled]{opacity:.5}
+.mok{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#16a34a;color:#fff;font-weight:900}
+.amed{flex:none;font-style:normal;font-size:24px}.misrow.chest{background:linear-gradient(180deg,rgba(90,40,10,.9),rgba(20,8,2,.92)) padding-box,linear-gradient(160deg,#fff1b0,#c07a06) border-box}
+@media (orientation:landscape) and (max-height:560px){.mrow{grid-template-columns:repeat(3,1fr)}}
+
+/* Schritt 9: Bonus-Leiste wie in Slot-Apps */
+.mdock{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dk{position:relative;display:flex;align-items:center;gap:8px;padding:10px 10px 12px;border-radius:16px;text-align:left;color:#fff;overflow:hidden;
+  background:linear-gradient(180deg,rgba(60,26,90,.92),rgba(16,6,30,.95)) padding-box,linear-gradient(160deg,#ffe9a0,#9a5a06 60%,#ffd24a) border-box;border:2px solid transparent;box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.15)}
+.dk i{font-style:normal;font-size:28px;filter:drop-shadow(0 3px 4px #000a)}.dk span{display:flex;flex-direction:column;min-width:0}
+.dk small{font:800 10px var(--font);letter-spacing:.12em;color:#ffd98a}.dk b{font:900 15px var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.dk.ready{background:linear-gradient(180deg,#ffcf3f,#ff8a00 60%,#c24a00) padding-box,linear-gradient(160deg,#fff6c8,#b86a00) border-box;animation:dkpulse 1.4s ease-in-out infinite}
+.dk.ready small{color:#4a1a00}.dk.ready b{color:#2a0c00}
+.dk.ready::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:dkshine 2.4s ease-in-out infinite}
+.dk u{position:absolute;left:10px;right:10px;bottom:5px;height:4px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}.dk u s{display:block;height:100%;background:linear-gradient(90deg,#ff8ab3,#ff3d7f);box-shadow:0 0 8px #ff5c95}
+@keyframes dkpulse{50%{box-shadow:0 0 22px rgba(255,170,0,.75),inset 0 1px 0 rgba(255,255,255,.3)}}@keyframes dkshine{60%,100%{transform:translateX(120%)}}
+.flycoin{position:fixed;z-index:60;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 35% 30%,#fff7c0,#ffc53a 45%,#a05a00);box-shadow:0 0 10px rgba(255,200,60,.8),inset 0 -2px 3px #7a3a00}
+.pigbox{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}.pigi{font-style:normal;font-size:72px;filter:drop-shadow(0 6px 10px #000a);animation:tpulse 1.6s ease-in-out infinite}.pigv{font:900 34px var(--font);color:#ffd24a}.pigbox .xpbar{width:100%}
+.wnote{margin:4px 0 8px;font-size:13px}
+@media (max-width:380px){.dk i{font-size:22px}.dk b{font-size:13px}}
+@media (orientation:landscape) and (max-height:560px){.dk{padding:6px 8px 9px}.dk i{font-size:20px}.dk b{font-size:13px}}
+
+.mcar-h{display:flex;align-items:center;justify-content:space-between;margin:2px 2px -4px}.mcar-h b{font:900 16px var(--font);color:#ffe7a8;text-shadow:0 2px 6px #000}.mcar-h .pill{padding:6px 12px;font-size:13px}
+.mcar{display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:4px 2px 10px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.mcar::-webkit-scrollbar{display:none}
+.ccard{position:relative;flex:none;width:158px;aspect-ratio:480/300;border-radius:16px;overflow:hidden;scroll-snap-align:start;padding:0;
+  background:#000 padding-box,linear-gradient(160deg,#fff1b0,var(--a,#c07a06) 45%,#5a3000) border-box;border:2px solid transparent;box-shadow:0 8px 18px rgba(0,0,0,.5);transition:transform .15s}
+.ccard canvas{display:block;width:100%;height:100%;object-fit:cover}.ccard .ct{position:absolute;left:0;right:0;bottom:0;padding:14px 8px 5px;font:800 12px var(--font);color:#fff;text-align:left;background:linear-gradient(transparent,rgba(0,0,0,.85));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ccard .badge{position:absolute;top:6px;left:6px;font-size:10px;padding:2px 7px}.ccard:active,.ccard.kfocus{transform:scale(.96)}
+@media (orientation:portrait),(max-width:560px){.dk{flex-direction:column;align-items:center;text-align:center;gap:2px;padding:8px 4px 12px}.dk span{align-items:center}.dk small{font-size:9px;letter-spacing:.06em}.dk b{font-size:14px}}
+@media (orientation:landscape) and (max-height:560px){.ccard{width:132px}}
+.pigmodal .mbox{max-height:calc(100vh - 20px);overflow:auto}
+@media (orientation:landscape) and (max-height:560px){.pigi{font-size:40px}.pigbox{gap:4px}.pigbox h2{margin:0}.pigbox p{margin:0;font-size:13px}.pigv{font-size:26px}}

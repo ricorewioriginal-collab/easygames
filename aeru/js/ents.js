@@ -2,7 +2,7 @@
    Sprungpilze, Leuchtpfeile (Superansturm), Aufwinde, Flugziele. Jede Art hat ihre Schwäche: Panzer nur Ansturm, Riesen nur Feuer. */
 import { zeitring } from './uhr.js'; import { stifthuelle } from './stift.js';
 import * as T from 'three';
-import { Creature } from './mon.js';
+import { truhe } from './kleinod.js'; import { Creature } from './mon.js';
 import { mat, tex, uTime } from './kit.js'; import { feindWerte, schaden, staerke } from './feind.js';
 const { sin, cos, abs, min, max, atan2, hypot, PI, sqrt, floor, round } = Math, clamp = (x, a = 0, b = 1) => min(b, max(a, x)), wrap = a => atan2(sin(a), cos(a)), damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
 export const GEM = { 1: ['#ff2a44', 'Rot'], 2: ['#2aff6a', 'Grün'], 5: ['#3a7aff', 'Blau'], 10: ['#ffc82a', 'Gold'], 25: ['#e04aff', 'Violett'] };
@@ -13,6 +13,7 @@ export const FOE = {
   panzer: { m: 'beetle', s: 0.75, weak: 'charge', ai: 'walk', sp: 2, r: 8, tint: '#9ab0c8', n: 'Blechkäfer', metal: 1 },
   krabbe: { m: 'crab', s: 0.9, weak: 'charge', ai: 'walk', sp: 2.6, r: 8, tint: '#c8d0e0', n: 'Zangenritter', metal: 1 },
   ritter: { m: 'lizard', s: 0.7, weak: 'charge', ai: 'walk', sp: 2.6, r: 9, tint: '#a8b4c8', n: 'Schuppenwache', metal: 1 },
+  mimik: { m: 'mimic', s: 0.9, weak: 'both', ai: 'rush', sp: 7, r: 12, n: 'Truhenschnapper', hp: 1 },
   oger: { m: 'ogre', s: 0.95, weak: 'flame', ai: 'big', sp: 1.6, r: 9, n: 'Rumpelriese', hp: 1 },
   golem: { m: 'golem', s: 0.9, weak: 'flame', ai: 'big', sp: 1.4, r: 9, n: 'Steinbrummer', hp: 1 },
   baum: { m: 'treant', s: 0.75, weak: 'flame', ai: 'big', sp: 1.3, r: 9, n: 'Knorzel', hp: 1 },
@@ -91,7 +92,7 @@ export class Ents {
     for (const [i, q] of (L.breaks || []).entries()) { const k = q[0], p = L.tauch ? this.platzFrei(this.pos(q[1]), 0.7) : this.pos(q[1]), val = q[2] || (k === 'korb' ? 6 : k === 'krug' ? 8 : k === 'truhe' ? 25 : 50); let o;
       if (k === 'korb') { o = new T.Mesh(basketGeo(), new T.MeshStandardMaterial({ map: tex('wood_d'), color: '#d8a868', roughness: 0.9, side: T.DoubleSide })); const lid = new T.Mesh(new T.CircleGeometry(0.42, 14).rotateX(-PI / 2), o.material); lid.position.y = 0.6; o.add(lid); }
       else if (k === 'krug') { o = new T.Mesh(vaseGeo(), new T.MeshStandardMaterial({ map: tex('plaster_d'), color: '#d89060', roughness: 0.55 })); }
-      else { o = new T.Group(); const metal = k === 'eisen', b = new T.Mesh(new T.BoxGeometry(1.2, 0.75, 0.85), metal ? new T.MeshStandardMaterial({ color: '#8a929a', metalness: 0.85, roughness: 0.35 }) : new T.MeshStandardMaterial({ map: tex('wood_d'), color: '#c88a50', roughness: 0.8 })); b.position.y = 0.38; o.add(b); const lid = new T.Mesh(new T.CylinderGeometry(0.42, 0.42, 1.2, 12, 1, false, 0, PI).rotateZ(PI / 2), b.material); lid.position.y = 0.75; o.add(lid); for (const s of [-0.4, 0.4]) { const band = new T.Mesh(new T.BoxGeometry(0.1, 0.8, 0.9), new T.MeshStandardMaterial({ color: metal ? '#5a6068' : '#d8a840', metalness: 0.9, roughness: 0.3 })); band.position.set(s, 0.42, 0); o.add(band); } }
+      else { const q = truhe(k); o = new T.Group(); o.add(q.g); o.userData.lid = q.d; }
       o.position.copy(p); o.rotation.y = (i * 1.7) % 6; o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); this.g.add(o); this.breaks.push({ id: 'b' + i, k, o, p, val, hp: k === 'truhe' ? 3 : 1, dead: false, wob: 0 }); }
     // Gegner
     for (const [i, q] of (L.foes || []).entries()) this.gegner(i, q, scene);
@@ -148,6 +149,8 @@ export class Ents {
     // Lichtfalter
     for (const b of this.flies) { if (b.got) { if (b.o.visible) { b.o.visible = false; } continue; } b.t += dt; b.y += dt * (b.t < 1 ? 1.4 : 0.3); b.x += sin(b.t * 2.1 + b.ph) * dt * 1.2; b.z += cos(b.t * 1.7 + b.ph) * dt * 1.2; b.o.position.set(b.x, b.y, b.z); b.o.children[0].rotation.y = sin(t * 18) * 0.9; b.o.children[1].rotation.y = -sin(t * 18) * 0.9; if (G.health >= 3 && hypot(b.x - hp.x, b.z - hp.z) < 1.4 && abs(b.y - hp.y - 0.8) < 1.6) { b.got = 1; G.gemValue(1, b); } if (b.t > 40) b.got = 1; }
     // Körbe wackeln
+    // Truhen gehen auch mit der Aktionstaste auf; der Deckel klappt hoch und die Truhe bleibt stehen
+    for (const b of this.breaks) { if (b.k !== 'truhe' && b.k !== 'eisen') continue; if (b.dead) { if (b.auf > 0 && b.auf < 1) { b.auf = min(1, b.auf + dt * 2.2); const l = b.o.userData.lid; l.rotation.x = -1.6 * b.auf; } continue; } if (!G.selbst && !h.charging && !h.flying && hypot(b.p.x - hp.x, b.p.z - hp.z) < 1.9 && abs(b.p.y - hp.y) < 1.3) G.sprich(b, b.p, b.k === 'eisen' ? 'Eisentruhe' : 'Holztruhe', 'Öffnen', () => this.smash(b, 1)); }
     for (const b of this.breaks) if (!b.dead && b.wob > 0) { b.wob -= dt; b.o.rotation.z = sin(b.wob * 40) * b.wob * 0.3; }
     // Gegner
     const fern = (p, c, r = 72) => { const w = abs(p.x - hp.x) + abs(p.z - hp.z) > r * 1.3 * max(0.62, this.G.Q?.weit || 1); if (w !== c.fern) { c.fern = w; c.g.visible = !w; } return w; }; for (const e of this.foes) if (e.st === 'gone' || !fern(e.p, e.c)) this.foe(e, dt * zl, h);
@@ -223,7 +226,7 @@ export class Ents {
   }
   kill(e, how, sicher) { if (e.dead || !sicher && !e.boss && this.G.kampf?.statt(e, how)) return; this.werte(e); e.boss = 0; e.hp = 0; e.dead = true; e.t = 0; e.c.play('die'); this.G.sfx(how === 'flame' ? 'verkohlt' : 'rums'); this.fx.spark(e.p.x, e.p.y + 0.8, e.p.z, how === 'flame' ? '#ff8a30' : '#fff2c0', 14, 6); if (how === 'flame') e.c.mat.userData.u.uTint.value.set('#3a2a24'); this.fx.dust(e.p.x, e.p.y, e.p.z, 6, 1); this.G.foeDown(e); this.spill(e.p.x, e.p.y + e.fy, e.p.z, e.val, e.id); }
   roast(w) { this.G.mehr?.zaehl('wolli'); w.dead = true; w.c.g.visible = false; this.G.sfx('puff'); this.fx.dust(w.p.x, w.p.y + 0.2, w.p.z, 8, 0.7, '#ffffff'); const o = flyMesh(); o.position.copy(w.p); this.g.add(o); this.flies.push({ o, x: w.p.x, y: w.p.y + 0.4, z: w.p.z, t: 0, ph: Math.random() * 6, got: 0 }); }
-  smash(b) { b.dead = true; b.o.visible = false; this.G.sfx(b.k === 'krug' ? 'scherben' : b.k === 'korb' ? 'korb' : 'truhe'); this.fx.spark(b.p.x, b.p.y + 0.4, b.p.z, '#ffe8b0', 12, 5); this.fx.dust(b.p.x, b.p.y, b.p.z, 6, 0.9, b.k === 'krug' ? '#d89060' : '#c8a070'); this.spill(b.p.x, b.p.y, b.p.z, b.val, b.id); this.G.broke(b); }
+  smash(b, sanft) { b.dead = true; if (sanft) { b.auf = 0.01; b.o.rotation.z = 0; } else b.o.visible = false; this.G.sfx(b.k === 'krug' ? 'scherben' : b.k === 'korb' ? 'korb' : 'truhe'); this.fx.spark(b.p.x, b.p.y + 0.4, b.p.z, '#ffe8b0', 12, 5); this.fx.dust(b.p.x, b.p.y, b.p.z, 6, 0.9, b.k === 'krug' ? '#d89060' : '#c8a070'); this.spill(b.p.x, b.p.y, b.p.z, b.val, b.id); this.G.broke(b); if (b.k === 'truhe' || b.k === 'eisen') this.G.tasche.zugabe(b); }
   // Spielstand anwenden: genommene Steine/befreite Drachen/gefangene Diebe ausblenden
   apply(pr) { const g = new Set(pr.g), d = new Set(pr.d), e = new Set(pr.e); for (const q of this.gems) if (g.has(q.id)) q.taken = true; for (const q of this.dragons) if (d.has(q.id)) { q.free = true; q.shell.visible = false; if (q.mensch) q.c.mat.userData.u.uTint.value.set('#ffffff'); } for (const s of this.thieves) if (e.has(s.id)) { s.done = true; s.c.g.visible = false; } }
   dispose() { this.g.traverse(o => { if (o.isMesh && o.geometry !== this.gemG) o.geometry?.dispose?.(); }); }
