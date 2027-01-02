@@ -480,7 +480,7 @@
     // ---------- Freispiele ----------
     async freeStart(st) {
       if (this.app.xp) this.app.xp(30);
-      this.free = true; this.refreshHud(); sound.play('feature'); this.upLevel = 0; this.upLabel = ''; this.freeName = st.title ? 'SONDERSPIEL' : 'FREISPIEL';
+      this.free = true; this.refreshHud(); sound.play('feature'); if (G.CasinoMusic) G.CasinoMusic.intense(true); this.upLevel = 0; this.upLabel = ''; this.freeName = st.title ? 'SONDERSPIEL' : 'FREISPIEL';
       const sp = st.special != null ? this.m.symbols[st.special] : null;
       const FF = { upgrade: 'Jeder Freispiel mit Wild wertet die niedrigsten Symbole auf und bringt +1 Freispiel', sticky: 'Wilds bleiben bis zum Ende kleben', multUp: 'Der Multiplikator steigt nach jedem Gewinn – bis ×' + (this.m.ff && this.m.ff.max),
         walk: 'Walking Wilds: Jedes Wild bleibt stehen und wandert jeden Freispiel eine Walze nach links' };
@@ -531,6 +531,7 @@
       this.drawMarquee('');
     }
     async freeEnd(st) {
+      if (G.CasinoMusic) G.CasinoMusic.intense(false);
       this.banner.hidden = true; this.drawMarquee(''); this.upLevel = 0;
       if (this.m.ff && (this.m.ff.type === 'sticky' || this.m.ff.type === 'walk')) this.locks.forEach(l => { l.visible = false; });
       this.tint(false);

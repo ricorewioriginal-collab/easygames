@@ -51,13 +51,15 @@
   let ac = null, master = null, noiseBuf = null, whirr = null;
   const sound = {
     get on() { return data.snd; },
-    set on(v) { data.snd = !!v; save(); if (master) master.gain.value = v ? 0.55 : 0; if (!v) sound.whirr(false); },
+    set on(v) { data.snd = !!v; save(); if (master) master.gain.value = v ? 0.55 : 0; if (!v) sound.whirr(false); const M = G.CasinoMusic; if (M) { if (v && M.want) M.play(M.want); else if (!v) M.stop(true); } },
+    ctx: () => ac, bus: () => master,
     unlock() {
-      if (ac) { if (ac.state === 'suspended') ac.resume(); return; }
+      if (ac) { if (ac.state === 'suspended') ac.resume(); if (G.CasinoMusic && G.CasinoMusic.want) G.CasinoMusic.play(G.CasinoMusic.want); return; }
       const AC = G.AudioContext || G.webkitAudioContext; if (!AC) return;
       try { ac = new AC(); } catch (e) { return; }
       master = ac.createGain(); master.gain.value = data.snd ? 0.55 : 0; master.connect(ac.destination);
       noiseBuf = ac.createBuffer(1, ac.sampleRate * 0.5, ac.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      if (G.CasinoMusic && G.CasinoMusic.want) G.CasinoMusic.play(G.CasinoMusic.want);
     },
     tone(f, t0, dur, type, vol, f2) {
       if (!ac || !data.snd) return; const t = ac.currentTime + (t0 || 0);

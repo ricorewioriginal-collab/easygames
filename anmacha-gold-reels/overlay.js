@@ -96,7 +96,8 @@
   // Großer Gewinn: zählt hoch, steigt dabei über die Stufen (BIG → MEGA → EPIC)
   function bigWin(title, amount, theme, opt) {
     opt = opt || {};
-    return new Promise(res => {
+    const MU = G.CasinoMusic; if (MU) MU.duck(true);
+    return new Promise(r0 => { const res = v => { if (MU) MU.duck(false); r0(v); };
       const o = mk('bigwin', theme), tiers = (opt.tiers || []).filter(t => t.v <= amount);
       o.innerHTML = `<div class="rays"></div><div class="halo"></div><div class="bulbs"></div><div class="sbox"><h1>${title}</h1><div class="amtbox"><p class="amt">0</p></div><button class="pill gold" data-nav data-default>EINSAMMELN</button></div>`;
       const F = fx(o, 1); o.classList.add('t0'); setTimeout(() => { F.flash(); F.fountain(24); }, 200);

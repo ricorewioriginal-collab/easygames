@@ -13,7 +13,7 @@
   const B = G.CasinoBrand, LV = G.CasinoLevels;
   // Kennzeichen auf den Lobby-Karten (nur Anzeige)
   const BADGE = { 'gold-reels': 'TOP', 'nugget-rush': 'HOT', 'anubis': 'NEU', 'star-fruits': 'NEU' };
-  const hud = $('#hud'), lobbyEl = $('#lobby'), topTitle = $('#ttl');
+  const hud = $('#hud'), lobbyEl = $('#lobby'), menuEl = $('#menu'), topTitle = $('#ttl');
   let current = null, lobbyScene = null, filter = C.data.filter || 'all';
 
   // ---------- Kopfleiste ----------
@@ -29,7 +29,7 @@
   const setSndIcon = () => { sndBtn.textContent = sound.on ? '🔊' : '🔇'; };
   setSndIcon();
   sndBtn.onclick = () => App.toggleSound();
-  $('#back').onclick = () => { sound.play('click'); if (current) App.home(); else if (inFrame()) history.back(); else location.href = '../'; };
+  $('#back').onclick = () => { sound.play('click'); if (current) App.home(); else if (!lobbyEl.hidden) location.hash = ''; else if (inFrame()) history.back(); else location.href = '../'; };
   $('#fs').onclick = () => { const d = document; try { if (d.fullscreenElement) d.exitFullscreen(); else d.documentElement.requestFullscreen({ navigationUI: 'hide' }); } catch (e) { /* nicht unterstützt */ } };
   if (!document.documentElement.requestFullscreen) $('#fs').hidden = true;
   function inFrame() { try { return top !== self; } catch (e) { return true; } }
@@ -80,7 +80,6 @@
       <div class="hero"><div class="brand"><canvas class="crest" width="240" height="240" aria-hidden="true"></canvas>
           <div class="logo"><b>${B.top}</b><span>${B.sub}</span></div></div>
         <div class="mjp"><small>💎 MYSTERY JACKPOT</small><b></b><small>für alle Automaten · fällt zufällig</small></div></div>
-      <button class="pcard glass" data-nav id="pcard" aria-label="Stufe und Erfahrung"></button>
       <div class="pbar glass">
         <button class="pill gold" data-nav id="daily">🎁 Tagesbonus</button><button class="pill" data-nav id="refill" hidden>💰 Spielgeld nachfüllen</button>
         <button class="pill" data-nav id="cur" title="Währung der Anzeige (nur Spielgeld)"></button><button class="pill" data-nav id="autofs" title="Spiele automatisch im Vollbild öffnen"></button></div>
@@ -106,7 +105,6 @@
       if (C.data.daily === today) { C.toast('Der Tagesbonus ist heute schon abgeholt – morgen wieder!'); return; }
       const d = LV.daily(App.level().lvl); C.data.daily = today; wallet.give(d); C.save(); sound.play('big'); C.toast('🎁 +' + fmt(d) + ' Spielgeld'); refreshLobby();
     };
-    $('#pcard').onclick = () => { sound.play('click'); levelInfo(); };
     $('#cur').onclick = () => { C.setCurrency(C.data.cur === 'USD' ? 'EUR' : 'USD'); sound.play('click'); balEl.textContent = fmt(wallet.shown); shownBal = wallet.shown; refreshLobby(); };
     $('#autofs').onclick = () => { C.data.autoFs = !C.data.autoFs; C.save(); sound.play('click'); refreshLobby(); };
     $('#refill').onclick = () => { wallet.refill(); sound.play('coin'); C.toast('💰 +' + fmt(wallet.START) + ' Spielgeld'); refreshLobby(); };
@@ -122,13 +120,13 @@
     lobbyEl.querySelector('.mjp b').textContent = fmt(App.mystery());
     $('#autofs').textContent = '⛶ Vollbild ' + (C.data.autoFs ? 'an' : 'aus'); $('#autofs').hidden = !document.fullscreenEnabled;
   }
-  wallet.on(() => { if (!current) refreshLobby(); });
+  wallet.on(() => { if (!current) { refreshLobby(); refreshMenu(); } });
 
   function lobby3d() {
     if (!Gfx.ok) return null;
     const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 100); camera.position.set(0, 0, 12);
     const th = { a: '#ffd24a', b: '#c27800', c: '#6d4bd8', bg: '#0f0a24' };
-    const bg = Gfx.backdrop(scene, th, { dots: 90 }); Gfx.lights(scene, th);
+    const bg = Gfx.backdrop(scene, th, { dots: 90, noPlane: true }); Gfx.lights(scene, th);
     const N = 26, geo = new THREE.CylinderGeometry(0.5, 0.5, 0.09, 28); geo.rotateX(Math.PI / 2);
     const coins = new THREE.InstancedMesh(geo, Gfx.coinMaterials(), N); scene.add(coins);
     const P = []; for (let i = 0; i < N; i++) P.push({ x: (Math.random() - 0.5) * 22, y: (Math.random() - 0.5) * 14, z: -2 - Math.random() * 6, r: Math.random() * 6, w: 0.3 + Math.random() * 0.8, v: 0.15 + Math.random() * 0.35 });
@@ -152,25 +150,93 @@
     if (current) { current.leave(); current = null; wallet.reveal(); }
     G.CasinoOverlay.closeAll();
     hud.innerHTML = '';
-    if (!def) { showLobby(); return; }
+    if (!def) { if (kind === 'spiele') { if (id) { filter = id; applyFilter(); } showLobby(); } else showMenu(); return; }
+    C.data.lastGame = h; C.save();
     if (!Gfx.ok) { C.toast('3D wird von diesem Gerät nicht unterstützt'); location.hash = ''; return; }
     // Spiele im Vollbild: klappt nur direkt nach einer Berührung/einem Klick, sonst bleibt die Ansicht wie sie ist
     // Spiele im Vollbild (Hoch- und Querformat bleiben frei); klappt nur direkt nach einer Berührung/einem Klick
     if (C.data.autoFs && document.fullscreenEnabled && !document.fullscreenElement) { try { const p = document.documentElement.requestFullscreen({ navigationUI: 'hide' }); if (p && p.catch) p.catch(() => {}); } catch (e) { /* nicht erlaubt */ } }
-    lobbyEl.hidden = true; document.body.classList.add('ingame'); document.body.classList.remove('inlobby'); document.body.classList.toggle('inslot', kind === 'slot');
+    lobbyEl.hidden = true; menuEl.hidden = true; $('#sbg').hidden = true; document.body.classList.remove('inmenu'); document.body.classList.add('ingame'); document.body.classList.remove('inlobby'); document.body.classList.toggle('inslot', kind === 'slot');
     topTitle.textContent = def.title; document.title = def.title + ' – ' + B.name;
     if (lobbyScene) { lobbyScene.dispose(); lobbyScene = null; }
+    if (G.CasinoMusic) G.CasinoMusic.play(def.id);
     current = kind === 'slot' ? new G.CasinoSlot.SlotScreen(def, App) : new def.cls(App, def);
     await current.enter(hud);
     if (current && current.resize) current.resize(innerWidth, innerHeight);
   }
+  // ---------- Hauptmenü ----------
+  function menuBg() {
+    const bg = $('#sbg'); if (!G.CasinoScenes) return;
+    if (!bg.firstChild) { const c = G.CasinoScenes.paint({ id: 'gold-reels', theme: MACHINES[0].theme }); if (c) bg.appendChild(c); }
+    bg.hidden = false; if (Gfx.renderer) Gfx.renderer.setClearAlpha(0);
+  }
+  function buildMenu() {
+    const slots = MACHINES.length, f = MACHINES[0];
+    menuEl.innerHTML = `
+      <div class="mhead"><div class="brand"><canvas class="crest" width="240" height="240" aria-hidden="true"></canvas><div class="logo"><b>${B.top}</b><span>${B.sub}</span></div></div>
+        <div class="mjp"><small>💎 MYSTERY JACKPOT</small><b></b><small>für alle Automaten · fällt zufällig</small></div></div>
+      <div class="mcol">
+        <button class="pcard glass" data-nav aria-label="Stufe und Erfahrung"></button>
+        <button class="mbig slots" data-nav data-default data-go="spiele/slot"><span class="mart"></span><span class="mtx"><small>${slots} AUTOMATEN</small><b>SPIELEN</b><em>Freispiele · Bonusspiele · Jackpots</em></span></button>
+        <button class="mbig cont" data-nav data-go="" hidden><span class="mart"></span><span class="mtx"><small>WEITERSPIELEN</small><b class="ct"></b></span></button>
+        <div class="mrow">
+          <button class="mtile" data-nav data-go="spiele/table"><i>🃏</i><b>Tischspiele</b><small>Roulette · Blackjack · Poker</small></button>
+          <button class="mtile" data-nav data-act="daily"><i>🎁</i><b>Tagesbonus</b><small class="dv"></small></button>
+          <button class="mtile" data-nav data-act="ranks"><i>🏆</i><b>Ränge</b><small>Stufen & Belohnungen</small></button>
+          <button class="mtile" data-nav data-act="set"><i>⚙️</i><b>Einstellungen</b><small>Ton · Währung · Tempo</small></button>
+        </div>
+      </div>
+      <p class="note">Nur Spielgeld – keine Einzahlung, keine Auszahlung, keine echten Gewinne. Ab 18 empfohlen.</p>`;
+    { const cg = menuEl.querySelector('.crest').getContext('2d'); cg.scale(1.2, 1.2); S.drawArt(cg, 'emblem'); }
+    menuEl.querySelector('.slots .mart').appendChild(cardArt(f, 'slot', true));
+    menuEl.querySelectorAll('[data-go]').forEach(b => { b.onclick = () => { sound.play('click'); location.hash = b.dataset.go; }; });
+    menuEl.querySelector('.pcard').onclick = () => { sound.play('click'); levelInfo(); };
+    menuEl.querySelector('[data-act=ranks]').onclick = () => { sound.play('click'); levelInfo(); };
+    menuEl.querySelector('[data-act=daily]').onclick = () => $('#daily').click();
+    menuEl.querySelector('[data-act=set]').onclick = () => { sound.play('click'); settings(); };
+  }
+  function refreshMenu() {
+    if (menuEl.hidden) return;
+    const today = new Date().toISOString().slice(0, 10), done = C.data.daily === today;
+    const d = menuEl.querySelector('[data-act=daily]'); d.classList.toggle('done', done); d.querySelector('.dv').textContent = done ? '✓ heute abgeholt' : '+' + fmt(LV.daily(App.level().lvl));
+    menuEl.querySelector('.mjp b').textContent = fmt(App.mystery());
+    const last = C.data.lastGame || '', [k, id] = last.split('/'), def = k === 'slot' ? MACHINES.find(m => m.id === id) : k === 'table' ? TABLES.find(t => t.id === id) : null;
+    const cb = menuEl.querySelector('.cont'); cb.hidden = !def;
+    if (def && cb.dataset.go !== last) { cb.dataset.go = last; cb.querySelector('.ct').textContent = def.title; const a = cb.querySelector('.mart'); a.innerHTML = ''; a.appendChild(cardArt(def, k === 'slot' ? 'slot' : 'table')); }
+    drawLevelCard();
+  }
+  function settings() {
+    const row = (act, label, val) => `<button class="srow" data-nav data-s="${act}"><span>${label}</span><b>${val}</b></button>`;
+    const html = () => `<h2>Einstellungen</h2><div class="sset">` +
+      row('snd', '🔊 Ton', sound.on ? 'an' : 'aus') + row('mus', '🎵 Musik', G.CasinoMusic && G.CasinoMusic.on ? 'an' : 'aus') + row('cur', '💶 Währung der Anzeige', C.data.cur === 'USD' ? 'Dollar' : 'Euro') +
+      row('turbo', '⚡ Schnelle Animationen', C.data.turbo ? 'an' : 'aus') + (document.fullscreenEnabled ? row('fs', '⛶ Spiele im Vollbild', C.data.autoFs ? 'an' : 'aus') : '') +
+      (wallet.bal < 1000 ? row('refill', '💰 Spielgeld nachfüllen', '+' + fmt(wallet.START)) : '') + `</div><p class="muted">Nur Spielgeld. Dein Fortschritt wird auf diesem Gerät gespeichert.</p>`;
+    C.modal(html(), { buttons: [{ label: 'Fertig', value: null }], onOpen: box => {
+      box.addEventListener('click', e => {
+        const b = e.target.closest('[data-s]'); if (!b) return; const a = b.dataset.s;
+        if (a === 'snd') App.toggleSound(); else if (a === 'mus') G.CasinoMusic.on = !G.CasinoMusic.on; else if (a === 'cur') { C.setCurrency(C.data.cur === 'USD' ? 'EUR' : 'USD'); balEl.textContent = fmt(wallet.shown); shownBal = wallet.shown; }
+        else if (a === 'turbo') { C.data.turbo = !C.data.turbo; C.save(); } else if (a === 'fs') { C.data.autoFs = !C.data.autoFs; C.save(); }
+        else if (a === 'refill') { wallet.refill(); sound.play('coin'); C.toast('💰 +' + fmt(wallet.START) + ' Spielgeld'); }
+        sound.play('click'); const keep = box.querySelector('.mbtns'); box.innerHTML = html(); box.appendChild(keep); refreshLobby(); refreshMenu();
+      });
+    } });
+  }
+  function showMenu() {
+    lobbyEl.hidden = true; menuEl.hidden = false; document.body.classList.remove('ingame', 'inslot', 'inlobby'); document.body.classList.add('inmenu');
+    topTitle.textContent = B.name; document.title = B.name; menuBg(); if (G.CasinoMusic) G.CasinoMusic.play('menu');
+    if (!lobbyScene) lobbyScene = lobby3d();
+    if (lobbyScene) Gfx.set(lobbyScene);
+    refreshMenu();
+    C.input.setScreen({ root: menuEl, back: () => { if (!inFrame()) location.href = '../'; else history.back(); }, primary: null });
+  }
+
   function showLobby() {
-    lobbyEl.hidden = false; document.body.classList.remove('ingame', 'inslot'); document.body.classList.add('inlobby');
+    menuEl.hidden = true; lobbyEl.hidden = false; document.body.classList.remove('ingame', 'inslot', 'inmenu'); document.body.classList.add('inlobby'); menuBg(); if (G.CasinoMusic) G.CasinoMusic.play('menu');
     topTitle.textContent = B.name; document.title = B.name;
     if (!lobbyScene) lobbyScene = lobby3d();
     if (lobbyScene) Gfx.set(lobbyScene);
     refreshLobby();
-    C.input.setScreen({ root: lobbyEl, back: () => { if (!inFrame()) location.href = '../'; }, primary: null });
+    C.input.setScreen({ root: lobbyEl, back: () => { location.hash = ''; }, primary: null });
   }
   addEventListener('hashchange', route);
   addEventListener('resize', () => { if (current && current.resize) current.resize(innerWidth, innerHeight); });
@@ -190,7 +256,9 @@
     drawLevelCard();
   }
   function drawLevelCard() {
-    const pc = $('#pcard'); if (!pc) return;
+    document.querySelectorAll('.pcard').forEach(pc => drawOneCard(pc));
+  }
+  function drawOneCard(pc) {
     const st = App.level(), t = LV.tier(st.lvl), max = st.lvl >= LV.MAX, need = LV.need(st.lvl), p = max ? 1 : st.xp / need;
     pc.style.setProperty('--t', t.col);
     pc.innerHTML = `<span class="pl"><b>${st.lvl}</b><small>STUFE</small></span><span class="pi"><span class="pt"><b>${t.name}</b><small>${max ? 'Höchste Stufe erreicht' : st.xp + ' / ' + need + ' XP'}</small></span>
@@ -225,7 +293,7 @@
       let win = 0; if (d.mjp >= d.mjpAt) { win = Math.floor(d.mjp); d.mjp = MJ.seed; d.mjpAt = mjAt(); }
       C.save(); return win;
     },
-    home() { if (location.hash) location.hash = ''; else route(); },
+    home() { location.hash = 'spiele'; },
     toggleSound() { sound.on = !sound.on; setSndIcon(); C.toast(sound.on ? '🔊 Ton an' : '🔇 Ton aus', 1000); },
     splash: (html, theme, ms) => G.CasinoOverlay.splash(html, theme, ms),
     bigWin: (title, amount, theme, opt) => G.CasinoOverlay.bigWin(title, amount, theme, opt),
@@ -251,6 +319,27 @@
   // Start
   const ok = Gfx.init($('#gl'));
   if (!ok) { document.body.classList.add('no3d'); }
-  buildLobby();
-  route();
+  // Ladescreen: baut Lobby, Menü und Hintergrund Schritt für Schritt auf und zeigt den echten Fortschritt
+  const boot = $('#boot'), bar = boot && boot.querySelector('.bbar i'), tip = boot && boot.querySelector('.btip');
+  const TIPS = ['Automaten werden poliert …', 'Walzen werden geölt …', 'Goldmünzen werden gezählt …', 'Der Jackpot wird aufgefüllt …', 'Lichter gehen an …'];
+  const steps = [() => menuBg(), () => buildLobby(), () => buildMenu(), () => (document.fonts && document.fonts.ready)];
+  (async () => {
+    const t0 = performance.now();
+    for (let i = 0; i < steps.length; i++) {
+      if (tip) tip.textContent = TIPS[i % TIPS.length];
+      await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
+      try { await steps[i](); } catch (e) { console.error(e); }
+      if (bar) bar.style.width = ((i + 1) / steps.length * 100) + '%';
+    }
+    const rest = 1100 - (performance.now() - t0); if (rest > 0) await wait(rest);
+    route();
+    if (!boot) return;
+    const go = () => { boot.classList.add('out'); sound.unlock(); sound.play('big'); setTimeout(() => boot.remove(), 600); };
+    if (location.hash || C.data.seenBoot === new Date().toISOString().slice(0, 10)) return go();
+    C.data.seenBoot = new Date().toISOString().slice(0, 10); C.save();
+    if (tip) tip.textContent = 'Bereit!';
+    const b = boot.querySelector('.bgo'); b.hidden = false; b.focus();
+    boot.addEventListener('click', go, { once: true }); addEventListener('keydown', function k() { removeEventListener('keydown', k); go(); });
+    setTimeout(() => { if (boot.isConnected) go(); }, 6000);
+  })();
 })(window);
