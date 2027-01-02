@@ -18,7 +18,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
 <script src="../device.js"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#123a4a">
 <meta name="description" content="AERU – Die Sterneninseln: 3D-Drachen-Plattformer. Befreie die Kristalldrachen, sammle Edelsteine, jage Eierdiebe, meistere Flugprüfungen und Bosse. Für Handy, PC, TV und Controller.">
-<title>AERU · Die Sterneninseln</title><link rel="icon" href="card.png" type="image/png"><link rel="stylesheet" href="style.css?v=r17">
+<title>AERU · Die Sterneninseln</title><link rel="icon" href="card.png" type="image/png"><link rel="stylesheet" href="style.css?v=r18">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <script src="../cloud/anmacha-cloud.js" data-game="aeru" data-prefix="aeru-save-v4" defer></script>
 </head>
@@ -66,7 +66,7 @@ var t=['Halte Sprung gedrückt – Aeru springt höher. Drück in der Luft nochm
 var w=setInterval(function(){if(window.__aeruReady){clearInterval(w);var b=document.getElementById('boot');b.classList.add('weg');setTimeout(function(){b.remove()},900)}},120);
 addEventListener('error',function(e){var b=document.getElementById('bootErr');if(b&&!window.__aeruReady){b.hidden=false;b.textContent='AERU konnte nicht starten: '+(e.message||'Datei fehlt')+'. Bitte neu laden.'}});})();
 </script>
-<script type="module" src="js/main.js?v=r17"></script>
+<script type="module" src="js/main.js?v=r18"></script>
 <script src="../gamepad.js" data-pad="info nonav hud=off dlg=off" data-pad-labels="ls=Laufen / Auswählen; dpad=Laufen / Auswählen; rs=Kamera; a=Springen · halten: höher · in der Luft: Gleiten / Bestätigen; b=Feueratem oder Sternenstift / Zurück; x=Ansturm oder Sprint (halten) · in der Luft: Kopfstoß; y=Funkel zeigt Edelsteine; lb=Kamera links; rb=Kamera rechts; start=Pause; select=Reiseführer" defer></script>
 <script src="../egstat.js" defer></script>
 <script src="../bunte-insel/rueckweg.js" defer></script>

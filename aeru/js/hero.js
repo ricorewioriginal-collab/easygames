@@ -26,7 +26,7 @@ export class Hero {
     // Feuer
     if (!this.frozen && (press('fire') || (held.fire && this.flame > 0)) && this.fcd <= 0 && this.st !== 'bash') { if (this.flame <= 0) { this.flame = 0.001; G.sfx(this.fig === 'nadim' ? 'stern' : 'feuer'); G.ball?.(this); } }
     if (this.flame > 0) { this.flame += dt; if (!held.fire && this.flame > (this.st === 'glide' ? 0.2 : 0.42) || this.flame > 1.05) { this.flame = 0; this.fcd = this.st === 'glide' ? 0.12 : 0.28; } }
-    if (press('rolle') && !this.frozen && this.on && this.rollT <= 0 && this.st === 'ground') this.rolle(mag > 0.1 ? want : this.yaw, G); if (this.rollT > -0.35) this.rollT -= dt;
+    if (this.st !== 'glide' && press('rolle') && !this.frozen && this.on && this.rollT <= 0 && this.st === 'ground') this.rolle(mag > 0.1 ? want : this.yaw, G); if (this.rollT > -0.35) this.rollT -= dt;
     if (this.on) this.kraft = min(this.kraftMax, this.kraft + dt * 2.5); else if (this.wind > 0) this.kraft = min(this.kraftMax, this.kraft + dt * 1.5);
     const chargeHeld = held.charge && !this.frozen && this.bonk <= 0;
     // ---------- Zustände
@@ -47,6 +47,7 @@ export class Hero {
       this.sturz = chargeHeld && this.air > 0.2; if (this.sturz) { this.gs = damp(this.gs, 25, 1.1, dt); this.vel.y = damp(this.vel.y, -14, 2.4, dt); } else { this.gs = max(P.glide * 0.9, damp(this.gs, P.glide, 0.38, dt) - max(0, this.vel.y) * 0.5 * dt); this.vel.y = damp(this.vel.y, -P.sink + max(0, this.gs - P.glide) * 0.55, 2, dt); } this.vel.x = sin(this.yaw) * this.gs; this.vel.z = cos(this.yaw) * this.gs; if (this.wind > 0) this.vel.y = damp(this.vel.y, this.wind, 3, dt);
       if (this.buf > 0 && G.auf?.flug()) { this.buf = 0; this.vel.y = min(9, max(this.vel.y, 0) + 7.5); this.gs = min(12.5, this.gs + 1); this.air = 0; G.sfx('gleiten'); this.fx.ring(this.pos.x, this.pos.y + 0.3, this.pos.z, 1.5, '#fff4c8', { d: 0.3 }); } // Flügelkraft beim Ringflug
       if (this.frei) { this.buf = 0; this.sturz = false; this.vel.y = damp(this.vel.y, held.jump ? 9 : held.charge ? -9 : 0, 4, dt); this.gs = damp(this.gs, 14, 2, dt); this.flap = held.jump ? (this.flap > 0 ? this.flap : 0.34) : this.flap; }
+      G.flieg?.steuer(this, dt, held, press);
       if (this.buf > 0 && this.kraft >= 1) { this.buf = 0; this.kraft--; this.vel.y = min(8.5, max(this.vel.y, 0) + 6.6); this.gs = min(17, this.gs + 2.4); this.flap = 0.34; G.sfx('gleiten'); this.fx.ring(this.pos.x, this.pos.y + 0.3, this.pos.z, 1.7, this.F.col, { d: 0.3 }); }
       if (this.buf > 0) { this.buf = 0; this.st = 'air'; this.vel.y = P.hover; this.hover = 0.42; G.sfx('schweben'); this.fx.ring(this.pos.x, this.pos.y + 0.3, this.pos.z, 1.8, '#e8f6ff', { d: 0.35, a: 0.5 }); }
     } else if (this.st === 'bash') { this.bashT += dt; this.vel.x = damp(this.vel.x, 0, 10, dt); this.vel.z = damp(this.vel.z, 0, 10, dt); this.vel.y = this.bashT < 0.16 ? 2 : -P.bash; }
@@ -60,7 +61,7 @@ export class Hero {
     if (!(steil && W.steil(this.pos.x, this.pos.z, 0, nz - this.pos.z, this.pos.y)) && !W.blocked(this.pos.x, nz, this.pos.y, P.rad, this.on ? P.step : 0.15)) this.pos.z = nz; else { hit = true; this.vel.z *= this.st === 'ground' ? 0 : 0.2; }
     if (hit) W.raus(this.pos, P.rad + 0.02, this.on ? P.step : 0.15, dt);
     if (hit && this.charging && this.speed > 9) { this.charging = 0; this.speed = 0; this.bonk = 0.45; this.vel.set(-sin(this.yaw) * 4, 3.2, -cos(this.yaw) * 4); this.st = 'air'; this.on = false; G.sfx('bonk'); G.shake(0.35); this.fx.spark(this.pos.x + sin(this.yaw) * 0.7, this.pos.y + 0.6, this.pos.z + cos(this.yaw) * 0.7, '#fff2c0', 10, 5); G.bonk?.(this.pos, this.yaw); }
-    if (hit && this.st === 'glide') { this.st = 'air'; }
+    if (hit && this.st === 'glide') { if (this.fliegt) { this.gs = max(7, this.gs * 0.7); this.vel.y = max(this.vel.y, 4); } else this.st = 'air'; }
     if (this.st === 'ground') this.speed = hypot(this.vel.x, this.vel.z);
     this.pos.y += this.vel.y * dt;
     const gy = W.ground(this.pos.x, this.pos.z, max(y0, this.pos.y)), wasOn = this.on;
@@ -69,17 +70,17 @@ export class Hero {
     if (this.on) { this.coy = P.coyote; const n = W.normal(this.pos.x, this.pos.z, V2); if (n.y < 0.56 && this.pos.y < W.terrain(this.pos.x, this.pos.z) + 0.1) { const k = 7 * dt / (hypot(n.x, n.z) || 1), sx = this.pos.x + n.x * k, sz = this.pos.z + n.z * k; if (!W.blocked(sx, sz, this.pos.y, P.rad, 0.3)) { this.pos.x = sx; this.pos.z = sz; this.pos.y = W.ground(sx, sz, this.pos.y); } } // rutscht an Steilhängen ab
       if (n.y > 0.88 && W.terrain(this.pos.x, this.pos.z) > W.waterY + 0.2 && !this.charging) this.safe.copy(this.pos); }
     // ---------- Darstellung
-    this.g.position.copy(this.pos); this.g.rotation.y = this.yaw; this.flap = (this.flap || 0) - dt; if (this.rollT <= 0 && this.inv <= 0) this.rollInv = 0; this.pose(dt, wasOn); if (this.rollT > 0) { const u = 1 - this.rollT / 0.42, r = this.b.root, h = this.fig === 'nadim' ? 0.7 : 0.42, a = u * PI * 2; r.rotation.x = a; r.position.y += h * (1 - cos(a)); r.position.z -= h * sin(a); this.g.visible = true; } else if (this.rollInv) this.g.visible = true; this.effects(dt, G);
+    this.g.position.copy(this.pos); this.g.rotation.y = this.yaw; this.flap = (this.flap || 0) - dt; if (this.rollT <= 0 && this.inv <= 0) this.rollInv = 0; this.pose(dt, wasOn); G.flieg?.pose(this, dt); if (this.rollT > 0) { const u = 1 - this.rollT / 0.42, r = this.b.root, h = this.fig === 'nadim' ? 0.7 : 0.42, a = u * PI * 2; r.rotation.x = a; r.position.y += h * (1 - cos(a)); r.position.z -= h * sin(a); this.g.visible = true; } else if (this.rollInv) this.g.visible = true; this.effects(dt, G);
     // Maul (Feuer) und Hornspitze (Ansturm) in Weltkoordinaten
     this.mouth.set(...this.F.mund).applyMatrix4(this.g.matrixWorld); this.headF.set(sin(this.yaw), 0, cos(this.yaw));
   }
   // Flugstufe: fliegt immer vorwärts, Stick lenkt (links/rechts) und steigt/sinkt, Ansturm = Schub, Feuer wie am Boden
   fly(dt, inp, held, press, W, G) {
     this.fcd -= dt; if ((press('fire') || (held.fire && this.flame > 0)) && this.fcd <= 0) { if (this.flame <= 0) { this.flame = 0.001; G.sfx(this.fig === 'nadim' ? 'stern' : 'feuer'); } } if (this.flame > 0) { this.flame += dt; if (!held.fire && this.flame > 0.42 || this.flame > 1.05) { this.flame = 0; this.fcd = 0.25; } }
-    const boost = held.charge; if (boost && !this.boosting) G.sfx('ansturm'); this.boosting = boost; this.fs = damp(this.fs ?? 15, boost ? 26 : 15, 2.5, dt);
+    const boost = held.charge || held.jump; if (boost && !this.boosting) G.sfx('ansturm'); this.boosting = boost; this.fs = damp(this.fs ?? 15, boost ? 26 : 15 - max(0, abs(inp.x) - 0.6) * 10, 2.5, dt);
     const R = W.S / 2 - 14, out = hypot(this.pos.x, this.pos.z) > R; let turn = -inp.x * 1.9; if (out) turn = clamp(wrap(atan2(-this.pos.x, -this.pos.z) - this.yaw) * 2, -2, 2);
     this.yaw += turn * dt; this.bank = damp(this.bank ?? 0, -turn * 0.3, 5, dt); const up = -inp.y * (G.cfg?.inv ? -1 : 1); this.fp = damp(this.fp ?? 0, clamp(up * 0.75, -0.7, 0.7), 3, dt);
-    const g = W.terrain(this.pos.x, this.pos.z); if (this.pos.y < g + 2.5) this.fp = max(this.fp, 0.5); if (this.pos.y > (G.L.manta ? G.L.tauch.y - 6 : 70)) this.fp = min(this.fp, 0);
+    const g = max(W.terrain(this.pos.x, this.pos.z), W.waterY, G.L.sea ? G.L.seaY ?? -14 : -99); if (this.pos.y < g + 2.5) this.fp = max(this.fp, 0.5); if (this.pos.y > (G.L.manta ? G.L.tauch.y - 6 : 70)) this.fp = min(this.fp, 0);
     this.vel.set(sin(this.yaw) * cos(this.fp) * this.fs, sin(this.fp) * this.fs, cos(this.yaw) * cos(this.fp) * this.fs); this.pos.addScaledVector(this.vel, dt); if (this.pos.y < g + 1.2) this.pos.y = g + 1.2; for (const c of W.nah(this.pos.x, this.pos.z)) if (this.pos.y < c.top && this.pos.y > c.top - (c.th || 3) - 1 && W.inside(c, this.pos.x, this.pos.z, 0.5)) this.pos.y = c.top + 0.2;
     this.speed = this.fs; this.st = 'fly'; this.on = false; this.g.position.copy(this.pos); this.g.rotation.set(0, this.yaw, 0);
     const R2 = this.rig, b = this.b, t = this.t; R2.t += dt; for (const k of R2.list) { k.position.copy(k.userData.r); k.rotation.set(0, 0, 0); k.scale.set(1, 1, 1); } const r = (n, x = 0, y = 0, z = 0) => { const q = b[n]; if (q) { q.rotation.x += x; q.rotation.y += y; q.rotation.z += z; } };
