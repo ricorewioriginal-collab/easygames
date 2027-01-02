@@ -32,9 +32,9 @@
     // großer geschmückter Baum am Platz
     const p = free(a, -13, 14, 2.6) || { x: -13, z: 14 };
     const tree = new T.Group(); tree.position.set(p.x, 0, p.z); g.add(tree);
-    const green = new T.MeshStandardMaterial({ color: '#1f6b3a', roughness: 0.85 });
+    const green = new T.MeshStandardMaterial({ color: '#0a1c0c', roughness: 1 }); RW.Echtwelt.tanne(tree, 3.5, 8.6, 1.1);
     const trunk = new T.Mesh(new T.CylinderGeometry(0.35, 0.45, 1.6, 10), new T.MeshStandardMaterial({ color: '#5a3a26' })); trunk.position.y = 0.8; tree.add(trunk);
-    [[3.4, 3.2, 1.6], [2.7, 2.8, 3.6], [2, 2.4, 5.4], [1.2, 2, 7]].forEach(([r, h, y]) => { const c = new T.Mesh(new T.ConeGeometry(r, h, 18), green); c.position.y = y; c.castShadow = E.q > 0; tree.add(c); });
+    [[3.4, 3.2, 1.6], [2.7, 2.8, 3.6], [2, 2.4, 5.4], [1.2, 2, 7]].forEach(([r, h, y]) => { const c = new T.Mesh(new T.ConeGeometry(r, h, 18), green); c.position.y = y; c.scale.set(.72, 1, .72); c.castShadow = E.q > 0; tree.add(c); });
     const cols = ['#ff3d8b', '#ffd45a', '#22d3ee', '#2fd3a0', '#a46cff', '#ff7a3a'], bulbs = [];
     const bg = new T.SphereGeometry(0.11, 10, 8);
     for (let i = 0; i < 70; i++) { const t = i / 70, y = 1.4 + t * 6.2, r = (3.3 - t * 3) * 0.98, an = i * 2.4; const b = new T.Mesh(bg, glow(cols[i % cols.length], 2)); b.position.set(Math.cos(an) * r, y - (r * 0.18), Math.sin(an) * r); tree.add(b); bulbs.push(b); }

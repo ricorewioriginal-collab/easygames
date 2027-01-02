@@ -94,7 +94,7 @@
         vec3 RRTAndODTFit(vec3 v){ vec3 a = v * (v + 0.0245786) - 0.000090537; vec3 b = v * (0.983729 * v + 0.4329510) + 0.238081; return a / b; }
         vec3 aces(vec3 c){ const mat3 i = mat3(0.59719, 0.07600, 0.02840, 0.35458, 0.90834, 0.13383, 0.04823, 0.01566, 0.83777); const mat3 o = mat3(1.60475, -0.10208, -0.00327, -0.53108, 1.10813, -0.07276, -0.07367, -0.00605, 1.07602); c *= ex / 0.6; c = i * c; c = RRTAndODTFit(c); c = o * c; return clamp(c, 0.0, 1.0); }
         vec3 srgb(vec3 c){ return mix(pow(c, vec3(0.41666)) * 1.055 - vec3(0.055), c * 12.92, vec3(lessThanEqual(c, vec3(0.0031308)))); }
-        void main(){ vec4 s = texture2D(t, vUv); float hs = s.r + s.g + s.b; if (!(hs >= 0.0 && hs < 1e4)) s.rgb = vec3(0.3); vec3 c = s.rgb; float al = clamp(s.a, 0.0, 1.0);
+        void main(){ vec4 s = texture2D(t, vUv); float hs = s.r + s.g + s.b; if (!(hs >= 0.0 && hs < 1e4)) s.rgb = vec3(0.3); vec3 c = s.rgb; float al = clamp(s.a * 3.0, 0.0, 1.0);
           #ifdef TIEF
           float z = tief(vUv);
           if (fo.z > 0.01) { float cz = clamp(abs(z - fo.x) / max(z, 0.1) * 2.4 - fo.y, 0.0, 1.0) * fo.z; if (cz > 0.02) { vec3 q = c; float w = 1.0; for (int i = 0; i < 18; i++) { float f = sqrt((float(i) + 0.5) / 18.0) * cz * 0.011, g = float(i) * 2.4; vec2 u = vUv + vec2(cos(g) / asp, sin(g)) * f; float zz = tief(u), m = zz < z - 0.6 && abs(zz - fo.x) < 0.8 ? 0.0 : 1.0; q += min(texture2D(t, u).rgb, vec3(6.0)) * m; w += m; } c = q / w; } }
@@ -104,7 +104,7 @@
           c += (texture2D(b1, vUv).rgb * 0.6 + texture2D(b2, vUv).rgb) * k;
           c = aces(c);
           { float l = dot(c, vec3(0.2126, 0.7152, 0.0722)); c = max(vec3(0.0), mix(vec3(l), c, gr.z)); float lo = 1.0 - smoothstep(0.0, 0.32, l), hi = smoothstep(0.18, 0.85, l); c *= mix(vec3(1.0), vec3(0.90, 0.98, 1.14), lo * gr.x); c *= mix(vec3(1.0), vec3(1.10, 0.985, 0.94), hi * gr.x); c = mix(c, c * vec3(1.06, 0.95, 1.06) + vec3(0.010, 0.0, 0.018) * lo, gr.y); }   // Farbabstimmung: kühle Schatten, warme Lichter, abends Magenta
-          vec2 q = vUv - 0.5; c *= 1.0 - vig * dot(q, q) * 2.2; gl_FragColor = vec4(srgb(c) * al, al); }` });
+          vec2 q = vUv - 0.5; c *= 1.0 - vig * dot(q, q) * 2.2; c = srgb(c); c += (fract(52.9829 * fract(dot(floor(gl_FragCoord.xy), vec2(0.06711056, 0.00583715)))) - 0.5) * 0.016; gl_FragColor = vec4(c * al, al); }` });
     return { scene, a1: mk(1, 1), a2: mk(1, 1), b1: mk(1, 1), b2: mk(1, 1), quad, sc, cam, bright, blur, comp, ao, aoB, str, o1: mk(1, 1), o2: mk(1, 1), r1: mk(1, 1), w: 0, h: 0 };
   }
   function fxSize() {
@@ -234,7 +234,7 @@
   }
   E.loadEnv = async function () {
     try {
-      const r = await fetch(A + 'env/sunset.hdr'); const hd = parseHDR(await r.arrayBuffer());
+      const r = await fetch(A + 'env/tag.hdr'); const hd = parseHDR(await r.arrayBuffer());
       const t = new T.DataTexture(hd.data, hd.w, hd.h, T.RGBAFormat, T.UnsignedByteType);
       t.encoding = T.RGBEEncoding; t.minFilter = t.magFilter = T.NearestFilter; t.generateMipmaps = false; t.flipY = true; t.mapping = T.EquirectangularReflectionMapping; t.needsUpdate = true;
       E.envMap = E.pmrem.fromEquirectangular(t).texture; t.dispose(); if (E.handy) try { handyLicht(); } catch (e) { console.warn('Umgebungslicht', e); }
@@ -266,7 +266,7 @@
         void main(){ vec3 D = normalize(vP), L = normalize(sunDir); float y = D.y; vec3 c = y > 0.0 ? mix(mid, top, pow(clamp(y,0.0,1.0), 0.55)) : mix(mid, bot, clamp(-y*3.0,0.0,1.0));
           c = mix(hz, c, smoothstep(-0.02, 0.24, abs(y)));
           vec3 glut = sunCol * mix(sunCol, vec3(1.0), 0.25); float s = max(dot(D, L), 0.0), nah = pow(s, 5.0); c += sunCol * (pow(s, 600.0) * 4.0 * (1.0 - sunS) + pow(s, 12.0) * 0.35 + nah * 0.10);
-          if (sunS > 0.01) { float d = acos(clamp(s, 0.0, 1.0)); c = mix(c, mix(vec3(2.6, 0.55, 0.42), vec3(2.8, 1.7, 0.7), clamp((y - sunDir.y) * 7.0 + 0.5, 0.0, 1.0)), sunS * (1.0 - smoothstep(0.098, 0.104, d))); c += vec3(0.9, 0.25, 0.3) * sunS * exp(-d * 5.0) * 0.55; }
+          if (sunS > 0.01) { float d = acos(clamp(s, 0.0, 1.0)); c = mix(c, vec3(5.5, 3.4, 1.7), sunS * (1.0 - smoothstep(0.026, 0.034, d))); c += vec3(0.95, 0.42, 0.16) * sunS * exp(-d * 4.0) * 0.6; }
           if (stars > 0.0 && y > 0.05) { vec3 q = floor(D * 220.0); float st = step(0.9965, h(q)); c += vec3(st) * stars * (0.6 + 0.4 * sin(time*2.0 + h(q)*30.0)); }
           vec3 hell = mix(mid * 0.5, glut * 1.2, 0.25 + 0.75 * tag) * (0.46 + 0.5 * tag), dunkel = mix(top * 0.5 + mid * 0.24, hz * 0.62, 0.34);
           #ifndef SPAR
@@ -294,30 +294,30 @@
     if (hr >= 17) return 1 - (hr - 17) / 4; return (hr - 5.5) / 2.5;
   };
   const SKY = {   // Farben für Nacht (0), Abend (0.5), Tag (1)
-    top: ['#070720', '#35247c', '#2f86dc'], mid: ['#241352', '#ff5f8c', '#74c4f0'], bot: ['#0b0d1c', '#3a2040', '#8fa6bf'], hz: ['#7a2470', '#ffa95c', '#d6ecf6'],
-    sun: ['#3a3478', '#ff9a62', '#fff0d2'], hemiS: ['#4a4c98', '#ffc4c4', '#d8ecff'], hemiG: ['#1a0f28', '#4a2a4a', '#6a5f4c']
+    top: ['#05070f', '#2c4272', '#2d6fb8'], mid: ['#131a30', '#b08a86', '#82b4d8'], bot: ['#0a0c14', '#3a3438', '#8b99a6'], hz: ['#3b3240', '#f59a4e', '#d3e0e8'],
+    sun: ['#4a5a86', '#ffa566', '#fff2dc'], hemiS: ['#45527c', '#c3c4d6', '#c4daf0'], hemiG: ['#12121a', '#4a3c38', '#6e6658']
   };
   const lerpH = (arr, f) => { const a = f < 0.5 ? 0 : 1, k = f < 0.5 ? f * 2 : (f - 0.5) * 2; return new T.Color(arr[a]).lerp(new T.Color(arr[a + 1]), k); };
   E.applyDay = function (area, f) {
-    const L = area.light; if (!L) return; const satt = 1 + .8 * Math.min(1, f * 2.2), lerpC = (arr, k) => { const c = lerpH(arr, k); if (arr !== SKY.sun && arr !== SKY.hemiS && arr !== SKY.hemiG) c.setRGB(Math.pow(c.r, satt), Math.pow(c.g, satt), Math.pow(c.b, satt)); return c; };   // kräftiger Himmel statt Pastell
-    E.bloomTh = 0.9 + f * 1.1; E.bloomK = 0.85 - f * 0.4;   // nachts leuchtet mehr nach, tagsüber nur Lichter und Leuchtschrift
+    const L = area.light; if (!L) return; const satt = 1 + .5 * Math.min(1, f * 2.2), lerpC = (arr, k) => { const c = lerpH(arr, k); if (arr !== SKY.sun && arr !== SKY.hemiS && arr !== SKY.hemiG) c.setRGB(Math.pow(c.r, satt), Math.pow(c.g, satt), Math.pow(c.b, satt)); return c; };   // kräftiger Himmel statt Pastell
+    E.bloomTh = 0.9 + f * 2.1; E.bloomK = 0.85 - f * 0.4;   // nachts leuchtet mehr nach, tagsüber nur Lichter und Leuchtschrift
     const u = area.sky.userData.u; u.top.value.copy(lerpC(SKY.top, f)); u.mid.value.copy(lerpC(SKY.mid, f)); u.bot.value.copy(lerpC(SKY.bot, f));
     u.sunCol.value.copy(lerpC(SKY.sun, f)); u.stars.value = Math.max(0, 1 - f * 2.5); u.tag.value = Math.min(1, f * 1.8);
-    u.hz.value.copy(lerpC(SKY.hz, f)); u.sunS.value = Math.max(0, 1 - Math.abs(f - .46) * 2.9); E.grade = E.grade || new T.Vector3(); E.grade.set(.55 + (1 - f) * .45, Math.max(0, 1 - Math.abs(f - .36) * 1.9), 1.06 + (1 - f) * .12);
+    u.hz.value.copy(lerpC(SKY.hz, f)); u.sunS.value = Math.max(0, 1 - Math.abs(f - .46) * 2.9); E.grade = E.grade || new T.Vector3(); E.grade.set(.28 + (1 - f) * .3, Math.max(0, 1 - Math.abs(f - .36) * 1.9) * .12, .97 + (1 - f) * .02);
     const el = f < .3 ? 0.55 : 0.12 + Math.max(0, f - .42) * 1.4; u.sunDir.value.set(-0.55, el, -0.8).normalize();
-    L.sun.position.copy(u.sunDir.value).multiplyScalar(120); L.sunOff = L.sun.position.clone(); L.sun.color.copy(lerpC(SKY.sun, f)); L.sun.intensity = 0.25 + f * 2.75;
-    L.hemi.color.copy(lerpC(SKY.hemiS, f)); L.hemi.groundColor.copy(lerpC(SKY.hemiG, f)); L.hemi.intensity = 0.42 + f * 0.12 + Math.max(0, .5 - Math.abs(f - .45)) * .7;
+    L.sun.position.copy(u.sunDir.value).multiplyScalar(120); L.sunOff = L.sun.position.clone(); L.sun.color.copy(lerpC(SKY.sun, f)); L.sun.intensity = 0.25 + f * 3.25;
+    L.hemi.color.copy(lerpC(SKY.hemiS, f)); L.hemi.groundColor.copy(lerpC(SKY.hemiG, f)); L.hemi.intensity = 0.4 + f * 0.02 + (E.handy || !E.q ? (1 - f) * .75 : 0) + Math.max(0, .5 - Math.abs(f - .45)) * .5;
     (E.scene0 || E.scene).fog.color.copy(lerpC(SKY.mid, f)).lerp(lerpC(SKY.hz, f), .5).lerp(new T.Color('#0b0d1c'), 0.42 * (1 - f));
     const night = Math.max(0, 1 - f * 1.3, (RW.Regen ? RW.Regen.k : 0) * .62) * (E.strom === 0 ? 0 : 1);   // bei Regen gehen Laternen und Schilder an
     area.nightMats.forEach(m => { m.emissiveIntensity = Math.max(m.userData.nightMin || 0, night * (m.userData.nightMax || 1.4)); });
     area.lamps.forEach(l => { l.intensity = night * l.userData.max; });
-    E.renderer.toneMappingExposure = 1 - f * 0.12;
+    E.renderer.toneMappingExposure = 1 - f * 0.3;
     // Umgebungslicht (HDR) nachts dämpfen, sonst wirkt die Nacht wie ein trüber Tag
     const envK = 0.18 + f * 0.6;
     // Beim ersten Mal alles auf einmal, danach stückweise im Hintergrund (js/tempo.js) – ein Durchlauf über 30.000 Teile wäre ein Ruckler
-    const eins = m => { if (!m || !m.isMeshStandardMaterial) return; if (m.userData.wet) { if (m.userData.r0 == null) m.userData.r0 = m.roughness; if (!m.userData.c0) m.userData.c0 = m.color.clone(); m.color.copy(m.userData.c0).multiplyScalar(.5 + .2 * f); m.roughness = m.userData.r0 * (.42 + .5 * f); m.envMapIntensity = .1 + .68 * f; return; } if (m.userData.env0 == null) m.userData.env0 = m.envMapIntensity; m.envMapIntensity = m.userData.env0 * envK; }; area.tagMat = m => { if (m._tag !== f) { m._tag = f; eins(m); } };
+    const eins = m => { if (!m || !m.isMeshStandardMaterial) return; if (m.userData.wet) { if (m.userData.r0 == null) m.userData.r0 = m.roughness; if (!m.userData.c0) m.userData.c0 = m.color.clone(); m.color.copy(m.userData.c0).multiplyScalar(E.handy || !E.q ? 1.5 - .8 * f : .5 + .2 * f); m.roughness = m.userData.r0 * (.42 + .5 * f); m.envMapIntensity = .1 + .68 * f; return; } if (m.userData.env0 == null) m.userData.env0 = m.envMapIntensity; m.envMapIntensity = m.userData.env0 * envK; }; area.tagMat = m => { if (m._tag !== f) { m._tag = f; eins(m); } };
     if (!area.tagEin || area.id !== 'city' || Math.abs(area.tagEin - f) > .05) area.group.traverse(o => { if (o.material) for (const m of [].concat(o.material)) area.tagMat(m); }); area.tagEin = f;
-    { const reg = RW.Regen ? RW.Regen.k : 0, gold = Math.max(0, 1 - Math.abs(f - .5) * 2.2), q = E.stimmung || (E.stimmung = { farbe: new T.Color(), licht: new T.Color(), sonne: new T.Vector3() }); q.farbe.copy(lerpC(SKY.hz, f)).lerp(lerpC(SKY.mid, f), .35).multiplyScalar(.34 + f * .42); q.licht.copy(lerpH(SKY.sun, f)).multiplyScalar(.3 + gold * .3); q.sonne.copy(u.sunDir.value); q.dichte = .0012 + gold * .0016 + reg * .005; q.dunst = .5 + gold * .16; q.strahl = f < .1 ? 0 : (.3 + gold * .36) * (1 - reg); }   // Ferne bleibt lesbar: blauer Dunst statt Milchglas
+    { const reg = RW.Regen ? RW.Regen.k : 0, gold = Math.max(0, 1 - Math.abs(f - .5) * 2.2), q = E.stimmung || (E.stimmung = { farbe: new T.Color(), licht: new T.Color(), sonne: new T.Vector3() }); q.farbe.copy(lerpC(SKY.hz, f)).lerp(lerpC(SKY.mid, f), .35).multiplyScalar(.34 + f * .42); q.licht.copy(lerpH(SKY.sun, f)).multiplyScalar(.3 + gold * .3); q.sonne.copy(u.sunDir.value); q.dichte = .0011 + gold * .0008 + reg * .005; q.dunst = .3 - gold * .06; q.strahl = f < .1 ? 0 : (.1 + gold * .08) * (1 - reg); }   // Ferne bleibt lesbar: blauer Dunst statt Milchglas
     area.night = night; if (E.nachTag) E.nachTag(area, f);
   };
 
@@ -333,7 +333,7 @@
   let treeParts = null;
   // Geometrien (indiziert, gleiche Attribute) zu einer zusammenfassen – ein Zeichenaufruf statt vieler
   function mergeGeos(list) {
-    const out = new T.BufferGeometry(), names = ['position', 'normal', 'uv'], arrs = {}, idx = [];
+    const out = new T.BufferGeometry(), names = ['position', 'normal', 'uv'].concat(list[0].attributes.color ? ['color'] : []), arrs = {}, idx = [];
     names.forEach(n => { arrs[n] = []; });
     let off = 0;
     for (const g of list) {
@@ -342,27 +342,28 @@
       off += g.attributes.position.count;
     }
     out.setAttribute('position', new T.Float32BufferAttribute(arrs.position, 3)); out.setAttribute('normal', new T.Float32BufferAttribute(arrs.normal, 3)); out.setAttribute('uv', new T.Float32BufferAttribute(arrs.uv, 2));
-    out.setIndex(idx); out.computeBoundingSphere(); return out;
+    if (arrs.color) out.setAttribute('color', new T.Float32BufferAttribute(arrs.color, 3)); out.setIndex(idx); out.computeBoundingSphere(); return out;
   }
   function tree(h) {
     if (!treeParts) {
       const bark = E.pbr('tree_bark', 1, { rough: 0.95 }); bark.map.repeat.set(1, 3); bark.normalMap.repeat.set(1, 3);
-      const leafT = E.texLoader.load(A + 'tex/leaves.png'); leafT.encoding = T.sRGBEncoding;
-      const leaf = new T.MeshStandardMaterial({ map: leafT, alphaTest: 0.45, side: T.DoubleSide, roughness: 0.8, color: '#9fc27a' }); E.laub = leaf;
+      const leafT = E.texLoader.load(A + 'tex/leaf_ash.webp'); leafT.encoding = T.sRGBEncoding;
+      const leaf = new T.MeshStandardMaterial({ map: leafT, alphaTest: 0.38, side: T.DoubleSide, roughness: 0.95, envMapIntensity: .35, color: E.q < 1 || E.handy ? new T.Color(.5, .48, .39) : new T.Color(.62, .6, .5), vertexColors: true }); E.laub = leaf;
       // Krone aus Laubkarten (ab Kronenansatz); Normalen nach außen für weiches Licht
-      const n = E.q > 1 ? 16 : 11, cards = [], m4 = new T.Matrix4(), q = new T.Quaternion(), e = new T.Euler();
+      const n = [18, 26, 46][E.q], cards = [], m4 = new T.Matrix4(), d = new T.Vector3(), up = new T.Vector3(), q = new T.Quaternion(), q2 = new T.Quaternion(), Y = new T.Vector3(0, 1, 0); let sd = 11; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647;
+      // Zweige mit echten Blättern: wachsen von innen nach außen, innen dunkler (Eigenschatten der Krone)
       for (let i = 0; i < n; i++) {
-        const a = i * 2.39996, r = 0.9 + (i % 3) * 0.45, y = (i % 5) * 0.45, sc = 1 + (i % 4) * 0.18;
-        const g = new T.PlaneGeometry(2.6, 2.6); e.set((i % 2 ? 0.4 : -0.3), a, (i % 3) * 0.3); q.setFromEuler(e);
-        m4.compose(new T.Vector3(Math.cos(a) * r * 0.8, y, Math.sin(a) * r * 0.8), q, new T.Vector3(sc, sc, sc)); g.applyMatrix4(m4);
-        const pos = g.attributes.position, nor = g.attributes.normal;
-        for (let k = 0; k < pos.count; k++) { const v = new T.Vector3(pos.getX(k), pos.getY(k) - 0.9, pos.getZ(k)).normalize(); nor.setXYZ(k, v.x, v.y, v.z); }
-        cards.push(g);
+        const y = 1 - (i + .5) / n * 1.75, a = i * 2.39996, r = Math.sqrt(Math.max(0, 1 - y * y)), t = .35 + .65 * Math.sqrt(rnd()), g = new T.PlaneGeometry(1.5, 1.9, 1, 2), sc = .95 + rnd() * .55 + (E.q < 2 ? .35 : 0);
+        d.set(Math.cos(a) * r, y, Math.sin(a) * r); up.copy(d).multiplyScalar(.8).add(Y.clone().multiplyScalar(.35)).normalize(); g.translate(0, .55, 0); q.setFromUnitVectors(Y, up); q2.setFromAxisAngle(Y, rnd() * 6.283); q.multiply(q2);
+        m4.compose(new T.Vector3(d.x * 1.75 * t, 1.1 + d.y * 1.5 * t, d.z * 1.75 * t), q, new T.Vector3(sc, sc, sc)); g.applyMatrix4(m4);
+        const pos = g.attributes.position, nor = g.attributes.normal, col = new Float32Array(pos.count * 3);
+        for (let k = 0; k < pos.count; k++) { const v = new T.Vector3(pos.getX(k), pos.getY(k) - .9, pos.getZ(k)), l = v.length(), h = Math.min(1, .3 + l * .22 + Math.max(0, v.y) * .1); col[k * 3] = h; col[k * 3 + 1] = h; col[k * 3 + 2] = h * .92; v.normalize(); nor.setXYZ(k, v.x, v.y * .8 + .25, v.z); }
+        g.setAttribute('color', new T.BufferAttribute(col, 3)); cards.push(g);
       }
-      treeParts = { bark, leaf, trunk: new T.CylinderGeometry(0.18, 0.32, 1, 9), crown: mergeGeos(cards) };
+      treeParts = { bark, leaf, trunk: new T.CylinderGeometry(0.1, 0.27, 1, 9), crown: mergeGeos(cards) };
       cards.forEach(g => g.dispose());
     }
-    const g = new T.Group(), tr = new T.Mesh(treeParts.trunk, treeParts.bark); tr.scale.set(1, h * 0.55, 1); tr.position.y = h * 0.275; tr.castShadow = E.q > 0; g.add(tr);
+    const g = new T.Group(), tr = new T.Mesh(treeParts.trunk, treeParts.bark); tr.scale.set(1, h * 0.72, 1); tr.position.y = h * 0.36; tr.castShadow = E.q > 0; g.add(tr);
     const c = new T.Mesh(treeParts.crown, treeParts.leaf); c.position.y = h * 0.6; c.castShadow = E.q > 0; g.add(c);
     return g;
   }
@@ -413,7 +414,7 @@
     // Boden: Rasen, Straßenring, Gehwege, Platz
     // Rasen mit Aussparung für die Becken des Freibads (Süden)
     { const gm = E.pbr('grass', 1, { rough: 1 }); for (const [x0, z0, x1, z1] of [[-400, -262, 300, 89], [-400, 123, 200, 400], [-400, 89, -30, 123], [30, 89, 300, 123]]) { const gp = plane(x1 - x0, z1 - z0, gm, [(x1 - x0) / 5, (z1 - z0) / 5]); gp.rotation.x = -Math.PI / 2; gp.position.set((x0 + x1) / 2, -0.02, (z0 + z1) / 2); G.add(gp); } }
-    const asph = E.pbr('asphalt', 1, { rough: 0.9 }), pav = E.pbr('paving', 1, { rough: 0.8 });
+    const asph = E.pbr('asphalt', 1, { rough: 0.9 }), pav = E.pbr('paving', 1, { rough: 0.85, color: '#c4bdb0' });
     const strip = (cx, cz, w, d, m, rep, y) => { const p = plane(w, d, m, rep); p.rotation.x = -Math.PI / 2; p.position.set(cx, y || 0, cz); G.add(p); return p; };
     strip(0, 0, 180, 150, pav, [36, 30], 0.005);   // Gehwegfläche der Innenstadt
     for (const z of [-34, 34]) strip(0, z, 180, 10, asph, [18, 1], 0.012);
@@ -1192,7 +1193,7 @@
     const tile = E.canvasTex(256, 256, (c, w, h) => { c.fillStyle = '#e8f6fb'; c.fillRect(0, 0, w, h); c.fillStyle = '#7fc6e4'; for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) if ((x + y) % 2 === 0) c.fillRect(x * 32 + 1, y * 32 + 1, 30, 30); c.strokeStyle = '#c8e6f2'; c.lineWidth = 2; for (let i = 0; i <= 8; i++) { c.beginPath(); c.moveTo(i * 32, 0); c.lineTo(i * 32, h); c.moveTo(0, i * 32); c.lineTo(w, i * 32); c.stroke(); } });
     tile.wrapS = tile.wrapT = T.RepeatWrapping; tile.repeat.set(8, 4);
     const tileM = new T.MeshStandardMaterial({ map: tile, roughness: 0.25 });
-    const deckM = E.pbr('paving', 1, { rough: 0.7, color: '#f2efe6' });
+    const deckM = E.pbr('paving', 1, { rough: 0.85, color: '#bdb5a8' });
     const pools = a.pools = [{ x0: -12, z0: -12, x1: 12, z1: 0, depth: 1.9, swim: true }, { x0: 16, z0: -10, x1: 24, z1: -2, depth: 0.45, swim: false }];
     // Deck um die Becken (aus Platten zusammengesetzt, damit die Becken offen bleiben)
     const deck = (x0, z0, x1, z1) => { const p = plane(x1 - x0, z1 - z0, deckM, [(x1 - x0) / 3, (z1 - z0) / 3]); p.rotation.x = -Math.PI / 2; p.position.set((x0 + x1) / 2, 0.01, (z0 + z1) / 2); G.add(p); };

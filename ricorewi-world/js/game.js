@@ -157,7 +157,7 @@
     G.player = await makePlayer();
     await enter('city', S.pos);
     spawnSparks();
-    progress(0.93, 'Bild wird vorbereitet …'); await new Promise(ok => setTimeout(ok, 30)); if (S.tempoV !== 2) { S.tempoV = 2; S.lowFx = 0; } RW.Schilder.build(G.areas.city); RW.Next.build(G.areas.city); RW.Hack.build(G.areas.city); RW.Tuning.build(G.areas.city); RW.Wucht.build(G.areas.city); RW.Randale.build(G.areas.city); RW.Dumm.build(G.areas.city); RW.Dinge.build(G.areas.city); RW.Klau.build(G.areas.city); RW.Rennen.build(G.areas.city); RW.Tempo.start(G.areas.city); RW.Regen.build(G.areas.city); RW.Tempo.warm();
+    progress(0.93, 'Bild wird vorbereitet …'); await new Promise(ok => setTimeout(ok, 30)); if (S.tempoV !== 2) { S.tempoV = 2; S.lowFx = 0; } RW.Schilder.build(G.areas.city); RW.Next.build(G.areas.city); RW.Hack.build(G.areas.city); RW.Tuning.build(G.areas.city); RW.Wucht.build(G.areas.city); RW.Randale.build(G.areas.city); RW.Dumm.build(G.areas.city); RW.Dinge.build(G.areas.city); RW.Klau.build(G.areas.city); RW.Rennen.build(G.areas.city); RW.Echtwelt.build(G.areas.city); RW.Tempo.start(G.areas.city); RW.Regen.build(G.areas.city); RW.Tempo.warm();
     progress(1, 'Fertig!');
     $('loading').hidden = true; $('pTitle').classList.add('ready'); G.haupt(); RW.Haupt.an();
     $('titleName').value = S.name || ''; nameSync(); { const nt = setInterval(() => { if (G.started) return clearInterval(nt); nameSync(); }, 2500); }

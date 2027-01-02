@@ -115,10 +115,11 @@
     const g = new T.Group(); g.position.set(x, 0, z); G.add(g);
     const nm = E.canvasTex(128, 128, (c2, w, h) => { c2.fillStyle = '#1f5a34'; c2.fillRect(0, 0, w, h); for (let i = 0; i < 700; i++) { c2.fillStyle = `rgba(${10 + (i % 30)},${60 + (i * 7) % 70},${30 + (i % 20)},.8)`; c2.save(); c2.translate((i * 37) % w, (i * 53) % h); c2.rotate(i); c2.fillRect(0, 0, 14, 2); c2.restore(); } });
     nm.wrapS = nm.wrapT = T.RepeatWrapping; nm.repeat.set(4, 2);
-    const green = new T.MeshStandardMaterial({ map: nm, roughness: 0.95 });
+    const green = new T.MeshStandardMaterial({ map: nm, color: '#2c4a30', roughness: 0.95 });
     const trunk = new T.Mesh(new T.CylinderGeometry(0.4, 0.55, 2.2, 12), M('#4a301e')); trunk.position.y = 1.1; g.add(trunk);
     const H = 12, layers = 9;
-    for (let i = 0; i < layers; i++) { const t = i / layers, r = 4.4 * (1 - t) + 0.4, y = 1.6 + t * (H - 2.2); const geo = new T.ConeGeometry(r, 2.6 - t * 0.9, 28, 3, true); const pos = geo.attributes.position; for (let k = 0; k < pos.count; k++) { const px = pos.getX(k), pz = pos.getZ(k), py = pos.getY(k); if (py < -0.5) { const f = 1 + Math.sin(k * 3.7) * 0.07; pos.setXYZ(k, px * f, py + Math.sin(k * 1.3) * 0.12, pz * f); } } geo.computeVertexNormals(); const c = new T.Mesh(geo, green); c.material.side = T.DoubleSide; c.position.y = y; c.castShadow = E.q > 0; g.add(c); }
+    for (let i = 0; i < layers; i++) { const t = i / layers, r = 4.4 * (1 - t) + 0.4, y = 1.6 + t * (H - 2.2); const geo = new T.ConeGeometry(r, 2.6 - t * 0.9, 28, 3, true); const pos = geo.attributes.position; for (let k = 0; k < pos.count; k++) { const px = pos.getX(k), pz = pos.getZ(k), py = pos.getY(k); if (py < -0.5) { const f = 1 + Math.sin(k * 3.7) * 0.07; pos.setXYZ(k, px * f, py + Math.sin(k * 1.3) * 0.12, pz * f); } } geo.computeVertexNormals(); const c = new T.Mesh(geo, green); c.scale.set(.74, 1, .74); c.material.side = T.DoubleSide; c.position.y = y; c.castShadow = E.q > 0; g.add(c); }
+    RW.Echtwelt.tanne(g, 4.4, H, 1.55);
     const og = new T.SphereGeometry(0.17, 12, 10), om = [M('#c8102e', { metalness: 0.6, roughness: 0.2 }), M('#e8b84a', { metalness: 0.9, roughness: 0.2 }), M('#f4f4f8', { metalness: 0.7, roughness: 0.15 })];
     for (let i = 0; i < 60; i++) { const t = (i % 30) / 30 * 0.92, r = (4.4 * (1 - t) + 0.4) * 0.9, an = i * 2.4, y = 1.2 + t * (H - 2.2); const o = new T.Mesh(og, om[i % 3]); o.position.set(Math.cos(an) * r, y - 0.35, Math.sin(an) * r); g.add(o); }
     g.updateMatrixWorld(true);
