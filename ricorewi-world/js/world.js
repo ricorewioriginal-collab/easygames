@@ -11,7 +11,8 @@
   E.init = function (canvas, quality) {
     if (RW.Echt) RW.Echt.init(T, quality); E.q = quality;   // 0 niedrig, 1 mittel, 2 hoch
     // Sparsamer Weg für Handy, Tablet, Fernseher: direkt auf den Bildschirm zeichnen statt über große HDR-Zwischenbilder (dort bremst der Speicher, nicht die Rechenleistung)
-    E.handy = quality === 0 || quality === 1 && (E.spar || !root.matchMedia || root.matchMedia('(pointer: coarse)').matches || !root.matchMedia('(pointer: fine)').matches);   // auch Fernseher, „Schnell“ und Rechner, die vorher zu langsam waren if (E.handy) handyLook();
+    E.handy = quality === 0 || quality === 1 && (E.spar || !root.matchMedia || root.matchMedia('(pointer: coarse)').matches || !root.matchMedia('(pointer: fine)').matches);   // auch Fernseher, „Schnell“ und Rechner, die vorher zu langsam waren
+    if (E.handy) handyLook();
     // Lampenlicht auf Straßen glänzt, brennt aber nicht mehr zu weißen Flecken aus
     for (const k of ['standard', 'physical']) { const l = T.ShaderLib[k]; if (l && !l.fragmentShader.includes('glanzDeckel')) l.fragmentShader = l.fragmentShader.replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n float glanzDeckel = mix( 6.0, 0.22, smoothstep( 0.2, 0.5, material.specularRoughness ) ); reflectedLight.directSpecular /= 1.0 + reflectedLight.directSpecular / glanzDeckel;\n #ifdef RUHIG\n reflectedLight.indirectSpecular = min( reflectedLight.indirectSpecular, vec3( 0.2 ) );\n #endif'); }
     const r = E.renderer = new T.WebGLRenderer({ canvas, antialias: quality > 0, powerPreference: 'high-performance', alpha: true });
@@ -20,7 +21,7 @@
     r.outputEncoding = T.sRGBEncoding; r.toneMapping = E.tm(); r.toneMappingExposure = 1.05;
     r.shadowMap.enabled = quality > 0; r.shadowMap.type = E.handy ? T.PCFShadowMap : T.PCFSoftShadowMap;
     E.scene = new T.Scene();
-    E.camera = new T.PerspectiveCamera(55, 1, 0.1, 900);
+    E.camera = new T.PerspectiveCamera(55, 1, 0.1, 1900);
     E.texLoader = new T.TextureLoader();
     E.gltf = new T.GLTFLoader();
     E.kit = root.EasyFiguren.create({ THREE: T, GLTFLoader: T.GLTFLoader, base: '../figuren/', srgb: true });
@@ -70,7 +71,7 @@
     const quad = new T.Mesh(new T.PlaneGeometry(2, 2)), sc = new T.Scene(), cam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1); sc.add(quad);
     const vs = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
     const bright = new T.ShaderMaterial({ uniforms: { t: { value: null }, th: { value: 1.0 } }, vertexShader: vs, depthTest: false, depthWrite: false,
-      fragmentShader: 'uniform sampler2D t; uniform float th; varying vec2 vUv; void main(){ vec3 c = texture2D(t, vUv).rgb; float l = max(c.r, max(c.g, c.b)); gl_FragColor = vec4(c * smoothstep(th, th + 0.6, l), 1.0); }' });
+      fragmentShader: 'uniform sampler2D t; uniform float th; varying vec2 vUv; void main(){ vec3 c = texture2D(t, vUv).rgb; float h = c.r + c.g + c.b; if (!(h >= 0.0 && h < 1e4)) c = vec3(0.0); float l = max(c.r, max(c.g, c.b)); gl_FragColor = vec4(c * smoothstep(th, th + 0.6, l), 1.0); }' });
     const blur = new T.ShaderMaterial({ uniforms: { t: { value: null }, d: { value: new T.Vector2() } }, vertexShader: vs, depthTest: false, depthWrite: false,
       fragmentShader: 'uniform sampler2D t; uniform vec2 d; varying vec2 vUv; void main(){ vec3 c = texture2D(t, vUv).rgb * 0.227; c += (texture2D(t, vUv + d * 1.385).rgb + texture2D(t, vUv - d * 1.385).rgb) * 0.316; c += (texture2D(t, vUv + d * 3.231).rgb + texture2D(t, vUv - d * 3.231).rgb) * 0.07; gl_FragColor = vec4(c, 1.0); }' });
     const TIEFE = 'uniform sampler2D d; uniform vec2 nf; float tief(vec2 u){ float z = texture2D(d, u).r * 2.0 - 1.0; return 2.0 * nf.x * nf.y / (nf.y + nf.x - z * (nf.y - nf.x)); }';
@@ -83,7 +84,7 @@
           gl_FragColor = vec4(clamp(1.0 - o * 1.15 / float(N) * mix(1.0, 0.0, smoothstep(60.0, 120.0, z)), 0.0, 1.0), z, 0.0, 1.0); }` });
     const aoB = new T.ShaderMaterial({ uniforms: { t: { value: null }, d: { value: new T.Vector2() } }, vertexShader: vs, depthTest: false, depthWrite: false, fragmentShader: 'uniform sampler2D t; uniform vec2 d; varying vec2 vUv; void main(){ vec2 m = texture2D(t, vUv).rg; float s = m.r, w = 1.0; for (int i = -3; i <= 3; i++) { if (i == 0) continue; vec2 q = texture2D(t, vUv + d * float(i)).rg; float g = exp(-abs(q.g - m.g) / (0.05 + m.g * 0.02)) * (1.0 - abs(float(i)) * 0.2); s += q.r * g; w += g; } gl_FragColor = vec4(s / w, m.g, 0.0, 1.0); }' });
     // Sonnenstrahlen: heller Himmel um die Sonne, vom Vordergrund verdeckt, in Viertelauflösung nach außen gezogen
-    const str = new T.ShaderMaterial({ uniforms: { t: { value: null }, d: { value: null }, nf: { value: new T.Vector2(.1, 900) }, s: { value: new T.Vector2() } }, vertexShader: vs, depthTest: false, depthWrite: false, fragmentShader: TIEFE + 'uniform sampler2D t; uniform vec2 s; varying vec2 vUv; void main(){ vec2 st = (s - vUv) / 26.0, u = vUv; float j = fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(0.0671, 0.00584)))); u += st * j; float o = 0.0, w = 1.0; for (int i = 0; i < 26; i++) { if (u.x > 0.0 && u.x < 1.0 && u.y > 0.0 && u.y < 1.0) { float h = step(400.0, tief(u)); vec2 q = (u - s) * vec2(1.7, 1.0); o += h * w * exp(-dot(q, q) * 5.0); } w *= 0.955; u += st; } gl_FragColor = vec4(vec3(o / 15.0), 1.0); }' });
+    const str = new T.ShaderMaterial({ uniforms: { t: { value: null }, d: { value: null }, nf: { value: new T.Vector2(.1, 900) }, s: { value: new T.Vector2() } }, vertexShader: vs, depthTest: false, depthWrite: false, fragmentShader: TIEFE + 'uniform sampler2D t; uniform vec2 s; varying vec2 vUv; void main(){ vec2 st = (s - vUv) / 26.0, u = vUv; float j = fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(0.0671, 0.00584)))); u += st * j; float o = 0.0, w = 1.0; for (int i = 0; i < 26; i++) { if (u.x > 0.0 && u.x < 1.0 && u.y > 0.0 && u.y < 1.0) { float h = step(nf.y * 0.7, tief(u)); vec2 q = (u - s) * vec2(1.7, 1.0); o += h * w * exp(-dot(q, q) * 9.0); } w *= 0.94; u += st; } gl_FragColor = vec4(vec3(o / 15.0), 1.0); }' });
     const comp = new T.ShaderMaterial({ defines: scene.depthTexture ? { TIEF: 1 } : {}, uniforms: { t: { value: null }, b1: { value: null }, b2: { value: null }, ex: { value: 1.05 }, k: { value: 0.75 }, vig: { value: 0.22 }, gr: { value: new T.Vector3(.5, 0, 1.12) }, d: { value: null }, a: { value: null }, r: { value: null }, nf: { value: new T.Vector2(.1, 900) }, ds: { value: new T.Vector4(0, 0, 0, 0) }, dc: { value: new T.Color() }, sc: { value: new T.Color() }, sk: { value: 0 }, fo: { value: new T.Vector3(0, 0, 0) }, asp: { value: 1.7 } }, vertexShader: vs, depthTest: false, depthWrite: false,
       fragmentShader: `uniform sampler2D t, b1, b2; uniform float ex, k, vig; uniform vec3 gr; varying vec2 vUv;
         #ifdef TIEF
@@ -93,17 +94,17 @@
         vec3 RRTAndODTFit(vec3 v){ vec3 a = v * (v + 0.0245786) - 0.000090537; vec3 b = v * (0.983729 * v + 0.4329510) + 0.238081; return a / b; }
         vec3 aces(vec3 c){ const mat3 i = mat3(0.59719, 0.07600, 0.02840, 0.35458, 0.90834, 0.13383, 0.04823, 0.01566, 0.83777); const mat3 o = mat3(1.60475, -0.10208, -0.00327, -0.53108, 1.10813, -0.07276, -0.07367, -0.00605, 1.07602); c *= ex / 0.6; c = i * c; c = RRTAndODTFit(c); c = o * c; return clamp(c, 0.0, 1.0); }
         vec3 srgb(vec3 c){ return mix(pow(c, vec3(0.41666)) * 1.055 - vec3(0.055), c * 12.92, vec3(lessThanEqual(c, vec3(0.0031308)))); }
-        void main(){ vec4 s = texture2D(t, vUv); vec3 c = s.rgb; float al = clamp(s.a, 0.0, 1.0);
+        void main(){ vec4 s = texture2D(t, vUv); float hs = s.r + s.g + s.b; if (!(hs >= 0.0 && hs < 1e4)) s.rgb = vec3(0.3); vec3 c = s.rgb; float al = clamp(s.a * 3.0, 0.0, 1.0);
           #ifdef TIEF
           float z = tief(vUv);
           if (fo.z > 0.01) { float cz = clamp(abs(z - fo.x) / max(z, 0.1) * 2.4 - fo.y, 0.0, 1.0) * fo.z; if (cz > 0.02) { vec3 q = c; float w = 1.0; for (int i = 0; i < 18; i++) { float f = sqrt((float(i) + 0.5) / 18.0) * cz * 0.011, g = float(i) * 2.4; vec2 u = vUv + vec2(cos(g) / asp, sin(g)) * f; float zz = tief(u), m = zz < z - 0.6 && abs(zz - fo.x) < 0.8 ? 0.0 : 1.0; q += min(texture2D(t, u).rgb, vec3(6.0)) * m; w += m; } c = q / w; } }
-          if (z < 300.0) { c *= mix(1.0, texture2D(a, vUv).r, ds.w); float dn = 1.0 - exp(-max(0.0, z - ds.y) * ds.x); c = mix(c, dc, dn * ds.z); }
+          if (z < nf.y * 0.7) { c *= mix(1.0, texture2D(a, vUv).r, ds.w); float dn = 1.0 - exp(-max(0.0, z - ds.y) * ds.x); c = mix(c, dc, dn * ds.z); }
           c += sc * texture2D(r, vUv).r * sk;
           #endif
           c += (texture2D(b1, vUv).rgb * 0.6 + texture2D(b2, vUv).rgb) * k;
           c = aces(c);
           { float l = dot(c, vec3(0.2126, 0.7152, 0.0722)); c = max(vec3(0.0), mix(vec3(l), c, gr.z)); float lo = 1.0 - smoothstep(0.0, 0.32, l), hi = smoothstep(0.18, 0.85, l); c *= mix(vec3(1.0), vec3(0.90, 0.98, 1.14), lo * gr.x); c *= mix(vec3(1.0), vec3(1.10, 0.985, 0.94), hi * gr.x); c = mix(c, c * vec3(1.06, 0.95, 1.06) + vec3(0.010, 0.0, 0.018) * lo, gr.y); }   // Farbabstimmung: kühle Schatten, warme Lichter, abends Magenta
-          vec2 q = vUv - 0.5; c *= 1.0 - vig * dot(q, q) * 2.2; gl_FragColor = vec4(srgb(c) * al, al); }` });
+          vec2 q = vUv - 0.5; c *= 1.0 - vig * dot(q, q) * 2.2; c = srgb(c); c += (fract(52.9829 * fract(dot(floor(gl_FragCoord.xy), vec2(0.06711056, 0.00583715)))) - 0.5) * 0.016; gl_FragColor = vec4(c * al, al); }` });
     return { scene, a1: mk(1, 1), a2: mk(1, 1), b1: mk(1, 1), b2: mk(1, 1), quad, sc, cam, bright, blur, comp, ao, aoB, str, o1: mk(1, 1), o2: mk(1, 1), r1: mk(1, 1), w: 0, h: 0 };
   }
   function fxSize() {
@@ -233,7 +234,7 @@
   }
   E.loadEnv = async function () {
     try {
-      const r = await fetch(A + 'env/sunset.hdr'); const hd = parseHDR(await r.arrayBuffer());
+      const r = await fetch(A + 'env/tag.hdr'); const hd = parseHDR(await r.arrayBuffer());
       const t = new T.DataTexture(hd.data, hd.w, hd.h, T.RGBAFormat, T.UnsignedByteType);
       t.encoding = T.RGBEEncoding; t.minFilter = t.magFilter = T.NearestFilter; t.generateMipmaps = false; t.flipY = true; t.mapping = T.EquirectangularReflectionMapping; t.needsUpdate = true;
       E.envMap = E.pmrem.fromEquirectangular(t).texture; t.dispose(); if (E.handy) try { handyLicht(); } catch (e) { console.warn('Umgebungslicht', e); }
@@ -241,21 +242,44 @@
   };
 
   // ---------------------------------------------------------------- Himmel und Tageszeit
+  // Wolken-Rauschen einmal vorrechnen (kachelbar): Im Bild kosten plastische Wolken dann nur wenige Texturzugriffe – auch auf dem Handy
+  let wolkT = null; function wolkenTex() {
+    if (wolkT) return wolkT; const n = E.handy ? 256 : 512, d = new Uint8Array(n * n * 4), P = []; let sd = 7; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647; for (let i = 0; i < 4096; i++) P.push(rnd());
+    const val = (x, y, per, o) => { const xi = Math.floor(x), yi = Math.floor(y), fx = x - xi, fy = y - yi, u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy), g = (a, b) => P[((a % per + per) % per * 57 + (b % per + per) % per * 131 + o * 719) & 4095]; return (g(xi, yi) * (1 - u) + g(xi + 1, yi) * u) * (1 - v) + (g(xi, yi + 1) * (1 - u) + g(xi + 1, yi + 1) * u) * v; };
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { let f = 0, b = 0, am = .5, per = 4; for (let o = 0; o < 6; o++) { const q = val(x / n * per, y / n * per, per, o); f += q * am; b += (1 - Math.abs(q * 2 - 1)) * am; am *= .5; per *= 2; } const i = (y * n + x) * 4; d[i] = f * 259; d[i + 1] = b * 259; d[i + 2] = P[(x * 31 + y * 977) & 4095] * 255; d[i + 3] = 255; }
+    wolkT = new T.DataTexture(d, n, n, T.RGBAFormat); wolkT.wrapS = wolkT.wrapT = T.RepeatWrapping; wolkT.minFilter = T.LinearMipmapLinearFilter; wolkT.magFilter = T.LinearFilter; wolkT.generateMipmaps = true; wolkT.needsUpdate = true; return wolkT;
+  }
   E.makeSky = function () {
-    const u = { top: { value: new T.Color() }, mid: { value: new T.Color() }, bot: { value: new T.Color() }, sunDir: { value: new T.Vector3(0, 0.3, -1) }, sunCol: { value: new T.Color() }, stars: { value: 0 }, time: { value: 0 }, hz: { value: new T.Color() }, sunS: { value: 0 }, grau: { value: 0 }, grauF: { value: new T.Color('#c3cad3') } };
+    const u = { top: { value: new T.Color() }, mid: { value: new T.Color() }, bot: { value: new T.Color() }, sunDir: { value: new T.Vector3(0, 0.3, -1) }, sunCol: { value: new T.Color() }, stars: { value: 0 }, time: { value: 0 }, hz: { value: new T.Color() }, sunS: { value: 0 }, grau: { value: 0 }, grauF: { value: new T.Color('#c3cad3') }, wolk: { value: wolkenTex() }, tag: { value: 1 } };
     const m = new T.ShaderMaterial({
-      uniforms: u, side: T.BackSide, depthWrite: false, fog: false,
-      vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-      fragmentShader: `uniform vec3 top, mid, bot, sunCol, sunDir, hz, grauF; uniform float stars, time, sunS, grau; varying vec3 vP;
+      uniforms: u, side: T.BackSide, depthWrite: false, fog: false, defines: E.handy ? { SPAR: 1 } : {},
+      vertexShader: 'varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); gl_Position.z = gl_Position.w * 0.999999; }',   // immer hinter allem, egal wie weit die Welt reicht
+      fragmentShader: `uniform vec3 top, mid, bot, sunCol, sunDir, hz, grauF; uniform float stars, time, sunS, grau, tag; uniform sampler2D wolk; varying vec3 vP;
         float h(vec3 p){ return fract(sin(dot(p, vec3(12.9898,78.233,45.164))) * 43758.5453); }
-        float n2(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h(vec3(i, 1.0)), h(vec3(i + vec2(1.0, 0.0), 1.0)), f.x), mix(h(vec3(i + vec2(0.0, 1.0), 1.0)), h(vec3(i + vec2(1.0, 1.0), 1.0)), f.x), f.y); }
-        void main(){ float y = vP.y; vec3 c = y > 0.0 ? mix(mid, top, pow(clamp(y,0.0,1.0), 0.55)) : mix(mid, bot, clamp(-y*3.0,0.0,1.0));
+        float dichte(vec2 p){ vec2 w = texture2D(wolk, p * 0.021 + time * 0.00012).rg; float d = texture2D(wolk, p * 0.052 + w * 0.05 + time * 0.00035).r * 0.66 + w.r * 0.34;
+          #ifndef SPAR
+          d += (texture2D(wolk, p * 0.23 - time * 0.0006).g - 0.5) * 0.13;
+          #endif
+          return d; }
+        float bank(vec2 q){ float g = texture2D(wolk, vec2(q.x * 3.0 + 0.3, 0.37 + q.y * 0.25), -9.0).r, m = texture2D(wolk, vec2(q.x * 5.0, q.y * 0.8), -9.0).g, f = texture2D(wolk, vec2(q.x * 13.0 + m * 0.04, q.y * 2.1 + 0.5), -9.0).g;
+          return (g - 0.41) * 1.3 + (m - 0.5) * 0.42 + (f - 0.5) * 0.17 - max(q.y, 0.0) * 1.25; }
+        void main(){ vec3 D = normalize(vP), L = normalize(sunDir); float y = D.y; vec3 c = y > 0.0 ? mix(mid, top, pow(clamp(y,0.0,1.0), 0.55)) : mix(mid, bot, clamp(-y*3.0,0.0,1.0));
           c = mix(hz, c, smoothstep(-0.02, 0.24, abs(y)));
-          float s = max(dot(vP, normalize(sunDir)), 0.0); c += sunCol * (pow(s, 600.0) * 4.0 * (1.0 - sunS) + pow(s, 12.0) * 0.35);
-          if (sunS > 0.01) { float d = acos(clamp(s, 0.0, 1.0)); c = mix(c, mix(vec3(2.6, 0.55, 0.42), vec3(2.8, 1.7, 0.7), clamp((y - sunDir.y) * 7.0 + 0.5, 0.0, 1.0)), sunS * (1.0 - smoothstep(0.098, 0.104, d))); c += vec3(0.9, 0.25, 0.3) * sunS * exp(-d * 5.0) * 0.55; }
-          if (y > 0.015) { vec2 p = vP.xz / (y + 0.16) * vec2(0.9, 2.1); float cl = n2(p + time * 0.004) * 0.55 + n2(p * 2.3 + 7.0) * 0.3 + n2(p * 5.1) * 0.15; cl = smoothstep(0.52, 0.82, cl) * smoothstep(0.015, 0.14, y) * (1.0 - smoothstep(0.5, 0.95, y)); c = mix(c, mix(mid, hz, 0.65) * 1.12 + sunCol * 0.10, cl * 0.62); }
-          if (stars > 0.0 && y > 0.05) { vec3 q = floor(vP * 220.0); float st = step(0.9965, h(q)); c += vec3(st) * stars * (0.6 + 0.4 * sin(time*2.0 + h(q)*30.0)); }
-          if (grau > 0.01) { vec2 p = vP.xz / (abs(y) + 0.22); float w = n2(p * 1.1 + time * 0.01) * 0.6 + n2(p * 2.7) * 0.4; c = mix(c, grauF * (0.78 + 0.34 * w) * mix(1.12, 0.92, clamp(y * 2.0, 0.0, 1.0)), grau); }   // geschlossene Regendecke
+          vec3 glut = sunCol * mix(sunCol, vec3(1.0), 0.25); float s = max(dot(D, L), 0.0), nah = pow(s, 5.0); c += sunCol * (pow(s, 600.0) * 4.0 * (1.0 - sunS) + pow(s, 12.0) * 0.35 + nah * 0.10);
+          if (sunS > 0.01) { float d = acos(clamp(s, 0.0, 1.0)); c = mix(c, vec3(5.5, 3.4, 1.7), sunS * (1.0 - smoothstep(0.026, 0.034, d))); c += vec3(0.95, 0.42, 0.16) * sunS * exp(-d * 4.0) * 0.6; }
+          if (stars > 0.0 && y > 0.05) { vec3 q = floor(D * 220.0); float st = step(0.9965, h(q)); c += vec3(st) * stars * (0.6 + 0.4 * sin(time*2.0 + h(q)*30.0)); }
+          vec3 hell = mix(mid * 0.5, glut * 1.2, 0.25 + 0.75 * tag) * (0.46 + 0.5 * tag), dunkel = mix(top * 0.5 + mid * 0.24, hz * 0.62, 0.34);
+          #ifndef SPAR
+          if (y > 0.0) { // feine Schleierwolken weit oben
+            vec2 q = D.xz / (y + 0.3); float zi = texture2D(wolk, q * vec2(0.05, 0.22) + time * 0.0002).g * texture2D(wolk, q * 0.07 + 0.4).r; c = mix(c, hell * 1.05, smoothstep(0.26, 0.52, zi) * 0.42 * smoothstep(0.1, 0.4, y)); }
+          #endif
+          if (y > 0.008) { // Haufenwolken: zur Sonne hin hell, auf der abgewandten Seite dunkel, mit leuchtendem Saum
+            vec2 p = D.xz / (y + 0.075) * 2.6; float d = dichte(p), a = smoothstep(0.43, 0.56, d) * smoothstep(0.008, 0.11, y); 
+            if (a > 0.004) { vec2 li = normalize(L.xz) * (0.55 + 0.9 * (1.0 - L.y)); float v = dichte(p + li) , li2 = clamp(0.62 + (d - v) * 5.2 - (d - 0.48) * 1.5, 0.0, 1.0); vec3 w = mix(dunkel, hell, li2); w += sunCol * nah * (1.0 - smoothstep(0.43, 0.54, d)) * 1.5; c = mix(c, mix(c, w, 0.55 + 0.45 * smoothstep(0.01, 0.3, y)), a * 0.93); } }
+          if (y > -0.02 && y < 0.5) { // Wolkentürme am Horizont, zur Sonne hin angestrahlt
+            vec2 q = vec2(atan(D.z, D.x) * 0.15915 + time * 0.00002, y); float b = bank(q), a = smoothstep(0.0, 0.035, b) * smoothstep(-0.02, 0.03, y);
+            if (a > 0.004) { float dr = D.x * L.z - D.z * L.x; vec2 zu = normalize(vec2(dr, max(0.12, (L.y - y) * 1.2 + 0.25))); float v = bank(q + zu * vec2(0.0055, 0.032)), v2 = bank(q + zu * vec2(0.014, 0.085)), li = clamp(0.46 + (b - v) * 5.0 + (b - v2) * 1.9 - 0.12 + y * 0.5, 0.0, 1.0); vec3 w = mix(dunkel, hell, li); w += sunCol * nah * 0.7 * (1.0 - smoothstep(0.0, 0.07, b)); c = mix(c, mix(hz, w, smoothstep(-0.03, 0.15, y) * 0.94), a * 0.96); } }
+          if (grau > 0.01) { vec2 p = D.xz / (abs(y) + 0.22); float w = texture2D(wolk, p * 0.16 + time * 0.0008).r * 0.6 + texture2D(wolk, p * 0.43).r * 0.4; c = mix(c, grauF * (0.66 + 0.62 * w) * mix(1.12, 0.92, clamp(y * 2.0, 0.0, 1.0)), grau); }   // geschlossene Regendecke
           gl_FragColor = vec4(c, 1.0);
           #include <tonemapping_fragment>
           #include <encodings_fragment>
@@ -270,30 +294,30 @@
     if (hr >= 17) return 1 - (hr - 17) / 4; return (hr - 5.5) / 2.5;
   };
   const SKY = {   // Farben für Nacht (0), Abend (0.5), Tag (1)
-    top: ['#070720', '#35247c', '#2f86dc'], mid: ['#241352', '#ff5f8c', '#74c4f0'], bot: ['#0b0d1c', '#3a2040', '#8fa6bf'], hz: ['#7a2470', '#ffa95c', '#d6ecf6'],
-    sun: ['#3a3478', '#ff9a62', '#fff0d2'], hemiS: ['#4a4c98', '#ffc4c4', '#d8ecff'], hemiG: ['#1a0f28', '#4a2a4a', '#6a5f4c']
+    top: ['#05070f', '#2c4272', '#2d6fb8'], mid: ['#131a30', '#b08a86', '#82b4d8'], bot: ['#0a0c14', '#3a3438', '#8b99a6'], hz: ['#3b3240', '#f59a4e', '#d3e0e8'],
+    sun: ['#4a5a86', '#ffa566', '#fff2dc'], hemiS: ['#45527c', '#c3c4d6', '#c4daf0'], hemiG: ['#12121a', '#4a3c38', '#6e6658']
   };
-  const lerpC = (arr, f) => { const a = f < 0.5 ? 0 : 1, k = f < 0.5 ? f * 2 : (f - 0.5) * 2; return new T.Color(arr[a]).lerp(new T.Color(arr[a + 1]), k); };
+  const lerpH = (arr, f) => { const a = f < 0.5 ? 0 : 1, k = f < 0.5 ? f * 2 : (f - 0.5) * 2; return new T.Color(arr[a]).lerp(new T.Color(arr[a + 1]), k); };
   E.applyDay = function (area, f) {
-    const L = area.light; if (!L) return;
-    E.bloomTh = 0.9 + f * 1.1; E.bloomK = 0.85 - f * 0.4;   // nachts leuchtet mehr nach, tagsüber nur Lichter und Leuchtschrift
+    const L = area.light; if (!L) return; const satt = 1 + .5 * Math.min(1, f * 2.2), lerpC = (arr, k) => { const c = lerpH(arr, k); if (arr !== SKY.sun && arr !== SKY.hemiS && arr !== SKY.hemiG) c.setRGB(Math.pow(c.r, satt), Math.pow(c.g, satt), Math.pow(c.b, satt)); return c; };   // kräftiger Himmel statt Pastell
+    E.bloomTh = 0.9 + f * 2.1; E.bloomK = 0.85 - f * 0.4;   // nachts leuchtet mehr nach, tagsüber nur Lichter und Leuchtschrift
     const u = area.sky.userData.u; u.top.value.copy(lerpC(SKY.top, f)); u.mid.value.copy(lerpC(SKY.mid, f)); u.bot.value.copy(lerpC(SKY.bot, f));
-    u.sunCol.value.copy(lerpC(SKY.sun, f)); u.stars.value = Math.max(0, 1 - f * 2.5);
-    u.hz.value.copy(lerpC(SKY.hz, f)); u.sunS.value = Math.max(0, 1 - Math.abs(f - .46) * 2.9); E.grade = E.grade || new T.Vector3(); E.grade.set(.55 + (1 - f) * .45, Math.max(0, 1 - Math.abs(f - .36) * 1.9), 1.06 + (1 - f) * .12);
+    u.sunCol.value.copy(lerpC(SKY.sun, f)); u.stars.value = Math.max(0, 1 - f * 2.5); u.tag.value = Math.min(1, f * 1.8);
+    u.hz.value.copy(lerpC(SKY.hz, f)); u.sunS.value = Math.max(0, 1 - Math.abs(f - .46) * 2.9); E.grade = E.grade || new T.Vector3(); E.grade.set(.28 + (1 - f) * .3, Math.max(0, 1 - Math.abs(f - .36) * 1.9) * .12, .97 + (1 - f) * .02);
     const el = f < .3 ? 0.55 : 0.12 + Math.max(0, f - .42) * 1.4; u.sunDir.value.set(-0.55, el, -0.8).normalize();
-    L.sun.position.copy(u.sunDir.value).multiplyScalar(120); L.sunOff = L.sun.position.clone(); L.sun.color.copy(lerpC(SKY.sun, f)); L.sun.intensity = 0.25 + f * 2.75;
-    L.hemi.color.copy(lerpC(SKY.hemiS, f)); L.hemi.groundColor.copy(lerpC(SKY.hemiG, f)); L.hemi.intensity = 0.42 + f * 0.12 + Math.max(0, .5 - Math.abs(f - .45)) * .7;
+    L.sun.position.copy(u.sunDir.value).multiplyScalar(120); L.sunOff = L.sun.position.clone(); L.sun.color.copy(lerpC(SKY.sun, f)); L.sun.intensity = 0.25 + f * 3.25;
+    L.hemi.color.copy(lerpC(SKY.hemiS, f)); L.hemi.groundColor.copy(lerpC(SKY.hemiG, f)); L.hemi.intensity = 0.4 + f * 0.02 + (E.handy || !E.q ? (1 - f) * .75 : 0) + Math.max(0, .5 - Math.abs(f - .45)) * .5;
     (E.scene0 || E.scene).fog.color.copy(lerpC(SKY.mid, f)).lerp(lerpC(SKY.hz, f), .5).lerp(new T.Color('#0b0d1c'), 0.42 * (1 - f));
     const night = Math.max(0, 1 - f * 1.3, (RW.Regen ? RW.Regen.k : 0) * .62) * (E.strom === 0 ? 0 : 1);   // bei Regen gehen Laternen und Schilder an
     area.nightMats.forEach(m => { m.emissiveIntensity = Math.max(m.userData.nightMin || 0, night * (m.userData.nightMax || 1.4)); });
     area.lamps.forEach(l => { l.intensity = night * l.userData.max; });
-    E.renderer.toneMappingExposure = 1 - f * 0.12;
+    E.renderer.toneMappingExposure = 1 - f * 0.3;
     // Umgebungslicht (HDR) nachts dämpfen, sonst wirkt die Nacht wie ein trüber Tag
     const envK = 0.18 + f * 0.6;
     // Beim ersten Mal alles auf einmal, danach stückweise im Hintergrund (js/tempo.js) – ein Durchlauf über 30.000 Teile wäre ein Ruckler
-    const eins = m => { if (!m || !m.isMeshStandardMaterial) return; if (m.userData.wet) { if (m.userData.r0 == null) m.userData.r0 = m.roughness; if (!m.userData.c0) m.userData.c0 = m.color.clone(); m.color.copy(m.userData.c0).multiplyScalar(.5 + .2 * f); m.roughness = m.userData.r0 * (.42 + .5 * f); m.envMapIntensity = .1 + .68 * f; return; } if (m.userData.env0 == null) m.userData.env0 = m.envMapIntensity; m.envMapIntensity = m.userData.env0 * envK; }; area.tagMat = m => { if (m._tag !== f) { m._tag = f; eins(m); } };
+    const eins = m => { if (!m || !m.isMeshStandardMaterial) return; if (m.userData.wet) { if (m.userData.r0 == null) m.userData.r0 = m.roughness; if (!m.userData.c0) m.userData.c0 = m.color.clone(); m.color.copy(m.userData.c0).multiplyScalar(E.handy || !E.q ? 1.5 - .8 * f : .5 + .2 * f); m.roughness = m.userData.r0 * (.42 + .5 * f); m.envMapIntensity = .1 + .68 * f; return; } if (m.userData.env0 == null) m.userData.env0 = m.envMapIntensity; m.envMapIntensity = m.userData.env0 * envK; }; area.tagMat = m => { if (m._tag !== f) { m._tag = f; eins(m); } };
     if (!area.tagEin || area.id !== 'city' || Math.abs(area.tagEin - f) > .05) area.group.traverse(o => { if (o.material) for (const m of [].concat(o.material)) area.tagMat(m); }); area.tagEin = f;
-    { const reg = RW.Regen ? RW.Regen.k : 0, gold = Math.max(0, 1 - Math.abs(f - .5) * 2.2), q = E.stimmung || (E.stimmung = { farbe: new T.Color(), licht: new T.Color(), sonne: new T.Vector3() }); q.farbe.copy(lerpC(SKY.hz, f)).lerp(lerpC(SKY.mid, f), .35).multiplyScalar(.34 + f * .42); q.licht.copy(lerpC(SKY.sun, f)).multiplyScalar(.35 + gold * .75); q.sonne.copy(u.sunDir.value); q.dichte = .0022 + gold * .0042 + reg * .006; q.dunst = .5 + gold * .22; q.strahl = f < .1 ? 0 : (.45 + gold * .75) * (1 - reg); }
+    { const reg = RW.Regen ? RW.Regen.k : 0, gold = Math.max(0, 1 - Math.abs(f - .5) * 2.2), q = E.stimmung || (E.stimmung = { farbe: new T.Color(), licht: new T.Color(), sonne: new T.Vector3() }); q.farbe.copy(lerpC(SKY.hz, f)).lerp(lerpC(SKY.mid, f), .35).multiplyScalar(.34 + f * .42); q.licht.copy(lerpH(SKY.sun, f)).multiplyScalar(.3 + gold * .3); q.sonne.copy(u.sunDir.value); q.dichte = .0011 + gold * .0008 + reg * .005; q.dunst = .3 - gold * .06; q.strahl = f < .1 ? 0 : (.1 + gold * .08) * (1 - reg); }   // Ferne bleibt lesbar: blauer Dunst statt Milchglas
     area.night = night; if (E.nachTag) E.nachTag(area, f);
   };
 
@@ -309,7 +333,7 @@
   let treeParts = null;
   // Geometrien (indiziert, gleiche Attribute) zu einer zusammenfassen – ein Zeichenaufruf statt vieler
   function mergeGeos(list) {
-    const out = new T.BufferGeometry(), names = ['position', 'normal', 'uv'], arrs = {}, idx = [];
+    const out = new T.BufferGeometry(), names = ['position', 'normal', 'uv'].concat(list[0].attributes.color ? ['color'] : []), arrs = {}, idx = [];
     names.forEach(n => { arrs[n] = []; });
     let off = 0;
     for (const g of list) {
@@ -318,27 +342,28 @@
       off += g.attributes.position.count;
     }
     out.setAttribute('position', new T.Float32BufferAttribute(arrs.position, 3)); out.setAttribute('normal', new T.Float32BufferAttribute(arrs.normal, 3)); out.setAttribute('uv', new T.Float32BufferAttribute(arrs.uv, 2));
-    out.setIndex(idx); out.computeBoundingSphere(); return out;
+    if (arrs.color) out.setAttribute('color', new T.Float32BufferAttribute(arrs.color, 3)); out.setIndex(idx); out.computeBoundingSphere(); return out;
   }
   function tree(h) {
     if (!treeParts) {
       const bark = E.pbr('tree_bark', 1, { rough: 0.95 }); bark.map.repeat.set(1, 3); bark.normalMap.repeat.set(1, 3);
-      const leafT = E.texLoader.load(A + 'tex/leaves.png'); leafT.encoding = T.sRGBEncoding;
-      const leaf = new T.MeshStandardMaterial({ map: leafT, alphaTest: 0.45, side: T.DoubleSide, roughness: 0.8, color: '#9fc27a' }); E.laub = leaf;
+      const leafT = E.texLoader.load(A + 'tex/leaf_ash.webp'); leafT.encoding = T.sRGBEncoding;
+      const leaf = new T.MeshStandardMaterial({ map: leafT, alphaTest: 0.38, side: T.DoubleSide, roughness: 0.95, envMapIntensity: .35, color: E.q < 1 || E.handy ? new T.Color(.5, .48, .39) : new T.Color(.62, .6, .5), vertexColors: true }); E.laub = leaf;
       // Krone aus Laubkarten (ab Kronenansatz); Normalen nach außen für weiches Licht
-      const n = E.q > 1 ? 16 : 11, cards = [], m4 = new T.Matrix4(), q = new T.Quaternion(), e = new T.Euler();
+      const n = [18, 26, 46][E.q], cards = [], m4 = new T.Matrix4(), d = new T.Vector3(), up = new T.Vector3(), q = new T.Quaternion(), q2 = new T.Quaternion(), Y = new T.Vector3(0, 1, 0); let sd = 11; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647;
+      // Zweige mit echten Blättern: wachsen von innen nach außen, innen dunkler (Eigenschatten der Krone)
       for (let i = 0; i < n; i++) {
-        const a = i * 2.39996, r = 0.9 + (i % 3) * 0.45, y = (i % 5) * 0.45, sc = 1 + (i % 4) * 0.18;
-        const g = new T.PlaneGeometry(2.6, 2.6); e.set((i % 2 ? 0.4 : -0.3), a, (i % 3) * 0.3); q.setFromEuler(e);
-        m4.compose(new T.Vector3(Math.cos(a) * r * 0.8, y, Math.sin(a) * r * 0.8), q, new T.Vector3(sc, sc, sc)); g.applyMatrix4(m4);
-        const pos = g.attributes.position, nor = g.attributes.normal;
-        for (let k = 0; k < pos.count; k++) { const v = new T.Vector3(pos.getX(k), pos.getY(k) - 0.9, pos.getZ(k)).normalize(); nor.setXYZ(k, v.x, v.y, v.z); }
-        cards.push(g);
+        const y = 1 - (i + .5) / n * 1.75, a = i * 2.39996, r = Math.sqrt(Math.max(0, 1 - y * y)), t = .35 + .65 * Math.sqrt(rnd()), g = new T.PlaneGeometry(1.5, 1.9, 1, 2), sc = .95 + rnd() * .55 + (E.q < 2 ? .35 : 0);
+        d.set(Math.cos(a) * r, y, Math.sin(a) * r); up.copy(d).multiplyScalar(.8).add(Y.clone().multiplyScalar(.35)).normalize(); g.translate(0, .55, 0); q.setFromUnitVectors(Y, up); q2.setFromAxisAngle(Y, rnd() * 6.283); q.multiply(q2);
+        m4.compose(new T.Vector3(d.x * 1.75 * t, 1.1 + d.y * 1.5 * t, d.z * 1.75 * t), q, new T.Vector3(sc, sc, sc)); g.applyMatrix4(m4);
+        const pos = g.attributes.position, nor = g.attributes.normal, col = new Float32Array(pos.count * 3);
+        for (let k = 0; k < pos.count; k++) { const v = new T.Vector3(pos.getX(k), pos.getY(k) - .9, pos.getZ(k)), l = v.length(), h = Math.min(1, .3 + l * .22 + Math.max(0, v.y) * .1); col[k * 3] = h; col[k * 3 + 1] = h; col[k * 3 + 2] = h * .92; v.normalize(); nor.setXYZ(k, v.x, v.y * .8 + .25, v.z); }
+        g.setAttribute('color', new T.BufferAttribute(col, 3)); cards.push(g);
       }
-      treeParts = { bark, leaf, trunk: new T.CylinderGeometry(0.18, 0.32, 1, 9), crown: mergeGeos(cards) };
+      treeParts = { bark, leaf, trunk: new T.CylinderGeometry(0.1, 0.27, 1, 9), crown: mergeGeos(cards) };
       cards.forEach(g => g.dispose());
     }
-    const g = new T.Group(), tr = new T.Mesh(treeParts.trunk, treeParts.bark); tr.scale.set(1, h * 0.55, 1); tr.position.y = h * 0.275; tr.castShadow = E.q > 0; g.add(tr);
+    const g = new T.Group(), tr = new T.Mesh(treeParts.trunk, treeParts.bark); tr.scale.set(1, h * 0.72, 1); tr.position.y = h * 0.36; tr.castShadow = E.q > 0; g.add(tr);
     const c = new T.Mesh(treeParts.crown, treeParts.leaf); c.position.y = h * 0.6; c.castShadow = E.q > 0; g.add(c);
     return g;
   }
@@ -384,12 +409,12 @@
     sun.castShadow = E.q > 0; sun.shadow.mapSize.set(E.q > 1 ? 2048 : 1024, E.q > 1 ? 2048 : 1024);
     const sc = sun.shadow.camera; const sw = E.q > 1 ? 70 : E.handy ? 27 : 42; sc.left = sc.bottom = -sw; sc.right = sc.top = sw; sc.near = 10; sc.far = 300; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
     G.add(hemi, sun, sun.target); a.light = { hemi, sun }; a.sky = E.makeSky(); G.add(a.sky);
-    a.fog = [80, 330];
+    a.fog = [150, 1050];
 
     // Boden: Rasen, Straßenring, Gehwege, Platz
     // Rasen mit Aussparung für die Becken des Freibads (Süden)
-    { const gm = E.pbr('grass', 1, { rough: 1 }); for (const [x0, z0, x1, z1] of [[-400, -400, 300, 89], [-400, 123, 200, 400], [-400, 89, -30, 123], [30, 89, 300, 123]]) { const gp = plane(x1 - x0, z1 - z0, gm, [(x1 - x0) / 5, (z1 - z0) / 5]); gp.rotation.x = -Math.PI / 2; gp.position.set((x0 + x1) / 2, -0.02, (z0 + z1) / 2); G.add(gp); } }
-    const asph = E.pbr('asphalt', 1, { rough: 0.9 }), pav = E.pbr('paving', 1, { rough: 0.8 });
+    { const gm = E.pbr('grass', 1, { rough: 1 }); for (const [x0, z0, x1, z1] of [[-400, -262, 300, 89], [-400, 123, 200, 400], [-400, 89, -30, 123], [30, 89, 300, 123]]) { const gp = plane(x1 - x0, z1 - z0, gm, [(x1 - x0) / 5, (z1 - z0) / 5]); gp.rotation.x = -Math.PI / 2; gp.position.set((x0 + x1) / 2, -0.02, (z0 + z1) / 2); G.add(gp); } }
+    const asph = E.pbr('asphalt', 1, { rough: 0.9 }), pav = E.pbr('paving', 1, { rough: 0.85, color: '#c4bdb0' });
     const strip = (cx, cz, w, d, m, rep, y) => { const p = plane(w, d, m, rep); p.rotation.x = -Math.PI / 2; p.position.set(cx, y || 0, cz); G.add(p); return p; };
     strip(0, 0, 180, 150, pav, [36, 30], 0.005);   // Gehwegfläche der Innenstadt
     for (const z of [-34, 34]) strip(0, z, 180, 10, asph, [18, 1], 0.012);
@@ -496,7 +521,7 @@
     await poolDistrict(a, 0, 103);
     await RW.Fest.build(a, E);
     await RW.Districts.build(a, E);
-    paths(a); RW.Districts.link(a); await RW.Future.build(a); await RW.Regenbogen.build(a); await RW.Inseln.build(a); if (RW.Reise) await RW.Reise.build(a); if (RW.Stadt) await RW.Stadt.build(a); if (RW.Vice) RW.Vice.build(a); RW.Disco.build(a); RW.Knast.build(a); RW.Welt.build(a); RW.Leben.build(a); RW.Strasse.build(a); RW.Volk.build(a); RW.Star.build(a); if (RW.Insel) RW.Insel.build(a); RW.Macht.build(a); RW.Schiff.build(a); RW.Rad.build(a); RW.Unter.build(a); await RW.Koll.load(); RW.Koerper.build(a); RW.Stil.build(a); RW.Szene2.build(a); await RW.Districts.crowd(a);
+    paths(a); RW.Districts.link(a); await RW.Future.build(a); await RW.Regenbogen.build(a); await RW.Inseln.build(a); if (RW.Reise) await RW.Reise.build(a); if (RW.Stadt) await RW.Stadt.build(a); if (RW.Nord) await RW.Nord.build(a); if (RW.Vice) RW.Vice.build(a); if (RW.Nord) RW.Nord.spaet(); RW.Disco.build(a); RW.Knast.build(a); RW.Welt.build(a); RW.Leben.build(a); RW.Strasse.build(a); RW.Volk.build(a); RW.Star.build(a); if (RW.Insel) RW.Insel.build(a); RW.Macht.build(a); RW.Schiff.build(a); RW.Rad.build(a); RW.Unter.build(a); await RW.Koll.load(); RW.Koerper.build(a); RW.Stil.build(a); RW.Szene2.build(a); await RW.Districts.crowd(a);
     a.npcCount = [6, 12, 16][E.q];
     return a;
   };
@@ -1168,7 +1193,7 @@
     const tile = E.canvasTex(256, 256, (c, w, h) => { c.fillStyle = '#e8f6fb'; c.fillRect(0, 0, w, h); c.fillStyle = '#7fc6e4'; for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) if ((x + y) % 2 === 0) c.fillRect(x * 32 + 1, y * 32 + 1, 30, 30); c.strokeStyle = '#c8e6f2'; c.lineWidth = 2; for (let i = 0; i <= 8; i++) { c.beginPath(); c.moveTo(i * 32, 0); c.lineTo(i * 32, h); c.moveTo(0, i * 32); c.lineTo(w, i * 32); c.stroke(); } });
     tile.wrapS = tile.wrapT = T.RepeatWrapping; tile.repeat.set(8, 4);
     const tileM = new T.MeshStandardMaterial({ map: tile, roughness: 0.25 });
-    const deckM = E.pbr('paving', 1, { rough: 0.7, color: '#f2efe6' });
+    const deckM = E.pbr('paving', 1, { rough: 0.85, color: '#bdb5a8' });
     const pools = a.pools = [{ x0: -12, z0: -12, x1: 12, z1: 0, depth: 1.9, swim: true }, { x0: 16, z0: -10, x1: 24, z1: -2, depth: 0.45, swim: false }];
     // Deck um die Becken (aus Platten zusammengesetzt, damit die Becken offen bleiben)
     const deck = (x0, z0, x1, z1) => { const p = plane(x1 - x0, z1 - z0, deckM, [(x1 - x0) / 3, (z1 - z0) / 3]); p.rotation.x = -Math.PI / 2; p.position.set((x0 + x1) / 2, 0.01, (z0 + z1) / 2); G.add(p); };

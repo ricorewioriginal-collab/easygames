@@ -22,7 +22,8 @@
         vec2 q = vWelt.xz - uMitte.xz; float a = max( dot( rf.xz, rf.xz ), 0.0004 ), b = dot( q, rf.xz ), c = dot( q, q ) - 324.0, t = ( -b + sqrt( max( b * b - a * c, 0.0 ) ) ) / a;
         vec3 z = vec3( q.x + rf.x * t, vWelt.y + rf.y * t - uMitte.y, q.y + rf.z * t );
         vec3 sp = gPf > 0.5 ? textureCube( uUmg, z, 0.6 ).rgb : ( textureCube( uUmg, z, 2.0 ).rgb + textureCube( uUmg, z * vec3( 1.0, 1.7, 1.0 ), 2.4 ).rgb + textureCube( uUmg, z * vec3( 1.0, 0.55, 1.0 ), 2.4 ).rgb ) / 3.0;
-        float fr = 0.07 + 0.90 * pow( 1.0 - max( -bl.y, 0.0 ), 3.2 ); gl_FragColor.rgb = mix( gl_FragColor.rgb, sp, clamp( fr * mix( 0.6, 1.0, gPf ), 0.0, 0.84 ) * gNass * uDa ); }
+        float heil = sp.r + sp.g + sp.b; if ( ! ( heil >= 0.0 && heil < 1e4 ) ) sp = gl_FragColor.rgb;
+        float fr = 0.07 + 0.90 * pow( clamp( 1.0 + bl.y, 0.0, 1.0 ), 3.2 ); gl_FragColor.rgb = mix( gl_FragColor.rgb, sp, clamp( fr * mix( 0.6, 1.0, gPf ), 0.0, 0.84 ) * gNass * uDa ); }
       #include <fog_fragment>`);
   }
   function boeden() {   // nur Materialien, die auf flachen, bodennahen Flächen liegen

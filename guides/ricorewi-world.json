@@ -11,7 +11,7 @@
     {
       "t": "Zusammen spielen, auch ohne Internet",
       "p": [
-        "Im Titelbild auf „Zusammen“ tippen oder im Menü „Zusammen spielen“ öffnen."
+        "Im Titelbild auf „🌐 Online & Handys“ tippen oder im Menü „Zusammen spielen“ öffnen."
       ],
       "list": [
         "Zu zweit an einem PC, Laptop oder TV: Der Bildschirm teilt sich. Spieler 2 drückt am zweiten Controller Start oder nimmt die Pfeiltasten (Enter = Aktion, Strg rechts = Springen, Punkt = Tanzen, Shift rechts = Rennen).",
@@ -26,6 +26,49 @@
         "Gib auf dem Titelbild deinen Namen ein (2 bis 16 Zeichen) oder lass ihn leer – dann bekommst du einen Gastnamen. Unpassende Namen werden automatisch ersetzt.",
         "Das Titelbild zeigt, wie viele Spieler gerade in der Welt sind.",
         "Neu dabei? Dann gestaltest du zuerst deine Figur. Mit „Figur“ kommst du jederzeit zurück ins Studio, mit „Spielen“ betrittst du die Welt am Brunnen von RicoReWi City."
+      ]
+    },
+    {
+      "t": "Weltkarte und Navi",
+      "p": [
+        "Die Weltkarte öffnest du mit M, Select oder im Menü. Sie zeigt die ganze Welt von der Südstadt bis zum Mount Frequenz."
+      ],
+      "list": [
+        "Ziehen verschiebt die Karte. Zwei Finger, Mausrad oder + und − zoomen. Am Controller bewegt der rechte Stick die Karte, LT und RT zoomen, X wählt den Punkt in der Mitte.",
+        "Oben blendest du Orte, Aktivitäten, Clubs und Entdeckungen ein oder aus.",
+        "Tippe einen Ort an: „Navi starten“ zeichnet den Weg auf Weltkarte und Minikarte, „Hinreisen“ bringt dich sofort hin.",
+        "Ein Tipp auf eine freie Stelle setzt dort einen Wegpunkt.",
+        "Gelbe Kreise zeigen ungefähr, wo noch ein Master-Tape liegt."
+      ]
+    },
+    {
+      "t": "Der Norden: Skyline Bay, Berg, Hafen und Insel",
+      "p": [
+        "Nördlich der Stadt liegt eine zweite Welthälfte. Du kommst zu Fuß, mit dem Auto über den Strandboulevard oder per Schnellreise hin."
+      ],
+      "list": [
+        "Skyline Bay: Hochhausviertel mit dem Sendeturm. Der Aufzug bringt dich auf das Skydeck in 146 Metern Höhe.",
+        "Mount Frequenz: eine Serpentine führt an Villen vorbei bis zu Sternwarte und RICOREWI-Schriftzug.",
+        "Panoramaring: die Straße rund um den Berg, mit dem Diner „Tank & Tanz“ und dem Flamingosee.",
+        "Containerhafen: Kräne, Frachter und viel Platz zum Driften.",
+        "Aurora Key: eine Insel mit Jachten und Leuchtturm hinter der Aurora-Brücke."
+      ]
+    },
+    {
+      "t": "Die Frequenz-Rennserie",
+      "p": [
+        "Vier Strecken warten: Bay Sprint, Aurora-Küste, Panoramaring und Bergkönig. Geh zum Startpunkt und wähle „Rennen starten“. Hast du kein Auto dabei, steht ein Rennwagen bereit."
+      ],
+      "list": [
+        "Drei Gegner fahren mit. Fahre durch die leuchtenden Tore, das nächste steht auf der Minikarte.",
+        "Platz und Bestzeit werden gespeichert, für bessere Plätze gibt es Funken.",
+        "Wer alle vier Rennen gewinnt, bekommt den goldenen Rennwagen „Goldene Welle“."
+      ]
+    },
+    {
+      "t": "Master-Tapes und Aussichtspunkte",
+      "p": [
+        "In der Welt liegen 24 verschollene Master-Tapes. Lauf oder fahr hinein, um sie einzusammeln. Dazu gibt es sechs Aussichtspunkte mit Kamerafahrt. Deinen Stand siehst du im Menü."
       ]
     },
     {
@@ -411,7 +454,7 @@
     {
       "t": "Fester Name mit Google",
       "p": [
-        "Wenn du dich im Titelbild über „Konto“ mit Google anmeldest, wird dein Name fest für dich reserviert: Er erscheint auf jedem Gerät automatisch und niemand sonst kann ihn benutzen. Über „Ändern“ kannst du einen anderen freien Namen wählen – der alte wird dann wieder frei."
+        "Wenn du dich im Titelbild über „Konto & Optionen“ mit Google anmeldest, wird dein Name fest für dich reserviert: Er erscheint auf jedem Gerät automatisch und niemand sonst kann ihn benutzen. Über „Ändern“ kannst du einen anderen freien Namen wählen – der alte wird dann wieder frei."
       ]
     },
     {
@@ -1149,6 +1192,14 @@
         "Stromausfall am Trafo auslösen und in eine Nebenstraße abbiegen.",
         "Der Durchblick-Akku lädt sich von selbst wieder auf."
       ]
+    },
+    {
+      "t": "Rennen gewinnen",
+      "list": [
+        "Vor engen Ecken kurz vom Gas gehen: Bay Sprint besteht fast nur aus rechten Winkeln.",
+        "Beim Bergkönig zählt die Linie, nicht das Tempo. Wer in der Serpentine nicht an die Leitplanke stößt, gewinnt meistens.",
+        "Fang mit dem Panoramaring an: Er hat weite Kurven und verzeiht Fehler."
+      ]
     }
   ],
   "loesung": [
@@ -1353,6 +1404,28 @@
       "t": "Klavierlieder",
       "p": [
         "Der leuchtenden Taste folgen, Tempo ist egal. Falsche Töne schaden nicht. „Für Elise“ ist das kürzeste Lied."
+      ]
+    },
+    {
+      "t": "Alle 24 Master-Tapes",
+      "list": [
+        "Skyline Bay: am südlichen Ende der Weststraße, nördlich und östlich des Sendeturms, im Nordwesten an der Hochhauszeile, an der Kaimauer im Nordosten und auf dem Skydeck.",
+        "Mount Frequenz: am Gipfel, hinter den RICOREWI-Buchstaben, an der siebten Kurve und unten bei den Villen.",
+        "Panoramaring: ganz im Westen, im Norden und im Wald im Nordosten.",
+        "Hafen: bei den Containern am Eingang und am nördlichen Kran.",
+        "Am Flamingosee, am Diner, und zwei auf Aurora Key.",
+        "In der alten Stadt: Festplatz, Stadtpark, Sunset Drive, Kiez-Meile und Südstadt."
+      ]
+    },
+    {
+      "t": "Alle sechs Aussichtspunkte",
+      "list": [
+        "Skydeck auf dem Sendeturm (Aufzug am Sendeplatz)",
+        "Gipfel des Mount Frequenz",
+        "Flamingosee, Ostufer",
+        "Mitte der Aurora-Brücke",
+        "Containerhafen",
+        "Leuchtturm auf Aurora Key"
       ]
     }
   ],

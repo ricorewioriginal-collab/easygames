@@ -31,6 +31,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <link rel="stylesheet" href="assets/fonts/saira.css" />
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="modern.css" />
+  <link rel="stylesheet" href="haupt.css" />
 </head>
 <body>
   <canvas id="scene" aria-label="Spielansicht RicoReWi World" tabindex="0"></canvas>
@@ -98,14 +99,14 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
     </div>
     <div class="start">
       <p class="wstate" id="worldState"></p>
-      <div class="tiles">
-        <button type="button" class="tile big" id="btnPlay"><i>▶</i><b>Spielen</b><small>Live-Welt betreten</small></button>
-        <button type="button" class="tile story" id="btnStory"><i>📖</i><b>Story</b><small>Die letzte Frequenz · ab 18</small></button>
-        <button type="button" class="tile" id="btnLokal"><i>👥</i><b>Zusammen</b><small>auch ohne Internet</small></button>
-        <button type="button" class="tile" id="btnTitleAvatar"><i>🧍</i><b>Figur</b><small>Aussehen gestalten</small></button>
-        <button type="button" class="tile" id="btnTitleCloud"><i>☁️</i><b>Konto</b><small>Google &amp; Spielstand</small></button>
-        <a class="tile" href="../"><i>🎮</i><b>Alle Spiele</b><small>easygames</small></a>
-      </div>
+      <nav class="tmenu" aria-label="Hauptmenü">
+        <button type="button" class="tm" id="btnPlay"><i>▶</i><b>Spielen</b><small>Live-Welt betreten</small></button>
+        <button type="button" class="tm" id="btnStory"><i></i><b>Story</b><small>Ab 18 Jahren</small></button>
+        <button type="button" class="tm" id="btnLokal"><i></i><b>🌐 Online &amp; Handys</b><small>Per Link oder Code beitreten</small></button>
+        <button type="button" class="tm" id="btnTitleAvatar"><i></i><b>Figur</b><small>Aussehen gestalten</small></button>
+        <button type="button" class="tm" id="btnTitleCloud"><i></i><b>Konto &amp; Optionen</b><small>Google, Spielstand, Grafik</small></button>
+        <a class="tm" href="../"><b>Alle Spiele</b><small>zurück zu easygames</small></a>
+      </nav>
       <div class="tname">
         <label class="field"><span id="titleNameLbl">Dein Name</span><input id="titleName" maxlength="16" placeholder="z. B. Rico" autocomplete="off" /></label>
         <p class="nhint" id="nameHint">🔐 Mit Google anmelden – dann gehört dein Name nur dir und ist auf jedem Gerät gleich.</p>
@@ -383,7 +384,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <!-- Karte -->
   <section class="panel" id="pMap" hidden>
     <div class="box wide map">
-      <h2>Karte – wohin?</h2>
+      <h2>Weltkarte</h2>
       <canvas id="mapCv" width="640" height="465" aria-hidden="true"></canvas>
       <div class="dest" id="mapList"></div>
       <div class="actions"><button type="button" class="primary" data-close>Schließen</button></div>
@@ -540,7 +541,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
         <li><b>Laufen:</b> Handy: links auf den Bildschirm tippen und ziehen · PC: W A S D oder Pfeile, Umschalt = rennen · Controller: linker Stick · TV: Pfeiltasten</li>
         <li><b>Umsehen:</b> rechts wischen bzw. mit der Maus ziehen, Mausrad = Abstand · Controller: rechter Stick</li>
         <li><b>Befehle:</b> E, A oder die große Taste = Aktion · weitere Befehle mit Q/Tab, Steuerkreuz ↑↓ oder der Taste mit den drei Punkten, ausführen mit Enter, A oder Tippen</li>
-        <li><b>Springen:</b> Leertaste · X · ⤒ &nbsp; <b>Emotes:</b> Y · 💃 &nbsp; <b>Menü:</b> Esc · Start · ☰ &nbsp; <b>Karte:</b> M · Select</li>
+        <li><b>Springen:</b> Leertaste · X · ⤒ &nbsp; <b>Emotes:</b> Y · 💃 &nbsp; <b>Menü:</b> Esc · Start · ☰ &nbsp; <b>Karte:</b> M · Select (ziehen, zoomen, Ziel antippen für Navi)</li>
         <li><b>Neo City:</b> Im Nordwesten, durch das Tor an der Nordstraße oder per Karte/Bus. Flugautos stehen am Skyport: Leertaste · X · ▲ steigt, C · LT · ▼ sinkt, zum Aussteigen landen. Skyring-Rennen, Neonmarkt und die 💜 Nexus Lounge (Style-Battle, Stuhltanz, Raritäten-Börse).</li>
         <li><b>Action-Modus (ab 18, freiwillig):</b> F · rechte Maustaste · RT · 👊 schlägt oder schießt, X · RB · 🔁 wechselt die Waffe. Straftaten bringen Sterne: Entkomme der Polizei oder lackiere bei „Lack &amp; Weg“ um. Verhaftet = Waffen weg und Kaution. An, aus und Blut: ⚙️ Einstellungen.</li>
         <li><b>Story:</b> 📖 im Titelbild oder Menü – acht Missionen mit Vega, jederzeit pausierbar.</li>
@@ -668,6 +669,11 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <script src="js/flug.js"></script>
   <script src="js/stadt.js"></script>
   <script src="js/vice.js"></script>
+  <script src="js/nord.js"></script>
+  <script src="js/rennen.js"></script>
+  <script src="js/karte.js"></script>
+  <script src="js/haupt.js"></script>
+  <script src="js/echtwelt.js"></script>
   <script src="js/disco.js"></script>
   <script src="js/podcast.js"></script>
   <script src="js/koop.js"></script>

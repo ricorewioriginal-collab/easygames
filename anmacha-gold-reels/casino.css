@@ -525,3 +525,17 @@ body.inmenu #sbg canvas,body.inlobby #sbg canvas{filter:brightness(.55) saturate
 @media (orientation:landscape) and (max-height:560px){.ccard{width:132px}}
 .pigmodal .mbox{max-height:calc(100vh - 20px);overflow:auto}
 @media (orientation:landscape) and (max-height:560px){.pigi{font-size:40px}.pigbox{gap:4px}.pigbox h2{margin:0}.pigbox p{margin:0;font-size:13px}.pigv{font-size:26px}}
+
+/* Schritt 10: Automat im App-Stil */
+#lvl .xb{display:none}
+.ingame.inslot #lvl{width:auto;height:36px;padding:0 10px 0 3px;border-radius:999px;gap:6px;display:flex;align-items:center;background:linear-gradient(180deg,rgba(40,20,70,.9),rgba(10,5,20,.92)) padding-box,linear-gradient(160deg,#ffe9a0,#9a5a06) border-box;border:2px solid transparent}
+.ingame.inslot #lvl b{background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--t) 70%,#fff),var(--t) 60%,#2a1400);color:#fff;text-shadow:0 1px 2px #000}
+.ingame.inslot #lvl .xb{display:block;width:56px;height:7px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden;box-shadow:inset 0 1px 2px #000}
+.ingame.inslot #lvl .xb s{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#8ef,#3bf);box-shadow:0 0 8px #3bf;transition:width .6s}
+.winbox{position:relative}
+.winbox.hot{box-shadow:0 0 0 2px #ffd24a,0 0 26px rgba(255,190,40,.8);animation:wbhot .5s ease-in-out infinite alternate}
+@keyframes wbhot{to{box-shadow:0 0 0 2px #fff3b0,0 0 40px rgba(255,200,60,1)}}
+.winpop{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);font:900 22px var(--font);color:#ffe27a;white-space:nowrap;pointer-events:none;text-shadow:0 2px 0 #7a3a00,0 0 14px rgba(255,200,60,.9);animation:wpop 1.3s cubic-bezier(.2,.7,.3,1) forwards}
+.winpop.big{font-size:30px;color:#fff3b0}
+@keyframes wpop{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}20%{opacity:1;transform:translate(-50%,-8px) scale(1.15)}100%{opacity:0;transform:translate(-50%,-60px) scale(1)}}
+@media (max-width:380px){.ingame.inslot #lvl .xb{width:36px}}
