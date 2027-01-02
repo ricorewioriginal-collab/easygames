@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "17c77dc2a817",
- "generated": "2027-01-02T01:25:09Z",
- "commit": "48e9431e8b334917fd7f127ef60d2c856fa7700b",
+ "version": "154abebad747",
+ "generated": "2027-01-02T01:49:09Z",
+ "commit": "c9e6feb70cf64a2053976bd435197798fc05b4f8",
  "pinned": true,
  "entry": "index.html",
  "catalog": "sync/catalog.json",
@@ -4484,8 +4484,8 @@
   },
   {
    "p": "anmacha-gold-reels/app.js",
-   "s": 17553,
-   "h": "706b1c094ae07d3961086cfd98f11802ccf912b2227e07bcf793a7f4b41d384c"
+   "s": 20839,
+   "h": "2c0c13c7b541660e029765ac6e74f106db0ceb33e5c8cf13dc016475098f20b4"
   },
   {
    "p": "anmacha-gold-reels/brand.js",
@@ -4499,13 +4499,13 @@
   },
   {
    "p": "anmacha-gold-reels/casino.css",
-   "s": 35100,
-   "h": "1e1e38ac56e11cd3f63f0ec262a8026e44941b68b2f25b7b64cc07d96f3a0716"
+   "s": 39017,
+   "h": "5a0da1ca73bdc30a45777ccc0dad343e655973a073e111f6f922aa4f70556447"
   },
   {
    "p": "anmacha-gold-reels/core.js",
-   "s": 16386,
-   "h": "4a21fded1fed83f219d43eb458d45f742f5f0e8f9d103e75f4abc2b0d0b1acff"
+   "s": 16440,
+   "h": "8635b70ad1690bfc6a9dce75352645a058852c93e1779920e38c52cc088c996a"
   },
   {
    "p": "anmacha-gold-reels/gfx.js",
@@ -4514,8 +4514,13 @@
   },
   {
    "p": "anmacha-gold-reels/index.html",
-   "s": 5967,
-   "h": "eb8d0c87a0ddd6786a9556ab6b96f2f8d2e597c43f62b244d79ef616a5e1dad0"
+   "s": 6072,
+   "h": "64d83c974efcfea10d5a9aad2c4baa50236eb4aa989d14b4e47bae830033ab0d"
+  },
+  {
+   "p": "anmacha-gold-reels/levels.js",
+   "s": 1704,
+   "h": "e9f758095328af5b3155e4cd9dab2176ec632f46a66057652bd6c81aec9a8f36"
   },
   {
    "p": "anmacha-gold-reels/logic.js",
@@ -4534,8 +4539,8 @@
   },
   {
    "p": "anmacha-gold-reels/overlay.js",
-   "s": 18127,
-   "h": "1803632e471453aad43b94b730c9df41a0aa54209c821396f65fd43b77eaff5b"
+   "s": 18139,
+   "h": "a26f0170e2aac60e22df9663d2168f1079c62163b8a58043bbe276e9a75443f6"
   },
   {
    "p": "anmacha-gold-reels/scenes.js",
@@ -4544,8 +4549,8 @@
   },
   {
    "p": "anmacha-gold-reels/slot3d.js",
-   "s": 64617,
-   "h": "85192220993b5b0734a56e432f09af32ae87ed18cead2a52ae6705498043a263"
+   "s": 64813,
+   "h": "39434bb674c06fdffd28ce00ce760d4f202562d1c7292879a8cdb49beaee1715"
   },
   {
    "p": "anmacha-gold-reels/sw.js",
@@ -16459,8 +16464,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/battleview.js",
-   "s": 47789,
-   "h": "27005fb838d03208fc5f7d6102fcc0d74a243f9ca32537c120366c9913b0cb1a"
+   "s": 48863,
+   "h": "57339102376c15d30f5045f0000e49895fc2ec85fbb27698009eb658f7f1e4e6"
   },
   {
    "p": "anmacha-quest-rpg/js/bau.js",
@@ -16484,8 +16489,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/data.js",
-   "s": 55275,
-   "h": "cc5a8e5ff95b22fb0b9385b9b2fe181627894ff58961352f94ca55e7b99685cc"
+   "s": 56839,
+   "h": "883f54366f43b3e61815bc092ff942260175acd9bcb337bce5f56799a067f235"
   },
   {
    "p": "anmacha-quest-rpg/js/echtzeit.js",
@@ -16559,13 +16564,13 @@
   },
   {
    "p": "anmacha-quest-rpg/js/logic.js",
-   "s": 26792,
-   "h": "21b9ee289f1c36de30885eef5886848b4339311a4af1c06b912ed10502719265"
+   "s": 28769,
+   "h": "60edf821ed7f494d0f0354b51761268721fec04fd0de27496e9051fdad5081d8"
   },
   {
    "p": "anmacha-quest-rpg/js/main.js",
-   "s": 33974,
-   "h": "dbec98e7d129b0e48dadb2384f913d4369e71bc71c40d9b985c287e403d7b51d"
+   "s": 34333,
+   "h": "1cc22fb5779084dd961ce68fb37396a43373fb98ce546fff76f21deaeadeb2c0"
   },
   {
    "p": "anmacha-quest-rpg/js/minikarte.js",
@@ -16659,8 +16664,8 @@
   },
   {
    "p": "anmacha-quest-rpg/js/ui.js",
-   "s": 53969,
-   "h": "ffb4a73a4e63ddb7791c98d9258633d17a3f113331b555cae8ba842ee1eb33d6"
+   "s": 55904,
+   "h": "3d41c5a91cf19606cf877ad51885a75cec20019dfb2142ad59e7d1d5b16a54ca"
   },
   {
    "p": "anmacha-quest-rpg/js/unsinn.js",
@@ -16684,8 +16689,8 @@
   },
   {
    "p": "anmacha-quest-rpg/style.css",
-   "s": 51520,
-   "h": "4b6c958c0f03e4e705b906fca2df3b05e346014e2d3d09283beeaeac796f6a9c"
+   "s": 52034,
+   "h": "64df409c3a73ede3b284058b5a6b96dffaeceabe3ae087684bb9031a2de0d904"
   },
   {
    "p": "anmacha-quest-rpg/sw.js",
@@ -26569,8 +26574,8 @@
   },
   {
    "p": "guides/anmacha-quest-rpg.json",
-   "s": 61173,
-   "h": "04967d0ff3714d67dea4533189106f52c9a969ba6b562c94c7e057195f06ab01"
+   "s": 62574,
+   "h": "ccd2a1136bf7c9f42e0e5a9304a231ed5341b07aa9b4d8a98d0286286f4c9536"
   },
   {
    "p": "guides/anmacha-quiz.json",
@@ -45935,7 +45940,7 @@
   {
    "p": "sync/catalog.json",
    "s": 245040,
-   "h": "e7cbc8b5fb670749c76370245c581f56e1fff578f1d9a665829fdfc07db6b79a"
+   "h": "f77a07b7a81e0b14233b91e57afc9ec59021c4cf5d022f5de2ed61eaacec0a21"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",

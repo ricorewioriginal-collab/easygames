@@ -76,6 +76,7 @@ interface Actions {
     fun cancel(id: String) {}
     fun uninstall(id: String) {}
     fun play(id: String) {}
+    fun favorite(id: String) {}
     fun page(rel: String) {}
     fun share(g: Game) {}
     fun open(url: String) {}

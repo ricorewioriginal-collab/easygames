@@ -31,12 +31,14 @@ data class UiState(
     val total: Long = 0,
     val queue: List<String> = emptyList(),
     val running: Set<String> = emptySet(),
+    val favorites: Set<String> = emptySet(),
     val autoUpdate: Boolean = true,
     val wifiOnly: Boolean = false,
     val disk: Long = 0,
     val appUpdate: AppUpdate.Info? = null,
 ) {
     fun find(id: String) = games.firstOrNull { it.game.id == id }
+    val favoriteGames: List<GameUi> get() = games.filter { it.game.id in favorites }
     val updates: List<GameUi> get() = games.filter { it.status.update }
     val progress: Float get() = if (total > 0) (done.toFloat() / total).coerceIn(0f, 1f) else 0f
 }
@@ -73,6 +75,17 @@ class Repo(private val ctx: Context) {
     var autoUpdate: Boolean
         get() = library.autoUpdate
         set(v) { library.autoUpdate = v; publish(); if (v) enqueueUpdates() }
+
+    // ------------------------------------------------------------------ Favoriten
+
+    private fun favorites(): Set<String> = prefs.getStringSet("favorites", null)?.toSet() ?: emptySet()
+
+    /** Spiel als Favorit merken oder entfernen (bleibt auf dem Gerät gespeichert, auch nach Deinstallation des Spiels). */
+    @Synchronized fun toggleFavorite(id: String) {
+        val now = favorites().let { if (id in it) it - id else it + id }
+        prefs.edit().putStringSet("favorites", now).apply()
+        _state.value = _state.value.copy(favorites = now)
+    }
 
     init { publish(); watchNetwork() }
 
@@ -218,6 +231,7 @@ class Repo(private val ctx: Context) {
             total = total,
             queue = queue.toList(),
             running = synchronized(running) { running.toSet() },
+            favorites = favorites(),
             autoUpdate = library.autoUpdate,
             wifiOnly = wifiOnly,
             disk = library.diskBytes,

@@ -121,16 +121,18 @@
    "t": "Kapselgeister",
    "p": [
     "Sieben Geister warten in Schreinen auf der Weltkarte. Einer davon kämpft selbstständig mit. Du fütterst ihn mit Gegenständen und Ausrüstung, die du nicht mehr brauchst. Ist er reif, wechselt er mit einer Sphärenfrucht seine Gestalt, zweimal.",
-    "Im Menü unter Geister stehen alle Schreine, die du noch nicht gelöst hast, mit Wegbeschreibung. Füttern: Geist antippen, dann einen Gegenstand wählen. Neue Gestalt ab Stufe 12 und 26, jeweils mit einer Sphärenfrucht. Die gibt es in den Läden von Hohenfrost, Aschgrund, Muschelruh und Wolkenheim, später auch in Lindmark."
+    "Im Menü unter Geister stehen alle Schreine, die du noch nicht gelöst hast, mit Wegbeschreibung. Füttern: Geist antippen, dann einen Gegenstand wählen. Neue Gestalt ab Stufe 12 und 26, jeweils mit einer Sphärenfrucht. Die gibt es in den Läden von Hohenfrost, Aschgrund, Muschelruh und Wolkenheim, später auch in Lindmark.",
+    "Stufe und Lebenspunkte des Geists siehst du auf seiner Kampfkarte und oben links neben der Gruppe. Der rosa Balken ist seine Zuneigung: Sie wächst mit jedem gemeinsamen Sieg und beim Füttern, am stärksten mit seinem Lieblingsfutter. Jedes Herz (fünf insgesamt) gibt +2 % auf alle Werte, ab vier Herzen lernt er seine Herzkunst, die er einmal je Kampf im richtigen Moment einsetzt.",
+    "Haltung (Menü › Geister › Geist antippen): Frei entscheidet selbst, Wild greift nur an und trifft 10 % härter, Hüter heilt, stärkt und schützt zuerst. Geister in der Kapsel lernen bei jedem Sieg ein Fünftel der Erfahrung mit."
    ],
    "list": [
-    "Flämmchen → Glutfuchs → Sonnenlöwe (Feuer)",
-    "Tröpfel → Flutdrache → Meereswächter (Wasser)",
-    "Moosling → Hainhüter → Waldkoloss (Erde)",
-    "Hopsblitz → Donnerhase → Himmelsläufer (Sturm)",
-    "Schimmer → Lichtreh → Morgenschwinge (Licht)",
-    "Dunkelchen → Nachtluchs → Albtraumfürst (Schatten)",
-    "Kiesel → Felsbock → Bergahn (Neutral)"
+    "Flämmchen → Glutfuchs → Sonnenlöwe (Feuer). Gabe Goldnase: +12 % Gold. Liebt Knall-, Frost- und Donnerfrüchte. Herzkunst Phönixherz.",
+    "Tröpfel → Flutdrache → Meereswächter (Wasser). Gabe Quellsegen: heilt nach Siegen 12 % LP. Liebt Fische. Herzkunst Große Gezeit.",
+    "Moosling → Hainhüter → Waldkoloss (Erde). Gabe Kräuterblick: öfter Klarkraut. Liebt Klarkraut, Lebensbeeren und Windsamen. Herzkunst Urwaldsegen.",
+    "Hopsblitz → Donnerhase → Himmelsläufer (Sturm). Gabe Rückenwind: +10 % Erfahrung. Liebt Phönixdaunen, Windsamen und Rauchperlen. Herzkunst Tausend Blitze.",
+    "Schimmer → Lichtreh → Morgenschwinge (Licht). Gabe Morgenhauch: Gefallene stehen nach Siegen wieder auf. Liebt Quell- und Mondwasser und Sphärentau. Herzkunst Sonnenaufgang.",
+    "Dunkelchen → Nachtluchs → Albtraumfürst (Schatten). Gabe Langfinger: mehr Beute. Liebt Rauchperlen, Geistnüsse und Lebenselixiere. Herzkunst Seelenfresser.",
+    "Kiesel → Felsbock → Bergahn (Neutral). Gabe Kapseltraining: die anderen Geister lernen doppelt mit. Liebt Kräuter- und Heiltränke und Kraftfrüchte. Herzkunst Gebirgsfaust."
    ]
   },
   {
