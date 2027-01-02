@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "cdd2e68c2173",
- "generated": "2027-01-02T06:19:13Z",
- "commit": "97600ee7f74ae11c45b92676af46ccaeaddc5e13",
+ "version": "ed542b14d52f",
+ "generated": "2027-01-02T06:27:09Z",
+ "commit": "0431c147c4966d8afa2cefc68f00d49790eaa949",
  "pinned": true,
  "entry": "index.html",
  "catalog": "sync/catalog.json",
@@ -4484,8 +4484,8 @@
   },
   {
    "p": "anmacha-gold-reels/app.js",
-   "s": 32595,
-   "h": "31f6b8e6043ca036d58092064f98b88f8e9cac92c0aa926952760470c5ea9e6d"
+   "s": 32624,
+   "h": "798e33b8ec28aa7aa288c72ccf1a60ca5f062b1b4ee715dd982fee1cc4c1c0d7"
   },
   {
    "p": "anmacha-gold-reels/brand.js",
@@ -4568,9 +4568,179 @@
    "h": "43c51cc64dda17b48554eace755c3903710a361f7d88c31b8fa04d7fd11e40b9"
   },
   {
+   "p": "anmacha-gold-reels/sym/10.webp",
+   "s": 9958,
+   "h": "7770bb09e754163b020c5b5f9affd64f23ee40cc37f4ccf2a9e4a2e79c0771c0"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/A.webp",
+   "s": 7922,
+   "h": "917760b8481ee2f9980dca5c3c6268fdb943af4bc02fda0634c75635e6a409e3"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/J.webp",
+   "s": 6436,
+   "h": "be75bfdb8376dc94482a631f155e10776d567a29fbfd320352fc85757535e77f"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/K.webp",
+   "s": 8322,
+   "h": "402e8cba930c5f821b99ef3205eb777c97379ab7616b4ea73018523e2e268dc7"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/Q.webp",
+   "s": 9796,
+   "h": "442f781b6ae3c7e3c7d028b2cc97d19f72428f4583c68270f724f008f6e418f9"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/bar.webp",
+   "s": 11204,
+   "h": "478de6dceabf54096f3988795d557d613710c9af4a22f8b3c9822d47cb5556d1"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/bastet.webp",
+   "s": 11058,
+   "h": "3b822b0acf5c4577234f4e5352257143d52e3dfb2b03e23a8043bce1688475f5"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/bell.webp",
+   "s": 11036,
+   "h": "9c5bd467ab3924d8aaaba7318601c58fbdc352bedabfdc60266cc0d9a1279203"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/bonus.webp",
+   "s": 11736,
+   "h": "1e74bb3d906830fa14fb60f68ddef19efd9478770530458985bb5b9d46bc7166"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/book.webp",
+   "s": 13508,
+   "h": "ee0f830cba2ff069f4677f56fb4b20141fa8c4ffcf9f1ba82290fd04d51a5f93"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/cherry.webp",
+   "s": 10738,
+   "h": "1c7255a163de11662528aed0d4af596adaeb5246c6ea50e62243b3ddad678828"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/chest.webp",
+   "s": 14214,
+   "h": "bb800495422a69a2a997bd8c37abf9fcc63244cec5336ce56c6f35e1a82aebd1"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/clover.webp",
+   "s": 12406,
+   "h": "7424ce1fda35235249301d60047b1f45c47c5907334de1931ea5ec968155321a"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/crown.webp",
+   "s": 12218,
+   "h": "bd23c92e7f721144d869020c72654f05d97f076d5a4f4660ce70043a0b490da5"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/crystalball.webp",
+   "s": 12576,
+   "h": "94fb2c8758929f65a7b1055c845b4031d38bc283d15319a81900a247f602f297"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/diamond.webp",
+   "s": 10172,
+   "h": "2f44c6f3fe03425102c83fc07b588a92a69afbf2953c0ba16629d4c915b2b9f7"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/dragon.webp",
+   "s": 11648,
+   "h": "ed8cd3a73be00216254b2728a72c1a35ed791501a99ada4abbb51743aa0be7f6"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/eagle.webp",
+   "s": 10548,
+   "h": "308397050534225067e9ef9c5222294122cec664a7a3a98f5145816a413ea156"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/grapes.webp",
+   "s": 11404,
+   "h": "061a45228942ed4e0da414d809992b910c721961a7413d37fe5748943444d441"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/lantern.webp",
+   "s": 8680,
+   "h": "5c7c50502d27fa154dbaa5c7d23bd07c78b57739bfb7b622617a7eef7449e927"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/lemon.webp",
+   "s": 11846,
+   "h": "9b263fd97d1e2bac6e0fdfbbc27e56ae2a952e8ac5394d728924b05f2cf0bf09"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/melon.webp",
+   "s": 9202,
+   "h": "033c0da06ece838b3eecae88604d09f8bb2eeb43c3cafb3fd37c18527ed201c4"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/moneybag.webp",
+   "s": 11370,
+   "h": "94df109ac952a3178f7fc230fd8a3b311c53ed3cdf406cf2054242f5fc291ede"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/moon.webp",
+   "s": 7294,
+   "h": "da4622f02a75141fb855bbee620822cb1be501a41ed21b74b1e43c88825e2981"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/orange.webp",
+   "s": 11116,
+   "h": "9e6a937374cd7a7167b87033aaf96f6bf423b2da389568e9dbec97685b6d4b97"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/pirate.webp",
+   "s": 10720,
+   "h": "ad1a5766c8c788041a8f27486dc7d9ffba91f0debecd9d344b1a96dcff6c0fdc"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/plum.webp",
+   "s": 9794,
+   "h": "7478ce689de63c5e24bb15c1bf15dea26feecc5ddc7cffe56d02f141cd13b39a"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/ring.webp",
+   "s": 12370,
+   "h": "635247c5a00170f9b7ed55b98a71f2e0248a36f160b00d9e91e32f82f91c2d1b"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/scepter.webp",
+   "s": 9964,
+   "h": "7e310b8a6ef52e0cda13b55a6e58f1ebffba68c1761b50ab18f80d3f5323aeea"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/seven.webp",
+   "s": 11736,
+   "h": "66941144dd92b6120c0f1387ba5568379ea989672a78ea3ecaaa374ac5e5269b"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/star.webp",
+   "s": 8598,
+   "h": "6f06e3e372a7672efca8e95ce1ce7823171fd496d30aebd228cad092f70bacec"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/tiger.webp",
+   "s": 11846,
+   "h": "18ede2261f33831e42938a11625ab6ed95d14b228760dd027b9e19e80048032d"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/wild.webp",
+   "s": 11560,
+   "h": "bc879be997ced87fd0109075fe3d55d8cb2e72909310da4f0cd1124e0ed5793a"
+  },
+  {
+   "p": "anmacha-gold-reels/sym/wolfp.webp",
+   "s": 11200,
+   "h": "e17573a57ccd6894f451575ca04508a281cd5e4670b65cf276fd32dbaa1dd9ed"
+  },
+  {
    "p": "anmacha-gold-reels/symbols.js",
-   "s": 34762,
-   "h": "bb00ebf5668d56751a17e438bbcc0947418d71ac5361ab622f437eaf40ee3a35"
+   "s": 36256,
+   "h": "c098ce3ecbc0c5e7ba6a3a370e5e8639fa69bb39b156a61dc9276a05926c7b3b"
   },
   {
    "p": "anmacha-gold-reels/symbols2.js",
@@ -47315,7 +47485,7 @@
   {
    "p": "sync/catalog.json",
    "s": 245125,
-   "h": "f9d83ab426a9c33fe0f854bc12ef4a7393cfff354eafd99e0f217efa9e29913f"
+   "h": "2ae163a37a2203cdd10a2c0f7dd962cf5416623944cd385d57232f45553dd520"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
