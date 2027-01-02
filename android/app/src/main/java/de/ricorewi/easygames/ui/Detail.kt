@@ -73,6 +73,8 @@ fun DetailScreen(g: GameUi, s: UiState, nav: Nav, a: Actions) {
             Row(Modifier.fillMaxWidth().padding(6.dp)) {
                 IconButton(onClick = { nav.back() }, Modifier.clip(CircleShape).background(Color(0x99080B12))) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Zurück", tint = Color.White) }
                 Spacer(Modifier.weight(1f))
+                IconButton(onClick = { a.favorite(id) }, Modifier.clip(CircleShape).background(Color(0x99080B12))) { HeartIcon(id in s.favorites) }
+                Spacer(Modifier.width(8.dp))
                 IconButton(onClick = { a.share(g.game) }, Modifier.clip(CircleShape).background(Color(0x99080B12))) { Icon(Icons.Filled.Share, "Teilen", tint = Color.White) }
             }
         }

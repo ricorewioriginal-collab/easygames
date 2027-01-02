@@ -1,7 +1,7 @@
 # easygames – Android-App
 
-Native App (Kotlin, Jetpack Compose) wie ein kleiner Spiele-Client: **Entdecken** (Weiterspielen, Neu, Updates, Tages-Challenge,
-Kategorien), **Bibliothek** (Suche, Filter, alle Spiele), **Community** (Konto, Profil & Freunde, Erfolge, Ranglisten, Chat,
+Native App (Kotlin, Jetpack Compose) wie ein kleiner Spiele-Client: **Entdecken** (Weiterspielen, Favoriten, Neu, Updates, Tages-Challenge,
+Kategorien), **Bibliothek** (Suche, Filter, Favoriten, alle Spiele), **Community** (Konto, Profil & Freunde, Erfolge, Ranglisten, Chat,
 Fehler melden) und **Mehr** (Einstellungen, App-Update, Unterstützen, Impressum und Datenschutz auf ricorewi.de).
 Jedes Spiel wird **einzeln** installiert, geprüft (SHA-256) und aktualisiert; installierte Spiele laufen **offline**.
 Das APK bringt keine Spiele mit (rund 2 MB), die App lädt beim ersten Start einmal die Basis (ca. 12 MB).

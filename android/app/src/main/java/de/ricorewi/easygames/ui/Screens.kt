@@ -80,14 +80,16 @@ fun HomeScreen(s: UiState, nav: Nav, a: Actions) {
             return@LazyColumn
         }
         val recent = s.games.filter { it.status.lastPlayed > 0 }.sortedByDescending { it.status.lastPlayed }
-        if (recent.isNotEmpty()) item { GameRow("Weiterspielen", recent.take(10), s, nav) }
+        if (recent.isNotEmpty()) item { GameRow("Weiterspielen", recent.take(10), s, nav, a) }
         else item { Hero(s, nav) }
+        val favs = s.favoriteGames.sortedWith(byName)
+        if (favs.isNotEmpty()) item(key = "favorites") { GameRow("♥  Favoriten", favs, s, nav, a, action = "Alle") { nav.showLibrary("fav") } }
         val ups = s.updates
         if (ups.isNotEmpty() && !s.autoUpdate) item {
-            GameRow("Updates verfügbar (${ups.size})", ups, s, nav, action = "Alle aktualisieren") { ups.forEach { a.install(it.game.id) } }
+            GameRow("Updates verfügbar (${ups.size})", ups, s, nav, a, action = "Alle aktualisieren") { ups.forEach { a.install(it.game.id) } }
         }
         val fresh = s.games.filter { it.status.isNew }
-        if (fresh.isNotEmpty()) item { GameRow("Neu bei easygames", fresh, s, nav, action = "Alle") { nav.showLibrary("new") } }
+        if (fresh.isNotEmpty()) item { GameRow("Neu bei easygames", fresh, s, nav, a, action = "Alle") { nav.showLibrary("new") } }
         item { PromoRow(a) }
         // automatisch aus dem Katalog (promo/<id>-trailer-*.mp4, weitere: -trailer2-…), Video lädt online; jeder Trailer eine Karte
         val trailers = s.games.flatMap { g -> g.game.trailers.ifEmpty { listOfNotNull(g.game.trailer) }.mapIndexed { i, t -> Triple(g, i, t) } }
@@ -102,7 +104,7 @@ fun HomeScreen(s: UiState, nav: Nav, a: Actions) {
         item { ChallengeCard(a) }
         Categories.ALL.forEach { c ->
             val list = s.games.filter { it.cat == c.id }.sortedWith(byName)
-            if (list.isNotEmpty()) item(key = c.id) { GameRow("${c.icon}  ${c.label}", list, s, nav, action = "Alle") { nav.showLibrary("cat:" + c.id) } }
+            if (list.isNotEmpty()) item(key = c.id) { GameRow("${c.icon}  ${c.label}", list, s, nav, a, action = "Alle") { nav.showLibrary("cat:" + c.id) } }
         }
     }
 }
@@ -129,11 +131,11 @@ private fun Hero(s: UiState, nav: Nav) {
 }
 
 @Composable
-fun GameRow(title: String, list: List<GameUi>, s: UiState, nav: Nav, action: String? = null, onAction: (() -> Unit)? = null) {
+fun GameRow(title: String, list: List<GameUi>, s: UiState, nav: Nav, a: Actions, action: String? = null, onAction: (() -> Unit)? = null) {
     Column {
         SectionTitle(title, action = action, onAction = onAction)
         LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            items(list, key = { it.game.id }) { g -> GameCard(g, s, 132.dp) { nav.open(Screen.Detail(g.game.id)) } }
+            items(list, key = { it.game.id }) { g -> GameCard(g, s, 132.dp, { a.favorite(g.game.id) }) { nav.open(Screen.Detail(g.game.id)) } }
         }
     }
 }
@@ -194,6 +196,7 @@ fun Empty(title: String, text: String) {
 fun LibraryScreen(s: UiState, nav: Nav, a: Actions) {
     val filters = buildList {
         add("all" to "Alle ${s.games.size}")
+        add("fav" to "♥ Favoriten ${s.favoriteGames.size}")
         add("installed" to "Installiert ${s.games.count { it.status.installed }}")
         val u = s.updates.size; if (u > 0) add("updates" to "Updates $u")
         val n = s.games.count { it.status.isNew }; if (n > 0) add("new" to "Neu $n")
@@ -202,6 +205,7 @@ fun LibraryScreen(s: UiState, nav: Nav, a: Actions) {
     val q = nav.query.trim().lowercase()
     val list = s.games.filter { g ->
         when {
+            nav.filter == "fav" -> g.game.id in s.favorites
             nav.filter == "installed" -> g.status.installed
             nav.filter == "updates" -> g.status.update
             nav.filter == "new" -> g.status.isNew
@@ -232,10 +236,11 @@ fun LibraryScreen(s: UiState, nav: Nav, a: Actions) {
             }
         }
         if (list.isEmpty()) item(span = { GridItemSpan(maxLineSpan) }) {
-            Empty(if (nav.filter == "installed") "Noch nichts installiert" else if (s.games.isEmpty()) "Spiele werden geladen …" else "Keine Treffer",
+            if (nav.filter == "fav" && s.favoriteGames.isEmpty()) Empty("Noch keine Favoriten", "Tippe bei einem Spiel auf das Herz – dann findest du es hier und auf der Startseite wieder.")
+            else Empty(if (nav.filter == "installed") "Noch nichts installiert" else if (s.games.isEmpty()) "Spiele werden geladen …" else "Keine Treffer",
                 if (nav.filter == "installed") "Wähle ein Spiel und tippe auf Installieren – danach läuft es auch offline." else "Versuch einen anderen Suchbegriff oder Filter.")
         }
-        items(list, key = { it.game.id }) { g -> GameCard(g, s, null) { nav.open(Screen.Detail(g.game.id)) } }
+        items(list, key = { it.game.id }) { g -> GameCard(g, s, null, { a.favorite(g.game.id) }) { nav.open(Screen.Detail(g.game.id)) } }
     }
 }
 

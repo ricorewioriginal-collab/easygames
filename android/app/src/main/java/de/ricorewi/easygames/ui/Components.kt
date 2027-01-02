@@ -19,6 +19,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -28,6 +32,7 @@ import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
@@ -76,9 +81,9 @@ fun subline(g: GameUi, s: UiState): String = when {
     else -> "Installiert"
 }
 
-/** Spielekarte (Raster und Reihen). */
+/** Spielekarte (Raster und Reihen); mit [onFavorite] zeigt sie das Herz. */
 @Composable
-fun GameCard(g: GameUi, s: UiState, width: Dp?, onClick: () -> Unit) {
+fun GameCard(g: GameUi, s: UiState, width: Dp?, onFavorite: (() -> Unit)? = null, onClick: () -> Unit) {
     val busy = s.busyId == g.game.id
     Column((if (width != null) Modifier.width(width) else Modifier.fillMaxWidth()).clip(RoundedCornerShape(16.dp)).clickable(onClick = onClick)) {
         Box(Modifier.fillMaxWidth().aspectRatio(1f)) {
@@ -89,6 +94,7 @@ fun GameCard(g: GameUi, s: UiState, width: Dp?, onClick: () -> Unit) {
                 else if (g.status.update) Badge("UPDATE", EG.orange, Color(0xFF1B0D02))
                 if (g.status.isNew) Badge("NEU", EG.pink)
             }
+            if (onFavorite != null) Heart(g.game.id in s.favorites, Modifier.align(Alignment.BottomStart), onFavorite)
             when {
                 busy -> LinearProgressIndicator(progress = { s.progress }, modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(5.dp),
                     color = EG.cyan, trackColor = Color(0x99000000))
@@ -100,6 +106,18 @@ fun GameCard(g: GameUi, s: UiState, width: Dp?, onClick: () -> Unit) {
         Text(subline(g, s), Modifier.padding(start = 2.dp, bottom = 2.dp), color = EG.dim, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
+
+/** Herz auf der Karte. Die Fernbedienung überspringt es (sonst zwei Stopps je Karte) – am TV geht es über das Herz auf der Spielseite. */
+@Composable
+private fun Heart(on: Boolean, m: Modifier, onClick: () -> Unit) {
+    Box(m.size(46.dp).focusProperties { canFocus = false }.clip(CircleShape).clickable(onClick = onClick), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(30.dp).clip(CircleShape).background(Color(0xD0080B12)), contentAlignment = Alignment.Center) { HeartIcon(on, Modifier.size(18.dp)) }
+    }
+}
+
+@Composable
+fun HeartIcon(on: Boolean, modifier: Modifier = Modifier) = Icon(if (on) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+    if (on) "Aus Favoriten entfernen" else "Zu Favoriten hinzufügen", modifier, tint = if (on) EG.pink else Color.White)
 
 @Composable
 private fun Corner(t: String, m: Modifier) {
