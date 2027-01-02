@@ -10,7 +10,7 @@
     { id: 'poker', title: 'Video-Poker', tag: 'Jacks or Better 9/6', cls: T.Poker, theme: { a: '#60a5fa', b: '#7c3aed', c: '#22d3ee', bg: '#070b24', tile: ['#123', '#012'] } },
     { id: 'wheel', title: 'Glücksrad', tag: 'Money Wheel · bis 40 : 1', cls: T.Wheel, theme: { a: '#ffd24a', b: '#ff2d95', c: '#3b82f6', bg: '#1a0820', tile: ['#123', '#012'] } }
   ];
-  const B = G.CasinoBrand, LV = G.CasinoLevels, MS = G.CasinoMissions;
+  const B = G.CasinoBrand, LV = G.CasinoLevels, MS = G.CasinoMissions, BN = G.CasinoBonus;
   // Kennzeichen auf den Lobby-Karten (nur Anzeige)
   const BADGE = { 'gold-reels': 'TOP', 'nugget-rush': 'HOT', 'anubis': 'NEU', 'star-fruits': 'NEU' };
   const hud = $('#hud'), lobbyEl = $('#lobby'), menuEl = $('#menu'), topTitle = $('#ttl');
@@ -100,11 +100,7 @@
       grid.appendChild(b);
     });
     lobbyEl.querySelectorAll('.tab').forEach(t => { t.onclick = () => { filter = t.dataset.f; C.data.filter = filter; C.save(); applyFilter(); sound.play('click'); }; });
-    $('#daily').onclick = () => {
-      const today = new Date().toISOString().slice(0, 10);
-      if (C.data.daily === today) { C.toast('Der Tagesbonus ist heute schon abgeholt – morgen wieder!'); return; }
-      const d = LV.daily(App.level().lvl); C.data.daily = today; wallet.give(d); C.save(); sound.play('big'); C.toast('🎁 +' + fmt(d) + ' Spielgeld'); refreshLobby();
-    };
+    $('#daily').onclick = () => dailyWheel();
     $('#cur').onclick = () => { C.setCurrency(C.data.cur === 'USD' ? 'EUR' : 'USD'); sound.play('click'); balEl.textContent = fmt(wallet.shown); shownBal = wallet.shown; refreshLobby(); };
     $('#autofs').onclick = () => { C.data.autoFs = !C.data.autoFs; C.save(); sound.play('click'); refreshLobby(); };
     $('#refill').onclick = () => { wallet.refill(); sound.play('coin'); C.toast('💰 +' + fmt(wallet.START) + ' Spielgeld'); refreshLobby(); };
@@ -113,7 +109,7 @@
   function applyFilter() { lobbyEl.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.f === filter)); lobbyEl.querySelectorAll('.gcard').forEach(c => { c.hidden = filter !== 'all' && c.dataset.kind !== filter; }); }
   function refreshLobby() {
     const today = new Date().toISOString().slice(0, 10);
-    $('#daily').classList.toggle('done', C.data.daily === today); $('#daily').textContent = C.data.daily === today ? '✓ Bonus abgeholt' : '🎁 Tagesbonus +' + fmt(LV.daily(App.level().lvl));
+    $('#daily').classList.toggle('done', C.data.daily === today); $('#daily').textContent = C.data.daily === today ? '✓ Tagesrad gedreht' : '🎡 Tagesrad';
     drawLevelCard();
     $('#refill').hidden = wallet.bal >= 1000;
     $('#cur').textContent = C.data.cur === 'USD' ? '💲 Dollar' : '💶 Euro';
@@ -178,11 +174,17 @@
         <div class="mjp"><small>💎 MYSTERY JACKPOT</small><b></b><small>für alle Automaten · fällt zufällig</small></div></div>
       <div class="mcol">
         <button class="pcard glass" data-nav aria-label="Stufe und Erfahrung"></button>
+        <div class="mdock">
+          <button class="dk tb" data-nav data-act="time"><i>⏰</i><span><small>ZEITBONUS</small><b></b></span></button>
+          <button class="dk wh" data-nav data-act="wheel"><i>🎡</i><span><small>TAGESRAD</small><b></b></span></button>
+          <button class="dk pg" data-nav data-act="pig"><i>🐷</i><span><small>SPARSCHWEIN</small><b></b></span><u><s></s></u></button>
+        </div>
         <button class="mbig slots" data-nav data-default data-go="spiele/slot"><span class="mart"></span><span class="mtx"><small>${slots} AUTOMATEN</small><b>SPIELEN</b><em>Freispiele · Bonusspiele · Jackpots</em></span></button>
+        <div class="mcar-h"><b>🔥 Beliebte Automaten</b><button class="pill" data-nav data-go="spiele/slot">Alle ${slots} ›</button></div>
+        <div class="mcar"></div>
         <button class="mbig cont" data-nav data-go="" hidden><span class="mart"></span><span class="mtx"><small>WEITERSPIELEN</small><b class="ct"></b></span></button>
         <div class="mrow">
           <button class="mtile" data-nav data-go="spiele/table"><i>🃏</i><b>Tischspiele</b><small>Roulette · Blackjack · Poker</small></button>
-          <button class="mtile" data-nav data-act="daily"><i>🎁</i><b>Tagesbonus</b><small class="dv"></small></button>
           <button class="mtile" data-nav data-act="mis"><i>📋</i><b>Aufgaben</b><small>Täglich neu · Erfolge</small><em class="mbadge" hidden></em></button>
           <button class="mtile" data-nav data-act="ranks"><i>🏆</i><b>Ränge</b><small>Stufen & Belohnungen</small></button>
           <button class="mtile" data-nav data-act="set"><i>⚙️</i><b>Einstellungen</b><small>Ton · Währung · Tempo</small></button>
@@ -191,23 +193,68 @@
       <p class="note">Nur Spielgeld – keine Einzahlung, keine Auszahlung, keine echten Gewinne. Ab 18 empfohlen.</p>`;
     { const cg = menuEl.querySelector('.crest').getContext('2d'); cg.scale(1.2, 1.2); S.drawArt(cg, 'emblem'); }
     menuEl.querySelector('.slots .mart').appendChild(cardArt(f, 'slot', true));
+    const car = menuEl.querySelector('.mcar');
+    MACHINES.slice(1).forEach(def => {
+      const b = el('button', 'ccard'); b.setAttribute('data-nav', ''); b.dataset.go = 'slot/' + def.id; b.style.setProperty('--a', def.theme.a);
+      b.appendChild(cardArt(def, 'slot')); b.setAttribute('aria-label', def.title);
+      if (BADGE[def.id]) b.appendChild(el('i', 'badge b' + BADGE[def.id].toLowerCase(), BADGE[def.id]));
+      car.appendChild(b);
+    });
     menuEl.querySelectorAll('[data-go]').forEach(b => { b.onclick = () => { sound.play('click'); location.hash = b.dataset.go; }; });
     menuEl.querySelector('.pcard').onclick = () => { sound.play('click'); levelInfo(); };
     menuEl.querySelector('[data-act=ranks]').onclick = () => { sound.play('click'); levelInfo(); };
-    menuEl.querySelector('[data-act=daily]').onclick = () => $('#daily').click();
+    menuEl.querySelector('[data-act=wheel]').onclick = () => dailyWheel();
+    menuEl.querySelector('[data-act=time]').onclick = () => {
+      const bn = bon(), v = BN.takeTime(bn, LV.daily(App.level().lvl), Date.now());
+      if (!v) { sound.play('click'); C.toast('⏰ Nächster Zeitbonus in ' + hms(BN.timeLeft(bn, Date.now()))); return; }
+      C.save(); wallet.give(v); sound.play('big'); C.toast('⏰ Zeitbonus +' + fmt(v)); coinRain(menuEl.querySelector('.dk.tb')); refreshMenu();
+    };
+    menuEl.querySelector('[data-act=pig]').onclick = () => piggy();
+    if (!dockT) dockT = setInterval(() => { if (!menuEl.hidden) drawDock(); }, 1000);
     menuEl.querySelector('[data-act=set]').onclick = () => { sound.play('click'); settings(); };
     menuEl.querySelector('[data-act=mis]').onclick = () => { sound.play('click'); missions(); };
   }
   function refreshMenu() {
     if (menuEl.hidden) return;
-    const today = new Date().toISOString().slice(0, 10), done = C.data.daily === today;
-    const d = menuEl.querySelector('[data-act=daily]'); d.classList.toggle('done', done); d.querySelector('.dv').textContent = done ? '✓ heute abgeholt' : '+' + fmt(LV.daily(App.level().lvl));
     menuEl.querySelector('.mjp b').textContent = fmt(App.mystery());
     const last = C.data.lastGame || '', [k, id] = last.split('/'), def = k === 'slot' ? MACHINES.find(m => m.id === id) : k === 'table' ? TABLES.find(t => t.id === id) : null;
     const cb = menuEl.querySelector('.cont'); cb.hidden = !def;
     if (def && cb.dataset.go !== last) { cb.dataset.go = last; cb.querySelector('.ct').textContent = def.title; const a = cb.querySelector('.mart'); a.innerHTML = ''; a.appendChild(cardArt(def, k === 'slot' ? 'slot' : 'table')); }
-    drawLevelCard();
+    drawLevelCard(); drawDock();
     const n = MS.open(C.data.mis || (C.data.mis = {})), bd = menuEl.querySelector('.mbadge'); bd.hidden = !n; bd.textContent = n;
+  }
+  // ---------- Zeitbonus, Glücksrad, Sparschwein ----------
+  let dockT = 0;
+  const bon = () => C.data.bon || (C.data.bon = {});
+  const hms = ms => { const s = Math.ceil(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return h + ':' + String(m).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+  function drawDock() {
+    const bn = bon(), now = Date.now(), d = LV.daily(App.level().lvl), tl = BN.timeLeft(bn, now);
+    const tb = menuEl.querySelector('.dk.tb'); tb.classList.toggle('ready', !tl); tb.querySelector('b').textContent = tl ? hms(tl) : '+' + fmt(BN.timeAmount(d));
+    const wr = BN.wheelReady(bn, now), wh = menuEl.querySelector('.dk.wh'); wh.classList.toggle('ready', wr); wh.querySelector('b').textContent = wr ? 'Tag ' + BN.streakDay(bn, now) + ' · ×' + BN.STREAK[BN.streakDay(bn, now) - 1] : '✓ morgen';
+    const pg = menuEl.querySelector('.dk.pg'), pv = bn.pig || 0, cap = BN.piggyCap(d); pg.classList.toggle('ready', pv >= 500); pg.querySelector('b').textContent = fmt(Math.floor(pv)); pg.querySelector('s').style.width = Math.min(100, pv / cap * 100).toFixed(1) + '%';
+    const dv = menuEl.querySelector('[data-act=daily] .dv'); if (dv) dv.textContent = wr ? 'Tag ' + BN.streakDay(bn, now) + ' von 7 · jetzt drehen' : '✓ heute gedreht';
+  }
+  function coinRain(from) {
+    const r = from ? from.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 }, tgt = $('#bal') ? $('#bal').getBoundingClientRect() : { left: innerWidth / 2, top: 20, width: 0, height: 0 };
+    for (let i = 0; i < 14; i++) { const c = el('i', 'flycoin'); c.style.left = (r.left + r.width / 2) + 'px'; c.style.top = (r.top + r.height / 2) + 'px'; document.body.appendChild(c);
+      const dx = tgt.left + tgt.width / 2 - r.left - r.width / 2, dy = tgt.top + tgt.height / 2 - r.top - r.height / 2, sx = (Math.random() - .5) * 160, sy = -60 - Math.random() * 90;
+      c.animate([{ transform: 'translate(0,0) scale(.6)', opacity: 0 }, { transform: `translate(${sx}px,${sy}px) scale(1.1)`, opacity: 1, offset: .35 }, { transform: `translate(${dx}px,${dy}px) scale(.5)`, opacity: .9 }], { duration: 900 + i * 45, easing: 'cubic-bezier(.3,.1,.3,1)' }).onfinish = () => c.remove(); }
+    setTimeout(() => sound.play('coin'), 700);
+  }
+  async function dailyWheel() {
+    const bn = bon(), now = Date.now();
+    if (!BN.wheelReady(bn, now)) { sound.play('click'); C.toast('🎡 Das Tagesrad ist heute schon gedreht – morgen wieder, die Serie läuft weiter!'); return; }
+    const r = BN.spinWheel(bn, LV.daily(App.level().lvl), now); C.data.daily = new Date(now).toISOString().slice(0, 10); C.save();
+    await G.CasinoOverlay.bonusWheel(r, MACHINES[0].theme, { title: 'TAGESRAD · TAG ' + r.day + (r.mult > 1 ? ' · ×' + r.mult : ''), note: r.mult > 1 ? 'Serien-Bonus ×' + r.mult + ' eingerechnet' : 'Komm morgen wieder: jeder Tag in Folge erhöht den Serien-Bonus bis ×3' });
+    wallet.give(r.win); sound.play('big'); C.toast('🎡 +' + fmt(r.win) + ' Spielgeld'); coinRain(menuEl.hidden ? $('#daily') : menuEl.querySelector('.dk.wh'));
+    App.xp(20); refreshMenu(); if (!lobbyEl.hidden) refreshLobby();
+  }
+  async function piggy() {
+    const bn = bon(), d = LV.daily(App.level().lvl), pv = Math.floor(bn.pig || 0), cap = BN.piggyCap(d);
+    const v = await C.modal(`<div class="pigbox"><i class="pigi">🐷</i><h2>Sparschwein</h2><p class="muted">Bei jeder Drehung wandern 2 % deines Einsatzes ins Sparschwein, bis es voll ist. Ab ${fmt(500)} kannst du es knacken.</p><b class="pigv">${fmt(pv)}</b><span class="xpbar"><i style="--t:#ff8ab3;width:${Math.min(100, pv / cap * 100).toFixed(1)}%"></i></span><small class="muted">voll bei ${fmt(cap)}</small></div>`,
+      { cls: 'pigmodal', buttons: pv >= 500 ? [{ label: '🔨 Knacken', value: 'go' }, { label: 'Später', value: null, cls: 'ghost' }] : [{ label: 'OK', value: null }] });
+    if (v !== 'go') return;
+    const got = BN.piggyBreak(bn); if (!got) return; C.save(); wallet.give(got); sound.play('big'); C.toast('🐷 +' + fmt(got) + ' aus dem Sparschwein'); coinRain(menuEl.querySelector('.dk.pg')); refreshMenu();
   }
   // ---------- Aufgaben und Erfolge ----------
   function missions(tab) {
@@ -323,6 +370,7 @@
     level() { const d = C.data; if (!(d.lvl >= 1)) d.lvl = 1; if (!(d.xp >= 0)) d.xp = 0; return { lvl: d.lvl, xp: d.xp }; },
     xp(n) { const st = App.level(); const ups = LV.add(st, n); C.data.lvl = st.lvl; C.data.xp = st.xp; C.save(); ups.forEach(levelUp); drawBadge(); if (ups.length) App.track({ lvl: st.lvl }); },
     track(ev) {
+      if (ev.spin && ev.bet) BN.piggyAdd(bon(), ev.bet, LV.daily(App.level().lvl));
       const mis = C.data.mis || (C.data.mis = {}), f = MS.track(mis, ev); C.save();
       f.missions.forEach(p => C.toast('✅ Aufgabe erfüllt: ' + p.t, 2200)); f.ach.forEach(a => C.toast('🏆 Erfolg: ' + a.t, 2400));
       if (f.missions.length || f.ach.length) { sound.play('lock'); refreshMenu(); }
