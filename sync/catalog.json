@@ -2630,7 +2630,7 @@
   {
    "id": "anmacha-gold-reels",
    "title": "Aurum Palace",
-   "desc": "3D-Casino mit Spielgeld in € oder $: 18 Spielautomaten (Royal Gold Reels mit Schatzkammer-Bonus, Nugget Rush mit bis zu 3 Feldern, Tempel des Anubis mit Expanding Wild, Star Fruits mit Walking Wilds, Freispiele mit Symbol-Upgrade, klebenden Wilds und steigendem Multiplikator, Schatzkisten-Bonus, Bonusrad, Buch-Freispiele, 243 Wege, Hold & Win mit Jackpots …), wechselnde Glücks-Features mit Goldhammer in jedem Automaten, Nachdreh einzelner Walzen, gemeinsamer Mystery-Jackpot, Kartenrisiko mit Farbe oder Symbol (×4), Sonderspiel-Leiter, Roulette, Blackjack, Video-Poker und Glücksrad. Touch, Tastatur und Gamecontroller.",
+   "desc": "3D-Casino mit Spielgeld in € oder $: 20 Spielautomaten (Royal Gold Reels mit Schatzkammer-Bonus, Nugget Rush mit bis zu 3 Feldern, Tempel des Anubis mit Expanding Wild, Star Fruits mit Walking Wilds, Freispiele mit Symbol-Upgrade, klebenden Wilds und steigendem Multiplikator, Schatzkisten-Bonus, Bonusrad, Buch-Freispiele, 243 Wege, Hold & Win mit Jackpots …), wechselnde Glücks-Features mit Goldhammer in jedem Automaten, Nachdreh einzelner Walzen, gemeinsamer Mystery-Jackpot, Kartenrisiko mit Farbe oder Symbol (×4), Sonderspiel-Leiter, Roulette, Blackjack, Video-Poker und Glücksrad. Touch, Tastatur und Gamecontroller.",
    "icon": "🎰",
    "img": "anmacha-gold-reels/card.png",
    "bg": "linear-gradient(145deg,#ffb11f,#ff2d95 55%,#8b5cf6)",
@@ -2653,8 +2653,8 @@
      "Mit ☁ (Google) in der Lobby bleibt dein Spielgeld auf allen Geräten erhalten."
     ]
    },
-   "size": 887206,
-   "files": 55,
+   "size": 1474811,
+   "files": 102,
    "offline": true,
    "cloud": {
     "game": "gold-reels",
