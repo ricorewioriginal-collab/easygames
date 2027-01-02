@@ -71,10 +71,10 @@ class Mon:
         for i in range(n//2):
             for j in range(n): x=i*(n+1)+j; F+=[[x,x+1,x+n+1],[x+1,x+n+2,x+n+1]]
         s.raw(P,F,col,b,L,m,ro)
-    def eye(s,c,r,col,b,d=(0,0,1),glow=False,pup='#0a0710',white='#f4efe2',slit=False):
+    def eye(s,c,r,col,b,d=(0,0,1),glow=False,pup='#0a0710',white='#f4efe2',slit=False,n=12):
         c=V(*c);d=V(*d);d=d/np.linalg.norm(d)
         if glow: s.ball(c,r,col,b,m=-.9,ro=.1); return
-        s.ball(c,r,white,b,ro=.12); s.ball(c+d*r*.3,r*.8,col,b,ro=.08); s.ball(c+d*r*.62,(r*(.2 if slit else .5),r*.55,r*.52),pup,b,ro=.04); s.ball(c+d*r*.98+V(r*.22,r*.3,0),r*.14,'#ffffff',b,ro=.02)
+        s.ball(c,r,white,b,ro=.12,n=n); s.ball(c+d*r*.3,r*.8,col,b,ro=.08,n=n); s.ball(c+d*r*.62,(r*(.2 if slit else .5),r*.55,r*.52),pup,b,ro=.04,n=n); s.ball(c+d*r*.98+V(r*.22,r*.3,0),r*.14,'#ffffff',b,ro=.02,n=n)
     def crystal(s,c,dirv,l,r,col,b,m=-.35,ro=.08,n=6):
         c=V(*c);d=V(*dirv);d=d/np.linalg.norm(d);a=np.cross(d,V(.3,.2,1));a/=np.linalg.norm(a);q=np.cross(d,a);P=[c-d*l*.15]
         for (h,k) in((.12,.8),(.68,1)):

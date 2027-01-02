@@ -559,3 +559,61 @@ def daemon():      # Flügeldämon: großer Gehörnter mit Schwingen
         m.bone('l'+s+'1','body',(g*.18,.88,0)); m.bone('l'+s+'2','l'+s+'1',(g*.24,.48,.1)); m.cap((g*.18,.88,0),(g*.24,.48,.1),.14,.1,d,'l'+s+'1',L='leather'); m.cap((g*.24,.48,.1),(g*.23,.1,-.04),.09,.07,d,'l'+s+'2',L='leather'); m.ell((g*.23,.06,.06),(.09,.06,.15),'#1c1214','l'+s+'2')
         m.wing((g*.16,1.62,-.18),[(g*.5,2.3,-.3),(g*1.35,2.35,-.45),(g*1.3,1.5,-.5),(g*.6,1.05,-.35)],'#7a2430','w'+s,d)
     m.build()
+
+# ------------------------------------------------------------ Kapselgeister im AERU-Stil (feines Raster, Trickfilm-Proportionen, Lider, Glanzaugen, Leucht-Flammen)
+def glutfuchs(st):
+    """Glut: Feuerfuchs nach dem gemalten Bogen – großer Kopf, Riesenohren, Wangen- und Brustflausch, Stirn- und Halsjuwel, Flammenschweif."""
+    s=[.75,1.0,1.35][st-1]; P=lambda x,y,z:(x*s,y*s,z*s); R=lambda r:r*s
+    m=Mon(f'glut{st}','quad',.011*s,.03*s,rough=.0008*s,grain=2/s); m.meta['size']=.75*s; m.meta['uv']=2.2
+    f,dk,cr,fl,fy,gem,gd,ey='#f25a1c','#b0261a','#fff4e4','#ff8418','#ffa820','#d81830','#f2c04a','#e08a1a'; hx=dict(L='hair',ro=.7); pl=dict(L='plain',ro=.75)
+    Y=.27; H=.66
+    m.bone('root',None,(0,0,0)); m.bone('body','root',P(0,Y,0)); m.bone('neck','body',P(0,Y+.1,.13)); m.bone('head','neck',P(0,H-.1,.2)); m.bone('jaw','head',P(0,H-.13,.38))
+    m.bone('tail1','body',P(0,Y+.03,-.19)); m.bone('tail2','tail1',P(0,Y+.2,-.4)); m.bone('tail3','tail2',P(0,Y+.48,-.5))
+    # Rumpf, rund und kurz
+    m.ell(P(0,Y+.03,.05),(R(.15),R(.155),R(.18)),f,'body',**hx); m.ell(P(0,Y,-.09),(R(.145),R(.14),R(.15)),f,'body',**hx); m.ell(P(0,Y-.04,.05),(R(.1),R(.09),R(.17)),cr,'body',k=R(.03),**pl)
+    m.cap(P(0,Y+.08,.12),P(0,H-.12,.2),R(.105),R(.095),f,'neck',**hx)
+    # Brustflausch: weiche Büschel, ins Fell verschmolzen
+    m.ell(P(0,H-.22,.22),(R(.1),R(.085),R(.07)),cr,'neck',k=R(.04),**pl)
+    for i in range(9):
+        a=(i-4)*.34; x0,z0=S(a)*.085,.24+Co(a)*.03
+        m.horn([P(x0,H-.2,z0),P(x0*1.4,H-.29,z0+.04),P(x0*1.6,H-.35,z0+.01)],R(.05),cr,'neck',R(.012),9,'hair',ro=.85,flat=.6)
+    # Kopf (groß)
+    m.ell(P(0,H,.24),(R(.215),R(.185),R(.18)),f,'head',**hx); m.ell(P(0,H-.08,.36),(R(.1),R(.06),R(.075)),cr,'head',k=R(.03),**pl)
+    m.cap(P(0,H-.05,.37),P(0,H-.07,.47),R(.07),R(.04),cr,'head',k=R(.035),**pl); m.ell(P(0,H-.105,.42),(R(.045),R(.022),R(.045)),cr,'jaw',k=R(.015),**pl)
+    m.ell(P(0,H-.1,.445),(R(.028),R(.007),R(.02)),'#6a2030','head',cut=True,k=-R(.004))
+    m.ball(P(0,H-.045,.482),(R(.027),R(.02),R(.018)),'#2a1418','head',ro=.08)
+    # Flammen-Schopf (leuchtet)
+    for a,h,c in((-.6,.2,fl),(0,.32,fy),(.6,.2,fl),(-.28,.27,fy),(.3,.26,fl),(-.9,.13,fl),(.9,.13,fl)):
+        m.horn([P(S(a)*.08,H+.14,.27-abs(a)*.03),P(S(a)*.13,H+.18+h*.5,.24-abs(a)*.05),P(S(a)*.12+a*.07,H+.16+h,.14)],R(.05),c,'head',R(.004),8,'plain',m=-.12,ro=.3,flat=.45)
+    # Stirnjuwel mit Goldfassung
+    m.ell(P(0,H+.1,.405),(R(.032),R(.042),R(.014)),gd,'head',L='plain',m=.85,ro=.25,k=R(.006)); m.crystal(P(0,H+.1,.41),(0,.1,1),R(.028),R(.022),gem,'head',m=-.3,ro=.05,n=6)
+    for g,sd in((1,'l'),(-1,'r')):
+        # große Glanzaugen mit Lid
+        m.eye(P(g*.088,H+.012,.35),R(.062),ey,'head',(g*.3,.02,1),n=22,white='#fff6ea')
+        m.horn([P(g*.138,H+.06,.375),P(g*.165,H+.08,.35),P(g*.18,H+.085,.33)],R(.007),'#3a1a10','head',R(.002),5)
+        # Riesenohren: außen orange, Spitze dunkelrot, innen Flausch
+        m.cap(P(g*.11,H+.12,.2),P(g*.25,H+.42,.15),R(.1),R(.02),f,'head',k=R(.02),**hx); m.cap(P(g*.215,H+.34,.16),P(g*.265,H+.46,.14),R(.04),R(.008),dk,'head',k=R(.014),**hx)
+        m.cap(P(g*.125,H+.17,.25),P(g*.22,H+.36,.2),R(.045),R(.008),cr,'head',k=R(.006),**pl)
+        # Wangenflausch (weich, spitz nach außen)
+        for dy,dz,l in((.0,.0,.12),(-.05,.02,.1),(-.095,.035,.07)): m.horn([P(g*.13,H-.02+dy,.29+dz),P(g*(.15+l*.6),H-.045+dy,.27+dz),P(g*(.15+l*.9),H-.1+dy*1.2,.22+dz)],R(.05),cr,'head',R(.01),9,'hair',ro=.85,flat=.6)
+        # kurze, runde Beine mit hellen Pfoten
+        for n,z in(('f',.12),('b',-.12)):
+            a=n+sd; hip=P(g*.085,Y-.02,z); kn=P(g*.095,Y*.5,z+(.01 if n=='f' else -.015)); ft=P(g*.095,.05,z+.01)
+            m.bone(a+'1','body',hip); m.bone(a+'2',a+'1',kn)
+            m.cap(hip,kn,R(.08 if n=='b' else .066),R(.052),f,a+'1',**hx); m.cap(kn,ft,R(.05),R(.046),f,a+'2',**hx)
+            m.ell(P(g*.095,.042,z+.035),(R(.056),R(.042),R(.07)),cr,a+'2',k=R(.025),**pl)
+    # Halsband mit Juwel
+    m.horn([P(S(a)*.108,H-.17,.2+Co(a)*.092) for a in [i*2*PI/16 for i in range(17)]],R(.014),gd,'neck',R(.014),6,'plain',m=.85,ro=.25)
+    m.ell(P(0,H-.2,.3),(R(.036),R(.044),R(.014)),gd,'neck',L='plain',m=.85,ro=.25,k=R(.006)); m.crystal(P(0,H-.2,.305),(0,-.2,1),R(.03),R(.025),gem,'neck',m=-.3,ro=.05,n=6)
+    # Flammenschweif: dicker Fellbogen, oben Flammenzungen (leuchten)
+    T=lambda t:(S(t*2.2)*.04,Y+.04+.48*t*t+.12*t,-.18-.38*t+.1*t*t); n=9
+    for i in range(n):
+        t0,t1=i/n,(i+1)/n; r0,r1=.05+.12*S(t0*PI*.85),.05+.12*S(t1*PI*.85); hot=i>=5
+        m.cap(P(*T(t0)),P(*T(t1)),R(r0),R(r1),f if i<5 else fl if i<7 else fy,'tail1' if t0<.35 else 'tail2' if t0<.7 else 'tail3',k=R(.035),L='plain' if hot else 'hair',m=-.05*(i-4) if hot else 0,ro=.5)
+    # Flammenzungen rund um die Schweifspitze
+    for j in range(10):
+        a=j/10*2*PI; t=.6+.05*(j%3); x,y,z=T(t); ox,oz=S(a),Co(a); r=R(.15)
+        m.horn([(x*s+ox*r*.85,y*s,z*s+oz*r*.85),(x*s+ox*r*1.35,y*s+R(.16),z*s+oz*r*1.3),(x*s+ox*r*1.0,y*s+R(.36),z*s+oz*r*.7)],R(.06),'#ff7a1a' if j%2 else fl,'tail3',R(.004),8,'plain',m=-.12,ro=.3,flat=.5)
+    for a in(-.4,.4,0): x,y,z=T(1); m.horn([P(x+S(a)*.05,y-.02,z),P(x+S(a)*.1,y+.12,z-.02),P(x+S(a)*.06+a*.05,y+.28-abs(a)*.08,z-.08)],R(.06),fy,'tail3',R(.004),8,'plain',m=-.15,ro=.3,flat=.5)
+    m.build()
+for st in(1,2,3): REG[f'glut{st}']=(lambda st=st:glutfuchs(st))

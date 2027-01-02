@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "version": "6d4b8cd64aaf",
- "generated": "2027-01-02T07:42:49Z",
- "commit": "cdd2de2e4a498ab8b92b3ccd5b2425965135ebad",
- "pinned": true,
+ "version": "0074c87e6c15",
+ "generated": "2027-01-02T07:42:51+00:00",
+ "commit": null,
+ "pinned": false,
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -12004,18 +12004,18 @@
   },
   {
    "p": "anmacha-quest-rpg/assets/mon/glut1.bin",
-   "s": 346540,
-   "h": "2f39c5ddee0ed6b635e17588a4b12faf35e8004d3db192f0938a9bd648a13163"
+   "s": 1288416,
+   "h": "8fd878554bac81b80d832543ea854f3abfcd9b873b0cd644ea154c944ad12673"
   },
   {
    "p": "anmacha-quest-rpg/assets/mon/glut2.bin",
-   "s": 427336,
-   "h": "51b8b20935c4aac91401c14a3c1cf99e8f34253a712107d84f8530c5df937dda"
+   "s": 1288368,
+   "h": "1a4af93ce4aba6c37d757175737c83c5353d9ced49831337a7550131ac8d0a64"
   },
   {
    "p": "anmacha-quest-rpg/assets/mon/glut3.bin",
-   "s": 415668,
-   "h": "768603a976b40e8138541e9b9a90250bec23beb1192bf7dac11ea5705fcba4ce"
+   "s": 1288436,
+   "h": "6afc5224c8dc6a117a3f91707135e3486eb41cd989fca60e0b77b369469ccd71"
   },
   {
    "p": "anmacha-quest-rpg/assets/mon/golem.bin",
@@ -48185,7 +48185,7 @@
   {
    "p": "sync/catalog.json",
    "s": 245366,
-   "h": "830dbbc531c414b6c0b501c56a4cac30cb35897a553fd3dfc916ab61498d92cc"
+   "h": "46700614b154d583789f08e5de8c47cc387b74faf056fda80a8301f914294be1"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
