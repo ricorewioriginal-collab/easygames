@@ -334,7 +334,7 @@
   function drawBadge() {
     const st = App.level(), t = LV.tier(st.lvl), p = st.lvl >= LV.MAX ? 1 : st.xp / LV.need(st.lvl);
     lvlBtn.style.setProperty('--p', (p * 100).toFixed(1) + '%'); lvlBtn.style.setProperty('--t', t.col);
-    lvlBtn.innerHTML = `<b>${st.lvl}</b>`; lvlBtn.title = `Stufe ${st.lvl} · ${t.name} · ${st.xp} / ${LV.need(st.lvl)} XP`;
+    lvlBtn.innerHTML = `<b>${st.lvl}</b><i class="xb"><s style="width:${(p * 100).toFixed(1)}%"></s></i>`; lvlBtn.title = `Stufe ${st.lvl} · ${t.name} · ${st.xp} / ${LV.need(st.lvl)} XP`;
     drawLevelCard();
   }
   function drawLevelCard() {
@@ -367,6 +367,7 @@
   // ---------- gemeinsame Einblendungen ----------
   const App = {
     MYSTERY_MAX: MJ.max,
+    coinRain: f => coinRain(f),
     level() { const d = C.data; if (!(d.lvl >= 1)) d.lvl = 1; if (!(d.xp >= 0)) d.xp = 0; return { lvl: d.lvl, xp: d.xp }; },
     xp(n) { const st = App.level(); const ups = LV.add(st, n); C.data.lvl = st.lvl; C.data.xp = st.xp; C.save(); ups.forEach(levelUp); drawBadge(); if (ups.length) App.track({ lvl: st.lvl }); },
     track(ev) {
