@@ -98,7 +98,7 @@
         if (pick === 'take') { sound.play('coin'); return finish(); }
         if (pick === 'ladder') { sound.play('feature'); toLadder = true; return finish(); }
         busy = true; btns.forEach(x => { x.disabled = true; });
-        if (!wallet.take(cur)) { busy = false; return finish(); }
+        if (!wallet.take(cur, true)) { busy = false; return finish(); }
         const c = L.gambleCard(), red = L.isRed(c), su = pick[0] === 's';
         const ok = su ? L.suit(c) === +pick.slice(1) : (pick === 'red') === red, f = su ? 4 : 2;
         pending = ok ? cur * f : 0;
@@ -142,7 +142,7 @@
         const b = e.target.closest('[data-g]'); if (!b || busy || done) return;
         if (b.dataset.g === 'take') { sound.play('coin'); return finish(); }
         busy = true; btns.forEach(x => { x.disabled = true; }); idle(false);
-        if (!wallet.take(cur)) { busy = false; return finish(); }
+        if (!wallet.take(cur, true)) { busy = false; return finish(); }
         const up = L.ladderStep(); pending = up ? (i + 1 === top ? 'sp' : R[i + 1]) : 0;
         for (let k = 0, d = 70; k < 9 || alt !== up; k++, d += 22) { tick(); await wait(d); if (done) return; }
         if (i + 1 !== top || !up) pending = null;              // Sonderspiele bleiben bis zum Schließen offen (Verlassen = Gegenwert)

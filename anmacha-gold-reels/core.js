@@ -39,7 +39,7 @@
     get bal() { return data.bal; },
     shown: data.bal,
     can: x => data.bal >= x,
-    take(x) { if (x <= 0 || data.bal < x) return false; data.bal -= x; wallet.shown = Math.min(wallet.shown, data.bal); data.rounds++; save(); wallet.emit(); return true; },
+    take(x, noXp) { if (x <= 0 || data.bal < x) return false; data.bal -= x; wallet.shown = Math.min(wallet.shown, data.bal); data.rounds++; save(); wallet.emit(); if (!noXp && wallet.onSpend) wallet.onSpend(x); return true; },
     give(x, hold) { if (x <= 0) return; data.bal += Math.round(x); if (!hold) wallet.shown = data.bal; if (x > data.best) data.best = Math.round(x); save(); wallet.emit(); },
     reveal(x) { wallet.shown = x == null ? data.bal : Math.min(data.bal, wallet.shown + x); wallet.emit(); },
     on(fn) { listeners.add(fn); return () => listeners.delete(fn); },

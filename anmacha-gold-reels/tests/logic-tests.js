@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Tests der Spiellogik von AnMaCha Casino.
+// Tests der Spiellogik des Casinos (Aurum Palace).
 //   node anmacha-gold-reels/tests/logic-tests.js              Regeln + Auszahlungsquoten (schnell)
 //   node anmacha-gold-reels/tests/logic-tests.js --calibrate  ermittelt scale je Automat (lange Simulation)
 'use strict';
@@ -9,6 +9,19 @@ const { MACHINES } = require('../machines.js');
 const CAL = process.argv.includes('--calibrate');
 let fails = 0;
 const t = (name, fn) => { try { fn(); console.log('ok  ' + name); } catch (e) { fails++; console.log('FEHLER ' + name + ': ' + e.message); } };
+
+// --- Stufen ---
+const LV = require('../levels.js');
+t('Stufen: XP, Aufstieg, Belohnung, Obergrenze', () => {
+  const st = { lvl: 1, xp: 0 };
+  assert.deepStrictEqual(LV.add(st, LV.need(1) - 1), []); assert.strictEqual(st.lvl, 1);
+  assert.deepStrictEqual(LV.add(st, 1), [2]); assert.strictEqual(st.xp, 0);
+  const ups = LV.add(st, LV.need(2) + LV.need(3) + 5); assert.deepStrictEqual(ups, [3, 4]); assert.strictEqual(st.xp, 5);
+  assert.strictEqual(LV.reward(5), (500 + 1000) * 3); assert.strictEqual(LV.tier(10).name, 'Gold');
+  const big = { lvl: 1, xp: 0 }; LV.add(big, 1e12); assert.strictEqual(big.lvl, LV.MAX); assert.strictEqual(big.xp, 0);
+  assert.strictEqual(LV.xpForBet(40), 4); assert(LV.daily(1) === 2500 && LV.daily(500) === 10000);
+  const bad = { lvl: NaN, xp: -3 }; LV.add(bad, 0); assert.strictEqual(bad.lvl, 1);
+});
 
 // --- Linien ---
 t('Liniensätze gültig und eindeutig', () => {
