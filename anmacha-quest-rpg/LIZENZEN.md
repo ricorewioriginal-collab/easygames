@@ -53,3 +53,5 @@ Alle Dialoge, Szenen, Lagerfeuer-Gespräche und Tafeln sind mit den kostenlosen 
 (über `edge-tts`, erzeugt mit `tools/aetherion-voice/`). Besetzung: Aren – Florian, Mira – Amala, Borin – Killian (tiefer), Lyra – Seraphina,
 Silas – Jonas (AT), Fenn – Jan (CH), Isra – Katja (mit Hall), Erzähler – Conrad; Bewohner bekommen je nach Art eine eigene Stimme und Tonlage.
 Neu erzeugen: `node tools/aetherion-voice/collect.mjs` und `python3 tools/aetherion-voice/gen-edge.py` (nur neue oder geänderte Sätze werden erzeugt).
+
+- `assets/ui/` und `assets/geist/`: gemalte Symbole und Kapselgeister aus den Sammelbögen, die der Spielbesitzer selbst bereitgestellt hat (Januar 2027), Hintergrund mit rembg (MIT) entfernt.
