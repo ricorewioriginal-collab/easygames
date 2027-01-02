@@ -14,7 +14,8 @@
   // erst nach dem ersten gezeichneten Bild fertigmelden; kurze Mindestzeit, damit nichts flackert
   requestAnimationFrame(() => requestAnimationFrame(() => {
     mmStep(1, 'Bereit');
-    setTimeout(() => { clearInterval(tipT); $('mmLoad').hidden = true; $('mmPress').textContent = coarse ? 'Tippe, um zu starten' : 'Drücke eine beliebige Taste'; $('mmTitle').hidden = false; state = 'title'; foot(); }, Math.max(250, 900 - (performance.now() - t0)));
+    const t1 = performance.now(), go = () => { const pr = typeof Gfx !== 'undefined' && Gfx.progress ? Gfx.progress() : 1; if (pr < 1 && performance.now() - t1 < 15000) { const b = $('mmBar'), t = $('mmLoadT'); if (b) b.style.transform = 'scaleX(' + (.5 + pr * .5) + ')'; if (t) t.textContent = 'Regale und Waren laden … ' + Math.round(pr * 100) + ' %'; setTimeout(go, 120); return; }
+      clearInterval(tipT); $('mmLoad').hidden = true; $('mmPress').textContent = coarse ? 'Tippe, um zu starten' : 'Drücke eine beliebige Taste'; $('mmTitle').hidden = false; state = 'title'; foot(); }; setTimeout(go, Math.max(250, 900 - (performance.now() - t0)));
   }));
 
   // ---------- Hauptmenü ----------
