@@ -245,7 +245,7 @@
   function bonusWheel(st, theme, opt) {
     return new Promise(res => {
       const o = mk('bwheel', theme), n = st.segs.length, seg = 360 / n;
-      o.innerHTML = `<div class="sbox royal"><h2>BONUSRAD</h2><div class="wwrap"><canvas width="520" height="520"></canvas><i class="ptr"></i></div><p class="wres">&nbsp;</p><button class="pill gold" data-nav data-default>DREHEN</button></div>`;
+      o.innerHTML = `<div class="sbox royal"><h2>${(opt && opt.title) || 'BONUSRAD'}</h2><div class="wwrap"><canvas width="520" height="520"></canvas><i class="ptr"></i></div><p class="wres">&nbsp;</p>${opt && opt.note ? `<p class="muted wnote">${opt.note}</p>` : ''}<button class="pill gold" data-nav data-default>DREHEN</button></div>`;
       const cv = o.querySelector('canvas'), g = cv.getContext('2d'), btn = o.querySelector('button'), out = o.querySelector('.wres');
       const COL = [['#ff6b6b', '#8a0f1a'], ['#ffc24a', '#9a4a00'], ['#4ade80', '#0b5a2a'], ['#60a5fa', '#123a8a'], ['#c084fc', '#4a1688'], ['#f472b6', '#801048']], F = fx(o, 0);
       const label = s => (s.free ? s.free + ' FS' : fmt(s.x * st.unit));
