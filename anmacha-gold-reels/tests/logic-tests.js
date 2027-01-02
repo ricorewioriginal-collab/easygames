@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Tests der Spiellogik des Casinos (Aurum Palace).
 //   node anmacha-gold-reels/tests/logic-tests.js              Regeln + Auszahlungsquoten (schnell)
-//   node anmacha-gold-reels/tests/logic-tests.js --calibrate  ermittelt scale je Automat (lange Simulation)
+//   Quote einstellen: node anmacha-gold-reels/tests/calibrate-nice.cjs (glatte Gewinnpläne)
 'use strict';
 const assert = require('assert');
 const L = require('../logic.js');
@@ -75,33 +75,46 @@ t('Automaten vollständig', () => {
   }
 });
 
+// --- glatte Gewinne wie am Automaten ---
+t('Gewinnfaktoren sind glatt und wachsen mit dem Einsatz', () => {
+  for (const x of [0.03, 0.137, 0.44, 0.918, 1.77, 6.85, 44.3, 157]) { const v = L.nice(x), k = Math.pow(10, Math.floor(Math.log10(v))); assert([1, 1.2, 1.5, 2, 2.5, 3, 3.5, 4, 5, 6, 7.5, 8].some(f => Math.abs(v / k - f) < 1e-9), x + ' → ' + v); }
+  for (const c of MACHINES) {
+    const m = L.compile(c), bets = [100, 200, 1000];
+    m.px.forEach(o => o && Object.values(o).forEach(f => {
+      const a = bets.map(b => Math.round(f * b));
+      assert(a[1] === 2 * a[0] && a[2] === 10 * a[0], c.id + ': Gewinn nicht proportional zum Einsatz');
+      assert(a[2] % 5 === 0, c.id + ': kein glatter Betrag ' + a[2]);
+    }));
+  }
+});
+
 // --- Auswertung an festen Feldern ---
 t('Linienauswertung mit Wild und Scatter', () => {
-  const m = L.compile(MACHINES.find(c => c.id === 'gold-reels'));
+  const m = L.compile(Object.assign({}, MACHINES.find(c => c.id === 'gold-reels'), { scale: 1 }));
   const I = m.idx, g = [[I.seven, I.seven, I.seven], [I.wild, I.bell, I.bell], [I.seven, I.crown, I.crown], [I.scatter, I.logo1, I.logo1], [I.scatter, I.scatter, I.logo2]];
-  const r = L.evaluate(Object.assign({}, m, { scale: 1 }), g, 2000, 1, null);
+  const r = L.evaluate(m, g, 2000, 1, null);
   const mid = r.wins.find(w => w.line === 0);   // Mitte: seven, bell, crown → kein Gewinn
   assert(!mid, 'Mittellinie darf nicht gewinnen');
   const top = r.wins.find(w => w.line === 1);   // oben: seven, wild, seven, scatter → 3× seven
-  assert(top && top.n === 3 && top.sym === I.seven && top.amt === 137 * 100, 'oben 3× Sieben');
+  assert(top && top.n === 3 && top.sym === I.seven && top.amt === L.nice(137 / 20) * 2000, 'oben 3× Sieben (glatt)');
   assert.strictEqual(r.scat.n, 3); assert.strictEqual(r.scat.amt, 2 * 2000); assert.strictEqual(r.free, 10);
 });
 t('243 Wege zählen Kombinationen', () => {
-  const m = Object.assign(L.compile(MACHINES.find(c => c.id === 'golden-dragon')), { scale: 1 });
+  const m = L.compile(Object.assign({}, MACHINES.find(c => c.id === 'golden-dragon'), { scale: 1 }));
   const I = m.idx, g = [[I.dragon, I.dragon, I.A], [I.dragon, I.wild, I.K], [I.dragon, I.Q, I.J], [I.A, I.K, I.Q], [I.J, I.T, I.A]];
   const r = L.evaluate(m, g, 5000, 1, null);
   const d = r.wins.find(w => w.sym === I.dragon);
   assert(d && d.n === 3 && d.ways === 4 && d.amt === 50 * 100 * 4, 'Drache 3 Walzen × 4 Wege');
 });
 t('Diamant-Wild verdoppelt je Wild', () => {
-  const m = Object.assign(L.compile(MACHINES.find(c => c.id === 'diamond-7')), { scale: 1 });
+  const m = L.compile(Object.assign({}, MACHINES.find(c => c.id === 'diamond-7'), { scale: 1 }));
   const I = m.idx, g = [[I.blank, I.seven, I.blank], [I.blank, I.wild, I.blank], [I.blank, I.wild, I.blank]];
   const r = L.evaluate(m, g, 500, 1, null);
   const w = r.wins.find(x => x.line === 0);
   assert(w && w.amt === 100 * 100 * 4, 'Sieben + 2 Wild = ×4, erhalten ' + (w && w.amt));
 });
 t('Buch-Sondersymbol dehnt sich aus', () => {
-  const m = Object.assign(L.compile(MACHINES.find(c => c.id === 'book-of-funk')), { scale: 1 });
+  const m = L.compile(Object.assign({}, MACHINES.find(c => c.id === 'book-of-funk'), { scale: 1 }));
   const I = m.idx, g = [[I.A, I.mic, I.K], [I.Q, I.J, I.T], [I.K, I.A, I.mic], [I.T, I.Q, I.J], [I.J, I.T, I.A]];
   const r = L.evaluate(m, g, 1000, 1, I.mic);
   assert(r.expand && r.expand.n === 2 && r.expand.amt === 10 * 100 * 10, 'Mikrofon auf 2 Walzen zahlt 10 × 10 Linien');
@@ -275,6 +288,7 @@ if (CAL) {
   const only = process.argv.slice(2).filter(a => !a.startsWith('--'));
   for (const c of MACHINES.filter(c => !only.length || only.includes(c.id))) {
     const s = sim(c, N, 1); const A = s.rtp - s.hw;
+    console.log('(Hinweis: wegen glatter Gewinnfaktoren besser calibrate-nice.cjs nutzen)');
     console.log(`${c.id.padEnd(14)} roh ${(s.rtp * 100).toFixed(1)}%  holdwin ${(s.hw * 100).toFixed(1)}%  Treffer ${(s.hit * 100).toFixed(1)}%  Feature 1/${Math.round(1 / s.feat)}  →  scale: ${((TARGET - s.hw) / A).toFixed(5)}`);
   }
 } else {

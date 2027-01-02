@@ -54,6 +54,13 @@
     m.nLines = m.lines ? m.lines.length : 0;
     m.unit = cfg.unit || m.nLines || 1;
     m.scale = cfg.scale || 1;
+    // Gewinnplan wie am Automaten: jeder Gewinn ist ein glattes Vielfaches des Einsatzes (×0,1 · ×0,25 · ×2 · ×5 …),
+    // doppelter Einsatz = doppelter Gewinn. px[s][n] = Faktor auf den Gesamteinsatz für n gleiche Symbole.
+    // fix: von der Kalibrierung gewählte glatte Nachbarwerte, damit die Quote trotz Rundung stimmt ('symbol:n' → Faktor, '*:n' = Scatter)
+    const fx = cfg.fix || {};
+    m.px = cfg.symbols.map(s => { if (!s.pay) return null; const o = {}; for (const n in s.pay) { const f = fx[s.id + ':' + n]; o[n] = f != null ? f : L.nice(s.pay[n] * m.scale / m.unit); } return o; });
+    m.bx = cfg.symbols.map(s => { if (!s.pay) return null; const o = {}; for (const n in s.pay) o[n] = L.nice(s.pay[n] * m.scale); return o; });   // Buch: Symbol auf allen Linien
+    m.sx = {}; if (cfg.scatter && cfg.scatter.pay) for (const n in cfg.scatter.pay) { const f = fx['*:' + n]; m.sx[n] = f != null ? f : L.nice(cfg.scatter.pay[n] * m.scale); }
     m.tables = [];
     for (let r = 0; r < cfg.reels; r++) {
       const t = []; let tot = 0;
@@ -67,11 +74,21 @@
   const pickCoin = hw => { let tot = 0; for (const v of hw.values) tot += v[0]; let x = rand() * tot; for (const v of hw.values) { if ((x -= v[0]) < 0) return v; } return hw.values[0]; };
   L.coinValue = (hw, v) => (typeof v[1] === 'string' ? hw.jackpots[v[1]] : v[1]);
 
+  // glatte Gewinnfaktoren (1 · 1,2 · 1,5 · 2 · 2,5 · 3 · 3,5 · 4 · 5 · 6 · 7,5 · 8 × 10^k), mindestens ×0,05
+  const NICE = [1, 1.2, 1.5, 2, 2.5, 3, 3.5, 4, 5, 6, 7.5, 8, 10];
+  L.nice = x => {
+    if (!(x > 0)) return 0; if (x <= 0.05) return 0.05;
+    const k = Math.pow(10, Math.floor(Math.log10(x))), f = x / k;
+    let best = 1; for (const v of NICE) if (Math.abs(v - f) < Math.abs(best - f)) best = v;
+    return +(best * k).toFixed(4);
+  };
+  L.payX = (m, s, n) => (m.px[s] && m.px[s][n]) || 0;
+
   // grid[reel][row]
   const randomGrid = m => { const g = []; for (let r = 0; r < m.reels; r++) { const c = []; for (let y = 0; y < m.rows; y++) c.push(pickSym(m, r)); g.push(c); } return g; };
   L.randomGrid = randomGrid;
 
-  // Linien-Auswertung; u = Wert einer Einheit (Einsatz/unit*scale)
+  // Linien-/Wege-Auswertung; u = Einsatz (Faktoren aus m.px)
   function evalLines(m, g, u, mult) {
     const wins = [];
     m.lines.forEach((ln, li) => {
@@ -81,7 +98,7 @@
       let best = null;
       if (s >= 0 && m.symbols[s].pay && m.paying.includes(s)) {
         let n = 0, wc = 0; for (const v of row) { if (v === s || v === m.wild) { n++; if (v === m.wild) wc++; } else break; }
-        const p = m.symbols[s].pay[n];
+        const p = L.payX(m, s, n);
         if (p) {
           let wm = 1; if (m.wildMult && wc) wm = m.wildMultEach ? Math.pow(m.wildMult, wc) : m.wildMult;
           best = { line: li, sym: s, n, amt: p * u * mult * wm, wm };
@@ -89,7 +106,7 @@
       }
       if (m.wild >= 0 && m.symbols[m.wild].pay && !m.book) {           // reine Wild-Linie
         let n = 0; for (const v of row) { if (v === m.wild) n++; else break; }
-        const p = m.symbols[m.wild].pay[n];
+        const p = L.payX(m, m.wild, n);
         if (p && (!best || p * u * mult > best.amt)) best = { line: li, sym: m.wild, n, amt: p * u * mult, wm: 1 };
       }
       if (best) { best.amt = Math.round(best.amt); if (best.amt > 0) { best.cells = ln.slice(0, best.n).map((y, r) => [r, y]); wins.push(best); } }
@@ -105,7 +122,7 @@
         let c = 0; g[r].forEach((v, y) => { if (v === s || v === m.wild) { c++; cells.push([r, y]); } });
         if (!c) break; ways *= c; n++;
       }
-      const p = m.symbols[s].pay[n];
+      const p = L.payX(m, s, n);
       if (p) {
         const amt = Math.round(p * u * mult * ways);
         if (amt > 0) wins.push({ line: -1, sym: s, n, ways, amt, cells: cells.filter(c => c[0] < n) });
@@ -115,21 +132,21 @@
   }
 
   function evaluate(m, g, bet, mult, special) {
-    const u = bet / m.unit * m.scale;
+    const u = bet;
     const wins = m.lines ? evalLines(m, g, u, mult) : evalWays(m, g, u, mult);
     let sc = 0; const scCells = [];
     if (m.scat >= 0) g.forEach((col, r) => col.forEach((v, y) => { if (v === m.scat) { sc++; scCells.push([r, y]); } }));
     let scAmt = 0, free = 0;
     if (m.scat >= 0) {
       const S = m.scatter, n = Math.min(sc, Math.max(...Object.keys(S.pay || { 0: 0 }).map(Number)));
-      if (S.pay && S.pay[n]) scAmt = Math.round(S.pay[n] * bet * m.scale * mult);
+      if (m.sx[n]) scAmt = Math.round(m.sx[n] * bet * mult);
       if (S.free) { const fk = Math.min(sc, Math.max(...Object.keys(S.free).map(Number))); free = S.free[fk] || 0; }
     }
     let expand = null;
     if (special != null && special >= 0) {                     // Buch-Freispiele: Sondersymbol dehnt sich aus und zahlt auf allen Linien
       const reels = []; g.forEach((col, r) => { if (col.includes(special)) reels.push(r); });
-      const p = m.symbols[special].pay[reels.length];
-      if (p) expand = { sym: special, reels, n: reels.length, amt: Math.round(p * u * mult * m.nLines) };
+      const p = m.bx[special] && m.bx[special][reels.length];
+      if (p) expand = { sym: special, reels, n: reels.length, amt: Math.round(p * bet * mult) };
     }
     let total = scAmt + (expand ? expand.amt : 0); for (const w of wins) total += w.amt;
     return { wins, scat: { n: sc, cells: scCells, amt: scAmt }, free, expand, win: total };
@@ -244,13 +261,13 @@
     const B = m.bonus, picks = Math.min(B.items || 12, B.picks[Math.min(n, Math.max(...Object.keys(B.picks).map(Number)))] || 3);
     const vals = []; for (let i = 0; i < picks; i++) vals.push(wpick(B.prizes)[1]);
     const rest = []; for (let i = picks; i < (B.items || 12); i++) rest.push(wpick(B.prizes)[1]);
-    const unit = bet * m.scale, win = Math.round(vals.reduce((a, v) => a + v, 0) * unit);
+    const unit = bet, win = Math.round(vals.reduce((a, v) => a + v, 0) * unit);
     return { type: 'pick', items: B.items || 12, vals, rest, win, unit };
   }
   // Bonusrad: ein Feld zeigt × Einsatz oder Freispiele
   function wheelBonus(m, bet) {
     const segs = m.bonus.segs, i = randInt(segs.length), s = segs[i];
-    const unit = bet * m.scale;
+    const unit = bet;
     return { type: 'wheel', segs, idx: i, free: s.free || 0, win: s.x ? Math.round(s.x * unit) : 0, unit };
   }
 
@@ -273,7 +290,7 @@
   };
 
   // ---------- Nachdreh: eine Walze gegen Aufpreis neu drehen ----------
-  // Auf der Nachdreh-Walze landen keine Scatter, Bonus-Symbole oder Münzen. Angebot nur bei knappen Fehlschlägen (Erwartungswert ≥ 1,5 × Einsatz), Preis = geschätzter Erwartungswert × 1,04.
+  // Auf der Nachdreh-Walze landen keine Scatter, Bonus-Symbole oder Münzen. Angebot nur bei knappen Fehlschlägen (Erwartungswert ≥ 1,5 × Einsatz), Preis = geschätzter Erwartungswert × 1,04, aufgerundet auf ein Zehntel des Einsatzes.
   const plainCol = (m, r) => Array.from({ length: m.rows }, () => { let v; do { v = pickSym(m, r); } while (v === m.scat || v === m.bon || v === m.coin); return v; });
   L.nudgeOffer = (m, bet, grid, n) => {
     if (m.respin) return null; n = n || 120; let best = null;
@@ -283,7 +300,7 @@
       if (!best || s / n > best.ev) best = { reel: r, ev: s / n };
     }
     if (best.ev < bet * 1.5) return null;
-    best.price = Math.max(1, Math.round(best.ev * 1.04)); return best;
+    const st = Math.max(1, Math.round(bet / 10)); best.price = Math.max(st, Math.ceil(best.ev * 1.04 / st) * st); return best;   // glatter Preis (Zehntel-Einsatz)
   };
   L.nudge = (m, bet, grid, r) => {
     const g = grid.map(c => c.slice()); g[r] = plainCol(m, r);

@@ -745,15 +745,15 @@
     }
 
     info() {
-      const m = this.m, bet = this.bet, u = bet / m.unit * m.scale;
+      const m = this.m, bet = this.bet;
       const rows = m.symbols.map((s, i) => {
         let pays = '';
-        if (s.pay && i !== m.scat) pays = Object.keys(s.pay).sort((a, b) => b - a).map(n => `<span>${n}× <b>${fmt(Math.round(s.pay[n] * u * (i === m.wild ? 1 : 1)))}</b></span>`).join('');
-        if (i === m.scat && m.scatter.pay) pays = Object.keys(m.scatter.pay).sort((a, b) => b - a).map(n => `<span>${n}× <b>${fmt(Math.round(m.scatter.pay[n] * bet * m.scale))}</b></span>`).join('');
+        if (s.pay && i !== m.scat) pays = Object.keys(s.pay).sort((a, b) => b - a).map(n => `<span>${n}× <b>${fmt(Math.round(L.payX(m, i, n) * bet))}</b></span>`).join('');
+        if (i === m.scat && m.scatter.pay) pays = Object.keys(m.scatter.pay).sort((a, b) => b - a).map(n => `<span>${n}× <b>${fmt(Math.round((m.sx[n] || 0) * bet))}</b></span>`).join('');
         if (!pays && !s.name) return '';
         return `<div class="prow"><canvas data-art="${s.art || s.id}" width="64" height="64"></canvas><div><em>${s.name || ''}</em>${pays}</div></div>`;
       }).join('');
-      const lines = m.lines ? `${m.nLines} Gewinnlinien, von links nach rechts` : '243 Gewinnwege, von links nach rechts' + ' (Beträge je Weg)';
+      const lines = (m.lines ? `${m.nLines} Gewinnlinien, von links nach rechts` : '243 Gewinnwege, von links nach rechts' + ' (Beträge je Weg)') + ' · alle Gewinne wachsen mit dem Einsatz';
       C.modal(`<h2>${this.cfg.title}</h2><p class="muted">${lines} · Einsatz ${fmt(bet)}</p><div class="paytable">${rows}</div><p>${this.cfg.info}</p>
         <p><b>Glücks-Features:</b> Bei jedem Dreh kann zufällig eines starten – jedes Mal ein anderes: ${L.luckyTypes(m).map(t => ({ wildReel: 'Wild-Walze', mystery: 'Mystery-Symbole', wildRain: 'Wild-Regen', mult: 'Multiplikator ×2 bis ×5', cash: 'Geldregen', hammer: 'Goldhammer' })[t]).join(', ')}.</p>
         <p><b>Sonderspiel-Leiter:</b> Im RISIKO führt der Knopf LEITER zur Leiter (ab dem 1-fachen Einsatz). STOP lässt das Licht entscheiden: oben eine Sprosse höher, unten alles weg. Ganz oben gibt es ${L.SPECIAL.count} Sonderspiele mit ×${L.SPECIAL.mult}.</p>
@@ -766,11 +766,11 @@
     // Oberbildschirm im Hochformat: die höchsten Gewinne für den aktuellen Einsatz
     drawTop() {
       const box = this.titleEl && this.titleEl.querySelector('.ptop'); if (!box) return;
-      const m = this.m, u = this.bet / m.unit * m.scale;
+      const m = this.m, bet = this.bet;
       if (this.topBet !== this.bet) {
         this.topBet = this.bet;
         const best = m.symbols.map((s, i) => ({ s, i, top: s.pay ? Math.max(...Object.keys(s.pay).map(Number)) : 0 })).filter(o => o.top && o.i !== m.scat).sort((a, b) => b.s.pay[b.top] - a.s.pay[a.top]).slice(0, 4);
-        box.innerHTML = best.map(o => `<div><canvas width="96" height="96" data-art="${o.s.art || o.s.id}"></canvas><b>${o.top}× ${fmt(Math.round(o.s.pay[o.top] * u))}</b></div>`).join('');
+        box.innerHTML = best.map(o => `<div><canvas width="96" height="96" data-art="${o.s.art || o.s.id}"></canvas><b>${o.top}× ${fmt(Math.round(L.payX(m, o.i, o.top) * bet))}</b></div>`).join('');
         box.querySelectorAll('canvas').forEach(c => { const g = c.getContext('2d'); g.scale(96 / 200, 96 / 200); S.drawArt(g, c.dataset.art); });
       }
     }
