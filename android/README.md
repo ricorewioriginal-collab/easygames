@@ -179,6 +179,7 @@ sudo systemctl start easygames-build.service                                    
 ```
 
 `publish-setup.sh` gibt dem Benutzer `easygames` Schreibrecht nur auf diesen Ordner (ACL) und trägt `PUBLISH_DIR` in
-`/etc/easygames-build.env` ein. Danach legt jeder Lauf das neueste APK atomar als `easygames-Developer.apk` ab, dazu
+`/etc/easygames-build.env` ein. Weil ein `chmod` (Deploy, Hosting-Verwaltung) dieses Recht wieder aufhebt, legt es außerdem
+`easygames-build.service.d/publish-rights.conf` an: systemd setzt die Rechte vor jedem Lauf neu. Danach legt jeder Lauf das neueste APK atomar als `easygames-Developer.apk` ab, dazu
 `easygames-latest.json` (`version`, `version_code`, `sha256`, `size_bytes`, `built_at`); unverändert wird nichts neu geschrieben.
 Der Deploy der Seite löscht fremde Dateien im Ordner nicht (kein globales `--delete`). Test: `bash android/server/test-publish.sh`.
