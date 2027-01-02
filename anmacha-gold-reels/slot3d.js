@@ -479,6 +479,7 @@
 
     // ---------- Freispiele ----------
     async freeStart(st) {
+      if (this.app.xp) this.app.xp(30);
       this.free = true; this.refreshHud(); sound.play('feature'); this.upLevel = 0; this.upLabel = ''; this.freeName = st.title ? 'SONDERSPIEL' : 'FREISPIEL';
       const sp = st.special != null ? this.m.symbols[st.special] : null;
       const FF = { upgrade: 'Jeder Freispiel mit Wild wertet die niedrigsten Symbole auf und bringt +1 Freispiel', sticky: 'Wilds bleiben bis zum Ende kleben', multUp: 'Der Multiplikator steigt nach jedem Gewinn – bis ×' + (this.m.ff && this.m.ff.max),
@@ -516,6 +517,7 @@
 
     // ---------- Bonusspiele (Schatzwahl, Bonusrad) ----------
     async playBonus(st) {
+      if (this.app.xp) this.app.xp(20);
       this.free = true; this.refreshHud(); sound.play('feature');
       this.drawMarquee(st.type === 'wheel' ? 'BONUSRAD' : 'BONUS');
       const cells = []; this.cur.grid.forEach((col, r) => col.forEach((v, y) => { if (v === this.m.bon) cells.push([r, y]); }));
@@ -587,6 +589,7 @@
       this.wins = []; this.frames.length = n; this.locks.length = n;
     }
     async playHoldWin(st) {
+      if (this.app.xp) this.app.xp(20);
       const m = this.m, hw = m.holdwin, bet = this.bet, W = st.windows || 1, nug = W > 1;
       const name = nug ? 'NUGGET-FEATURE' : 'HOLD &amp; WIN';
       this.free = true; this.refreshHud(); this.drawMarquee(nug ? 'NUGGET-FEATURE' : 'HOLD & WIN');
@@ -656,6 +659,7 @@
     }
 
     async celebrate(win, x) {
+      if (this.app.xp && x >= 15) this.app.xp(Math.min(60, Math.round(x)));
       sound.play('big'); this.party = true; this.shower.start(Math.min(1, x / 60), new THREE.Vector3(0, -this.winH / 2, 1));
       await this.app.bigWin('BIG WIN', win, this.theme, { tiers: [{ v: 40 * this.bet, t: 'MEGA WIN' }, { v: 100 * this.bet, t: 'EPIC WIN' }] });
       this.shower.stop(); this.party = false;

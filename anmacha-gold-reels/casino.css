@@ -342,3 +342,28 @@ button:active:not(:disabled){transform:translateY(1px) scale(.98)}
 }
 .ptop{padding:6px;border-radius:16px;background:linear-gradient(180deg,rgba(40,24,4,.85),rgba(8,4,0,.9));border:2px solid #c9962a;box-shadow:inset 0 0 0 1px rgba(255,240,190,.5),0 8px 24px rgba(0,0,0,.6)}
 .ptop div{background:none;border:0;border-right:1px solid rgba(255,215,120,.25);border-radius:0}.ptop div:last-child{border-right:0}
+
+/* Stufen: Abzeichen in der Kopfzeile, Spielerkarte in der Lobby, Aufstieg */
+#lvl{--p:0%;--t:#cd7f32;width:42px;height:42px;border-radius:50%;padding:0;flex:none;cursor:pointer;display:grid;place-items:center;border:0;
+  background:conic-gradient(var(--t) var(--p),rgba(255,255,255,.12) 0);box-shadow:0 0 14px color-mix(in srgb,var(--t) 50%,transparent)}
+#lvl b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#2a2440,#0a0814);font:900 15px var(--font);color:#fff;text-shadow:0 0 8px var(--t)}
+.ingame.inslot #lvl{width:36px;height:36px}.ingame.inslot #lvl b{width:29px;height:29px;font-size:13px}
+.pcard{--t:#cd7f32;display:flex;align-items:center;gap:12px;width:min(560px,100%);margin:0 auto 10px;padding:10px 14px;border-radius:20px;cursor:pointer;text-align:left;border:1px solid color-mix(in srgb,var(--t) 60%,transparent)}
+.pcard .pl{display:grid;place-items:center;width:58px;height:58px;flex:none;border-radius:50%;background:radial-gradient(circle at 50% 30%,#fff8,var(--t) 45%,#0008);box-shadow:0 0 20px color-mix(in srgb,var(--t) 60%,transparent),inset 0 -4px 8px #0006;line-height:1}
+.pcard .pl b{font:900 24px var(--font);color:#fff;text-shadow:0 2px 0 #0008}.pcard .pl small{font:900 8px var(--font);letter-spacing:.14em;margin-top:-10px;color:#fff}
+.pcard .pi{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.pcard .pt{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.pcard .pt b{font:900 17px var(--font);color:var(--t)}.pcard small{color:var(--mut);font-size:12px}
+.xpbar{display:block;height:10px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;box-shadow:inset 0 1px 3px #000a}
+.xpbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,color-mix(in srgb,var(--t) 60%,#fff),var(--t));box-shadow:0 0 10px var(--t);transition:width .6s ease}
+.tiers{display:grid;gap:6px;margin-top:10px}.tierrow{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:12px;background:rgba(255,255,255,.05);opacity:.55}
+.tierrow.on{opacity:1;background:rgba(255,255,255,.1)}.tierrow i{width:18px;height:18px;border-radius:50%;background:var(--t);box-shadow:0 0 10px var(--t)}.tierrow span{margin-left:auto;color:var(--mut);font-size:13px}
+.lvup{position:fixed;inset:0;z-index:70;display:grid;place-items:center;pointer-events:none;animation:fade .3s}
+.lvup.out{opacity:0;transition:opacity .45s}
+.lvrays{position:absolute;width:160vmax;height:160vmax;background:repeating-conic-gradient(rgba(255,220,120,.16) 0 8deg,transparent 8deg 20deg);border-radius:50%;animation:lvspin 8s linear infinite;-webkit-mask:radial-gradient(circle,#000 10%,transparent 45%);mask:radial-gradient(circle,#000 10%,transparent 45%)}
+@keyframes lvspin{to{transform:rotate(360deg)}}
+.lvcard{--t:#ffd24a;position:relative;display:flex;flex-direction:column;align-items:center;padding:18px 40px 20px;border-radius:26px;background:linear-gradient(180deg,rgba(30,20,50,.95),rgba(8,4,16,.95));border:2px solid var(--t);box-shadow:0 0 0 6px color-mix(in srgb,var(--t) 25%,transparent),0 0 60px color-mix(in srgb,var(--t) 70%,transparent);animation:lvpop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes lvpop{from{transform:scale(.3) rotate(-8deg);opacity:0}}
+.lvcard small{font:900 13px var(--font);letter-spacing:.24em;color:var(--t)}
+.lvcard b{font:italic 900 clamp(72px,20vw,120px)/1 Georgia,'Times New Roman',serif;background:linear-gradient(176deg,#fffbe8 8%,#ffe07a 32%,#e3a11a 55%,#fff1b0 64%,#b86a00 90%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #4a2600)}
+.lvcard em{font:900 20px var(--font);font-style:normal;color:#fff}.lvcard span{margin-top:8px;font:900 22px 'Courier New',monospace;color:#ffd21f;text-shadow:0 0 12px rgba(255,200,30,.8)}
+@media (prefers-reduced-motion:reduce){.lvrays,.lvcard{animation:none}}
