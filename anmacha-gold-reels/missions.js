@@ -26,7 +26,7 @@
     { id: 'epic', t: 'Epic Win', d: 'Gewinne das 100-Fache', key: 'x100', need: 1, reward: 15000 },
     { id: 'hw', t: 'Münzregen', d: 'Starte Hold & Win oder das Nugget-Feature', key: 'holdwin', need: 1, reward: 3000 },
     { id: 'myst', t: 'Glückspilz', d: 'Knacke den Mystery-Jackpot', key: 'mystery', need: 1, reward: 10000 },
-    { id: 'all', t: 'Weltenbummler', d: 'Spiele alle 18 Automaten', key: 'allGames', need: 18, reward: 20000 },
+    { id: 'all', t: 'Weltenbummler', d: 'Spiele alle 20 Automaten', key: 'allGames', need: 20, reward: 20000 },
     { id: 'won1k', t: 'Goldgräber', d: 'Gewinne insgesamt 1.000 €', key: 'won', need: 100000, cents: true, reward: 20000 },
     { id: 'lv10', t: 'Goldrang', d: 'Erreiche Stufe 10', key: 'lvl', need: 10, reward: 5000 },
     { id: 'lv25', t: 'Platinrang', d: 'Erreiche Stufe 25', key: 'lvl', need: 25, reward: 15000 },

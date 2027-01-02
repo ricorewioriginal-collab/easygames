@@ -298,7 +298,37 @@
       ],
       wild: 'wild', scatter: { id: 'star', pay: { 3: 2, 4: 10, 5: 50 }, free: { 3: 10, 4: 12, 5: 15 }, retrigger: 5 }, maxFree: 60,
       freeFeature: { type: 'walk' },
-      info: 'Klassische Früchte mit Stern-Scatter: Sterne zahlen überall. 3 Sterne bringen 10 Freispiele (4: 12, 5: 15). In den Freispielen laufen Wilds: Jedes Wild bleibt stehen und wandert bei jedem Freispiel eine Walze nach links, bis es die Walzen verlässt.' }
+      info: 'Klassische Früchte mit Stern-Scatter: Sterne zahlen überall. 3 Sterne bringen 10 Freispiele (4: 12, 5: 15). In den Freispielen laufen Wilds: Jedes Wild bleibt stehen und wandert bei jedem Freispiel eine Walze nach links, bis es die Walzen verlässt.' },
+
+    { id: 'dragon-hoard', title: 'Dragon Hoard', scale: 1.76700, tag: '20 Linien · Drachen-Ei · Freispiele ×3', reels: 5, rows: 3, lines: 'l20', scene: 'night', cover: ['dragblue', 'dragred', 'draggreen'],
+      theme: { a: '#ff7a1a', b: '#ffd24a', c: '#b91c1c', bg: '#1a0604', tile: ['#2e0c06', '#140402'] },
+      symbols: [
+        { id: 'dragred', name: 'Feuerdrache', w: 3, pay: { 3: 100, 4: 400, 5: 2000 } },
+        { id: 'dragblue', name: 'Eisdrache', w: 4, pay: { 3: 60, 4: 250, 5: 1000 } },
+        { id: 'draggreen', name: 'Walddrache', w: 5, pay: { 3: 40, 4: 150, 5: 600 } },
+        { id: 'dragpurple', name: 'Schattendrache', w: 6, pay: { 3: 30, 4: 100, 5: 400 } },
+        { id: 'crown2', name: 'Drachenkrone', w: 7, pay: { 3: 20, 4: 60, 5: 200 } },
+        ...LET([9, 9, 10, 10, 10]),
+        { id: 'wild', w: [0, 3, 3, 3, 0], name: 'Wild' },
+        { id: 'egg', w: 2, name: 'Drachen-Ei (Scatter)' }
+      ],
+      wild: 'wild', scatter: { id: 'egg', pay: { 3: 2, 4: 10, 5: 50 }, free: { 3: 10, 4: 12, 5: 15 }, retrigger: 5 }, freeMult: 3,
+      info: 'Vier Drachen bewachen den Hort. Wild ersetzt alle Symbole außer dem Drachen-Ei. 3 oder mehr Dracheneier zahlen überall und bringen 10 bis 15 Freispiele, in denen jeder Gewinn dreifach zählt (erneut auslösbar: +5).' },
+
+    { id: 'elven-realm', title: 'Elven Realm', scale: 1.39620, tag: '25 Linien · Waldgeist-Wild ×2 · Freispiele', reels: 5, rows: 3, lines: 'l25', scene: 'hills', cover: ['wizard', 'icequeen', 'sorceress'],
+      theme: { a: '#a78bfa', b: '#34d399', c: '#7c3aed', bg: '#0b0620', tile: ['#1c1240', '#0a0618'] },
+      symbols: [
+        { id: 'icequeen', name: 'Eiskönigin', w: 3, pay: { 3: 60, 4: 240, 5: 1200 } },
+        { id: 'wizard', name: 'Magier', w: 4, pay: { 3: 45, 4: 150, 5: 500 } },
+        { id: 'sorceress', name: 'Zauberin', w: 5, pay: { 3: 35, 4: 100, 5: 300 } },
+        { id: 'knight', name: 'Ritter', w: 5, pay: { 3: 25, 4: 80, 5: 250 } },
+        { id: 'elf', name: 'Elfe', w: 6, pay: { 3: 20, 4: 60, 5: 150 } },
+        ...LET([9, 9, 10, 10, 10]),
+        { id: 'wild', art: 'ew:treant', w: [0, 3, 3, 3, 0], name: 'Waldgeist-Wild ×2' },
+        { id: 'book', art: 'spellbook', w: 2, name: 'Zauberbuch (Scatter)' }
+      ],
+      wild: 'wild', wildMult: 2, scatter: { id: 'book', pay: { 3: 2, 4: 10, 5: 50 }, free: { 3: 10, 4: 15, 5: 20 }, retrigger: 10 },
+      info: 'Helden des Elfenreichs: Der Waldgeist ist Wild und verdoppelt jeden Gewinn, an dem er beteiligt ist. 3 oder mehr Zauberbücher zahlen überall und bringen 10 bis 20 Freispiele (erneut auslösbar: +10).' },
   ];
 
   const api = { MACHINES };

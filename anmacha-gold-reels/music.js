@@ -34,7 +34,7 @@
       k: 'x...x...x...x...', s: '....x.......x...', h: '..x...x...x...x.', pad: 'pad' }
   };
   const BY_ID = { 'gold-reels': 'palace', 'nugget-rush': 'mine', 'gold-mine': 'mine', 'book-of-funk': 'library', 'golden-dragon': 'asia', 'lucky-clover': 'hills',
-    'eye-of-ra': 'egypt', anubis: 'egypt', 'lady-luna': 'night', 'pirate-pick': 'sea', 'neon-40': 'neon', 'joker-star': 'stage', 'fortune-wheel': 'stage', 'diamond-7': 'crystal',
+    'eye-of-ra': 'egypt', anubis: 'egypt', 'lady-luna': 'night', 'pirate-pick': 'sea', 'neon-40': 'neon', 'joker-star': 'stage', 'fortune-wheel': 'stage', 'diamond-7': 'crystal', 'dragon-hoard': 'egypt', 'elven-realm': 'night',
     menu: 'palace', roulette: 'palace', blackjack: 'palace', poker: 'night', wheel: 'stage' };
   const hash = s => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
   const rng = seed => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t ^= t + Math.imul(t ^ (t >>> 7), 61 | t); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };

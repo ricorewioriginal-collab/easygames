@@ -207,13 +207,15 @@
   function emoji(g, e, size) { g.font = size + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 10; g.shadowOffsetY = 6; g.fillText(e, 100, 108); g.shadowColor = 'transparent'; }
 
   // Gemalte Symbole (sym/*.webp, 200×200, freigestellt): ersetzen die Zeichnung, sobald geladen
-  const IMG = {}, IMG_ART = { seven: 'seven', bell: 'bell', diamond: 'diamond', crown: 'crown', clover: 'clover', cherry: 'cherry', grapes: 'grapes', melon: 'melon', lemon: 'lemon', orange: 'orange', plum: 'plum', chest: 'chest', book: 'book', A: 'A', K: 'K', Q: 'Q', J: 'J', 10: '10', star: 'star', ring: 'ring', scepter: 'scepter', wild: 'wild', bonus: 'bonus' };
-  const IMG_EMOJI = { '🏮': 'lantern', '🐉': 'dragon', '🐯': 'tiger', '💰': 'moneybag', '🦅': 'eagle', '🐈‍⬛': 'bastet', '🐺': 'wolfp', '🌙': 'moon', '🔮': 'crystalball', '☠️': 'pirate' };
-  const ready = typeof Image === 'undefined' ? Promise.resolve() : Promise.all([...new Set([...Object.values(IMG_ART), ...Object.values(IMG_EMOJI)])].map(n => new Promise(r => { const im = new Image(); im.onload = () => { IMG[n] = im; r(); }; im.onerror = () => r(); im.src = 'sym/' + n + '.webp'; })));
+  const IMG = {}, IMG_ART = { seven: 'seven', bell: 'bell', diamond: 'diamond', crown: 'crown', clover: 'clover', cherry: 'cherry', grapes: 'grapes', melon: 'melon', lemon: 'lemon', orange: 'orange', plum: 'plum', chest: 'chest', book: 'book', A: 'A', K: 'K', Q: 'Q', J: 'J', 10: '10', star: 'star', ring: 'ring', scepter: 'scepter', wild: 'wild', bonus: 'bonus', horseshoe: 'horseshoe', tnt: 'tnt', coinstack: 'coins', 'gem:#ff3355': 'gemred', 'gem:#3be0ff': 'gemblue', 'gem:#4ade80': 'gemgreen', 'gem:#34d399': 'gemgreen', 'gem:#ffd24a': 'gemyellow',
+    dragred: 'dragred', dragblue: 'dragblue', draggreen: 'draggreen', dragpurple: 'dragpurple', crown2: 'crown2', egg: 'egg', chest2: 'chest2', icequeen: 'icequeen', wizard: 'wizard', sorceress: 'sorceress', knight: 'knight', elf: 'elf', spellbook: 'spellbook', sword: 'sword', shield: 'shield', staff: 'staff', potion: 'potion', ring2: 'ring2', rune: 'rune' };
+  const IMG_EMOJI = { '🐍': 'cobra', '🪲': 'scarab', '🐟': 'koi', '⚓': 'anchor', '🦜': 'parrot', 'treant': 'treant', '🏮': 'lantern', '🐉': 'dragon', '🐯': 'tiger', '💰': 'moneybag', '🦅': 'eagle', '🐈‍⬛': 'bastet', '🐺': 'wolfp', '🌙': 'moon', '🔮': 'crystalball', '☠️': 'pirate' };
+  const ready = typeof Image === 'undefined' ? Promise.resolve() : Promise.all([...new Set([...Object.values(IMG_ART), ...Object.values(IMG_EMOJI), 'nugget'])].map(n => new Promise(r => { const im = new Image(); im.onload = () => { IMG[n] = im; r(); }; im.onerror = () => r(); im.src = 'sym/' + n + '.webp'; })));
   function pic(g, n) { const im = n && IMG[n]; if (!im) return false; g.drawImage(im, 0, 0, 200, 200); return true; }
   // Nur die Zeichnung (transparent) in ein 200er-Raster; true = gemaltes Bild
   function drawArt(g, art, extra) {
     if (!art) return;
+    if (art === 'nugget' && IMG.nugget) { pic(g, 'nugget'); if (extra) { const jp = /[A-Z]/.test(extra); rr(g, 6, 112, 188, 70, 26); g.fillStyle = jp ? 'rgba(122,10,58,.92)' : 'rgba(40,20,0,.82)'; g.fill(); g.lineWidth = 4; g.strokeStyle = '#ffe58a'; g.stroke(); text(g, extra, 100, 148, jp ? 46 : (extra.length > 5 ? 42 : extra.length > 4 ? 50 : 58), jp ? '#fff' : '#ffe27a', '#2a1000', 6); } return true; }
     if (pic(g, IMG_ART[art])) return true;
     if (art.startsWith('emoji:') && pic(g, IMG_EMOJI[art.slice(6)])) return true;
     if (art.startsWith('emoji:')) { const k = G.CasinoSymbols.EMOJI_ART && G.CasinoSymbols.EMOJI_ART[art.slice(6)]; return k ? ART[k](g, extra) : emoji(g, art.slice(6), 132); }
