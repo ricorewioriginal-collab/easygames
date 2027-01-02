@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "version": "3717dfd2aa85",
- "generated": "2027-01-02T06:50:30+00:00",
- "commit": null,
- "pinned": false,
+ "version": "0fb77fec6bb0",
+ "generated": "2027-01-02T06:59:48Z",
+ "commit": "095f2748cb4cc750368d82d828fd11c60500a247",
+ "pinned": true,
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -4554,8 +4554,8 @@
   },
   {
    "p": "anmacha-gold-reels/app.js",
-   "s": 37737,
-   "h": "20f53fe201d664a1c6c881a1ca46b97085cf53db5c0ba7bf8f243fc5aaab010e"
+   "s": 37833,
+   "h": "8625a9fdbce862f9b670c0a8b30105e5580f5a1b30cd59fbd08431de2c6a3c93"
   },
   {
    "p": "anmacha-gold-reels/bonus.js",
@@ -4574,8 +4574,8 @@
   },
   {
    "p": "anmacha-gold-reels/casino.css",
-   "s": 59705,
-   "h": "8adb69acab34686030cb6fc85f8e345aaadfc3e33b8bc7347c21085b86ca0795"
+   "s": 61322,
+   "h": "6a366e9834f8ccbe01f1b6352717d961a5fe71d5300484659ffe5914d5794e68"
   },
   {
    "p": "anmacha-gold-reels/core.js",
@@ -4634,8 +4634,8 @@
   },
   {
    "p": "anmacha-gold-reels/slot3d.js",
-   "s": 66440,
-   "h": "def11b0e57591fdcded6e480d8dd0bb924b9d59a227b23e4bbd712c87ab2585c"
+   "s": 67042,
+   "h": "3b6ec24c22c562c72eb86496cce037a439b2bf60bcbc2169f4c59b78805e603d"
   },
   {
    "p": "anmacha-gold-reels/sw.js",
@@ -47855,7 +47855,7 @@
   {
    "p": "sync/catalog.json",
    "s": 245366,
-   "h": "cb294259883cf88c0ac902bdb9b95d267449e25dea8358a784c55e6a67e6a549"
+   "h": "547b7884b7c29532dc930a20add6b556459c8a9f8e89aaeb3e6a4e6fa620bab8"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
