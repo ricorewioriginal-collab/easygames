@@ -401,10 +401,20 @@
       this.drawLines(all);
       sound.play(st.win >= this.bet * 5 ? 'big' : 'win');
       const from = this.winSum; this.winSum += st.win;
+      const wb = this.q('.winbox'); if (wb) wb.classList.add('hot');
       await this.countUp(from, this.winSum, Math.min(1600, 350 + st.win / this.bet * 60) * this.speed);
+      if (wb) wb.classList.remove('hot');
+      this.winPop(st.win);
       wallet.reveal(st.win);
       await wait((st.mode === 'free' ? 450 : 300) * this.speed);
       this.clearFlash(); this.clearLines();
+    }
+    // „+Betrag“ steigt aus dem Gewinnfeld, ab dem 5-Fachen fliegen Münzen zum Kontostand
+    winPop(v) {
+      const wb = this.q('.winbox'); if (!wb || this.dead || !(v > 0)) return;
+      const p = document.createElement('b'); p.className = 'winpop' + (v >= this.bet * 5 ? ' big' : ''); p.textContent = '+' + fmt(v); wb.appendChild(p);
+      setTimeout(() => p.remove(), 1400);
+      if (v >= this.bet * 5 && this.app.coinRain) this.app.coinRain(wb);
     }
     async countUp(a, b, ms) {
       const t0 = performance.now(); let lastTick = 0; this.party = true;
