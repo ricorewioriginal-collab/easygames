@@ -295,8 +295,36 @@
    "list": [
     "Korb: Feuer oder Ansturm.",
     "Krug: Ansturm.",
-    "Truhe: dreimal rammen.",
-    "Eisentruhe: nur mit dem Kopfstoß von oben."
+    "Holztruhe: hingehen und Aktion drücken oder rammen.",
+    "Eisentruhe: nur mit dem Kopfstoß von oben.",
+    "In Truhen liegen neben Edelsteinen auch Tränke, Speisen, Schatzkarten, Bücher und Ausrüstung."
+   ]
+  },
+  {
+   "t": "Häuser, Schenken, Läden und Gasthäuser",
+   "p": [
+    "Über jeder Tür, die sich öffnen lässt, hängt ein Schild. Geh hin und drück Aktion. Hinaus kommst du durch dieselbe Tür.",
+    "In jeder der sieben Heimatwelten gibt es eine Drachenschenke, ein Gasthaus, einen Laden und zwei Wohnhäuser, in fast jedem großen Gebiet dazu eine eigene Stube."
+   ],
+   "list": [
+    "Drachenschenke: Der Wirt kocht drei Gerichte, die dich eine Weile stärker machen. Frag nach Gerüchten, sie verraten etwas über Höhlen und Rätsel.",
+    "Gasthaus: Im Bett ausschlafen heilt alle und lädt die Zauberkraft. Im Kuriositätenregal stehen deine Fundstücke aus den Höhlen.",
+    "Laden: Jedes Reich verkauft eigene Ware und ein besonderes Ausrüstungsstück.",
+    "Wohnhäuser und Stuben: Die Bewohner haben etwas verlegt. Findest du es im Raum, gibt es eine Belohnung.",
+    "Die Karte zeigt Türen, Höhlen und Rätseldungeons."
+   ]
+  },
+  {
+   "t": "Höhlen und Rätseldungeons",
+   "p": [
+    "In jedem großen Gebiet öffnet sich eine Höhle mit Laternen davor. Drinnen warten Gegner, Truhen, ein Rätsel und ein Kuriosum für das Regal im Gasthaus. Manche Truhe hat Zähne.",
+    "Unter jeder Heimatwelt liegt ein Rätseldungeon mit zwei größeren Rätseln und einer Schatzkammer. Dort liegt ein Ausrüstungsstück, das es nirgendwo sonst gibt. Der Sternenring bringt dich danach zurück an den Eingang."
+   ],
+   "list": [
+    "Jedes Rätsel wird nur mit Aktion bedient. Die Tafel daneben erklärt die Aufgabe.",
+    "An der Tafel gibt es drei Hinweise, der letzte verrät die Lösung.",
+    "Bombe mit Aktion anzünden und schnell weglaufen: Sie sprengt das Geröll vor der Nebenkammer.",
+    "Eine Schatzkarte zeigt auf der Quest-Karte, wo etwas vergraben ist."
    ]
   },
   {
@@ -1300,6 +1328,111 @@
     "Tiefenblau: 12 Zeugen öffnen Undaras Thron. Vorher fällst du das Urteil über die Mondperle, es verändert Kampf und Ende. Sieg → das Licht der Perle zeigt Wimbel den Weg zur Uhrwerkstadt.",
     "Uhrwerkstadt: 4, 8 und 12 Bürger lösen je eine Mitternacht aus. Mit 12 öffnet sich der Mitternachtsturm. Sieg → es wird Morgen, und die Erinnerungen fliegen heim, und am Horizont beginnt das Weiß.",
     "Leeres Blatt: 12 fertig gemalte Figuren öffnen den letzten Strich. Sieg → das Vergessen bekommt sein Gesicht und seinen Namen zurück. Danach kannst du weiter alles sammeln und ausmalen."
+   ]
+  },
+  {
+   "t": "Sonnwiesen: Höhlen und Rätseldungeon",
+   "p": [
+    "Einkehren kannst du hier: Drachenschenke „Zum Goldenen Horn“, Gasthaus „Federbett“ und Lottes Krämerladen."
+   ],
+   "list": [
+    "Der Mühlenkeller: Flüsterschloss und Mehlwaage.",
+    "Mühlenhang, Die Mehlmaushöhle: Drei Truhen, eine Wahrheit. Fundstück: Ewiger Käse.",
+    "Glimmerschlucht, Die Summende Grotte: Zählschloss. Fundstück: Summstein.",
+    "Perlhafen, Die Schmugglergrotte: Das schwere Ei. Fundstück: Trotziger Kompass."
+   ]
+  },
+  {
+   "t": "Bernsteinhain: Höhlen und Rätseldungeon",
+   "p": [
+    "Einkehren kannst du hier: Drachenschenke „Zur Tropfenden Kerze“, Gasthaus „Zum Hohlen Baum“ und Moos & Töchter, Waldwaren."
+   ],
+   "list": [
+    "Das Wurzelgrab: Vier Steinfiguren und Harzleitung.",
+    "Pilzmoor, Die Atmende Höhle: Zählschloss. Fundstück: Schüchterner Pilz.",
+    "Wurzelfeste, Der Dachsbau: Flüsterschloss. Fundstück: Schlüssel zu nichts.",
+    "Wipfeldorf, Das Eulenloch: Steinkuchen. Fundstück: Flüsterfeder."
+   ]
+  },
+  {
+   "t": "Wolkenzinnen: Höhlen und Rätseldungeon",
+   "p": [
+    "Einkehren kannst du hier: Drachenschenke „Zum Siebten Himmel“, Hotel „Morgenrot“ und Höhenkontor Firn."
+   ],
+   "list": [
+    "Die Sternenkammer: Steinkuchen und Sternenringe.",
+    "Frostgipfel, Die Gläserne Kluft: Das schwere Ei. Fundstück: Flocke Nummer Eins.",
+    "Sternwarte, Der Mondkeller: Flüsterschloss. Fundstück: Mondkrümel.",
+    "Himmelsgärten, Die Hängende Höhle: Vier Steinfiguren. Fundstück: Samen von morgen."
+   ]
+  },
+  {
+   "t": "Menschenreich: Höhlen und Rätseldungeon",
+   "p": [
+    "Einkehren kannst du hier: Drachenschenke „Die Satte Karawane“, Karawanserei „Tausend Kissen“ und Basar der Namen."
+   ],
+   "list": [
+    "Das Brunnenhaus: Drei Truhen, eine Wahrheit und Zwei Krüge.",
+    "Dünenmeer, Der Skorpionsschlund: Das schwere Ei. Fundstück: Flasche mit altem Wind.",
+    "Spiegelpalast, Die Spiegelader: Vier Steinfiguren. Fundstück: Höflicher Spiegel.",
+    "Lampengassen, Der Zisternengang: Steinkuchen. Fundstück: Lampe ohne Geist."
+   ]
+  },
+  {
+   "t": "Tiefenblau: Höhlen und Rätseldungeon",
+   "p": [
+    "Einkehren kannst du hier: Drachenschenke „Zur Blubbernden Muschel“, Grandhotel „Ebbe und Flut“ und Strandgut & Perlen."
+   ],
+   "list": [
+    "Der Fährtunnel: Das schwere Ei und Drei Fahrgäste.",
+    "Korallengarten, Die Farbenkammer: Flüsterschloss. Fundstück: Schüchterne Schnecke.",
+    "Wrackgraben, Der Bauch des Grabens: Zählschloss. Fundstück: Federleichter Anker.",
+    "Gezeitenwerk, Die Tropfende Kammer: Drei Truhen, eine Wahrheit. Fundstück: Der letzte Tropfen."
+   ]
+  },
+  {
+   "t": "Uhrwerkstadt: Höhlen und Rätseldungeon",
+   "p": [
+    "Einkehren kannst du hier: Drachenschenke „Fünf vor Zwölf“, Hotel „Schlummertaste“ und Ersatzteile Ruck."
+   ],
+   "list": [
+    "Der Getriebeschacht: Zählschloss und Getriebe.",
+    "Zahnradwerft, Der Ölbunker: Steinkuchen. Fundstück: Die übrige Schraube.",
+    "Mondscheindächer, Der Taubenschlag-Schacht: Vier Steinfiguren. Fundstück: Verspätete Minute.",
+    "Stundenarchiv, Die Tiefe Ablage: Das schwere Ei. Fundstück: Protokoll von morgen."
+   ]
+  },
+  {
+   "t": "Leeres Blatt: Höhlen und Rätseldungeon",
+   "p": [
+    "Einkehren kannst du hier: Drachenschenke „Zum Leeren Teller“, Gasthaus „Eselsohr“ und Farbenhandlung Tupf."
+   ],
+   "list": [
+    "Der Radierraum: Steinkuchen und Ausradiertes Bild.",
+    "Tuschewald, Der Tintenschlund: Zählschloss. Fundstück: Feder, die lügt.",
+    "Kritzelstadt, Die Buntstiftmine: Drei Truhen, eine Wahrheit. Fundstück: Farbe ohne Namen.",
+    "Faltgebirge, Die Falzhöhle: Flüsterschloss. Fundstück: Kranich Nummer tausend."
+   ]
+  },
+  {
+   "t": "So löst du die dreizehn Rätsel",
+   "p": [
+    "Die Zahlen und Farben sind nicht überall gleich, der Weg zur Lösung schon. Der dritte Hinweis an der Tafel nennt immer die genaue Lösung."
+   ],
+   "list": [
+    "Mehlwaage: Genau drei Säcke. Ist die linke Schale zu schwer, tausch einen schweren Sack gegen einen leichteren.",
+    "Harzleitung: Fang beim Hahn an und dreh immer nur das erste dunkle Rohr nach dem letzten goldenen.",
+    "Sternenringe: Jeder Hebel dreht zwei Ringe. Stell zuerst den inneren Ring ein und heb dir den Hebel auf, der ihn nicht berührt. Achtmal derselbe Hebel ändert nichts.",
+    "Zwei Krüge (fünf und drei, gesucht vier): Großen füllen, in den kleinen gießen, kleinen leeren, Rest umgießen, großen füllen, kleinen auffüllen.",
+    "Drei Fahrgäste: Schnecke hinüber, leer zurück, Krabbe hinüber, Schnecke zurück, Keks hinüber, leer zurück, Schnecke hinüber.",
+    "Getriebe: Das Rad neben dem Motor füllt genau die Lücke zur ersten Achse. Danach passt für jede weitere Lücke nur noch eines.",
+    "Ausradiertes Bild: Die Zahlen sagen, wie viele Felder am Stück gefüllt sind. Beginne mit der Fünf oder der größten Zahl.",
+    "Drei Truhen: Nimm für jede Truhe an, der Schlüssel läge darin, und zähl die wahren Aufschriften. Bei genau einer hast du ihn.",
+    "Zählschloss: Geh die ganze Höhle ab und zähl die drei gezeigten Dinge, auch in den Ecken am Eingang.",
+    "Vier Steinfiguren: Beginne mit dem Hinweis, der am wenigsten Plätze erlaubt.",
+    "Das schwere Ei: Drei gegen drei wiegen. Dann aus der schwereren Gruppe eins gegen eins. Bleibt es beim ersten Mal gerade, wiegst du die beiden übrigen.",
+    "Flüsterschloss: Mit drei verschiedenen Farben anfangen und danach immer nur eine ändern.",
+    "Steinkuchen: Bei drei Schichten wandert die kleinste zuerst ganz nach rechts, bei vier in die Mitte. Die größte kommt erst dran, wenn alle anderen in der Mitte liegen."
    ]
   }
  ],
