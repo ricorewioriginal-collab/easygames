@@ -10,7 +10,7 @@
     { id: 'poker', title: 'Video-Poker', tag: 'Jacks or Better 9/6', cls: T.Poker, theme: { a: '#60a5fa', b: '#7c3aed', c: '#22d3ee', bg: '#070b24', tile: ['#123', '#012'] } },
     { id: 'wheel', title: 'Glücksrad', tag: 'Money Wheel · bis 40 : 1', cls: T.Wheel, theme: { a: '#ffd24a', b: '#ff2d95', c: '#3b82f6', bg: '#1a0820', tile: ['#123', '#012'] } }
   ];
-  const B = G.CasinoBrand, LV = G.CasinoLevels;
+  const B = G.CasinoBrand, LV = G.CasinoLevels, MS = G.CasinoMissions;
   // Kennzeichen auf den Lobby-Karten (nur Anzeige)
   const BADGE = { 'gold-reels': 'TOP', 'nugget-rush': 'HOT', 'anubis': 'NEU', 'star-fruits': 'NEU' };
   const hud = $('#hud'), lobbyEl = $('#lobby'), menuEl = $('#menu'), topTitle = $('#ttl');
@@ -160,6 +160,7 @@
     topTitle.textContent = def.title; document.title = def.title + ' – ' + B.name;
     if (lobbyScene) { lobbyScene.dispose(); lobbyScene = null; }
     if (G.CasinoMusic) G.CasinoMusic.play(def.id);
+    if (kind === 'table') App.track({ table: true });
     current = kind === 'slot' ? new G.CasinoSlot.SlotScreen(def, App) : new def.cls(App, def);
     await current.enter(hud);
     if (current && current.resize) current.resize(innerWidth, innerHeight);
@@ -182,6 +183,7 @@
         <div class="mrow">
           <button class="mtile" data-nav data-go="spiele/table"><i>🃏</i><b>Tischspiele</b><small>Roulette · Blackjack · Poker</small></button>
           <button class="mtile" data-nav data-act="daily"><i>🎁</i><b>Tagesbonus</b><small class="dv"></small></button>
+          <button class="mtile" data-nav data-act="mis"><i>📋</i><b>Aufgaben</b><small>Täglich neu · Erfolge</small><em class="mbadge" hidden></em></button>
           <button class="mtile" data-nav data-act="ranks"><i>🏆</i><b>Ränge</b><small>Stufen & Belohnungen</small></button>
           <button class="mtile" data-nav data-act="set"><i>⚙️</i><b>Einstellungen</b><small>Ton · Währung · Tempo</small></button>
         </div>
@@ -194,6 +196,7 @@
     menuEl.querySelector('[data-act=ranks]').onclick = () => { sound.play('click'); levelInfo(); };
     menuEl.querySelector('[data-act=daily]').onclick = () => $('#daily').click();
     menuEl.querySelector('[data-act=set]').onclick = () => { sound.play('click'); settings(); };
+    menuEl.querySelector('[data-act=mis]').onclick = () => { sound.play('click'); missions(); };
   }
   function refreshMenu() {
     if (menuEl.hidden) return;
@@ -204,6 +207,38 @@
     const cb = menuEl.querySelector('.cont'); cb.hidden = !def;
     if (def && cb.dataset.go !== last) { cb.dataset.go = last; cb.querySelector('.ct').textContent = def.title; const a = cb.querySelector('.mart'); a.innerHTML = ''; a.appendChild(cardArt(def, k === 'slot' ? 'slot' : 'table')); }
     drawLevelCard();
+    const n = MS.open(C.data.mis || (C.data.mis = {})), bd = menuEl.querySelector('.mbadge'); bd.hidden = !n; bd.textContent = n;
+  }
+  // ---------- Aufgaben und Erfolge ----------
+  function missions(tab) {
+    tab = tab || 'day';
+    const mis = C.data.mis || (C.data.mis = {});
+    const html = () => {
+      const m = MS.daily(mis), val = (p, n) => (p.cents ? fmt(n) : n);
+      const rows = m.list.map(it => { const p = MS.POOL.find(x => x.id === it.id);
+        return `<div class="misrow${it.got ? ' got' : ''}"><div class="mt"><b>${p.t}</b><span class="xpbar"><i style="width:${(it.n / p.need * 100).toFixed(1)}%"></i></span><small>${val(p, it.n)} / ${val(p, p.need)} · +${fmt(p.reward)} · +${p.xp} XP</small></div>` +
+          (it.got ? '<span class="mok">✓</span>' : `<button class="pill${it.done ? ' gold' : ''}" data-nav data-claim="${it.id}" ${it.done ? '' : 'disabled'}>${it.done ? 'Abholen' : 'Offen'}</button>`) + '</div>'; }).join('');
+      const allGot = m.list.every(i => i.got);
+      const chest = `<div class="misrow chest${m.bonus ? ' got' : ''}"><div class="mt"><b>🎁 Tagestruhe</b><small>Alle drei Aufgaben erledigt · +${fmt(MS.ALL_BONUS)} · +200 XP</small></div>` + (m.bonus ? '<span class="mok">✓</span>' : `<button class="pill${allGot ? ' gold' : ''}" data-nav data-claim="all" ${allGot ? '' : 'disabled'}>${allGot ? 'Öffnen' : 'Zu'}</button>`) + '</div>';
+      const s = mis.stats || {}, ach = mis.ach || {};
+      const arows = MS.ACH.map(a => { const st = ach[a.id], n = Math.min(a.need, s[a.key] || 0);
+        return `<div class="misrow ach${st === true ? ' got' : ''}${st ? '' : ' lock'}"><i class="amed">${st ? '🏆' : '🔒'}</i><div class="mt"><b>${a.t}</b><small>${a.d} · ${a.cents ? fmt(n) + ' / ' + fmt(a.need) : n + ' / ' + a.need} · +${fmt(a.reward)}</small></div>` +
+          (st === 'open' ? `<button class="pill gold" data-nav data-claim="${a.id}">Abholen</button>` : st === true ? '<span class="mok">✓</span>' : '') + '</div>'; }).join('');
+      const done = MS.ACH.filter(a => ach[a.id]).length;
+      return `<div class="mistabs"><button class="tab${tab === 'day' ? ' on' : ''}" data-nav data-tab="day">📋 Heute</button><button class="tab${tab === 'ach' ? ' on' : ''}" data-nav data-tab="ach">🏆 Erfolge ${done}/${MS.ACH.length}</button></div>` +
+        (tab === 'day' ? `<h2>Tagesaufgaben</h2><p class="muted">Jeden Tag drei neue Aufgaben. Neue gibt es um Mitternacht.</p><div class="mislist">${rows}${chest}</div>` : `<h2>Erfolge</h2><div class="mislist">${arows}</div>`);
+    };
+    C.modal(html(), { cls: 'mismodal', buttons: [{ label: 'Schließen', value: null }], onOpen: box => {
+      const keep = box.querySelector('.mbtns');
+      const redraw = () => { box.innerHTML = html(); box.appendChild(keep); };
+      box.addEventListener('click', e => {
+        const t = e.target.closest('[data-tab]'); if (t) { tab = t.dataset.tab; sound.play('click'); return redraw(); }
+        const b = e.target.closest('[data-claim]'); if (!b || b.disabled) return;
+        const r = MS.claim(mis, b.dataset.claim); if (!r) return;
+        C.save(); wallet.give(r.cents); sound.play('big'); C.toast('🎁 +' + fmt(r.cents) + (r.xp ? ' · +' + r.xp + ' XP' : ''), 1800); if (r.xp) App.xp(r.xp);
+        redraw(); refreshMenu();
+      });
+    } });
   }
   function settings() {
     const row = (act, label, val) => `<button class="srow" data-nav data-s="${act}"><span>${label}</span><b>${val}</b></button>`;
@@ -286,7 +321,12 @@
   const App = {
     MYSTERY_MAX: MJ.max,
     level() { const d = C.data; if (!(d.lvl >= 1)) d.lvl = 1; if (!(d.xp >= 0)) d.xp = 0; return { lvl: d.lvl, xp: d.xp }; },
-    xp(n) { const st = App.level(); const ups = LV.add(st, n); C.data.lvl = st.lvl; C.data.xp = st.xp; C.save(); ups.forEach(levelUp); drawBadge(); },
+    xp(n) { const st = App.level(); const ups = LV.add(st, n); C.data.lvl = st.lvl; C.data.xp = st.xp; C.save(); ups.forEach(levelUp); drawBadge(); if (ups.length) App.track({ lvl: st.lvl }); },
+    track(ev) {
+      const mis = C.data.mis || (C.data.mis = {}), f = MS.track(mis, ev); C.save();
+      f.missions.forEach(p => C.toast('✅ Aufgabe erfüllt: ' + p.t, 2200)); f.ach.forEach(a => C.toast('🏆 Erfolg: ' + a.t, 2400));
+      if (f.missions.length || f.ach.length) { sound.play('lock'); refreshMenu(); }
+    },
     mystery() { mjFix(); return Math.floor(C.data.mjp); },
     mysteryFeed(bet) {
       mjFix(); const d = C.data; d.mjp += bet * MJ.rate;
