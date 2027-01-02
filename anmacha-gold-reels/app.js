@@ -12,7 +12,7 @@
   ];
   const B = G.CasinoBrand, LV = G.CasinoLevels, MS = G.CasinoMissions, BN = G.CasinoBonus;
   // Kennzeichen auf den Lobby-Karten (nur Anzeige)
-  const BADGE = { 'gold-reels': 'TOP', 'nugget-rush': 'HOT', 'anubis': 'NEU', 'star-fruits': 'NEU' };
+  const BADGE = { 'gold-reels': 'TOP', 'nugget-rush': 'HOT', 'dragon-hoard': 'NEU', 'elven-realm': 'NEU' };
   const hud = $('#hud'), lobbyEl = $('#lobby'), menuEl = $('#menu'), topTitle = $('#ttl');
   let current = null, lobbyScene = null, filter = C.data.filter || 'all';
 

@@ -539,3 +539,4 @@ body.inmenu #sbg canvas,body.inlobby #sbg canvas{filter:brightness(.55) saturate
 .winpop.big{font-size:30px;color:#fff3b0}
 @keyframes wpop{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}20%{opacity:1;transform:translate(-50%,-8px) scale(1.15)}100%{opacity:0;transform:translate(-50%,-60px) scale(1)}}
 @media (max-width:380px){.ingame.inslot #lvl .xb{width:36px}}
+@media (max-width:440px){.ingame.inslot #lvl{padding-right:6px;gap:4px}.ingame.inslot #lvl .xb{width:30px}}

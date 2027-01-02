@@ -4,7 +4,7 @@
     {
       "t": "Ziel und Spielgeld",
       "p": [
-        "Aurum Palace ist ein 3D-Casino nur mit Spielgeld: 18 Spielautomaten und vier Tischspiele (Roulette, Blackjack, Video-Poker, Glücksrad). Es gibt keine Einzahlung und keine echten Gewinne – Ziel ist einfach, dein Spielgeld zu vermehren und die Features der Automaten zu erleben.",
+        "Aurum Palace ist ein 3D-Casino nur mit Spielgeld: 20 Spielautomaten und vier Tischspiele (Roulette, Blackjack, Video-Poker, Glücksrad). Es gibt keine Einzahlung und keine echten Gewinne – Ziel ist einfach, dein Spielgeld zu vermehren und die Features der Automaten zu erleben.",
         "Du startest mit 100 € Spielgeld. Einmal am Tag holst du dir in der Lobby den 🎁 Tagesbonus (+25 €). Fällt dein Konto unter 10 €, erscheint „💰 Spielgeld nachfüllen“ (+100 €). Reicht das Geld für einen Einsatz nicht, bietet das Spiel das Nachfüllen ebenfalls an."
       ]
     },
@@ -124,7 +124,7 @@
   ],
   "loesung": [
     {
-      "t": "Alle 18 Automaten im Überblick",
+      "t": "Alle 20 Automaten im Überblick",
       "list": [
         "Royal Gold Reels (20 Linien, Schatzkammer): 3+ Bonus-Symbole = 10 Freispiele mit doppeltem Gewinn (+5 erneut auslösbar). 3 Schatztruhen auf Walze 1, 3 und 5 = Schatzkammer-Bonus: 3 von 12 Schätzen wählen, Gewinne von 2× bis 100× Einsatz.",
         "Nugget Rush (20 Linien): 5+ Goldnuggets starten das Nugget-Feature mit 3 Respins (jedes neue Nugget setzt sie auf 3). Volle Mittelwalze öffnet ein zweites Feld (DOPPEL), dort genauso ein drittes (DREIFACH). Jackpots: MINI 10×, MINOR 25×, MAXI 75×, SUPER 250× und GRAND 1000× Einsatz bei drei vollen Feldern.",
@@ -143,7 +143,9 @@
         "Fortune Wheel 7 (20 Linien): 3 Bonusräder auf Walze 1, 3 und 5 drehen das Rad: 5×, 10×, 20×, 25×, 50× oder 100× Einsatz oder 8, 10, 12 bzw. 15 Freispiele mit steigendem Multiplikator bis ×10.",
         "Sticky Fire Fruits (20 Linien): 3, 4 oder 5 Bonus-Symbole = 10, 12 oder 15 Freispiele; jedes Feuer-Wild klebt bis zum Ende.",
         "Joker Star (10 Linien): Der Joker ersetzt alle Früchte. 3+ Sterne = 10 Freispiele mit doppeltem Gewinn.",
-        "Star Fruits (20 Linien): Sterne zahlen überall. 3, 4 oder 5 Sterne = 10, 12 oder 15 Freispiele mit Walking Wilds, die jedes Freispiel eine Walze nach links wandern."
+        "Star Fruits (20 Linien): Sterne zahlen überall. 3, 4 oder 5 Sterne = 10, 12 oder 15 Freispiele mit Walking Wilds, die jedes Freispiel eine Walze nach links wandern.",
+        "Dragon Hoard (20 Linien): vier Drachen als Top-Symbole. 3+ Dracheneier zahlen überall und bringen 10 bis 15 Freispiele, in denen jeder Gewinn dreifach zählt (+5 erneut auslösbar).",
+        "Elven Realm (25 Linien): Eiskönigin, Magier, Zauberin, Ritter und Elfe. Der Waldgeist ist Wild und verdoppelt Gewinne. 3+ Zauberbücher zahlen überall und bringen 10 bis 20 Freispiele (+10 erneut auslösbar)."
       ]
     },
     {
