@@ -154,7 +154,7 @@
     // Spiele im Vollbild: klappt nur direkt nach einer Berührung/einem Klick, sonst bleibt die Ansicht wie sie ist
     // Spiele im Vollbild (Hoch- und Querformat bleiben frei); klappt nur direkt nach einer Berührung/einem Klick
     if (C.data.autoFs && document.fullscreenEnabled && !document.fullscreenElement) { try { const p = document.documentElement.requestFullscreen({ navigationUI: 'hide' }); if (p && p.catch) p.catch(() => {}); } catch (e) { /* nicht erlaubt */ } }
-    lobbyEl.hidden = true; document.body.classList.add('ingame'); document.body.classList.remove('inlobby');
+    lobbyEl.hidden = true; document.body.classList.add('ingame'); document.body.classList.remove('inlobby'); document.body.classList.toggle('inslot', kind === 'slot');
     topTitle.textContent = def.title; document.title = def.title + ' – ' + B.name;
     if (lobbyScene) { lobbyScene.dispose(); lobbyScene = null; }
     current = kind === 'slot' ? new G.CasinoSlot.SlotScreen(def, App) : new def.cls(App, def);
@@ -162,7 +162,7 @@
     if (current && current.resize) current.resize(innerWidth, innerHeight);
   }
   function showLobby() {
-    lobbyEl.hidden = false; document.body.classList.remove('ingame'); document.body.classList.add('inlobby');
+    lobbyEl.hidden = false; document.body.classList.remove('ingame', 'inslot'); document.body.classList.add('inlobby');
     topTitle.textContent = B.name; document.title = B.name;
     if (!lobbyScene) lobbyScene = lobby3d();
     if (lobbyScene) Gfx.set(lobbyScene);
