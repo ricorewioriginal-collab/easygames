@@ -132,3 +132,10 @@
 - Lampen sind ein fester Vorrat (`G.lichter`), nie neue Lichter anlegen. Treppen: höchstens .275 je Stufe.
 - `assets/ui/`: Gold-Violett-Grafiken von RiCARDO (Rahmen, Leiste, Symbole).
 - Test: `play.cjs <gebiet> innen` (Testspieler `tests/innenbot.js`: jeder Raum, jedes Rätsel, jede Truhe).
+
+## Januar 2027: RiCARDOs Bilderbögen (Menschen, Drachen, Horte, Symbole)
+- Modelle: `tools/aeru/leute.py` (elf Reisende), `tools/aeru/bogen.py` (neun große Drachen `ur_*`, Jungdrachen `jung_<art><farbe>`, neue Gegner), Nadim und `hand()`/`auge()` in `tools/aeru/drachen.py`. Der lilafarbene Drache vom Bogen wird nie verwendet.
+- `js/chronik5.js`: zwei Akte und elf Bewohner für Reich 4, hinten an die Chronik angehängt (jetzt 36 Akte, 173 Schritte). Porträts: `PT` in `js/ui.js`.
+- `js/hort.js` (`G.hort`, erbt von `Chronik`): acht Horte, Stand `S.hort = { da, mit, ep }`. Jungdrache läuft mit und sammelt, Zauber `ruf` über `G.hort.drachenruf()`. Test: `play.cjs sonnhof hort [von] [bis]`.
+- `js/zuwachs.js`: neue Gegner, Kisten und Pulverfässer je Gebiet angehängt (`E.knall`). Reihenfolge nie ändern.
+- `js/symbole.js` + `assets/ui/symbole.webp`: Symbole statt Emojis in Menüs und Anzeige.
