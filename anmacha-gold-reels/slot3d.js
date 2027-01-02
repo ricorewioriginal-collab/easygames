@@ -1,5 +1,5 @@
 'use strict';
-/* AnMaCha Casino – Spielautomat in 3D: Walzen sind echte Zylinder, deren Bildstreifen vor jedem Dreh neu bemalt wird. */
+/* Casino – Spielautomat in 3D: Walzen sind echte Zylinder, deren Bildstreifen vor jedem Dreh neu bemalt wird. */
 (function (G) {
   const THREE = G.THREE, Gfx = G.CasinoGfx, S = G.CasinoSymbols, L = G.CasinoLogic, C = G.CasinoCore;
   const { el, fmt, wallet, sound, wait } = C;
@@ -90,9 +90,6 @@
 
     async enter(hud) {
       const m = this.m;
-      // Logos/Bilder vorladen (nur für diesen Automaten)
-      const logos = m.symbols.map(s => s.art || '').filter(a => a.startsWith('logo:')).map(a => a.slice(5));
-      if (logos.length) await S.whenLogos(logos);
       if (this.dead) return;
       this.scene = new THREE.Scene(); this.camera = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.1, 100);
       this.bg = Gfx.backdrop(this.scene, this.theme);
@@ -144,7 +141,7 @@
       // Unterteil
       const bc = Gfx.canvas(1024, 128), bg = bc.getContext('2d');
       bg.fillStyle = S.lg(bg, 0, 0, 0, 128, '#1b1430', '#07050f'); bg.fillRect(0, 0, 1024, 128);
-      S.text(bg, 'ANMACHA CASINO', 512, 68, 54, S.gold(bg, 30, 100), '#1a0d00', 6);
+      S.text(bg, G.CasinoBrand.full, 512, 68, 54, S.gold(bg, 30, 100), '#1a0d00', 6);
       bg.fillStyle = th.b; bg.fillRect(0, 0, 1024, 6);
       const bottom = new THREE.Mesh(new THREE.PlaneGeometry(rw + 2 * fw, bh), new THREE.MeshBasicMaterial({ map: Gfx.canvasTex(bc) }));
       bottom.position.set(0, -wh / 2 - fw - bh / 2, 0.16); grp.add(bottom);

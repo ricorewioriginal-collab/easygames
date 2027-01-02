@@ -1,13 +1,7 @@
 'use strict';
-/* AnMaCha Casino – Symbole selbst gezeichnet (Canvas 2D, keine Bilddateien außer den Sender-Logos).
+/* Casino – Symbole selbst gezeichnet (Canvas 2D, keine Bilddateien).
    Alle Zeichnungen arbeiten in einem 200×200-Raster und werden auf die gewünschte Größe skaliert. */
 (function (G) {
-  const logos = {};
-  const loadLogo = n => {
-    if (!logos[n]) { const im = new Image(); im.decoding = 'async'; im.src = 'logos/' + n + '.png'; logos[n] = im; }
-    return logos[n];
-  };
-  const whenLogos = list => Promise.all(list.map(n => { const im = loadLogo(n); return im.complete ? Promise.resolve() : new Promise(r => { im.onload = im.onerror = r; }); }));
 
   const rr = (g, x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
   const lg = (g, x0, y0, x1, y1, ...st) => { const q = g.createLinearGradient(x0, y0, x1, y1); st.forEach((c, i) => q.addColorStop(i / (st.length - 1), c)); return q; };
@@ -132,6 +126,32 @@
       for (let i = 0; i < 12; i++) { g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 80, i * Math.PI / 6, (i + 1) * Math.PI / 6); g.fillStyle = C[i % 6]; g.fill(); }
       g.lineWidth = 8; g.strokeStyle = gold(g, -80, 80); g.beginPath(); g.arc(0, 0, 82, 0, 7); g.stroke(); ball(g, 0, 0, 20, '#fff6c8', '#ffcc22', '#8a4b00');
       g.fillStyle = '#fff'; g.beginPath(); g.moveTo(-12, -96); g.lineTo(12, -96); g.lineTo(0, -72); g.fill(); g.restore(); text(g, 'BONUS', 100, 180, 32, '#fff', '#5a0a3a', 7); },
+    // Schatzkammer (Royal Gold Reels): Ring, Kelch, Münzstapel, Zepter, Schatztruhe
+    ring(g) { g.lineWidth = 26; g.strokeStyle = '#5a3200'; g.beginPath(); g.ellipse(100, 122, 62, 56, 0, 0, 7); g.stroke();
+      g.lineWidth = 20; g.strokeStyle = lg(g, 30, 60, 170, 180, '#fff6c8', '#ffd24a', '#c27800', '#ffe27a', '#8a4b00'); g.stroke();
+      g.lineWidth = 3; g.strokeStyle = 'rgba(255,255,255,.7)'; g.beginPath(); g.ellipse(100, 122, 54, 48, 0, Math.PI * 1.05, Math.PI * 1.6); g.stroke();
+      g.beginPath(); g.moveTo(70, 66); g.lineTo(130, 66); g.lineTo(118, 86); g.lineTo(82, 86); g.closePath(); g.fillStyle = gold(g, 60, 90); g.fill(); g.lineWidth = 4; g.strokeStyle = '#5a3200'; g.stroke();
+      const P = [[100, 86], [62, 48], [78, 22], [122, 22], [138, 48]]; g.beginPath(); P.forEach((p, i) => (i ? g.lineTo : g.moveTo).call(g, p[0], p[1])); g.closePath();
+      g.fillStyle = lg(g, 0, 20, 0, 88, '#ffd1da', '#ff2d55', '#7a0018'); g.fill(); g.lineWidth = 4; g.strokeStyle = '#fff'; g.stroke();
+      g.strokeStyle = 'rgba(255,255,255,.6)'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(62, 48); g.lineTo(138, 48); g.moveTo(78, 22); g.lineTo(90, 48); g.lineTo(100, 86); g.lineTo(110, 48); g.lineTo(122, 22); g.stroke(); shine(g, 86, 34, 12); sparkle(g, 150, 30, 12); },
+    chalice(g) { g.beginPath(); g.moveTo(34, 30); g.lineTo(166, 30); g.bezierCurveTo(166, 96, 136, 118, 112, 122); g.lineTo(108, 150); g.bezierCurveTo(130, 156, 150, 164, 152, 180); g.lineTo(48, 180); g.bezierCurveTo(50, 164, 70, 156, 92, 150); g.lineTo(88, 122); g.bezierCurveTo(64, 118, 34, 96, 34, 30); g.closePath();
+      g.fillStyle = lg(g, 30, 0, 170, 0, '#8a4b00', '#ffe27a', '#fff6c8', '#ffc21a', '#8a4b00'); g.fill(); g.lineWidth = 5; g.strokeStyle = '#4a2800'; g.stroke();
+      g.beginPath(); g.ellipse(100, 32, 66, 10, 0, 0, 7); g.fillStyle = '#5a1020'; g.fill(); g.stroke();
+      [[66, 70, '#22c55e'], [100, 78, '#1e9bff'], [134, 70, '#ff2d55']].forEach(p => ball(g, p[0], p[1], 10, '#fff', p[2], shade(p[2], -.6)));
+      g.fillStyle = 'rgba(255,255,255,.5)'; g.fillRect(48, 44, 6, 40); sparkle(g, 160, 60, 11); },
+    coinstack(g) { for (let i = 5; i >= 0; i--) { const y = 160 - i * 20; g.fillStyle = '#7a4500'; g.beginPath(); g.ellipse(84, y + 6, 58, 16, 0, 0, 7); g.fill(); g.fillStyle = lg(g, 26, 0, 142, 0, '#a86400', '#ffe27a', '#d08a00'); g.beginPath(); g.ellipse(84, y, 58, 16, 0, 0, 7); g.fill(); g.strokeStyle = '#6a3a00'; g.lineWidth = 3; g.stroke(); }
+      g.save(); g.translate(138, 116); g.rotate(-.35); ball(g, 0, 0, 44, '#fff6c8', '#ffcc22', '#8a4b00'); g.lineWidth = 4; g.strokeStyle = '#7a4500'; g.beginPath(); g.arc(0, 0, 36, 0, 7); g.stroke(); text(g, '★', 0, 3, 46, gold(g, -30, 30), '#6a3a00', 4); g.restore(); shine(g, 122, 96, 12); sparkle(g, 46, 40, 14); },
+    scepter(g) { g.save(); g.translate(104, 108); g.rotate(.62); g.scale(1.3, 1.3); rr(g, -9, -30, 18, 124, 8); g.fillStyle = lg(g, -9, 0, 9, 0, '#8a4b00', '#ffe27a', '#8a4b00'); g.fill(); g.lineWidth = 3; g.strokeStyle = '#4a2800'; g.stroke();
+      [[-4, 0], [40, 0], [84, 0]].forEach(p => { rr(g, -14, p[0], 28, 10, 4); g.fillStyle = gold(g, p[0], p[0] + 10); g.fill(); g.stroke(); });
+      ball(g, 0, -52, 30, '#e7d1ff', '#8b2fd6', '#2b0650'); g.lineWidth = 4; g.stroke(); star(g, 0, -92, 16, 6, 4); g.fillStyle = gold(g, -108, -76); g.fill(); g.stroke(); g.restore(); shine(g, 64, 50, 10); sparkle(g, 150, 160, 12); },
+    chest(g) { rr(g, 22, 86, 156, 90, 12); g.fillStyle = lg(g, 0, 86, 0, 176, '#a0521a', '#6a300a', '#3a1604'); g.fill(); g.lineWidth = 5; g.strokeStyle = '#2a1002'; g.stroke();
+      g.beginPath(); g.moveTo(22, 90); g.bezierCurveTo(22, 30, 178, 30, 178, 90); g.closePath(); g.fillStyle = lg(g, 0, 40, 0, 90, '#c0682a', '#7a3a0e'); g.fill(); g.stroke();
+      g.fillStyle = gold(g, 30, 180); [[40, 46], [150, 46]].forEach(p => g.fillRect(p[0], p[1], 12, 130)); g.fillRect(22, 84, 156, 12);
+      rr(g, 84, 88, 32, 40, 6); g.fillStyle = gold(g, 88, 128); g.fill(); g.strokeStyle = '#4a2800'; g.lineWidth = 3; g.stroke(); g.fillStyle = '#2a1002'; g.beginPath(); g.arc(100, 104, 5, 0, 7); g.fill(); g.fillRect(98, 106, 4, 12);
+      g.fillStyle = rg(g, 100, 40, 4, 80, 'rgba(255,240,160,.9)', 'rgba(255,200,60,0)'); g.beginPath(); g.arc(100, 46, 80, Math.PI, 0); g.fill(); text(g, 'BONUS', 100, 152, 30, gold(g, 136, 168), '#2a1002', 7); sparkle(g, 150, 30, 14); sparkle(g, 44, 26, 9); },
+    emblem(g) { star(g, 100, 100, 92, 78, 16); g.fillStyle = lg(g, 0, 8, 0, 192, '#fff6c8', '#ffd24a', '#c27800', '#6a3a00'); g.fill(); g.lineWidth = 4; g.strokeStyle = '#4a2800'; g.stroke();
+      g.beginPath(); g.arc(100, 100, 70, 0, 7); g.fillStyle = rg(g, 80, 70, 6, 90, '#2a1d5a', '#120b2e', '#05030f'); g.fill(); g.lineWidth = 5; g.strokeStyle = gold(g, 30, 170); g.stroke();
+      g.save(); g.translate(100, 96); g.scale(.5, .5); g.translate(-100, -100); ART.crown(g); g.restore(); text(g, 'A', 100, 150, 30, gold(g, 136, 166), '#1a0d00', 5); },
     blank() {}
   };
   // ew:EMOJI = Emoji mit WILD-Schriftzug, eb:EMOJI|TEXT = Emoji mit eigenem Schriftzug (z. B. BONUS)
@@ -140,11 +160,9 @@
     g.save(); g.translate(100, 84); g.scale(.82, .82); g.translate(-100, -108); emoji(g, e, 132); g.restore();
     text(g, label, 100, 168, label.length > 5 ? 30 : 38, gold(g, 148, 188), '#2a0a00', 8, true);
   }
+  function sparkle(g, x, y, r) { g.save(); g.fillStyle = 'rgba(255,255,255,.95)'; g.shadowColor = '#fff'; g.shadowBlur = r; star(g, x, y, r, r * .18, 4); g.fill(); g.restore(); }
   function shade(hex, f) { const n = parseInt(hex.slice(1), 16); let r = n >> 16, gg = (n >> 8) & 255, b = n & 255; const t = f < 0 ? 0 : 255, p = Math.abs(f); r = Math.round((t - r) * p) + r; gg = Math.round((t - gg) * p) + gg; b = Math.round((t - b) * p) + b; return '#' + ((1 << 24) + (r << 16) + (gg << 8) + b).toString(16).slice(1); }
   function emoji(g, e, size) { g.font = size + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 10; g.shadowOffsetY = 6; g.fillText(e, 100, 108); g.shadowColor = 'transparent'; }
-  function logo(g, n) { const im = loadLogo(n); rr(g, 20, 20, 160, 160, 30); g.save(); g.clip(); g.fillStyle = '#fff'; g.fillRect(0, 0, 200, 200);
-    if (im.complete && im.naturalWidth) { const s = Math.min(150 / im.naturalWidth, 150 / im.naturalHeight); g.drawImage(im, 100 - im.naturalWidth * s / 2, 100 - im.naturalHeight * s / 2, im.naturalWidth * s, im.naturalHeight * s); }
-    g.restore(); g.lineWidth = 6; g.strokeStyle = gold(g, 20, 180); rr(g, 20, 20, 160, 160, 30); g.stroke(); }
 
   // Nur die Zeichnung (transparent) in ein 200er-Raster
   function drawArt(g, art, extra) {
@@ -152,7 +170,6 @@
     if (art.startsWith('emoji:')) return emoji(g, art.slice(6), 132);
     if (art.startsWith('ew:')) return labelled(g, art.slice(3), 'WILD');
     if (art.startsWith('eb:')) { const [e, t] = art.slice(3).split('|'); return labelled(g, e, t || 'BONUS'); }
-    if (art.startsWith('logo:')) return logo(g, art.slice(5));
     if (art.startsWith('gem:')) return ART.gem(g, art.slice(4));
     if (art === 'coin' || art === 'nugget') return ART[art](g, extra);
     (ART[art] || ART.blank)(g, extra);
@@ -175,5 +192,5 @@
   }
   function hexA(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; }
 
-  G.CasinoSymbols = { drawArt, tile, paintTile, whenLogos, loadLogo, text, rr, lg, rg, gold, star, hexA, shade, FONT };
+  G.CasinoSymbols = { ART, drawArt, tile, paintTile, text, rr, lg, rg, gold, star, hexA, shade, FONT };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
