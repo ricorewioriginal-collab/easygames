@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "76a23c27cee9",
- "generated": "2027-01-02T01:20:07Z",
- "commit": "94217e602f7019d1740f44ca2389765cd8f76c05",
+ "version": "17c77dc2a817",
+ "generated": "2027-01-02T01:25:09Z",
+ "commit": "48e9431e8b334917fd7f127ef60d2c856fa7700b",
  "pinned": true,
  "entry": "index.html",
  "catalog": "sync/catalog.json",
@@ -4484,8 +4484,8 @@
   },
   {
    "p": "anmacha-gold-reels/app.js",
-   "s": 17484,
-   "h": "e97b02d8b466a804586aa7e53684871364d07d15c1e3cd71c49502e2c956c17b"
+   "s": 17553,
+   "h": "706b1c094ae07d3961086cfd98f11802ccf912b2227e07bcf793a7f4b41d384c"
   },
   {
    "p": "anmacha-gold-reels/brand.js",
@@ -4499,8 +4499,8 @@
   },
   {
    "p": "anmacha-gold-reels/casino.css",
-   "s": 29777,
-   "h": "1b141537e8c361d0239f2a418de6766267d99b3c79939d30834575facdcc6d1f"
+   "s": 35100,
+   "h": "1e1e38ac56e11cd3f63f0ec262a8026e44941b68b2f25b7b64cc07d96f3a0716"
   },
   {
    "p": "anmacha-gold-reels/core.js",
@@ -4509,13 +4509,13 @@
   },
   {
    "p": "anmacha-gold-reels/gfx.js",
-   "s": 10650,
-   "h": "0cef5aaee03e3d773e033d6f0b84158b0b9cf8a2c44d54b168913b0cc1c6fa97"
+   "s": 10711,
+   "h": "b8fc520f763e348a9fd2fdd43022154855c4e354652c66333271ebc89be41c81"
   },
   {
    "p": "anmacha-gold-reels/index.html",
-   "s": 5886,
-   "h": "4f859c24173a8f89d396f21fbaaa74042f795bc06c44571cf912661f906f742a"
+   "s": 5967,
+   "h": "eb8d0c87a0ddd6786a9556ab6b96f2f8d2e597c43f62b244d79ef616a5e1dad0"
   },
   {
    "p": "anmacha-gold-reels/logic.js",
@@ -4538,9 +4538,14 @@
    "h": "1803632e471453aad43b94b730c9df41a0aa54209c821396f65fd43b77eaff5b"
   },
   {
+   "p": "anmacha-gold-reels/scenes.js",
+   "s": 17301,
+   "h": "feb3340125a580d1993b8476c0c496f39c3136aab0b9a2b6f4a4487db0edcfdf"
+  },
+  {
    "p": "anmacha-gold-reels/slot3d.js",
-   "s": 55325,
-   "h": "2ac3a60109cc1c9eb438a714c9b21056642869525e2110c89a98d539d2a17530"
+   "s": 64617,
+   "h": "85192220993b5b0734a56e432f09af32ae87ed18cead2a52ae6705498043a263"
   },
   {
    "p": "anmacha-gold-reels/sw.js",
@@ -4549,8 +4554,8 @@
   },
   {
    "p": "anmacha-gold-reels/symbols.js",
-   "s": 25644,
-   "h": "898f29b10dca455de26326137d1441fa68d59008ea04a95dac11c6e0e8fa161a"
+   "s": 34458,
+   "h": "1e14645203e58d9788c0306e9dbdfa3b131e3704b7a8a32a9b79d7d441dae633"
   },
   {
    "p": "anmacha-gold-reels/tables.js",
@@ -45930,7 +45935,7 @@
   {
    "p": "sync/catalog.json",
    "s": 245040,
-   "h": "3dd973e5c869580c642f0a7879d6d681dbee821ddea1e5fd9e8c50106c18db3d"
+   "h": "e7cbc8b5fb670749c76370245c581f56e1fff578f1d9a665829fdfc07db6b79a"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
