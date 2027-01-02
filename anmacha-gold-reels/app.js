@@ -362,7 +362,7 @@
   // Ladescreen: baut Lobby, Menü und Hintergrund Schritt für Schritt auf und zeigt den echten Fortschritt
   const boot = $('#boot'), bar = boot && boot.querySelector('.bbar i'), tip = boot && boot.querySelector('.btip');
   const TIPS = ['Automaten werden poliert …', 'Walzen werden geölt …', 'Goldmünzen werden gezählt …', 'Der Jackpot wird aufgefüllt …', 'Lichter gehen an …'];
-  const steps = [() => menuBg(), () => buildLobby(), () => buildMenu(), () => (document.fonts && document.fonts.ready)];
+  const steps = [() => G.CasinoSymbols.ready, () => menuBg(), () => buildLobby(), () => buildMenu(), () => (document.fonts && document.fonts.ready)];
   (async () => {
     const t0 = performance.now();
     for (let i = 0; i < steps.length; i++) {
