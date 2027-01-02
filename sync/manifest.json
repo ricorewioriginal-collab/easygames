@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "9830a72d56db",
- "generated": "2027-01-02T05:41:30+00:00",
+ "version": "6ef7fbae36cd",
+ "generated": "2027-01-02T05:41:51+00:00",
  "commit": null,
  "pinned": false,
  "entry": "index.html",
@@ -4499,8 +4499,8 @@
   },
   {
    "p": "anmacha-gold-reels/casino.css",
-   "s": 39017,
-   "h": "5a0da1ca73bdc30a45777ccc0dad343e655973a073e111f6f922aa4f70556447"
+   "s": 46854,
+   "h": "eaf6a9a61cf62cea08c4cf9e5e60fbfdfcc2b90a65609baa90197f39cbc249de"
   },
   {
    "p": "anmacha-gold-reels/core.js",
@@ -4539,8 +4539,8 @@
   },
   {
    "p": "anmacha-gold-reels/overlay.js",
-   "s": 18139,
-   "h": "a26f0170e2aac60e22df9663d2168f1079c62163b8a58043bbe276e9a75443f6"
+   "s": 24231,
+   "h": "08dec042bb00500c8a26a5866e8cf3ebd7c646719bcd08542a2b40d1c246e166"
   },
   {
    "p": "anmacha-gold-reels/scenes.js",
@@ -47300,7 +47300,7 @@
   {
    "p": "sync/catalog.json",
    "s": 245125,
-   "h": "dcf26814ca1c79110757f2d1c2d38a6d917c0ced31b23c8e8d02b12617a1cac1"
+   "h": "e1602246cf53b2be850dba44f039ee97eac68dbbefd5c98972b07ac143a5b964"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
