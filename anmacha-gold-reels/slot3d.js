@@ -61,6 +61,32 @@
     }
   }
 
+  // Goldrahmen: Fase, Lichtkante, Zierleiste, Edelsteine in den Ecken; Mitte durchsichtig
+  function frameArt(rw, wh, fw, th) {
+    const k = 170, W = Math.round((rw + 2 * fw) * k), H = Math.round((wh + 2 * fw) * k), f = Math.round(fw * k), c = Gfx.canvas(W, H), g = c.getContext('2d');
+    const gold = (a, b, v) => S.lg(g, v ? 0 : a, v ? a : 0, v ? 0 : b, v ? b : 0, '#5a3200', '#ffe9a0', '#d99a12', '#fff6c8', '#8a5200', '#3a1e00');
+    S.rr(g, 0, 0, W, H, f * 0.9); g.fillStyle = gold(0, H, true); g.fill();
+    S.rr(g, 3, 3, W - 6, H - 6, f * 0.85); g.lineWidth = 4; g.strokeStyle = 'rgba(255,255,255,.55)'; g.stroke();
+    // Zierleiste in Themenfarbe
+    S.rr(g, f * 0.28, f * 0.28, W - f * 0.56, H - f * 0.56, f * 0.55); g.lineWidth = f * 0.2; g.strokeStyle = S.lg(g, 0, 0, 0, H, S.shade(th.b, -0.3), th.b, S.shade(th.b, -0.5)); g.stroke();
+    g.lineWidth = 2; g.strokeStyle = 'rgba(255,240,200,.6)'; g.stroke();
+    // Perlen entlang der Leiste
+    const step = f * 0.9;
+    for (let x = f; x < W - f; x += step) [f * 0.28, H - f * 0.28].forEach(y => { g.fillStyle = S.rg(g, x - 2, y - 2, 1, f * 0.09, '#ffffff', '#ffd24a', '#7a4500'); g.beginPath(); g.arc(x, y, f * 0.07, 0, 7); g.fill(); });
+    // Fenster ausschneiden, innere dunkle Kante
+    g.save(); g.globalCompositeOperation = 'destination-out'; g.fillRect(f, f, W - 2 * f, H - 2 * f); g.restore();
+    g.lineWidth = 6; g.strokeStyle = '#1a0c00'; g.strokeRect(f - 3, f - 3, W - 2 * f + 6, H - 2 * f + 6);
+    g.lineWidth = 2; g.strokeStyle = 'rgba(255,240,190,.9)'; g.strokeRect(f - 7, f - 7, W - 2 * f + 14, H - 2 * f + 14);
+    // Edelsteine in den Ecken
+    [[f * 0.5, f * 0.5], [W - f * 0.5, f * 0.5], [f * 0.5, H - f * 0.5], [W - f * 0.5, H - f * 0.5]].forEach(([x, y]) => {
+      g.save(); g.translate(x, y); g.rotate(Math.PI / 4); const r = f * 0.34;
+      g.fillStyle = S.gold(g, -r, r); g.fillRect(-r * 1.25, -r * 1.25, r * 2.5, r * 2.5);
+      g.fillStyle = S.lg(g, -r, -r, r, r, '#ffffff', th.b, S.shade(th.b, -0.6)); g.fillRect(-r, -r, r * 2, r * 2); g.lineWidth = 2; g.strokeStyle = '#fff'; g.strokeRect(-r, -r, r * 2, r * 2);
+      g.fillStyle = 'rgba(255,255,255,.7)'; g.fillRect(-r * 0.7, -r * 0.7, r * 0.6, r * 0.35); g.restore();
+    });
+    return c;
+  }
+
   // ---------- Automat ----------
   class SlotScreen {
     constructor(cfg, app) {
@@ -94,7 +120,9 @@
       const m = this.m;
       if (this.dead) return;
       this.scene = new THREE.Scene(); this.camera = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.1, 100);
-      this.bg = Gfx.backdrop(this.scene, this.theme);
+      this.bg = Gfx.backdrop(this.scene, this.theme, { noPlane: true, dots: 40 });
+      // gemalter Themen-Hintergrund hinter den Walzen (2D, einmal gezeichnet)
+      const sbg = document.getElementById('sbg'); sbg.innerHTML = ''; sbg.appendChild(G.CasinoScenes.paint(this.cfg)); sbg.hidden = false; Gfx.renderer.setClearAlpha(0);
       Gfx.lights(this.scene, this.theme);
       this.group = new THREE.Group(); this.scene.add(this.group);
       this.buildCabinet();
@@ -122,7 +150,7 @@
       this.mats = { metal, dark };
       const box = (w, h, d, x, y, z, mat) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); b.position.set(x, y, z); grp.add(b); return b; };
       // Rückwand hinter den Walzen
-      const back = new THREE.Mesh(new THREE.PlaneGeometry(rw + 0.6, wh + 0.6), new THREE.MeshBasicMaterial({ color: new THREE.Color(th.tile[1]) })); back.position.z = -RAD * 1.6; grp.add(back);
+      const back = new THREE.Mesh(new THREE.PlaneGeometry(rw, wh), new THREE.MeshBasicMaterial({ color: new THREE.Color(th.tile[1]) })); back.position.z = -RAD * 1.6; grp.add(back);
       // Rahmen
       box(rw + 2 * fw, fw, 0.36, 0, wh / 2 + fw / 2, 0.08, metal); box(rw + 2 * fw, fw, 0.36, 0, -wh / 2 - fw / 2, 0.08, metal);
       box(fw, wh + 2 * fw, 0.36, -rw / 2 - fw / 2, 0, 0.08, metal); box(fw, wh + 2 * fw, 0.36, rw / 2 + fw / 2, 0, 0.08, metal);
@@ -158,10 +186,10 @@
       q2.addColorStop(0, 'rgba(255,255,255,0)'); q2.addColorStop(0.42, 'rgba(255,255,255,0)'); q2.addColorStop(0.5, 'rgba(255,255,255,.10)'); q2.addColorStop(0.6, 'rgba(255,255,255,0)'); gg.fillStyle = q2; gg.fillRect(0, 0, 256, 256);
       const glass = new THREE.Mesh(new THREE.PlaneGeometry(rw, wh), new THREE.MeshBasicMaterial({ map: Gfx.canvasTex(gc, { noMip: true }), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
       glass.position.z = 0.04; grp.add(glass);
-      // Leuchtende Zierkante am Walzenfenster
-      const trim = new THREE.MeshBasicMaterial({ color: new THREE.Color(th.a).lerp(new THREE.Color('#ffffff'), 0.35) }), tw = 0.025;
-      box(rw + 2 * tw, tw, 0.02, 0, wh / 2 + tw / 2, 0.27, trim); box(rw + 2 * tw, tw, 0.02, 0, -wh / 2 - tw / 2, 0.27, trim);
-      box(tw, wh, 0.02, -rw / 2 - tw / 2, 0, 0.27, trim); box(tw, wh, 0.02, rw / 2 + tw / 2, 0, 0.27, trim);
+      // plastischer Goldrahmen als Bild vor den Walzen (ersetzt die flachen Rahmenleisten)
+      grp.children.forEach(o => { if (o.material === metal) o.visible = false; });
+      const fr = new THREE.Mesh(new THREE.PlaneGeometry(rw + 2 * fw, wh + 2 * fw), new THREE.MeshBasicMaterial({ map: Gfx.canvasTex(frameArt(rw, wh, fw, th)), transparent: true, depthWrite: false }));
+      fr.position.z = 0.26; grp.add(fr);
       // Spielhallen-Ansicht: Walzen füllen den Bildschirm, Titel und Leuchten kommen aus der HTML-Oberfläche
       mq.visible = false; bottom.visible = false; bm.visible = false; this.leds.forEach(l => { l.visible = false; });
       grp.children.forEach(o => { if (o.geometry && o.geometry.type === 'BoxGeometry' && o.position.y > wh / 2 + fw) o.visible = false; });
@@ -207,6 +235,7 @@
       const bar = el('div', 'slotbar glass');
       bar.innerHTML = `
         <div class="r1"><button class="ib" data-nav data-act="info" aria-label="Gewinntabelle">ℹ️</button>
+        <div class="val balbox"><small>GUTHABEN</small><b class="cash"></b></div>
         <div class="betbox"><button class="ib sm" data-nav data-act="down" aria-label="Einsatz verringern">−</button>
           <div class="val"><small>EINSATZ</small><b class="bet"></b></div>
           <button class="ib sm" data-nav data-act="up" aria-label="Einsatz erhöhen">+</button></div></div>
@@ -230,6 +259,7 @@
       ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => sp.addEventListener(ev, () => { if (hold > 0) clearTimeout(hold); }));
       sp.addEventListener('click', e => { if (hold === -1) { hold = 0; e.stopImmediatePropagation(); } }, true);
       this.fx = document.getElementById('fx'); this.fxg = this.fx.getContext('2d');
+      const cash = this.q('.cash'), showCash = () => { if (!this.dead) cash.textContent = fmt(wallet.shown); }; showCash(); this.offCash = wallet.on(showCash);
       this.refreshHud(); this.setWin(0); this.drawMarquee(this.mqSub || '');
     }
     refreshHud() {
@@ -750,7 +780,7 @@
     // ---------- Rahmen ----------
     resize() {
       if (!this.camera) return;
-      const c = this.cab, mw = this.m.lines ? 0.46 : 0.06, bw = this.reelsW + 2 * c.fw + 2 * mw, bh = this.winH + 2 * c.fw + 0.02;
+      const c = this.cab, mw = this.m.lines ? (innerWidth < innerHeight ? 0.36 : 0.46) : 0.06, bw = this.reelsW + 2 * c.fw + 2 * mw, bh = this.winH + 2 * c.fw + 0.02;
       const head = (document.getElementById('top').getBoundingClientRect().bottom || 56) + (this.jackbar ? this.jackbar.offsetHeight + 4 : 0);
       const bottom = innerHeight - (this.bar ? Math.min(this.bar.getBoundingClientRect().top, this.q('.winbox').getBoundingClientRect().top) : innerHeight - 120);
       // Hochformat: Titel-Tafel und Walzen gemeinsam mittig zwischen Kopf- und Geräteleiste
@@ -800,7 +830,8 @@
       return busy;
     }
     leave() {
-      this.dead = true; this.auto = false; document.body.classList.remove('slotwide'); this.clearWinShow(); sound.whirr(false);
+      this.dead = true; this.auto = false; document.body.classList.remove('slotwide');
+      const sbg = document.getElementById('sbg'); if (sbg) { sbg.hidden = true; sbg.innerHTML = ''; } if (Gfx.renderer) Gfx.renderer.setClearAlpha(1); if (this.offCash) this.offCash(); this.clearWinShow(); sound.whirr(false);
       if (this.fx) this.clearLines();
       if (this.scene) Gfx.dispose(this.scene);
       this.texCache.forEach(t => t.dispose()); this.texCache.clear(); this.tiles.clear();
