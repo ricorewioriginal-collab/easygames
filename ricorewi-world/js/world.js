@@ -11,7 +11,8 @@
   E.init = function (canvas, quality) {
     if (RW.Echt) RW.Echt.init(T, quality); E.q = quality;   // 0 niedrig, 1 mittel, 2 hoch
     // Sparsamer Weg für Handy, Tablet, Fernseher: direkt auf den Bildschirm zeichnen statt über große HDR-Zwischenbilder (dort bremst der Speicher, nicht die Rechenleistung)
-    E.handy = quality === 0 || quality === 1 && (E.spar || !root.matchMedia || root.matchMedia('(pointer: coarse)').matches || !root.matchMedia('(pointer: fine)').matches);   // auch Fernseher, „Schnell“ und Rechner, die vorher zu langsam waren if (E.handy) handyLook();
+    E.handy = quality === 0 || quality === 1 && (E.spar || !root.matchMedia || root.matchMedia('(pointer: coarse)').matches || !root.matchMedia('(pointer: fine)').matches);   // auch Fernseher, „Schnell“ und Rechner, die vorher zu langsam waren
+    if (E.handy) handyLook();
     // Lampenlicht auf Straßen glänzt, brennt aber nicht mehr zu weißen Flecken aus
     for (const k of ['standard', 'physical']) { const l = T.ShaderLib[k]; if (l && !l.fragmentShader.includes('glanzDeckel')) l.fragmentShader = l.fragmentShader.replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n float glanzDeckel = mix( 6.0, 0.22, smoothstep( 0.2, 0.5, material.specularRoughness ) ); reflectedLight.directSpecular /= 1.0 + reflectedLight.directSpecular / glanzDeckel;\n #ifdef RUHIG\n reflectedLight.indirectSpecular = min( reflectedLight.indirectSpecular, vec3( 0.2 ) );\n #endif'); }
     const r = E.renderer = new T.WebGLRenderer({ canvas, antialias: quality > 0, powerPreference: 'high-performance', alpha: true });
@@ -20,7 +21,7 @@
     r.outputEncoding = T.sRGBEncoding; r.toneMapping = E.tm(); r.toneMappingExposure = 1.05;
     r.shadowMap.enabled = quality > 0; r.shadowMap.type = E.handy ? T.PCFShadowMap : T.PCFSoftShadowMap;
     E.scene = new T.Scene();
-    E.camera = new T.PerspectiveCamera(55, 1, 0.1, 900);
+    E.camera = new T.PerspectiveCamera(55, 1, 0.1, 1900);
     E.texLoader = new T.TextureLoader();
     E.gltf = new T.GLTFLoader();
     E.kit = root.EasyFiguren.create({ THREE: T, GLTFLoader: T.GLTFLoader, base: '../figuren/', srgb: true });
@@ -83,7 +84,7 @@
           gl_FragColor = vec4(clamp(1.0 - o * 1.15 / float(N) * mix(1.0, 0.0, smoothstep(60.0, 120.0, z)), 0.0, 1.0), z, 0.0, 1.0); }` });
     const aoB = new T.ShaderMaterial({ uniforms: { t: { value: null }, d: { value: new T.Vector2() } }, vertexShader: vs, depthTest: false, depthWrite: false, fragmentShader: 'uniform sampler2D t; uniform vec2 d; varying vec2 vUv; void main(){ vec2 m = texture2D(t, vUv).rg; float s = m.r, w = 1.0; for (int i = -3; i <= 3; i++) { if (i == 0) continue; vec2 q = texture2D(t, vUv + d * float(i)).rg; float g = exp(-abs(q.g - m.g) / (0.05 + m.g * 0.02)) * (1.0 - abs(float(i)) * 0.2); s += q.r * g; w += g; } gl_FragColor = vec4(s / w, m.g, 0.0, 1.0); }' });
     // Sonnenstrahlen: heller Himmel um die Sonne, vom Vordergrund verdeckt, in Viertelauflösung nach außen gezogen
-    const str = new T.ShaderMaterial({ uniforms: { t: { value: null }, d: { value: null }, nf: { value: new T.Vector2(.1, 900) }, s: { value: new T.Vector2() } }, vertexShader: vs, depthTest: false, depthWrite: false, fragmentShader: TIEFE + 'uniform sampler2D t; uniform vec2 s; varying vec2 vUv; void main(){ vec2 st = (s - vUv) / 26.0, u = vUv; float j = fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(0.0671, 0.00584)))); u += st * j; float o = 0.0, w = 1.0; for (int i = 0; i < 26; i++) { if (u.x > 0.0 && u.x < 1.0 && u.y > 0.0 && u.y < 1.0) { float h = step(400.0, tief(u)); vec2 q = (u - s) * vec2(1.7, 1.0); o += h * w * exp(-dot(q, q) * 5.0); } w *= 0.955; u += st; } gl_FragColor = vec4(vec3(o / 15.0), 1.0); }' });
+    const str = new T.ShaderMaterial({ uniforms: { t: { value: null }, d: { value: null }, nf: { value: new T.Vector2(.1, 900) }, s: { value: new T.Vector2() } }, vertexShader: vs, depthTest: false, depthWrite: false, fragmentShader: TIEFE + 'uniform sampler2D t; uniform vec2 s; varying vec2 vUv; void main(){ vec2 st = (s - vUv) / 26.0, u = vUv; float j = fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(0.0671, 0.00584)))); u += st * j; float o = 0.0, w = 1.0; for (int i = 0; i < 26; i++) { if (u.x > 0.0 && u.x < 1.0 && u.y > 0.0 && u.y < 1.0) { float h = step(nf.y * 0.7, tief(u)); vec2 q = (u - s) * vec2(1.7, 1.0); o += h * w * exp(-dot(q, q) * 9.0); } w *= 0.94; u += st; } gl_FragColor = vec4(vec3(o / 15.0), 1.0); }' });
     const comp = new T.ShaderMaterial({ defines: scene.depthTexture ? { TIEF: 1 } : {}, uniforms: { t: { value: null }, b1: { value: null }, b2: { value: null }, ex: { value: 1.05 }, k: { value: 0.75 }, vig: { value: 0.22 }, gr: { value: new T.Vector3(.5, 0, 1.12) }, d: { value: null }, a: { value: null }, r: { value: null }, nf: { value: new T.Vector2(.1, 900) }, ds: { value: new T.Vector4(0, 0, 0, 0) }, dc: { value: new T.Color() }, sc: { value: new T.Color() }, sk: { value: 0 }, fo: { value: new T.Vector3(0, 0, 0) }, asp: { value: 1.7 } }, vertexShader: vs, depthTest: false, depthWrite: false,
       fragmentShader: `uniform sampler2D t, b1, b2; uniform float ex, k, vig; uniform vec3 gr; varying vec2 vUv;
         #ifdef TIEF
@@ -97,7 +98,7 @@
           #ifdef TIEF
           float z = tief(vUv);
           if (fo.z > 0.01) { float cz = clamp(abs(z - fo.x) / max(z, 0.1) * 2.4 - fo.y, 0.0, 1.0) * fo.z; if (cz > 0.02) { vec3 q = c; float w = 1.0; for (int i = 0; i < 18; i++) { float f = sqrt((float(i) + 0.5) / 18.0) * cz * 0.011, g = float(i) * 2.4; vec2 u = vUv + vec2(cos(g) / asp, sin(g)) * f; float zz = tief(u), m = zz < z - 0.6 && abs(zz - fo.x) < 0.8 ? 0.0 : 1.0; q += min(texture2D(t, u).rgb, vec3(6.0)) * m; w += m; } c = q / w; } }
-          if (z < 300.0) { c *= mix(1.0, texture2D(a, vUv).r, ds.w); float dn = 1.0 - exp(-max(0.0, z - ds.y) * ds.x); c = mix(c, dc, dn * ds.z); }
+          if (z < nf.y * 0.7) { c *= mix(1.0, texture2D(a, vUv).r, ds.w); float dn = 1.0 - exp(-max(0.0, z - ds.y) * ds.x); c = mix(c, dc, dn * ds.z); }
           c += sc * texture2D(r, vUv).r * sk;
           #endif
           c += (texture2D(b1, vUv).rgb * 0.6 + texture2D(b2, vUv).rgb) * k;
@@ -241,21 +242,44 @@
   };
 
   // ---------------------------------------------------------------- Himmel und Tageszeit
+  // Wolken-Rauschen einmal vorrechnen (kachelbar): Im Bild kosten plastische Wolken dann nur wenige Texturzugriffe – auch auf dem Handy
+  let wolkT = null; function wolkenTex() {
+    if (wolkT) return wolkT; const n = E.handy ? 256 : 512, d = new Uint8Array(n * n * 4), P = []; let sd = 7; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647; for (let i = 0; i < 4096; i++) P.push(rnd());
+    const val = (x, y, per, o) => { const xi = Math.floor(x), yi = Math.floor(y), fx = x - xi, fy = y - yi, u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy), g = (a, b) => P[((a % per + per) % per * 57 + (b % per + per) % per * 131 + o * 719) & 4095]; return (g(xi, yi) * (1 - u) + g(xi + 1, yi) * u) * (1 - v) + (g(xi, yi + 1) * (1 - u) + g(xi + 1, yi + 1) * u) * v; };
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { let f = 0, b = 0, am = .5, per = 4; for (let o = 0; o < 6; o++) { const q = val(x / n * per, y / n * per, per, o); f += q * am; b += (1 - Math.abs(q * 2 - 1)) * am; am *= .5; per *= 2; } const i = (y * n + x) * 4; d[i] = f * 259; d[i + 1] = b * 259; d[i + 2] = P[(x * 31 + y * 977) & 4095] * 255; d[i + 3] = 255; }
+    wolkT = new T.DataTexture(d, n, n, T.RGBAFormat); wolkT.wrapS = wolkT.wrapT = T.RepeatWrapping; wolkT.minFilter = T.LinearMipmapLinearFilter; wolkT.magFilter = T.LinearFilter; wolkT.generateMipmaps = true; wolkT.needsUpdate = true; return wolkT;
+  }
   E.makeSky = function () {
-    const u = { top: { value: new T.Color() }, mid: { value: new T.Color() }, bot: { value: new T.Color() }, sunDir: { value: new T.Vector3(0, 0.3, -1) }, sunCol: { value: new T.Color() }, stars: { value: 0 }, time: { value: 0 }, hz: { value: new T.Color() }, sunS: { value: 0 }, grau: { value: 0 }, grauF: { value: new T.Color('#c3cad3') } };
+    const u = { top: { value: new T.Color() }, mid: { value: new T.Color() }, bot: { value: new T.Color() }, sunDir: { value: new T.Vector3(0, 0.3, -1) }, sunCol: { value: new T.Color() }, stars: { value: 0 }, time: { value: 0 }, hz: { value: new T.Color() }, sunS: { value: 0 }, grau: { value: 0 }, grauF: { value: new T.Color('#c3cad3') }, wolk: { value: wolkenTex() }, tag: { value: 1 } };
     const m = new T.ShaderMaterial({
-      uniforms: u, side: T.BackSide, depthWrite: false, fog: false,
-      vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-      fragmentShader: `uniform vec3 top, mid, bot, sunCol, sunDir, hz, grauF; uniform float stars, time, sunS, grau; varying vec3 vP;
+      uniforms: u, side: T.BackSide, depthWrite: false, fog: false, defines: E.handy ? { SPAR: 1 } : {},
+      vertexShader: 'varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); gl_Position.z = gl_Position.w * 0.999999; }',   // immer hinter allem, egal wie weit die Welt reicht
+      fragmentShader: `uniform vec3 top, mid, bot, sunCol, sunDir, hz, grauF; uniform float stars, time, sunS, grau, tag; uniform sampler2D wolk; varying vec3 vP;
         float h(vec3 p){ return fract(sin(dot(p, vec3(12.9898,78.233,45.164))) * 43758.5453); }
-        float n2(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h(vec3(i, 1.0)), h(vec3(i + vec2(1.0, 0.0), 1.0)), f.x), mix(h(vec3(i + vec2(0.0, 1.0), 1.0)), h(vec3(i + vec2(1.0, 1.0), 1.0)), f.x), f.y); }
-        void main(){ float y = vP.y; vec3 c = y > 0.0 ? mix(mid, top, pow(clamp(y,0.0,1.0), 0.55)) : mix(mid, bot, clamp(-y*3.0,0.0,1.0));
+        float dichte(vec2 p){ vec2 w = texture2D(wolk, p * 0.021 + time * 0.00012).rg; float d = texture2D(wolk, p * 0.052 + w * 0.05 + time * 0.00035).r * 0.66 + w.r * 0.34;
+          #ifndef SPAR
+          d += (texture2D(wolk, p * 0.23 - time * 0.0006).g - 0.5) * 0.13;
+          #endif
+          return d; }
+        float bank(vec2 q){ float g = texture2D(wolk, vec2(q.x * 3.0 + 0.3, 0.37 + q.y * 0.25), -9.0).r, m = texture2D(wolk, vec2(q.x * 5.0, q.y * 0.8), -9.0).g, f = texture2D(wolk, vec2(q.x * 13.0 + m * 0.04, q.y * 2.1 + 0.5), -9.0).g;
+          return (g - 0.41) * 1.3 + (m - 0.5) * 0.42 + (f - 0.5) * 0.17 - max(q.y, 0.0) * 1.25; }
+        void main(){ vec3 D = normalize(vP), L = normalize(sunDir); float y = D.y; vec3 c = y > 0.0 ? mix(mid, top, pow(clamp(y,0.0,1.0), 0.55)) : mix(mid, bot, clamp(-y*3.0,0.0,1.0));
           c = mix(hz, c, smoothstep(-0.02, 0.24, abs(y)));
-          float s = max(dot(vP, normalize(sunDir)), 0.0); c += sunCol * (pow(s, 600.0) * 4.0 * (1.0 - sunS) + pow(s, 12.0) * 0.35);
+          vec3 glut = sunCol * mix(sunCol, vec3(1.0), 0.25); float s = max(dot(D, L), 0.0), nah = pow(s, 5.0); c += sunCol * (pow(s, 600.0) * 4.0 * (1.0 - sunS) + pow(s, 12.0) * 0.35 + nah * 0.10);
           if (sunS > 0.01) { float d = acos(clamp(s, 0.0, 1.0)); c = mix(c, mix(vec3(2.6, 0.55, 0.42), vec3(2.8, 1.7, 0.7), clamp((y - sunDir.y) * 7.0 + 0.5, 0.0, 1.0)), sunS * (1.0 - smoothstep(0.098, 0.104, d))); c += vec3(0.9, 0.25, 0.3) * sunS * exp(-d * 5.0) * 0.55; }
-          if (y > 0.015) { vec2 p = vP.xz / (y + 0.16) * vec2(0.9, 2.1); float cl = n2(p + time * 0.004) * 0.55 + n2(p * 2.3 + 7.0) * 0.3 + n2(p * 5.1) * 0.15; cl = smoothstep(0.52, 0.82, cl) * smoothstep(0.015, 0.14, y) * (1.0 - smoothstep(0.5, 0.95, y)); c = mix(c, mix(mid, hz, 0.65) * 1.12 + sunCol * 0.10, cl * 0.62); }
-          if (stars > 0.0 && y > 0.05) { vec3 q = floor(vP * 220.0); float st = step(0.9965, h(q)); c += vec3(st) * stars * (0.6 + 0.4 * sin(time*2.0 + h(q)*30.0)); }
-          if (grau > 0.01) { vec2 p = vP.xz / (abs(y) + 0.22); float w = n2(p * 1.1 + time * 0.01) * 0.6 + n2(p * 2.7) * 0.4; c = mix(c, grauF * (0.78 + 0.34 * w) * mix(1.12, 0.92, clamp(y * 2.0, 0.0, 1.0)), grau); }   // geschlossene Regendecke
+          if (stars > 0.0 && y > 0.05) { vec3 q = floor(D * 220.0); float st = step(0.9965, h(q)); c += vec3(st) * stars * (0.6 + 0.4 * sin(time*2.0 + h(q)*30.0)); }
+          vec3 hell = mix(mid * 0.5, glut * 1.2, 0.25 + 0.75 * tag) * (0.46 + 0.5 * tag), dunkel = mix(top * 0.5 + mid * 0.24, hz * 0.62, 0.34);
+          #ifndef SPAR
+          if (y > 0.0) { // feine Schleierwolken weit oben
+            vec2 q = D.xz / (y + 0.3); float zi = texture2D(wolk, q * vec2(0.05, 0.22) + time * 0.0002).g * texture2D(wolk, q * 0.07 + 0.4).r; c = mix(c, hell * 1.05, smoothstep(0.26, 0.52, zi) * 0.42 * smoothstep(0.1, 0.4, y)); }
+          #endif
+          if (y > 0.008) { // Haufenwolken: zur Sonne hin hell, auf der abgewandten Seite dunkel, mit leuchtendem Saum
+            vec2 p = D.xz / (y + 0.075) * 2.6; float d = dichte(p), a = smoothstep(0.43, 0.56, d) * smoothstep(0.008, 0.11, y); 
+            if (a > 0.004) { vec2 li = normalize(L.xz) * (0.55 + 0.9 * (1.0 - L.y)); float v = dichte(p + li) , li2 = clamp(0.62 + (d - v) * 5.2 - (d - 0.48) * 1.5, 0.0, 1.0); vec3 w = mix(dunkel, hell, li2); w += sunCol * nah * (1.0 - smoothstep(0.43, 0.54, d)) * 1.5; c = mix(c, mix(c, w, 0.55 + 0.45 * smoothstep(0.01, 0.3, y)), a * 0.93); } }
+          if (y > -0.02 && y < 0.5) { // Wolkentürme am Horizont, zur Sonne hin angestrahlt
+            vec2 q = vec2(atan(D.z, D.x) * 0.15915 + time * 0.00002, y); float b = bank(q), a = smoothstep(0.0, 0.035, b) * smoothstep(-0.02, 0.03, y);
+            if (a > 0.004) { float dr = D.x * L.z - D.z * L.x; vec2 zu = normalize(vec2(dr, max(0.12, (L.y - y) * 1.2 + 0.25))); float v = bank(q + zu * vec2(0.0055, 0.032)), v2 = bank(q + zu * vec2(0.014, 0.085)), li = clamp(0.46 + (b - v) * 5.0 + (b - v2) * 1.9 - 0.12 + y * 0.5, 0.0, 1.0); vec3 w = mix(dunkel, hell, li); w += sunCol * nah * 0.7 * (1.0 - smoothstep(0.0, 0.07, b)); c = mix(c, mix(hz, w, smoothstep(-0.03, 0.15, y) * 0.94), a * 0.96); } }
+          if (grau > 0.01) { vec2 p = D.xz / (abs(y) + 0.22); float w = texture2D(wolk, p * 0.16 + time * 0.0008).r * 0.6 + texture2D(wolk, p * 0.43).r * 0.4; c = mix(c, grauF * (0.66 + 0.62 * w) * mix(1.12, 0.92, clamp(y * 2.0, 0.0, 1.0)), grau); }   // geschlossene Regendecke
           gl_FragColor = vec4(c, 1.0);
           #include <tonemapping_fragment>
           #include <encodings_fragment>
@@ -273,12 +297,12 @@
     top: ['#070720', '#35247c', '#2f86dc'], mid: ['#241352', '#ff5f8c', '#74c4f0'], bot: ['#0b0d1c', '#3a2040', '#8fa6bf'], hz: ['#7a2470', '#ffa95c', '#d6ecf6'],
     sun: ['#3a3478', '#ff9a62', '#fff0d2'], hemiS: ['#4a4c98', '#ffc4c4', '#d8ecff'], hemiG: ['#1a0f28', '#4a2a4a', '#6a5f4c']
   };
-  const lerpC = (arr, f) => { const a = f < 0.5 ? 0 : 1, k = f < 0.5 ? f * 2 : (f - 0.5) * 2; return new T.Color(arr[a]).lerp(new T.Color(arr[a + 1]), k); };
+  const lerpH = (arr, f) => { const a = f < 0.5 ? 0 : 1, k = f < 0.5 ? f * 2 : (f - 0.5) * 2; return new T.Color(arr[a]).lerp(new T.Color(arr[a + 1]), k); };
   E.applyDay = function (area, f) {
-    const L = area.light; if (!L) return;
+    const L = area.light; if (!L) return; const satt = 1 + .8 * Math.min(1, f * 2.2), lerpC = (arr, k) => { const c = lerpH(arr, k); if (arr !== SKY.sun && arr !== SKY.hemiS && arr !== SKY.hemiG) c.setRGB(Math.pow(c.r, satt), Math.pow(c.g, satt), Math.pow(c.b, satt)); return c; };   // kräftiger Himmel statt Pastell
     E.bloomTh = 0.9 + f * 1.1; E.bloomK = 0.85 - f * 0.4;   // nachts leuchtet mehr nach, tagsüber nur Lichter und Leuchtschrift
     const u = area.sky.userData.u; u.top.value.copy(lerpC(SKY.top, f)); u.mid.value.copy(lerpC(SKY.mid, f)); u.bot.value.copy(lerpC(SKY.bot, f));
-    u.sunCol.value.copy(lerpC(SKY.sun, f)); u.stars.value = Math.max(0, 1 - f * 2.5);
+    u.sunCol.value.copy(lerpC(SKY.sun, f)); u.stars.value = Math.max(0, 1 - f * 2.5); u.tag.value = Math.min(1, f * 1.8);
     u.hz.value.copy(lerpC(SKY.hz, f)); u.sunS.value = Math.max(0, 1 - Math.abs(f - .46) * 2.9); E.grade = E.grade || new T.Vector3(); E.grade.set(.55 + (1 - f) * .45, Math.max(0, 1 - Math.abs(f - .36) * 1.9), 1.06 + (1 - f) * .12);
     const el = f < .3 ? 0.55 : 0.12 + Math.max(0, f - .42) * 1.4; u.sunDir.value.set(-0.55, el, -0.8).normalize();
     L.sun.position.copy(u.sunDir.value).multiplyScalar(120); L.sunOff = L.sun.position.clone(); L.sun.color.copy(lerpC(SKY.sun, f)); L.sun.intensity = 0.25 + f * 2.75;
@@ -293,7 +317,7 @@
     // Beim ersten Mal alles auf einmal, danach stückweise im Hintergrund (js/tempo.js) – ein Durchlauf über 30.000 Teile wäre ein Ruckler
     const eins = m => { if (!m || !m.isMeshStandardMaterial) return; if (m.userData.wet) { if (m.userData.r0 == null) m.userData.r0 = m.roughness; if (!m.userData.c0) m.userData.c0 = m.color.clone(); m.color.copy(m.userData.c0).multiplyScalar(.5 + .2 * f); m.roughness = m.userData.r0 * (.42 + .5 * f); m.envMapIntensity = .1 + .68 * f; return; } if (m.userData.env0 == null) m.userData.env0 = m.envMapIntensity; m.envMapIntensity = m.userData.env0 * envK; }; area.tagMat = m => { if (m._tag !== f) { m._tag = f; eins(m); } };
     if (!area.tagEin || area.id !== 'city' || Math.abs(area.tagEin - f) > .05) area.group.traverse(o => { if (o.material) for (const m of [].concat(o.material)) area.tagMat(m); }); area.tagEin = f;
-    { const reg = RW.Regen ? RW.Regen.k : 0, gold = Math.max(0, 1 - Math.abs(f - .5) * 2.2), q = E.stimmung || (E.stimmung = { farbe: new T.Color(), licht: new T.Color(), sonne: new T.Vector3() }); q.farbe.copy(lerpC(SKY.hz, f)).lerp(lerpC(SKY.mid, f), .35).multiplyScalar(.34 + f * .42); q.licht.copy(lerpC(SKY.sun, f)).multiplyScalar(.35 + gold * .75); q.sonne.copy(u.sunDir.value); q.dichte = .0022 + gold * .0042 + reg * .006; q.dunst = .5 + gold * .22; q.strahl = f < .1 ? 0 : (.45 + gold * .75) * (1 - reg); }
+    { const reg = RW.Regen ? RW.Regen.k : 0, gold = Math.max(0, 1 - Math.abs(f - .5) * 2.2), q = E.stimmung || (E.stimmung = { farbe: new T.Color(), licht: new T.Color(), sonne: new T.Vector3() }); q.farbe.copy(lerpC(SKY.hz, f)).lerp(lerpC(SKY.mid, f), .35).multiplyScalar(.34 + f * .42); q.licht.copy(lerpH(SKY.sun, f)).multiplyScalar(.3 + gold * .3); q.sonne.copy(u.sunDir.value); q.dichte = .0012 + gold * .0016 + reg * .005; q.dunst = .5 + gold * .16; q.strahl = f < .1 ? 0 : (.3 + gold * .36) * (1 - reg); }   // Ferne bleibt lesbar: blauer Dunst statt Milchglas
     area.night = night; if (E.nachTag) E.nachTag(area, f);
   };
 
@@ -384,7 +408,7 @@
     sun.castShadow = E.q > 0; sun.shadow.mapSize.set(E.q > 1 ? 2048 : 1024, E.q > 1 ? 2048 : 1024);
     const sc = sun.shadow.camera; const sw = E.q > 1 ? 70 : E.handy ? 27 : 42; sc.left = sc.bottom = -sw; sc.right = sc.top = sw; sc.near = 10; sc.far = 300; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
     G.add(hemi, sun, sun.target); a.light = { hemi, sun }; a.sky = E.makeSky(); G.add(a.sky);
-    a.fog = [80, 330];
+    a.fog = [150, 1050];
 
     // Boden: Rasen, Straßenring, Gehwege, Platz
     // Rasen mit Aussparung für die Becken des Freibads (Süden)

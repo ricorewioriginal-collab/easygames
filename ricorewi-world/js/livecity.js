@@ -63,7 +63,7 @@
   // ---------------------------------------------------------------- Wetter (Schnee/Regen) als Teilchen um die Kamera
   let erstT = 0, wx = null, wxKind = 'clear', wxT = 0;
   function weatherFor() {
-    if (S().wetter) return S().wetter; if (!S().regenGesehen) { if (!erstT) erstT = now(); if (now() - erstT < 600000) return 'rain'; S().regenGesehen = 1; }   // einmal zum Kennenlernen: der neue Regen
+    if (S().wetter) return S().wetter; // Der erste Eindruck gehört der Sonne; Regen kommt mit dem wechselnden Wetter
     const slot = Math.floor(now() / 480000), r = rng(slot * 7 + 3)();   // alle 8 Minuten neu, für alle gleich
     if (winter()) return r < 0.3 ? 'snow' : r < 0.62 ? 'rain' : 'clear';
     if (month() >= 5 && month() <= 7) return r < 0.12 ? 'rain' : 'clear';
