@@ -112,3 +112,8 @@
 - Nach drei Fehlschlägen ist ein Schritt überspringbar; Nachlesen im Konsolenmenü.
 - Lösungsbuch entsteht aus den Daten: `tools/aeru/chronik.mjs` → `tools/aeru/anleitung.py`.
 - Test: `play.cjs sonnhof chronik <reich> [von] [bis]` (Testspieler `tests/chronikbot.js`), in Stücken zu etwa sechs Schritten.
+
+## Januar 2027: richtiges Fliegen
+- `js/fliegen.js` (`G.flieg`): freier Flug in allen Heimatwelten und Leveln ohne `L.tauch`. Im Gleiten Springen halten (`h.fliegt`), Vorrat sind die Federn (`h.kraft`, 4 s je Feder). Rubinkreuze (Himmelsbahn, `pr.x 'hbahn'`) zählen nicht zu den Edelstein-Summen.
+- `js/flugziele.js`: Kristallbögen, Truhen, Flieger, Riesenkristalle, je Reich eigene Farben und Piloten (`SKIN`), Plätze deterministisch aus `L.seed`. `js/flight.js`: sechs Zielsätze, Zeitrennen mit Medaillen (`pr.bz`).
+- Test: `play.cjs sonnhof flug <gebiet> …` (Testflieger `tests/flugbot.js`), für Flugprüfungen und Welten.
