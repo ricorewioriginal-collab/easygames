@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "d0da8288c1bb",
- "generated": "2027-01-02T06:04:34+00:00",
+ "version": "bb503c66e79b",
+ "generated": "2027-01-02T06:08:38+00:00",
  "commit": null,
  "pinned": false,
  "entry": "index.html",
@@ -4514,8 +4514,8 @@
   },
   {
    "p": "anmacha-gold-reels/index.html",
-   "s": 6547,
-   "h": "b6b93ae426d7eedb26e1df34b2b01898a2a139fe8cab326d03a1284cfb89a4fa"
+   "s": 6583,
+   "h": "793bd94016db5e0fc47aedcd5339182e69d544ae32aa459459c34adbd8442349"
   },
   {
    "p": "anmacha-gold-reels/levels.js",
@@ -4529,8 +4529,8 @@
   },
   {
    "p": "anmacha-gold-reels/machines.js",
-   "s": 22346,
-   "h": "0500762ea8927da3b5cd117c94cfcf34ef5807d7c7fafb438d7cc21a41b11324"
+   "s": 22367,
+   "h": "7dd7014a2ef1c535143e04790768538c65c5d7063ce4acad857b9a2943d2086b"
   },
   {
    "p": "anmacha-gold-reels/manifest.webmanifest",
@@ -4554,8 +4554,8 @@
   },
   {
    "p": "anmacha-gold-reels/slot3d.js",
-   "s": 64916,
-   "h": "9c2655702a213bc838c2bfd445188eb608a19af89333870573958ebbc018bc0d"
+   "s": 66157,
+   "h": "bfa3c49944e8ac163c13a73addab8a43754ca6b3e159cd2848dd7e33d644727f"
   },
   {
    "p": "anmacha-gold-reels/sw.js",
@@ -4564,8 +4564,13 @@
   },
   {
    "p": "anmacha-gold-reels/symbols.js",
-   "s": 34458,
-   "h": "1e14645203e58d9788c0306e9dbdfa3b131e3704b7a8a32a9b79d7d441dae633"
+   "s": 34762,
+   "h": "bb00ebf5668d56751a17e438bbcc0947418d71ac5361ab622f437eaf40ee3a35"
+  },
+  {
+   "p": "anmacha-gold-reels/symbols2.js",
+   "s": 26834,
+   "h": "cf3ab5c00bf581572235d3231e5a3324993e91a66d2cb9b8bd9707b2f324d615"
   },
   {
    "p": "anmacha-gold-reels/tables.js",
@@ -27894,8 +27899,8 @@
   },
   {
    "p": "guides/anmacha-gold-reels.json",
-   "s": 15702,
-   "h": "c6d2c6a766568dec46c0c0b058653083b2b513cc0361d714a4fa49dec2f9db62"
+   "s": 15703,
+   "h": "9086ff5f16006a7593021a944e421a6ab7f51e048530fab0fb22f888f53e9aca"
   },
   {
    "p": "guides/anmacha-hoererwahl.json",
@@ -47330,7 +47335,7 @@
   {
    "p": "sync/catalog.json",
    "s": 245366,
-   "h": "8ddbc713463b3040904c39b2215bb99ed56270ebd5410fdb2bbfc789323776b1"
+   "h": "671fcd4662d95ff3261a3c92891fc6155c4f203f9ad3e3080406aa83e99007c6"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",

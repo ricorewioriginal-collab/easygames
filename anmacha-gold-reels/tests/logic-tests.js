@@ -244,7 +244,7 @@ function sim(c, n, scaleOverride) {
 }
 L.setRandom(L.seeded(20261016));
 if (CAL) {
-  const N = +(process.env.N || 3e6), TARGET = 0.935;   // + ca. 3 % aus dem Mystery-Jackpot (app.js)
+  const N = +(process.env.N || 3e6), TARGET = 0.955;   // + ca. 1,5 % aus dem Mystery-Jackpot (app.js) → rund 97 %
   const only = process.argv.slice(2).filter(a => !a.startsWith('--'));
   for (const c of MACHINES.filter(c => !only.length || only.includes(c.id))) {
     const s = sim(c, N, 1); const A = s.rtp - s.hw;

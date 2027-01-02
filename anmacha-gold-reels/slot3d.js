@@ -396,7 +396,7 @@
       if (st.expand) st.expand.reels.forEach(r => { for (let y = 0; y < m.rows; y++) cells.push([r, y]); });
       if (st.lucky && st.lucky.drops) st.lucky.drops.forEach(d => cells.push([d[0], d[1]]));
       if (!st.win) { if (st.mode === 'free') await wait(250 * this.speed); return; }
-      cells.forEach(c => this.flash(c[0], c[1])); this.dim(cells);
+      cells.forEach(c => this.flash(c[0], c[1])); this.dim(cells); this.popWins(st.grid, cells, st);
       this.drawLines(all);
       sound.play(st.win >= this.bet * 5 ? 'big' : 'win');
       const from = this.winSum; this.winSum += st.win;
@@ -415,7 +415,17 @@
       this.party = false;
     }
     flash(r, y) { const f = this.frame(r, y); f.visible = true; f.userData.t = this.t; f.userData.until = 0; Gfx.kick(); }
-    clearFlash() { this.frames.forEach(f => { f.visible = false; }); this.dims.forEach(d => { d.visible = false; }); this.drawMarks(); }
+    // Gewinnsymbole springen hervor: leuchtende Fassung über dem Feld, pulsiert bis zum Abräumen
+    popWins(grid, cells, st) {
+      if (!grid || !this.locks) return; const m = this.m, skip = new Set([...(st && st.expandReels || []), ...(st && st.expand ? st.expand.reels : [])]);
+      for (const [r, y] of cells) {
+        if (skip.has(r)) continue;
+        const v = grid[r] && grid[r][y], lk = this.lock(r, y); if (v == null || v < 0 || v === m.coin || !lk || lk.visible) continue;
+        lk.material.map = this.lockTex(this.key(v, null, true)); lk.material.needsUpdate = true; lk.visible = true; lk.userData.win = this.t; lk.scale.setScalar(1.18); lk.userData.pop = null;
+      }
+      Gfx.kick();
+    }
+    clearFlash() { if (this.locks) this.locks.forEach(l => { if (l.userData.win != null) { l.visible = false; l.userData.win = null; l.scale.setScalar(1); l.rotation.z = 0; } }); this.frames.forEach(f => { f.visible = false; }); this.dims.forEach(d => { d.visible = false; }); this.drawMarks(); }
     // alle Felder außer den Gewinnfeldern abdunkeln
     dim(cells) { const on = new Set(cells.map(c => c[0] * this.m.rows + c[1])); this.dims.forEach((d, i) => { d.visible = !on.has(i); }); Gfx.kick(); }
     drawLines(wins) {
@@ -438,7 +448,7 @@
     startWinCycle(st) {
       if (!st || !st.wins.length || this.auto) return;
       let i = 0; const list = st.wins;
-      const show = () => { if (this.busy || this.dead) return this.clearWinShow(); this.clearFlash(); const w = list[i % list.length]; w.cells.forEach(c => this.flash(c[0], c[1])); this.dim(w.cells); this.drawLines([w]); i++; };
+      const show = () => { if (this.busy || this.dead) return this.clearWinShow(); this.clearFlash(); const w = list[i % list.length]; w.cells.forEach(c => this.flash(c[0], c[1])); this.dim(w.cells); this.popWins(st.grid, w.cells, st); this.drawLines([w]); i++; };
       if (list.length > 1) { show(); this.winCycle = setInterval(show, 1300); }
     }
 
@@ -828,6 +838,7 @@
           for (let i = 0; i < this.bulbN; i++) this.bulbs.setColorAt(i, (i + step) % 3 === 0 ? b : (i + step) % 3 === 1 ? a : o); this.bulbs.instanceColor.needsUpdate = true; }
       }
       if (this.frames) for (const f of this.frames) if (f.visible) { if (f.userData.until && t > f.userData.until) { f.visible = false; f.userData.until = 0; continue; } if (f.userData.until) busy = true; const k = 0.5 + 0.5 * Math.sin((t - (f.userData.t || 0)) * 9); f.material.opacity = 0.55 + 0.45 * k; f.scale.setScalar(1 + 0.03 * k); }
+      if (this.locks) for (const l of this.locks) if (l.visible && l.userData.win != null) { const k = t - l.userData.win; l.scale.setScalar(1.06 + 0.07 * Math.abs(Math.sin(k * 5.5)) + Math.max(0, 0.2 - k) * 0.6); l.rotation.z = Math.sin(k * 11) * 0.035 * Math.max(0, 1 - k * 0.8); busy = true; }
       if (this.locks) for (const l of this.locks) if (l.visible && l.userData.pop != null) { const k = Math.min(1, (t - l.userData.pop) * 4); l.scale.setScalar(1.3 - 0.3 * k); if (k >= 1) l.userData.pop = null; else busy = true; }
       if (this.view && this.rect) { const v = this.view; this.applyView(); if (t - v.t0 < v.dur) busy = true; }
       if (this.wins) for (const w of this.wins) if (w.pop != null) { const k = Math.min(1, (t - w.pop) / 0.7); w.grp.scale.setScalar(Math.max(0.01, easeBack(k))); if (k >= 1) w.pop = null; else busy = true; }
