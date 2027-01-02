@@ -1,11 +1,13 @@
 'use strict';
-/* AnMaCha Casino – Spielautomat in 3D: Walzen sind echte Zylinder, deren Bildstreifen vor jedem Dreh neu bemalt wird. */
+/* Casino – Spielautomat in 3D: Walzen sind echte Zylinder, deren Bildstreifen vor jedem Dreh neu bemalt wird. */
 (function (G) {
   const THREE = G.THREE, Gfx = G.CasinoGfx, S = G.CasinoSymbols, L = G.CasinoLogic, C = G.CasinoCore;
   const { el, fmt, wallet, sound, wait } = C;
-  const CELL = 128, K = 16, DA = Math.PI * 2 / K, RAD = K / (Math.PI * 2), REEL_W = 1, GAP = 0.07;
+  const CELL = 200, K = 16, DA = Math.PI * 2 / K, RAD = K / (Math.PI * 2), REEL_W = 1, GAP = 0.07;
   const BETS = [10, 20, 40, 50, 100, 200, 400, 500, 1000, 2000, 4000, 5000, 10000];
   const C1 = 1.15;                                         // Rückfedern beim Stoppen
+  // Linienfarben: Marken links/rechts und Gewinnlinien in derselben Farbe
+  const LINE_COL = Array.from({ length: 40 }, (_, i) => `hsl(${Math.round((i * 137.5 + 48) % 360)},95%,${i % 2 ? 58 : 50}%)`);
   const easeBack = v => 1 + (C1 + 1) * Math.pow(v - 1, 3) + C1 * Math.pow(v - 1, 2);
 
   // ---------- eine Walze ----------
@@ -22,7 +24,7 @@
         if (i < seg) { const a = i * 2, b = a + 1, c = a + 2, d = a + 3; idx.push(a, b, d, a, d, c); }
       }
       geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx);
-      this.mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: this.tex }));
+      this.mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: this.tex, clippingPlanes: parent ? null : slot.clip }));
       this.mesh.position.set(slot.reelX(r), 0, -RAD); this.mesh.rotation.x = this.phi;
       (parent || slot.group).add(this.mesh);
     }
@@ -59,6 +61,32 @@
     }
   }
 
+  // Goldrahmen: Fase, Lichtkante, Zierleiste, Edelsteine in den Ecken; Mitte durchsichtig
+  function frameArt(rw, wh, fw, th) {
+    const k = 170, W = Math.round((rw + 2 * fw) * k), H = Math.round((wh + 2 * fw) * k), f = Math.round(fw * k), c = Gfx.canvas(W, H), g = c.getContext('2d');
+    const gold = (a, b, v) => S.lg(g, v ? 0 : a, v ? a : 0, v ? 0 : b, v ? b : 0, '#5a3200', '#ffe9a0', '#d99a12', '#fff6c8', '#8a5200', '#3a1e00');
+    S.rr(g, 0, 0, W, H, f * 0.9); g.fillStyle = gold(0, H, true); g.fill();
+    S.rr(g, 3, 3, W - 6, H - 6, f * 0.85); g.lineWidth = 4; g.strokeStyle = 'rgba(255,255,255,.55)'; g.stroke();
+    // Zierleiste in Themenfarbe
+    S.rr(g, f * 0.28, f * 0.28, W - f * 0.56, H - f * 0.56, f * 0.55); g.lineWidth = f * 0.2; g.strokeStyle = S.lg(g, 0, 0, 0, H, S.shade(th.b, -0.3), th.b, S.shade(th.b, -0.5)); g.stroke();
+    g.lineWidth = 2; g.strokeStyle = 'rgba(255,240,200,.6)'; g.stroke();
+    // Perlen entlang der Leiste
+    const step = f * 0.9;
+    for (let x = f; x < W - f; x += step) [f * 0.28, H - f * 0.28].forEach(y => { g.fillStyle = S.rg(g, x - 2, y - 2, 1, f * 0.09, '#ffffff', '#ffd24a', '#7a4500'); g.beginPath(); g.arc(x, y, f * 0.07, 0, 7); g.fill(); });
+    // Fenster ausschneiden, innere dunkle Kante
+    g.save(); g.globalCompositeOperation = 'destination-out'; g.fillRect(f, f, W - 2 * f, H - 2 * f); g.restore();
+    g.lineWidth = 6; g.strokeStyle = '#1a0c00'; g.strokeRect(f - 3, f - 3, W - 2 * f + 6, H - 2 * f + 6);
+    g.lineWidth = 2; g.strokeStyle = 'rgba(255,240,190,.9)'; g.strokeRect(f - 7, f - 7, W - 2 * f + 14, H - 2 * f + 14);
+    // Edelsteine in den Ecken
+    [[f * 0.5, f * 0.5], [W - f * 0.5, f * 0.5], [f * 0.5, H - f * 0.5], [W - f * 0.5, H - f * 0.5]].forEach(([x, y]) => {
+      g.save(); g.translate(x, y); g.rotate(Math.PI / 4); const r = f * 0.34;
+      g.fillStyle = S.gold(g, -r, r); g.fillRect(-r * 1.25, -r * 1.25, r * 2.5, r * 2.5);
+      g.fillStyle = S.lg(g, -r, -r, r, r, '#ffffff', th.b, S.shade(th.b, -0.6)); g.fillRect(-r, -r, r * 2, r * 2); g.lineWidth = 2; g.strokeStyle = '#fff'; g.strokeRect(-r, -r, r * 2, r * 2);
+      g.fillStyle = 'rgba(255,255,255,.7)'; g.fillRect(-r * 0.7, -r * 0.7, r * 0.6, r * 0.35); g.restore();
+    });
+    return c;
+  }
+
   // ---------- Automat ----------
   class SlotScreen {
     constructor(cfg, app) {
@@ -90,12 +118,11 @@
 
     async enter(hud) {
       const m = this.m;
-      // Logos/Bilder vorladen (nur für diesen Automaten)
-      const logos = m.symbols.map(s => s.art || '').filter(a => a.startsWith('logo:')).map(a => a.slice(5));
-      if (logos.length) await S.whenLogos(logos);
       if (this.dead) return;
       this.scene = new THREE.Scene(); this.camera = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.1, 100);
-      this.bg = Gfx.backdrop(this.scene, this.theme);
+      this.bg = Gfx.backdrop(this.scene, this.theme, { noPlane: true, dots: 40 });
+      // gemalter Themen-Hintergrund hinter den Walzen (2D, einmal gezeichnet)
+      const sbg = document.getElementById('sbg'); sbg.innerHTML = ''; sbg.appendChild(G.CasinoScenes.paint(this.cfg)); sbg.hidden = false; Gfx.renderer.setClearAlpha(0);
       Gfx.lights(this.scene, this.theme);
       this.group = new THREE.Group(); this.scene.add(this.group);
       this.buildCabinet();
@@ -114,14 +141,16 @@
       const rw = m.reels * REEL_W + (m.reels - 1) * GAP;
       const wh = 2 * RAD * Math.sin(m.rows * DA / 2);
       this.winH = wh; this.reelsW = rw;
+      // Walzen nur im Fenster zeigen (die Rundung oben und unten wird abgeschnitten)
+      this.clip = [new THREE.Plane(new THREE.Vector3(0, -1, 0), wh / 2 + 0.01), new THREE.Plane(new THREE.Vector3(0, 1, 0), wh / 2 + 0.01)];
       const fw = 0.22, mh = 1.05, bh = 0.55;
       this.cab = { w: rw + 2 * fw + 0.5, h: wh + 2 * fw + mh + bh, cy: (mh - bh) / 2, fw, mh, bh };
-      const metal = new THREE.MeshStandardMaterial({ color: new THREE.Color(th.a), metalness: 0.85, roughness: 0.28, emissive: new THREE.Color(th.a).multiplyScalar(0.12) });
+      const metal = new THREE.MeshStandardMaterial({ color: new THREE.Color(th.a).lerp(new THREE.Color('#2a1c08'), 0.45), metalness: 0.9, roughness: 0.3, emissive: new THREE.Color(th.a).multiplyScalar(0.06) });
       const dark = new THREE.MeshStandardMaterial({ color: 0x0a0814, metalness: 0.3, roughness: 0.6 });
       this.mats = { metal, dark };
       const box = (w, h, d, x, y, z, mat) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); b.position.set(x, y, z); grp.add(b); return b; };
       // Rückwand hinter den Walzen
-      const back = new THREE.Mesh(new THREE.PlaneGeometry(rw + 0.6, wh + 0.6), new THREE.MeshBasicMaterial({ color: new THREE.Color(th.tile[1]) })); back.position.z = -RAD * 1.6; grp.add(back);
+      const back = new THREE.Mesh(new THREE.PlaneGeometry(rw, wh), new THREE.MeshBasicMaterial({ color: new THREE.Color(th.tile[1]) })); back.position.z = -RAD * 1.6; grp.add(back);
       // Rahmen
       box(rw + 2 * fw, fw, 0.36, 0, wh / 2 + fw / 2, 0.08, metal); box(rw + 2 * fw, fw, 0.36, 0, -wh / 2 - fw / 2, 0.08, metal);
       box(fw, wh + 2 * fw, 0.36, -rw / 2 - fw / 2, 0, 0.08, metal); box(fw, wh + 2 * fw, 0.36, rw / 2 + fw / 2, 0, 0.08, metal);
@@ -144,7 +173,7 @@
       // Unterteil
       const bc = Gfx.canvas(1024, 128), bg = bc.getContext('2d');
       bg.fillStyle = S.lg(bg, 0, 0, 0, 128, '#1b1430', '#07050f'); bg.fillRect(0, 0, 1024, 128);
-      S.text(bg, 'ANMACHA CASINO', 512, 68, 54, S.gold(bg, 30, 100), '#1a0d00', 6);
+      S.text(bg, G.CasinoBrand.full, 512, 68, 54, S.gold(bg, 30, 100), '#1a0d00', 6);
       bg.fillStyle = th.b; bg.fillRect(0, 0, 1024, 6);
       const bottom = new THREE.Mesh(new THREE.PlaneGeometry(rw + 2 * fw, bh), new THREE.MeshBasicMaterial({ map: Gfx.canvasTex(bc) }));
       bottom.position.set(0, -wh / 2 - fw - bh / 2, 0.16); grp.add(bottom);
@@ -157,13 +186,22 @@
       q2.addColorStop(0, 'rgba(255,255,255,0)'); q2.addColorStop(0.42, 'rgba(255,255,255,0)'); q2.addColorStop(0.5, 'rgba(255,255,255,.10)'); q2.addColorStop(0.6, 'rgba(255,255,255,0)'); gg.fillStyle = q2; gg.fillRect(0, 0, 256, 256);
       const glass = new THREE.Mesh(new THREE.PlaneGeometry(rw, wh), new THREE.MeshBasicMaterial({ map: Gfx.canvasTex(gc, { noMip: true }), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
       glass.position.z = 0.04; grp.add(glass);
-      // Gewinnrahmen und Hold-&-Win-Münzen (Pool)
-      this.frames = []; this.locks = [];
+      // plastischer Goldrahmen als Bild vor den Walzen (ersetzt die flachen Rahmenleisten)
+      grp.children.forEach(o => { if (o.material === metal) o.visible = false; });
+      const fr = new THREE.Mesh(new THREE.PlaneGeometry(rw + 2 * fw, wh + 2 * fw), new THREE.MeshBasicMaterial({ map: Gfx.canvasTex(frameArt(rw, wh, fw, th)), transparent: true, depthWrite: false }));
+      fr.position.z = 0.26; grp.add(fr);
+      // Spielhallen-Ansicht: Walzen füllen den Bildschirm, Titel und Leuchten kommen aus der HTML-Oberfläche
+      mq.visible = false; bottom.visible = false; bm.visible = false; this.leds.forEach(l => { l.visible = false; });
+      grp.children.forEach(o => { if (o.geometry && o.geometry.type === 'BoxGeometry' && o.position.y > wh / 2 + fw) o.visible = false; });
+      // Gewinnrahmen, Abdunkeln und Hold-&-Win-Münzen (Pool)
+      this.frames = []; this.locks = []; this.dims = [];
+      const dimMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.6, depthWrite: false });
       for (let r = 0; r < m.reels; r++) for (let y = 0; y < m.rows; y++) {
         const f = new THREE.Mesh(new THREE.PlaneGeometry(REEL_W * 1.02, 1.02), new THREE.MeshBasicMaterial({ map: Gfx.frameTex(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
         const lk = new THREE.Mesh(new THREE.PlaneGeometry(REEL_W * 0.98, 0.98), new THREE.MeshBasicMaterial({ transparent: true }));
-        const p = this.cellPos(r, y); [f, lk].forEach((o, i) => { o.position.set(p.x, p.y, p.z + 0.02 + i * 0.005); o.rotation.x = p.rx; o.visible = false; grp.add(o); });
-        this.frames.push(f); this.locks.push(lk);
+        const dm = new THREE.Mesh(new THREE.PlaneGeometry(REEL_W, 1.0), dimMat);
+        const p = this.cellPos(r, y); [dm, f, lk].forEach((o, i) => { o.position.set(p.x, p.y, p.z + 0.015 + i * 0.005); o.rotation.x = p.rx; o.visible = false; grp.add(o); });
+        this.frames.push(f); this.locks.push(lk); this.dims.push(dm);
       }
     }
     cellPos(r, y) { const th = ((this.m.rows - 1) / 2 - y) * DA; return { x: this.reelX(r), y: RAD * Math.sin(th), z: RAD * Math.cos(th) - RAD, rx: -th }; }
@@ -172,7 +210,10 @@
     lockTex(key) { let t = this.texCache.get(key); if (!t) { t = Gfx.canvasTex(this.tileFor(key)); this.texCache.set(key, t); } return t; }
 
     drawMarquee(sub) {
-      this.mqSub = sub; if (!sub && this.app.mystery) sub = 'MYSTERY JACKPOT ' + fmt(this.app.mystery());
+      this.mqSub = sub;
+      if (this.titleEl) { this.titleEl.querySelector('b').textContent = sub || this.cfg.title; this.titleEl.classList.toggle('feat', !!sub); this.titleEl.querySelector('small').textContent = sub ? '' : (this.app.mystery ? '💎 MYSTERY JACKPOT ' + fmt(this.app.mystery()) : ''); }
+      const ttl = document.getElementById('ttl'); if (ttl) ttl.textContent = sub || this.cfg.title;
+      if (!sub && this.app.mystery) sub = 'MYSTERY JACKPOT ' + fmt(this.app.mystery());
       const c = this.marqueeCanvas, g = c.getContext('2d'), th = this.theme;
       g.fillStyle = S.lg(g, 0, 0, 0, 256, th.tile[0], '#05030b'); g.fillRect(0, 0, 1024, 256);
       g.globalAlpha = 0.35; g.fillStyle = S.rg(g, 512, 128, 20, 520, th.b, 'rgba(0,0,0,0)'); g.fillRect(0, 0, 1024, 256); g.globalAlpha = 1;
@@ -188,10 +229,13 @@
       hud.innerHTML = '';
       const jp = m.holdwin ? el('div', 'jackbar') : null;
       if (jp) { hud.appendChild(jp); this.jackbar = jp; }
+      this.marks = el('canvas', 'marks'); hud.appendChild(this.marks);
+      this.titleEl = el('div', 'stitle', '<b></b><small></small><div class="ptop"></div>'); hud.appendChild(this.titleEl);
       this.banner = el('div', 'banner'); this.banner.hidden = true; hud.appendChild(this.banner);
       const bar = el('div', 'slotbar glass');
       bar.innerHTML = `
         <div class="r1"><button class="ib" data-nav data-act="info" aria-label="Gewinntabelle">ℹ️</button>
+        <div class="val balbox"><small>GUTHABEN</small><b class="cash"></b></div>
         <div class="betbox"><button class="ib sm" data-nav data-act="down" aria-label="Einsatz verringern">−</button>
           <div class="val"><small>EINSATZ</small><b class="bet"></b></div>
           <button class="ib sm" data-nav data-act="up" aria-label="Einsatz erhöhen">+</button></div></div>
@@ -215,11 +259,12 @@
       ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => sp.addEventListener(ev, () => { if (hold > 0) clearTimeout(hold); }));
       sp.addEventListener('click', e => { if (hold === -1) { hold = 0; e.stopImmediatePropagation(); } }, true);
       this.fx = document.getElementById('fx'); this.fxg = this.fx.getContext('2d');
-      this.refreshHud(); this.setWin(0);
+      const cash = this.q('.cash'), showCash = () => { if (!this.dead) cash.textContent = fmt(wallet.shown); }; showCash(); this.offCash = wallet.on(showCash);
+      this.refreshHud(); this.setWin(0); this.drawMarquee(this.mqSub || '');
     }
     refreshHud() {
       const q = this.q; if (!q) return;
-      q('.bet').textContent = fmt(this.bet);
+      q('.bet').textContent = fmt(this.bet); this.drawTop();
       const lock = this.busy || this.free;
       q('[data-act=down]').disabled = lock || this.betI === 0; q('[data-act=up]').disabled = lock || this.betI === this.bets.length - 1; q('[data-act=max]').disabled = lock;
       q('[data-act=auto]').classList.toggle('on', this.auto); q('[data-act=turbo]').classList.toggle('on', !!C.data.turbo);
@@ -279,7 +324,7 @@
       for (const st of steps) {
         if (this.dead) return;
         if (st.type === 'spin' || st.type === 'respin') {
-          if (st.mode === 'free') { this.setBanner(`${this.freeName} <b>${st.freeNo}</b> / ${st.freeNo + st.freeLeft}` + (st.mult > 1 ? ` · ×${st.mult}` : '') + (this.upLevel ? ' · ⬆ ' + this.upLabel : '')); this.drawMarquee(`${this.freeName} ${st.freeNo} / ${st.freeNo + st.freeLeft}`); }
+          if (st.mode === 'free') { this.setBanner(`${this.freeName} <b>${st.freeNo}</b> / ${st.freeNo + st.freeLeft}` + (st.mult > 1 ? ` · ×${st.mult}` : '') + (this.upLevel ? ' · ⬆ ' + this.upLabel : '')); this.drawMarquee(`${this.freeName === 'FREISPIEL' ? 'Freispiel' : 'Sonderspiel'} ${st.freeNo} von ${st.freeNo + st.freeLeft}`); }
           if (st.type === 'respin') this.setBanner('RESPIN – Wild bleibt stehen');
           if (st.lucky) { await this.animSpin(st, { keys: st.lucky.pre.map((col, r) => col.map((v, y) => this.key(v, st.vals && st.vals[r][y]))) }); await this.playLucky(st); }
           else await this.animSpin(st);
@@ -351,7 +396,7 @@
       if (st.expand) st.expand.reels.forEach(r => { for (let y = 0; y < m.rows; y++) cells.push([r, y]); });
       if (st.lucky && st.lucky.drops) st.lucky.drops.forEach(d => cells.push([d[0], d[1]]));
       if (!st.win) { if (st.mode === 'free') await wait(250 * this.speed); return; }
-      cells.forEach(c => this.flash(c[0], c[1]));
+      cells.forEach(c => this.flash(c[0], c[1])); this.dim(cells);
       this.drawLines(all);
       sound.play(st.win >= this.bet * 5 ? 'big' : 'win');
       const from = this.winSum; this.winSum += st.win;
@@ -370,19 +415,22 @@
       this.party = false;
     }
     flash(r, y) { const f = this.frame(r, y); f.visible = true; f.userData.t = this.t; f.userData.until = 0; Gfx.kick(); }
-    clearFlash() { this.frames.forEach(f => { f.visible = false; }); }
+    clearFlash() { this.frames.forEach(f => { f.visible = false; }); this.dims.forEach(d => { d.visible = false; }); this.drawMarks(); }
+    // alle Felder außer den Gewinnfeldern abdunkeln
+    dim(cells) { const on = new Set(cells.map(c => c[0] * this.m.rows + c[1])); this.dims.forEach((d, i) => { d.visible = !on.has(i); }); Gfx.kick(); }
     drawLines(wins) {
       const c = this.fx, g = this.fxg, dpr = Math.min(2, devicePixelRatio || 1);
       if (c.width !== Math.round(innerWidth * dpr)) { c.width = Math.round(innerWidth * dpr); c.height = Math.round(innerHeight * dpr); }
       g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, innerWidth, innerHeight);
       if (!this.m.lines) return;
-      const cols = [this.theme.a, this.theme.b, this.theme.c, '#ffffff'];
-      wins.forEach((w, i) => {
-        if (w.line < 0) return; const ln = this.m.lines[w.line];
+      wins.forEach(w => {
+        if (w.line < 0) return; const ln = this.m.lines[w.line], col = LINE_COL[w.line % LINE_COL.length];
         g.beginPath();
-        ln.forEach((y, r) => { const p = this.cellPos(r, y), s = Gfx.project(this.camera, p.x, p.y, p.z + 0.1); if (r === 0) { const s0 = Gfx.project(this.camera, p.x - 0.62, p.y, p.z + 0.1); g.moveTo(s0.x, s0.y); } g.lineTo(s.x, s.y); if (r === ln.length - 1) { const s1 = Gfx.project(this.camera, p.x + 0.62, p.y, p.z + 0.1); g.lineTo(s1.x, s1.y); } });
-        g.lineJoin = 'round'; g.lineCap = 'round'; g.strokeStyle = 'rgba(0,0,0,.55)'; g.lineWidth = 9; g.stroke(); g.strokeStyle = cols[i % cols.length]; g.lineWidth = 4.5; g.stroke();
+        ln.forEach((y, r) => { const p = this.cellPos(r, y), s = Gfx.project(this.camera, p.x, p.y, p.z + 0.1); if (r === 0) { const s0 = Gfx.project(this.camera, p.x - 0.84, p.y, p.z + 0.1); g.moveTo(s0.x, s0.y); } g.lineTo(s.x, s.y); if (r === ln.length - 1) { const s1 = Gfx.project(this.camera, p.x + 0.84, p.y, p.z + 0.1); g.lineTo(s1.x, s1.y); } });
+        g.lineJoin = 'round'; g.lineCap = 'round'; g.strokeStyle = 'rgba(0,0,0,.6)'; g.lineWidth = 10; g.stroke(); g.save(); g.shadowColor = col; g.shadowBlur = 14; g.strokeStyle = col; g.lineWidth = 5; g.stroke(); g.restore();
+        g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 1.5; g.stroke();
       });
+      this.drawMarks(wins.filter(w => w.line >= 0).map(w => w.line));
       c.hidden = false;
     }
     clearLines() { if (this.fxg) this.fxg.clearRect(0, 0, this.fx.width, this.fx.height); }
@@ -390,7 +438,7 @@
     startWinCycle(st) {
       if (!st || !st.wins.length || this.auto) return;
       let i = 0; const list = st.wins;
-      const show = () => { if (this.busy || this.dead) return this.clearWinShow(); this.clearFlash(); const w = list[i % list.length]; w.cells.forEach(c => this.flash(c[0], c[1])); this.drawLines([w]); i++; };
+      const show = () => { if (this.busy || this.dead) return this.clearWinShow(); this.clearFlash(); const w = list[i % list.length]; w.cells.forEach(c => this.flash(c[0], c[1])); this.dim(w.cells); this.drawLines([w]); i++; };
       if (list.length > 1) { show(); this.winCycle = setInterval(show, 1300); }
     }
 
@@ -431,6 +479,7 @@
 
     // ---------- Freispiele ----------
     async freeStart(st) {
+      if (this.app.xp) this.app.xp(30);
       this.free = true; this.refreshHud(); sound.play('feature'); this.upLevel = 0; this.upLabel = ''; this.freeName = st.title ? 'SONDERSPIEL' : 'FREISPIEL';
       const sp = st.special != null ? this.m.symbols[st.special] : null;
       const FF = { upgrade: 'Jeder Freispiel mit Wild wertet die niedrigsten Symbole auf und bringt +1 Freispiel', sticky: 'Wilds bleiben bis zum Ende kleben', multUp: 'Der Multiplikator steigt nach jedem Gewinn – bis ×' + (this.m.ff && this.m.ff.max),
@@ -468,6 +517,7 @@
 
     // ---------- Bonusspiele (Schatzwahl, Bonusrad) ----------
     async playBonus(st) {
+      if (this.app.xp) this.app.xp(20);
       this.free = true; this.refreshHud(); sound.play('feature');
       this.drawMarquee(st.type === 'wheel' ? 'BONUSRAD' : 'BONUS');
       const cells = []; this.cur.grid.forEach((col, r) => col.forEach((v, y) => { if (v === this.m.bon) cells.push([r, y]); }));
@@ -539,6 +589,7 @@
       this.wins = []; this.frames.length = n; this.locks.length = n;
     }
     async playHoldWin(st) {
+      if (this.app.xp) this.app.xp(20);
       const m = this.m, hw = m.holdwin, bet = this.bet, W = st.windows || 1, nug = W > 1;
       const name = nug ? 'NUGGET-FEATURE' : 'HOLD &amp; WIN';
       this.free = true; this.refreshHud(); this.drawMarquee(nug ? 'NUGGET-FEATURE' : 'HOLD & WIN');
@@ -608,6 +659,7 @@
     }
 
     async celebrate(win, x) {
+      if (this.app.xp && x >= 15) this.app.xp(Math.min(60, Math.round(x)));
       sound.play('big'); this.party = true; this.shower.start(Math.min(1, x / 60), new THREE.Vector3(0, -this.winH / 2, 1));
       await this.app.bigWin('BIG WIN', win, this.theme, { tiers: [{ v: 40 * this.bet, t: 'MEGA WIN' }, { v: 100 * this.bet, t: 'EPIC WIN' }] });
       this.shower.stop(); this.party = false;
@@ -689,19 +741,69 @@
       { cls: 'wide', onOpen: box => box.querySelectorAll('canvas[data-art]').forEach(c => { const g = c.getContext('2d'); g.scale(64 / 200, 64 / 200); S.drawArt(g, c.dataset.art); }) });
     }
 
+    // Oberbildschirm im Hochformat: die höchsten Gewinne für den aktuellen Einsatz
+    drawTop() {
+      const box = this.titleEl && this.titleEl.querySelector('.ptop'); if (!box) return;
+      const m = this.m, u = this.bet / m.unit * m.scale;
+      if (this.topBet !== this.bet) {
+        this.topBet = this.bet;
+        const best = m.symbols.map((s, i) => ({ s, i, top: s.pay ? Math.max(...Object.keys(s.pay).map(Number)) : 0 })).filter(o => o.top && o.i !== m.scat).sort((a, b) => b.s.pay[b.top] - a.s.pay[a.top]).slice(0, 4);
+        box.innerHTML = best.map(o => `<div><canvas width="96" height="96" data-art="${o.s.art || o.s.id}"></canvas><b>${o.top}× ${fmt(Math.round(o.s.pay[o.top] * u))}</b></div>`).join('');
+        box.querySelectorAll('canvas').forEach(c => { const g = c.getContext('2d'); g.scale(96 / 200, 96 / 200); S.drawArt(g, c.dataset.art); });
+      }
+    }
+    // nummerierte Linienmarken links und rechts der Walzen (Spielhallen-Stil); aktive Linien leuchten
+    drawMarks(active) {
+      const cv = this.marks, ln = this.m.lines; if (!cv || !this.camera || !this.camDist) return;
+      const dpr = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight;
+      if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+      const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+      if (!ln) return;
+      const on = new Set(active || []), c = this.cab, rows = this.m.rows, last = this.m.reels - 1;
+      const side = (r, s) => {
+        const groups = Array.from({ length: rows }, () => []);
+        ln.forEach((l, i) => groups[l[r]].push(i));
+        const x = this.reelX(r) + s * (REEL_W / 2 + c.fw + 0.24);
+        groups.forEach((list, y) => {
+          const p = this.cellPos(r, y), a = Gfx.project(this.camera, x, p.y + 0.46, p.z), b = Gfx.project(this.camera, x, p.y - 0.46, p.z), edge = Gfx.project(this.camera, x - s * 0.2, p.y, p.z);
+          const cols = list.length > 7 ? 2 : 1, per = Math.ceil(list.length / cols), hgt = b.y - a.y, bh = Math.min(22, hgt / per - 2), bw = Math.min(30, Math.abs(a.x - edge.x) * 2 / cols - 2);
+          if (bh < 5 || bw < 8) return;
+          list.forEach((li, k) => {
+            const col = Math.floor(k / per), row = k % per, cx = a.x + s * (col - (cols - 1) / 2) * (bw + 2), cy = a.y + hgt / 2 + (row - (per - 1) / 2) * (bh + 2), lit = on.has(li);
+            g.save(); if (lit) { g.shadowColor = LINE_COL[li]; g.shadowBlur = 14; }
+            S.rr(g, cx - bw / 2, cy - bh / 2, bw, bh, Math.min(5, bh / 3)); g.fillStyle = lit ? '#fff' : LINE_COL[li]; g.fill(); g.restore();
+            g.lineWidth = 1.2; g.strokeStyle = 'rgba(0,0,0,.7)'; g.stroke();
+            g.fillStyle = lit ? '#000' : '#fff'; g.font = '900 ' + Math.round(bh * 0.7) + 'px ' + S.FONT; g.textAlign = 'center'; g.textBaseline = 'middle';
+            g.lineWidth = 2.5; g.strokeStyle = lit ? 'transparent' : 'rgba(0,0,0,.65)'; g.strokeText(li + 1, cx, cy + 0.5); g.fillText(li + 1, cx, cy + 0.5);
+          });
+        });
+      };
+      side(0, -1); side(last, 1);
+    }
+
     // ---------- Rahmen ----------
     resize() {
       if (!this.camera) return;
-      const top = (document.getElementById('top').getBoundingClientRect().bottom || 56) + (this.jackbar ? this.jackbar.offsetHeight + 4 : 0);
+      const c = this.cab, mw = this.m.lines ? (innerWidth < innerHeight ? 0.36 : 0.46) : 0.06, bw = this.reelsW + 2 * c.fw + 2 * mw, bh = this.winH + 2 * c.fw + 0.02;
+      const head = (document.getElementById('top').getBoundingClientRect().bottom || 56) + (this.jackbar ? this.jackbar.offsetHeight + 4 : 0);
       const bottom = innerHeight - (this.bar ? Math.min(this.bar.getBoundingClientRect().top, this.q('.winbox').getBoundingClientRect().top) : innerHeight - 120);
-      const rect = Gfx.freeRect(top + 2, bottom + 4, 4, 4);
-      // Walzen so groß wie möglich: Kopfschild und Fußleiste dürfen hinter die Leisten ragen, die Seitenlichter an den Rand
-      const c = this.cab, wide = rect.w > rect.h * 1.2, low = wide && rect.h < 480, up = low ? 0.4 : wide ? 1 : 0.85, dn = low ? 0.15 : wide ? 1 : 0.5;
-      const fh = this.winH + 2 * c.fw + up * c.mh + dn * c.bh, fcy = (up * c.mh - dn * c.bh) / 2;
+      // Hochformat: Titel-Tafel und Walzen gemeinsam mittig zwischen Kopf- und Geräteleiste
+      let top = head, bot = 0, T = this.titleEl;
+      if (T) {
+        T.style.top = head + 'px'; const th = T.getBoundingClientRect().height;
+        if (th > 0) {
+          const free = innerHeight - bottom - head, reelsH = Math.min(free - th, (innerWidth - 8) * bh / bw), gap = Math.max(0, (free - th - reelsH) / 3);
+          T.style.top = (head + gap) + 'px'; top = head + 2 * gap + th; bot = innerHeight - (top + reelsH) - 2;
+        }
+      }
+      const rect = Gfx.freeRect(top, Math.max(bot, bottom + 4), 4, 4);
+      // Walzen so groß wie möglich; links und rechts Platz für die Linienmarken
+      const wide = rect.w > rect.h * 1.2, low = wide && rect.h < 480;
       document.body.classList.toggle('slotwide', low);
-      this.rect = rect; this.baseBox = { x: 0, y: fcy, w: this.reelsW + 2 * c.fw + 0.04, h: fh };
+      this.rect = rect; this.baseBox = { x: 0, y: 0, w: bw, h: bh };
       this.applyView();
       if (this.fx) this.clearLines();
+      this.drawMarks();
     }
     // Kamera auf einen Ausschnitt richten; bei offenem Nugget-Feld mit weichem Übergang
     applyView() {
@@ -732,7 +834,8 @@
       return busy;
     }
     leave() {
-      this.dead = true; this.auto = false; document.body.classList.remove('slotwide'); this.clearWinShow(); sound.whirr(false);
+      this.dead = true; this.auto = false; document.body.classList.remove('slotwide');
+      const sbg = document.getElementById('sbg'); if (sbg) { sbg.hidden = true; sbg.innerHTML = ''; } if (Gfx.renderer) Gfx.renderer.setClearAlpha(1); if (this.offCash) this.offCash(); this.clearWinShow(); sound.whirr(false);
       if (this.fx) this.clearLines();
       if (this.scene) Gfx.dispose(this.scene);
       this.texCache.forEach(t => t.dispose()); this.texCache.clear(); this.tiles.clear();

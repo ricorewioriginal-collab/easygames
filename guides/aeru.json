@@ -4,7 +4,7 @@
   {
    "t": "Worum es geht",
    "p": [
-    "Morbel der Graumacher hat mit einem grauen Blitz alle Drachen der Sterneninseln in Kristall verwandelt, und seine Krümeldiebe stehlen die Dracheneier. Nur der kleinste Drache ist übrig: Aeru. Zusammen mit dem Glühwürmchen Funkel befreit er die Drachen, sammelt die verstreuten Edelsteine, holt die Eier zurück und besiegt Morbels Helfer.",
+    "Morbel der Graumacher hat mit einem grauen Blitz alle Drachen der Sterneninseln in Kristall verwandelt, und seine Krümeldiebe stehlen die Dracheneier. Nur der kleinste Drache ist übrig: Aeru. Zusammen mit dem Glutkolibri Funkel befreit er die Drachen, sammelt die verstreuten Edelsteine, holt die Eier zurück und besiegt Morbels Helfer.",
     "Das Spiel ist ein 3D-Plattformer in sieben Reichen: Sonnwiesen, Bernsteinhain, Wolkenzinnen, Menschenreich, Tiefenblau, Uhrwerkstadt und Leeres Blatt. Jedes Reich hat eine Heimatwelt mit Portalen, drei große Abenteuer-Gebiete, eine Flugprüfung und einen Bosskampf."
    ]
   },
@@ -106,6 +106,7 @@
    "t": "Echtzeit und Rundenkampf",
    "p": [
     "Alle Kämpfe laufen in Echtzeit direkt in der Welt, auch Duelle der Geschichte und Wächter. Dein Angriff und deine Magie bestimmen, wie schnell starke Gegner fallen, und deine Abwehr fängt immer wieder einen Treffer ganz ab. Wer lieber in Runden kämpft, stellt das im Menü unter System bei Kampfart um. Nur das Turnier um den Sternenpokal ist immer ein Rundenkampf.",
+    "Über Gegnern in deiner Nähe siehst du Name, Stufe, Leben, Haltung (Rauten) und Schwächen. Beide Kampfarten rechnen mit denselben Werten: Ein kleiner Gegner fällt nach etwa zwei Treffern, ein großer nach drei, und eine getroffene Schwäche zählt anderthalbfach. Ist die Haltung gebrochen, steht der Gegner kurz wehrlos da und steckt mehr ein. Wer im letzten Moment mit der Rolle ausweicht, trifft in der Zeitlupe härter.",
     "Im Rundenkampf zeigt die Leiste oben, wer als Nächstes zieht. Drück OK genau dann, wenn der Ring den Kreis trifft: So triffst du härter und wehrst besser ab."
    ],
    "list": [

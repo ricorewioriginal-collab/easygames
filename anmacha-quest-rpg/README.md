@@ -33,6 +33,7 @@ node anmacha-quest-rpg/tests/ausruestung.mjs # jedes Teil hat Gestalt und Wirkun
 node anmacha-quest-rpg/tests/raeume.mjs     # alle Räume lösbar
 node anmacha-quest-rpg/tests/welt.mjs       # Wege auf der Weltkarte
 node anmacha-quest-rpg/tests/balance.mjs    # Kämpfe von Stufe 1 bis zum Ende
+node anmacha-quest-rpg/tests/tempo.mjs       # Tempo-Regelung: flüssig, ohne unnötig grob zu werden
 ```
 
 `tests/bot.js` spielt die ganze Geschichte mit echten Eingaben im Browser durch, `tests/eingabe.py` prüft Tastatur, Controller und Touch,

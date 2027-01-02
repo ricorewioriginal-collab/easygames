@@ -1,5 +1,5 @@
 'use strict';
-/* AnMaCha Casino – gemeinsame 3D-Technik (three.js r128): ein Renderer für alle Szenen, sparsame Bildrate,
+/* Casino – gemeinsame 3D-Technik (three.js r128): ein Renderer für alle Szenen, sparsame Bildrate,
    Kamera-Einpassung in den freien Bildschirmbereich, Hintergründe, Münzregen, Aufräumen. */
 (function (G) {
   const THREE = G.THREE;
@@ -13,8 +13,9 @@
   Gfx.init = canvas => {
     try {
       const dpr = Math.min(G.devicePixelRatio || 1, 2);
-      renderer = new THREE.WebGLRenderer({ canvas, antialias: dpr < 1.5, alpha: false, powerPreference: 'high-performance' });
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: dpr < 1.5, alpha: true, powerPreference: 'high-performance' });
       renderer.setClearColor(0x07060f, 1);
+      renderer.localClippingEnabled = true;
       Gfx.ok = true;
     } catch (e) { Gfx.ok = false; return false; }
     Gfx.renderer = renderer; Gfx.resize();
@@ -73,7 +74,7 @@
     g.globalAlpha = 0.18; for (let i = 0; i < 9; i++) { g.strokeStyle = i % 2 ? theme.a : theme.b; g.lineWidth = 3; g.beginPath(); g.arc(256, 600, 260 + i * 40, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); }
     const tex = Gfx.canvasTex(c, { noMip: true });
     const plane = new THREE.Mesh(new THREE.PlaneGeometry(80, 50), new THREE.MeshBasicMaterial({ map: tex, depthWrite: false }));
-    plane.position.z = opt.z || -14; scene.add(plane);
+    plane.position.z = opt.z || -14; if (!opt.noPlane) scene.add(plane);
     // Lichtpunkte
     const n = opt.dots || 70, pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
     const ca = new THREE.Color(theme.a), cb = new THREE.Color(theme.b);
