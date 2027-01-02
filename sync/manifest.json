@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "version": "b5166e8c9c3b",
- "generated": "2027-01-02T06:25:50+00:00",
- "commit": null,
- "pinned": false,
+ "version": "78ea1a7b6fc8",
+ "generated": "2027-01-02T06:42:05Z",
+ "commit": "a194029e4c9be9cd7f363daa19d02a78b0867dc9",
+ "pinned": true,
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -4554,8 +4554,13 @@
   },
   {
    "p": "anmacha-gold-reels/app.js",
-   "s": 32624,
-   "h": "798e33b8ec28aa7aa288c72ccf1a60ca5f062b1b4ee715dd982fee1cc4c1c0d7"
+   "s": 37737,
+   "h": "20f53fe201d664a1c6c881a1ca46b97085cf53db5c0ba7bf8f243fc5aaab010e"
+  },
+  {
+   "p": "anmacha-gold-reels/bonus.js",
+   "s": 2678,
+   "h": "25c81f39a1fb8849617fa859cf283c957b1eb95760b101eb66a5d37aee4b1770"
   },
   {
    "p": "anmacha-gold-reels/brand.js",
@@ -4569,8 +4574,8 @@
   },
   {
    "p": "anmacha-gold-reels/casino.css",
-   "s": 55486,
-   "h": "5e3eb0b6aacd7e6fdf721f935ec248bde2d8156127415e6a79d3ce1398e7cc12"
+   "s": 59705,
+   "h": "8adb69acab34686030cb6fc85f8e345aaadfc3e33b8bc7347c21085b86ca0795"
   },
   {
    "p": "anmacha-gold-reels/core.js",
@@ -4584,8 +4589,8 @@
   },
   {
    "p": "anmacha-gold-reels/index.html",
-   "s": 6619,
-   "h": "f6c9c9e04ef2f6ffd467440ddc9232d70dc02538a8cfa8e2228971823c912df5"
+   "s": 6652,
+   "h": "9c151fb8aada0ccbcf3987ce61402312156aa5f11961ae5fae210a0f970ae0c4"
   },
   {
    "p": "anmacha-gold-reels/levels.js",
@@ -4619,8 +4624,8 @@
   },
   {
    "p": "anmacha-gold-reels/overlay.js",
-   "s": 24336,
-   "h": "6fda9213f81b23260cbcf0b6c0259b7a971562f5f420fc60a5dded296360dedc"
+   "s": 24429,
+   "h": "02009ed8608f26ad8d4775640f225d3a37e24f0c12633441c3f116cb3a6171a7"
   },
   {
    "p": "anmacha-gold-reels/scenes.js",
@@ -28144,8 +28149,8 @@
   },
   {
    "p": "guides/anmacha-gold-reels.json",
-   "s": 16223,
-   "h": "cf438504742e87717cb3881a9f57a947edb6561162c5dcb2cfae10a9cd6a95f7"
+   "s": 16719,
+   "h": "d6a1b0aafdfec4643f63ebb3b82a43c429cd9fc1b69a6c7b42bdecae5d8487f0"
   },
   {
    "p": "guides/anmacha-hoererwahl.json",
@@ -47555,7 +47560,7 @@
   {
    "p": "sync/catalog.json",
    "s": 245125,
-   "h": "310f034019d6cde4bfd752d141de01227350a445762e0a4387bd34f93e1c6f11"
+   "h": "9a8ca5af9ca42b02f1825880225db10ab3185612a67d5394ccac05b79b97f9b8"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
