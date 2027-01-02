@@ -123,3 +123,12 @@
 - Lebensanzeige über Gegnern in der Welt (Name, Stufe, Leben, Haltung, entdeckte Schwächen), Schadenszahlen, Taumeln und Zurückstoßen. Erfahrung je Gegner ist in beiden Kampfarten gleich; Gefährten helfen auch in Duellen.
 - `E.schlag(e, pw, el, how, von, wer)` ist der einzige Weg, Gegnern in der Welt Schaden zu machen; `E.kill` besiegt sofort. Test: `play.cjs sonnhof angleich`.
 - Funkel ist ein Glutkolibri (`funkel()` in `tools/aeru/drachen.py`), Spielkarte entsprechend neu.
+
+## Januar 2027: Innenräume, Höhlen, Rätseldungeons
+- `js/innen.js`: Räume liegen außerhalb der Welt und werden erst beim Betreten gebaut (`G.innen.betreten(T)`, `verlassen()`), Kollision über `Raum`. Je Heimatwelt Schenke, Gasthaus, Laden, zwei Häuser, Dungeon; je Gebiet Stube und Höhle. Texte und Namen in `js/innen-daten.js`, Möbel in `js/moebel.js`, goldene Schaustücke (Truhe, Laterne, Bombe, Sternenring, Juwelenbaum) in `js/kleinod.js`.
+- `js/raetsel2.js`: 13 Rätsel. Jedes hat `text`, `tipp` (drei Stufen) und `loese()` für die Prüfung.
+- Truhen öffnen per Aktion oder Rammen, Inhalt über `schatz()` in `js/tasche.js` (Speisen, Karten, Bücher, Ausrüstung).
+- Gebäude-Baukästen melden Türen an die Türliste der Welt; neue Häuser dort eintragen. Türen mit ebenem Platz davor werden bevorzugt (`vor`).
+- Lampen sind ein fester Vorrat (`G.lichter`), nie neue Lichter anlegen. Treppen: höchstens .275 je Stufe.
+- `assets/ui/`: Gold-Violett-Grafiken von RiCARDO (Rahmen, Leiste, Symbole).
+- Test: `play.cjs <gebiet> innen` (Testspieler `tests/innenbot.js`: jeder Raum, jedes Rätsel, jede Truhe).
