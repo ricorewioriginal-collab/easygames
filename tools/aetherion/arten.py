@@ -785,3 +785,594 @@ def steinkroete(st):
     m.cap(P(0,Y-.04,-.24),P(0,Y-.1,-.36),R(.05),R(.015),sk,'tail1',**sh)
     m.build()
 for st in(1,2,3): REG[f'schatten{st}']=(lambda st=st:schattenrabe(st)); REG[f'stein{st}']=(lambda st=st:steinkroete(st))
+
+
+# ------------------------------------------------------------ Gegner im AERU-Stil: Bauteile
+def fwing(m,g,b,root,ln,cols,glow=None,lagen=3,feder=7,hb=0):
+    """Federflügel aus mehreren Lagen (g = Seite, root = Ansatz, ln = Spannweite)."""
+    rx,ry,rz=root
+    for lay in range(lagen):
+        L=ln*(1-lay*.24); n=max(4,feder-lay); c=cols[min(lay,len(cols)-1)]
+        for j in range(n):
+            t=j/(n-1); a=(g*rx,ry-lay*ln*.03,rz-t*ln*.2); e=(g*(rx+L*.55+t*L*.12),ry+L*.5-t*L*.62-lay*ln*.05,rz-.1*ln-t*L*.8)
+            mid=((a[0]+e[0])/2+g*ln*.06,(a[1]+e[1])/2+ln*.08,(a[2]+e[2])/2)
+            m.horn([a,mid,e],ln*(.085-lay*.012),c,b,ln*.008,8,'hair',ro=.6,flat=.22)
+    if glow:
+        for j in range(3): t=j/2; m.horn([(g*(rx+ln*.55+t*ln*.12),ry+ln*.5-t*ln*.62,rz-.1*ln-t*ln*.8),(g*(rx+ln*.62+t*ln*.14),ry+ln*.56-t*ln*.64,rz-.12*ln-t*ln*.9)],ln*.035,glow,b,ln*.004,6,'plain',m=-.35,ro=.3,flat=.4)
+
+def zaehne(m,b,pts,r,col='#fff6e6',dy=-1):
+    for p in pts: m.horn([p,(p[0],p[1]+dy*r*2.4,p[2]+r*.3)],r,col,b,r*.08,7,'plain',ro=.25)
+
+def wolfform(id,f,b,d,mn,cr,ey):
+    """Wolf im AERU-Stil: großer Kopf, Wangenfell, Mähne, Fangzähne; cr = Kristalle auf dem Rücken (oder None)."""
+    m=Mon(id,'quad',.014,.04,rough=.0012,grain=1.6); m.meta['size']=1.1; m.meta['uv']=2.2; m.gleich=1
+    hx=dict(L='hair',ro=.72); pl=dict(L='plain',ro=.7)
+    Y=.62; H=.98
+    m.bone('root',None,(0,0,0)); m.bone('body','root',(0,Y,0)); m.bone('neck','body',(0,Y+.14,.34)); m.bone('head','neck',(0,H,.52)); m.bone('jaw','head',(0,H-.1,.64)); m.bone('tail1','body',(0,Y+.08,-.44)); m.bone('tail2','tail1',(0,Y+.1,-.76))
+    m.ell((0,Y+.06,.2),(.26,.28,.3),f,'body',**hx); m.ell((0,Y+.02,-.18),(.22,.23,.3),f,'body',**hx); m.ell((0,Y-.1,.08),(.16,.12,.36),b,'body',k=.05,**pl)
+    m.cap((0,Y+.12,.3),(0,H-.08,.5),.2,.16,f,'neck',**hx)
+    m.ell((0,H,.55),(.2,.18,.2),f,'head',**hx); m.cap((0,H-.03,.64),(0,H-.07,.98),.115,.06,f,'head',k=.05,**hx); m.cap((0,H-.08,.66),(0,H-.1,.94),.09,.045,b,'head',k=.04,**pl); m.cap((0,H-.13,.66),(0,H-.15,.92),.075,.045,b,'jaw',k=.03,**pl)
+    m.ball((0,H-.055,1.0),(.045,.035,.032),'#1a1216','head',ro=.08,n=16); m.ell((0,H-.11,.78),(.07,.012,.1),'#5a1a26','head',cut=True,k=-.005)
+    zaehne(m,'head',[(g*.05,H-.11,.9) for g in(1,-1)],.016); zaehne(m,'jaw',[(g*.045,H-.13,.86) for g in(1,-1)],.012,dy=1)
+    for g,sd in((1,'l'),(-1,'r')):
+        m.eye((g*.095,H+.04,.7),.04,ey,'head',(g*.4,.05,1),slit=True,n=22,white='#fff2e0')
+        m.horn([(g*.04,H+.09,.76),(g*.1,H+.11,.75),(g*.17,H+.07,.7)],.022,d,'head',.008,7,'hair',flat=.5)  # finstere Braue
+        m.cap((g*.1,H+.13,.48),(g*.17,H+.3,.42),.065,.016,d,'head',k=.02,**hx); m.cap((g*.11,H+.16,.51),(g*.155,H+.26,.46),.035,.008,'#f0c0b0','head',k=.006,**pl)
+        for dy in(0,-.06): m.horn([(g*.15,H-.05+dy,.52),(g*.22,H-.08+dy,.46),(g*.26,H-.14+dy*1.3,.38)],.045,f,'head',.008,8,'hair',ro=.8,flat=.5)
+    for i in range(14):  # rote Mähne über Nacken und Rücken
+        t=i/13; z=.52-t*.9; y=H+.12-t*.3 if z>.25 else Y+.24-(.25-z)*.12; bn='head' if z>.45 else 'neck' if z>.25 else 'body'
+        for g in(-1,0,1): m.horn([(g*.06,y,z),(g*.12,y+.14-t*.05,z-.1),(g*.1,y+.2-t*.08,z-.24)],.06-abs(g)*.01,mn,bn,.006,8,'hair',ro=.6,flat=.45)
+    for x,z,a,l in((.1,.1,.4,.3),(-.1,-.05,-.4,.26),(.12,-.25,.5,.22),(-.12,-.38,-.5,.2),(0,-.15,0,.34)) if cr else (): m.crystal((x,Y+.2,z),(a,1,-.3),l,.055,cr,'body',m=-.3,ro=.05,n=6)
+    for n,z in(('f',.3),('b',-.3)):
+        for g,sd in((1,'l'),(-1,'r')):
+            a=n+sd; hip=(g*.15,Y,z); kn=(g*.17,Y*.5,z+(.02 if n=='f' else -.05)); ft=(g*.17,.07,z+.02)
+            m.bone(a+'1','body',hip); m.bone(a+'2',a+'1',kn)
+            m.cap(hip,kn,.12 if n=='b' else .1,.075,f,a+'1',**hx); m.cap(kn,ft,.07,.065,d,a+'2',**hx); m.ell((g*.17,.06,z+.06),(.085,.06,.11),d,a+'2',k=.03,**hx)
+            for k in(-1,0,1): m.horn([(g*.17+k*.04,.06,z+.15),(g*.17+k*.045,.04,z+.2),(g*.17+k*.045,.005,z+.22)],.016,'#1c1418',a+'2',.002,6)
+    T=lambda t:(0,Y+.1+.15*t-.05*t*t,-.42-.5*t)
+    for i in range(7): t0,t1=i/7,(i+1)/7; m.cap(T(t0),T(t1),.07+.09*S(t0*PI),.07+.09*S(t1*PI),f if i<5 else mn,'tail1' if t0<.4 else 'tail2',k=.03,**hx)
+    m.build()
+REG['kwolf']=lambda:wolfform('kwolf','#c4c8d0','#f2f2f4','#8a909c','#e0503a','#9adcff','#ff6a3a')
+REG['wolf']=lambda:wolfform('wolf','#8a92a0','#e2e4e8','#555c68','#5a6270',None,'#ffcf4a')
+
+def golemform(id,f,d,g0,mo,seed=5):
+    """Steinkoloss im AERU-Stil: kantige Brocken auf festem Kern, Leuchtadern, Faustkristalle, Moos (mo=None ohne)."""
+    rng=np.random.default_rng(seed)
+    m=Mon(id,'biped',.02,.02,rough=.006,grain=1.2); m.meta['size']=1.6; m.meta['uv']=2; m.gleich=1
+    rk=dict(L='plain',ro=.9)
+    m.bone('root',None,(0,0,0)); m.bone('body','root',(0,.95,0)); m.bone('head','body',(0,1.68,.22))
+    def brocken(c,r,col,b,n=5,sp=.6):
+        for i in range(n): o=rng.uniform(-sp,sp,3)*r; q=rng.uniform(.55,.8)*r; m.box((c[0]+o[0],c[1]+o[1],c[2]+o[2]),(q,q*.8,q*.9),q*.22,col if i%2 else d,b,rot=tuple(rng.uniform(-.7,.7,3)),k=.01,**rk)
+    m.ell((0,1.3,0),(.4,.32,.28),d,'body',L='plain',ro=.9); m.ell((0,.92,0),(.26,.24,.2),d,'body',L='plain',ro=.9); m.cap((0,1.5,.1),(0,1.7,.22),.12,.1,d,'body',L='plain',ro=.9)
+    brocken((0,1.34,.02),.36,f,'body',9,.5); brocken((0,.92,0),.24,d,'body',5,.45)
+    m.ell((0,1.72,.26),(.16,.14,.15),f,'head',L='plain',ro=.9); m.box((0,1.82,.24),(.15,.05,.12),.03,d,'head',rot=(.15,0,0),k=.01,**rk)
+    for g,s in((1,'l'),(-1,'r')):
+        m.eye((g*.065,1.73,.39),.038,g0,'head',glow=True)
+        m.bone('a'+s+'1','body',(g*.52,1.5,0)); m.bone('a'+s+'2','a'+s+'1',(g*.7,1.08,.06))
+        m.cap((g*.56,1.52,0),(g*.7,1.08,.06),.14,.12,d,'a'+s+'1',L='plain',ro=.9); m.cap((g*.7,1.08,.06),(g*.74,.72,.12),.12,.16,d,'a'+s+'2',L='plain',ro=.9);
+        brocken((g*.56,1.52,0),.22,f,'a'+s+'1',5,.5); brocken((g*.66,1.25,.03),.15,d,'a'+s+'1',3,.4); brocken((g*.74,.72,.12),.24,f,'a'+s+'2',6,.5)
+        m.crystal((g*.74,.66,.36),(0,-.2,1),.14,.07,g0,'a'+s+'2',m=-.5,n=6)
+        m.bone('l'+s+'1','body',(g*.22,.78,0)); m.bone('l'+s+'2','l'+s+'1',(g*.26,.42,.02)); m.cap((g*.22,.78,0),(g*.26,.42,.02),.13,.13,d,'l'+s+'1',L='plain',ro=.9); m.cap((g*.26,.42,.02),(g*.28,.16,.05),.13,.15,d,'l'+s+'2',L='plain',ro=.9); brocken((g*.24,.6,0),.17,d,'l'+s+'1',4,.5); brocken((g*.28,.2,.05),.2,f,'l'+s+'2',5,.5)
+        m.crystal((g*.34,1.82,-.14),(g*.4,1,-.3),.34,.08,g0,'body',m=-.45,n=6); m.crystal((g*.18,1.78,-.2),(g*.2,1,-.4),.22,.06,g0,'body',m=-.45,n=6)
+        for k in range(3): m.horn([(g*(.08+k*.12),1.5-k*.1,.37),(g*(.16+k*.12),1.32-k*.1,.38),(g*(.12+k*.12),1.12-k*.08,.35)],.018,g0,'body',.01,6,m=-.8)
+    m.ell((0,1.32,.36),(.1,.1,.05),g0,'body',L='plain',m=-.7,ro=.2,k=.01)
+    for i in range(26 if mo else 0):  # Moos auf Schultern und Kopf
+        g=rng.choice((1,-1)); x,y,z=(g*rng.uniform(.3,.7),1.68+rng.uniform(-.04,.08),rng.uniform(-.15,.15)) if i<20 else (rng.uniform(-.1,.1),1.86,rng.uniform(.15,.3))
+        m.horn([(x,y,z),(x*1.08,y+.03,z+.04),(x*1.15,y-.02,z+.08)],.03,mo,'a'+('l' if g>0 else 'r')+'1' if i<20 else 'head',.004,7,'hair',ro=.8,flat=.35)
+    m.build()
+REG['fgolem']=lambda:golemform('fgolem','#c8c2ba','#9a948c','#5ad0ff','#6aa840')
+REG['golem']=lambda:golemform('golem','#a8a4a0','#7a7672','#5fd8e8',None,4)
+
+@mon
+def fangblume():   # Fangblume: glänzende Klappfalle mit Zähnen und Zunge, Blattkranz, Dornranken
+    m=Mon('fangblume','plant',.014,.03,rough=.0008,grain=2); f,d,l,t,sp='#a8e070','#5a9a3a','#ff6a8a','#fff6e0','#e8ffa0'; m.meta['size']=1.2; m.meta['uv']=2.2; m.gleich=1
+    m.bone('root',None,(0,0,0)); m.bone('body','root',(0,.1,0)); m.bone('neck','body',(0,.6,-.05)); m.bone('head','neck',(0,1.15,.1)); m.bone('jaw','head',(0,1.08,.12))
+    m.ell((0,.06,0),(.34,.1,.34),'#8a6a44','body',L='hair',ro=.9); m.cap((0,.12,0),(0,.62,-.08),.12,.09,d,'body',L='leather',ro=.6); m.cap((0,.62,-.08),(0,1.08,.06),.09,.09,d,'neck',L='leather',ro=.6)
+    m.ell((0,1.3,.3),(.36,.17,.4),f,'head',rot=(-.5,0,0),L='leather',ro=.35); m.ell((0,1.25,.34),(.3,.1,.34),l,'head',rot=(-.5,0,0),k=.02,L='plain',ro=.25)
+    m.ell((0,.98,.3),(.36,.15,.38),f,'jaw',rot=(.25,0,0),L='leather',ro=.35); m.ell((0,1.03,.34),(.3,.08,.32),l,'jaw',rot=(.25,0,0),k=.02,L='plain',ro=.25)
+    m.cap((0,1.06,.24),(0,1.1,.5),.07,.05,'#ff3a6a','jaw',L='plain',ro=.2,k=.02)  # Zunge
+    for x,z in((.18,.3),(-.2,.38),(.05,.56),(-.08,.2),(.24,.5)): m.ell((x,1.42-z*.2,z),(.04,.02,.04),sp,'head',rot=(-.5,0,0),L='plain',k=.01)
+    for i in range(13): a=(i/12-.5)*2.7; m.horn([(S(a)*.33,1.22+Co(a)*.04,.3+Co(a)*.34),(S(a)*.37,1.08,.34+Co(a)*.4)],.032,t,'head',.002,8,ro=.2); m.horn([(S(a+.12)*.33,1.06,.3+Co(a+.12)*.34),(S(a+.12)*.37,1.2,.34+Co(a+.12)*.4)],.03,t,'jaw',.002,8,ro=.2)
+    for g in(1,-1): m.eye((g*.14,1.4,.5),.05,'#ffd040','head',(g*.3,.5,1),slit=True,n=22,white='#fff6d0'); m.horn([(g*.06,1.45,.56),(g*.15,1.48,.54),(g*.22,1.44,.48)],.02,d,'head',.008,7,'leather',flat=.5)
+    for i in range(8): a=i/8*2*PI+.2; m.horn([(S(a)*.13,.14,Co(a)*.13),(S(a)*.52,.36,Co(a)*.52),(S(a)*.82,.1,Co(a)*.82)],.17,f if i%2 else d,'body',.01,9,'leather',ro=.5,flat=.15)
+    for i in range(6): a=i/6*2*PI; m.horn([(S(a)*.08,1.0,Co(a)*.08+.05),(S(a)*.22,.98,Co(a)*.22+.05),(S(a)*.3,.88,Co(a)*.3+.05)],.07,d,'neck',.006,8,'leather',ro=.5,flat=.2)
+    for i,g in enumerate((1,-1)):
+        m.bone('t%d'%i,'body',(g*.16,.25,0)); m.bone('t%db'%i,'t%d'%i,(g*.6,.8,.05)); m.horn([(g*.14,.22,0),(g*.5,.5,-.05),(g*.62,.82,.05)],.05,d,'t%d'%i,.035,8,'leather'); m.horn([(g*.62,.82,.05),(g*.66,1.1,.28),(g*.55,1.05,.5)],.035,d,'t%db'%i,.01,8,'leather')
+        for k in range(5): m.horn([(g*(.4+k*.05),.44+k*.1,-.02),(g*(.5+k*.05),.5+k*.1,-.08)],.016,t,'t%d'%i,.002,6)
+    m.build()
+
+@mon
+def sensenmann():  # Schemen: wehender Kapuzenmantel, Knochenmaske mit Glutaugen, Knochenhände, Sense
+    m=Mon('sensenmann','float',.016,.05,rough=.0008,grain=2); f,d,g0,bo='#8a78b8','#4a3a6a','#b8ff9a','#f4ecd8'; m.meta['size']=1.5; m.meta['fly']=.35; m.meta['uv']=2; m.gleich=1
+    cl=dict(L='cloth',ro=.85)
+    m.bone('root',None,(0,0,0)); m.bone('body','root',(0,1.1,0)); m.bone('head','body',(0,1.75,.05)); m.bone('tail1','body',(0,.7,-.02)); m.bone('tail2','tail1',(0,.25,-.1))
+    m.cap((0,1.52,0),(0,1.0,0),.24,.34,f,'body',**cl); m.cap((0,1.0,0),(0,.5,-.05),.34,.42,f,'tail1',**cl); m.ell((0,1.52,.02),(.3,.12,.24),d,'body',k=.04,**cl)
+    for i in range(14):  # zerfetzter Saum
+        a=i/14*2*PI; r=.42+.04*S(i*2.3); m.horn([(S(a)*r*.9,.56,Co(a)*r*.9-.05),(S(a)*r*1.05,.28,Co(a)*r-.1),(S(a)*r*1.0+S(i)*.05,.0-.06*(i%3),Co(a)*r*.9-.14)],.11,f if i%2 else d,'tail2',.012,8,'cloth',ro=.85,flat=.28)
+    m.ell((0,1.82,0),(.24,.27,.25),f,'head',**cl); m.cap((0,1.98,-.1),(0,2.08,-.3),.1,.02,f,'head',k=.05,**cl); m.ell((0,1.79,.1),(.17,.21,.16),d,'head',cut=True,k=-.02)
+    m.ball((0,1.78,.08),(.13,.15,.11),bo,'head',ro=.35,n=24); m.ell((0,1.7,.17),(.06,.018,.02),'#1a1420','head',L='plain')
+    for g in(1,-1):
+        m.ell((g*.05,1.8,.17),(.035,.04,.02),'#1a1420','head',L='plain'); m.eye((g*.05,1.8,.185),.018,g0,'head',glow=True)
+        for k in range(3): m.horn([(g*.015*k,1.68,.175),(g*.015*k,1.655,.17)],.008,bo,'head',.004,6)
+    for g,s in((1,'l'),(-1,'r')):
+        m.bone('a'+s+'1','body',(g*.26,1.5,0)); m.bone('a'+s+'2','a'+s+'1',(g*.5,1.25,.15)); m.cap((g*.24,1.5,0),(g*.5,1.25,.15),.11,.1,f,'a'+s+'1',**cl); m.cap((g*.5,1.25,.15),(g*.56,1.12,.34),.1,.15,f,'a'+s+'2',**cl)
+        for k in(-1,0,1,2): m.horn([(g*.56+k*.02,1.08,.4),(g*.57+k*.025,1.02,.46),(g*.56+k*.025,.98,.47)],.013,bo,'a'+s+'2',.006,6,ro=.35)
+    m.horn([(.58,.3,.4),(.58,1.2,.42),(.56,2.1,.36)],.024,'#5a4030','al2',.024,8,'leather')
+    m.horn([(.56,2.08,.36),(.8,2.22,.52),(1.05,2.14,.62),(1.18,1.92,.6)],.07,'#d8e0e8','al2',.004,8,m=.85,ro=.2,flat=.16)
+    m.ball((.56,2.1,.36),.035,g0,'al2',m=-.6,n=14)
+    m.build()
+
+@mon
+def greif():       # Greif: großer Adlerkopf, Federkragen, Federschwingen, Löwenleib mit Schwanzquaste
+    m=Mon('greif','quad',.016,.04,rough=.001,grain=2); f,b,w,bk,dk='#d8b080','#f4e6cc','#fbf8f0','#f0b840','#9a7040'; m.meta['size']=1.4; m.meta['uv']=2.2; m.gleich=1
+    hx=dict(L='hair',ro=.7)
+    m.bone('root',None,(0,0,0)); m.bone('body','root',(0,.82,0)); m.bone('neck','body',(0,1.05,.42)); m.bone('head','neck',(0,1.42,.62)); m.bone('jaw','head',(0,1.34,.78)); m.bone('tail1','body',(0,.88,-.52)); m.bone('tail2','tail1',(0,.72,-.9)); m.bone('wl','body',(.18,1.1,.18)); m.bone('wr','body',(-.18,1.1,.18))
+    m.ell((0,.9,.22),(.28,.3,.34),f,'body',**hx); m.ell((0,.86,-.2),(.24,.25,.36),f,'body',**hx); m.ell((0,.72,.05),(.17,.12,.42),b,'body',k=.05,**hx)
+    m.cap((0,1.0,.36),(0,1.36,.6),.24,.18,w,'neck',**hx); m.ell((0,1.46,.66),(.21,.2,.22),w,'head',**hx)
+    for i in range(16): a=i/16*2*PI; m.horn([(S(a)*.2,1.12+Co(a)*.1,.4),(S(a)*.3,1.02+Co(a)*.14,.36),(S(a)*.32,.92+Co(a)*.1,.3)],.07,w if i%2 else b,'neck',.008,8,'hair',ro=.8,flat=.4)
+    m.horn([(0,1.48,.84),(0,1.47,.98),(0,1.36,1.06)],.085,bk,'head',.005,10,'plain',m=.2,ro=.3,flat=.75); m.horn([(0,1.38,.82),(0,1.36,.92)],.045,'#c8902a','jaw',.005,8,'plain',ro=.3,flat=.6)
+    for g,s in((1,'l'),(-1,'r')):
+        m.eye((g*.11,1.52,.8),.05,'#ffc020','head',(g*.55,0,1),n=22,white='#fff2d8'); m.horn([(g*.05,1.58,.84),(g*.12,1.6,.82),(g*.19,1.56,.76)],.024,dk,'head',.008,7,'hair',flat=.5)
+        for i in range(5): m.horn([(g*.06,1.6-.03*i,.6-.06*i),(g*.11,1.74-.04*i,.46-.08*i),(g*.09,1.8-.06*i,.3-.1*i)],.045,w,'head',.005,8,'hair',flat=.4)
+        m.cap((g*.2,1.12,.18),(g*.42,1.32,.08),.08,.06,dk,'w'+s,**hx)
+        fwing(m,g,'w'+s,(.3,1.34,.1),.9,(dk,f,w),lagen=3,feder=8)
+    for n,z in(('f',.3),('b',-.3)):
+        for g,sd in((1,'l'),(-1,'r')):
+            a=n+sd; hip=(g*.17,.82,z); kn=(g*.19,.42,z+(.03 if n=='f' else -.05)); ft=(g*.19,.08,z+.03)
+            m.bone(a+'1','body',hip); m.bone(a+'2',a+'1',kn)
+            if n=='f': m.cap(hip,kn,.1,.07,w,a+'1',**hx); m.cap(kn,ft,.05,.045,bk,a+'2',L='scale',ro=.5); [m.horn([(g*.19+k*.035,.06,z+.06),(g*.19+k*.05,.04,z+.13),(g*.19+k*.05,.005,z+.16)],.016,'#2a1c14',a+'2',.002,6) for k in(-1,0,1)]
+            else: m.cap(hip,kn,.13,.08,f,a+'1',**hx); m.cap(kn,ft,.07,.065,f,a+'2',**hx); m.ell((g*.19,.07,z+.07),(.08,.06,.1),f,a+'2',k=.03,**hx)
+    m.cap((0,.9,-.52),(0,.74,-.9),.06,.045,f,'tail1',**hx)
+    for a in(-.5,0,.5): m.horn([(0,.74,-.9),(S(a)*.06,.7,-1.0),(S(a)*.1,.64,-1.1)],.06,dk,'tail2',.006,8,'hair',flat=.5)
+    m.build()
+
+@mon
+def daemon():      # Flügeldämon: Hörner, Glutaugen, Schulterpanzer mit Goldkante, Brustjuwel, Schwingen, Schweif
+    m=Mon('daemon','biped',.016,.04,rough=.001,grain=2); f,d,g0,ar,gd='#e07060','#7a2a30','#ffd24a','#4a3a44','#e0b050'; m.meta['size']=1.9; m.meta['uv']=2; m.gleich=1
+    sk=dict(L='skin' if False else 'leather',ro=.6)
+    m.bone('root',None,(0,0,0)); m.bone('body','root',(0,1.0,0)); m.bone('head','body',(0,1.88,.08)); m.bone('jaw','head',(0,1.8,.2)); m.bone('tail1','body',(0,.9,-.2)); m.bone('tail2','tail1',(0,.6,-.7)); m.bone('wl','body',(.2,1.65,-.15)); m.bone('wr','body',(-.2,1.65,-.15))
+    m.ell((0,1.5,0),(.4,.32,.26),f,'body',**sk); m.ell((0,1.1,.02),(.28,.28,.21),f,'body',**sk); m.ell((0,1.28,.2),(.16,.2,.06),d,'body',k=.04,**sk)
+    m.horn([(.27*S(a),.92,.2*Co(a)) for a in [i*2*PI/18 for i in range(19)]],.035,ar,'body',.035,7,'leather',ro=.5); m.box((0,.8,.2),(.12,.14,.02),.015,'#8a2030','body',L='cloth',k=.01)
+    m.ell((0,1.52,.24),(.07,.08,.03),gd,'body',L='plain',m=.85,ro=.25,k=.01); m.crystal((0,1.52,.25),(0,0,1),.06,.05,'#ff3a5a','body',m=-.5,n=6)
+    m.ell((0,1.98,.1),(.24,.23,.23),f,'head',**sk); m.ell((0,1.86,.26),(.15,.07,.13),f,'jaw',k=.02,**sk); m.ell((0,1.88,.34),(.1,.012,.03),'#3a0a10','head',cut=True,k=-.005)
+    zaehne(m,'head',[(g*.07,1.88,.33) for g in(1,-1)],.02)
+    for g,s in((1,'l'),(-1,'r')):
+        m.eye((g*.085,2.02,.28),.045,g0,'head',glow=True); m.horn([(g*.03,2.08,.31),(g*.1,2.1,.3),(g*.17,2.05,.26)],.026,d,'head',.01,7,'leather',flat=.5)
+        m.horn([(g*.14,2.14,.06),(g*.34,2.32,-.02),(g*.42,2.58,.08),(g*.36,2.76,.22)],.08,'#2a1a1c','head',.005,10,ridge=.1)
+        m.cap((g*.2,2.0,.0),(g*.34,2.08,-.06),.05,.01,f,'head',k=.02,**sk)
+        m.bone('a'+s+'1','body',(g*.42,1.62,0)); m.bone('a'+s+'2','a'+s+'1',(g*.62,1.24,.06))
+        m.ell((g*.46,1.7,0),(.2,.15,.18),ar,'a'+s+'1',L='plate',m=.4,ro=.4); m.horn([(g*(.46+.19*Co(a)),1.7+.02*S(a),.17*S(a)) for a in [i*PI/10 for i in range(11)]],.018,gd,'a'+s+'1',.018,6,'plain',m=.85,ro=.25)
+        for k in range(3): m.horn([(g*(.38+k*.08),1.82,-.04),(g*(.42+k*.09),1.98-k*.02,-.06)],.03,'#2a1a1c','a'+s+'1',.004,7)
+        m.cap((g*.46,1.6,0),(g*.62,1.24,.06),.13,.1,f,'a'+s+'1',**sk); m.cap((g*.62,1.24,.06),(g*.66,.92,.26),.1,.11,f,'a'+s+'2',**sk)
+        m.horn([(g*(.64+.11*Co(a)),1.0,.18+.11*S(a)) for a in [i*2*PI/14 for i in range(15)]],.03,gd,'a'+s+'2',.03,6,'plain',m=.85,ro=.25)
+        for k in(-1,0,1): m.horn([(g*.66+k*.04,.86,.3),(g*.68+k*.07,.74,.38),(g*.68+k*.07,.66,.34)],.026,'#1c1214','a'+s+'2',.003,7)
+        m.bone('l'+s+'1','body',(g*.18,.88,0)); m.bone('l'+s+'2','l'+s+'1',(g*.24,.48,.1)); m.cap((g*.18,.88,0),(g*.24,.48,.1),.15,.1,d,'l'+s+'1',**sk); m.cap((g*.24,.48,.1),(g*.23,.12,-.02),.09,.07,d,'l'+s+'2',**sk); m.ell((g*.23,.07,.06),(.09,.065,.15),'#2a1a1c','l'+s+'2',L='plate',m=.3,ro=.4)
+        m.wing((g*.16,1.62,-.18),[(g*.5,2.36,-.3),(g*1.35,2.42,-.45),(g*1.32,1.55,-.5),(g*.62,1.08,-.35)],'#a83040','w'+s,d)
+    m.horn([(0,.92,-.22),(0,.62,-.6),(.1,.55,-1.0),(.2,.8,-1.2)],.07,f,'tail1',.02,8,'leather');
+    m.build()
+
+@mon
+def boar():        # Borstenkeiler: runder Keiler mit Borstenkamm, großen Hauern, Schlappohren
+    m=Mon('boar','quad',.014,.04,rough=.0015,grain=1.6); f,b,d,tu,ey='#9a6a48','#c89a72','#5a3a26','#fff2dc','#3a1a10'; m.meta['size']=1.0; m.meta['uv']=2.2; m.gleich=1
+    hx=dict(L='hair',ro=.8); Y=.5; H=.62
+    m.bone('root',None,(0,0,0)); m.bone('body','root',(0,Y,0)); m.bone('neck','body',(0,Y+.08,.3)); m.bone('head','neck',(0,H,.48)); m.bone('jaw','head',(0,H-.12,.62)); m.bone('tail1','body',(0,Y+.1,-.42)); m.bone('tail2','tail1',(0,Y+.08,-.52))
+    m.ell((0,Y+.04,.08),(.3,.3,.38),f,'body',**hx); m.ell((0,Y-.02,-.2),(.26,.26,.28),f,'body',**hx); m.ell((0,Y-.14,.05),(.2,.12,.34),b,'body',k=.05,**hx)
+    m.ell((0,H,.5),(.24,.22,.22),f,'head',**hx); m.cap((0,H-.04,.6),(0,H-.08,.8),.14,.1,b,'head',k=.05,**hx); m.ell((0,H-.08,.84),(.1,.085,.04),'#e8a890','head',L='plain',ro=.4,k=.02)
+    for g in(1,-1): m.ell((g*.035,H-.08,.875),(.018,.025,.01),'#3a1a1a','head',cut=True,k=-.003)
+    m.cap((0,H-.16,.64),(0,H-.17,.78),.09,.06,b,'jaw',k=.03,**hx)
+    for g,sd in((1,'l'),(-1,'r')):
+        m.eye((g*.1,H+.06,.68),.04,ey,'head',(g*.4,.05,1),n=22,white='#fff4e0'); m.horn([(g*.04,H+.1,.72),(g*.11,H+.13,.71),(g*.17,H+.09,.66)],.024,d,'head',.008,7,'hair',flat=.5)
+        m.horn([(g*.08,H-.14,.76),(g*.14,H-.08,.84),(g*.16,H+.04,.82),(g*.13,H+.1,.76)],.03,tu,'jaw',.006,10,'plain',ro=.3)
+        m.cap((g*.15,H+.14,.42),(g*.28,H+.08,.52),.07,.03,f,'head',k=.02,**hx); m.cap((g*.16,H+.13,.44),(g*.26,H+.08,.51),.04,.015,'#e8a890','head',k=.005,L='plain')
+    for i in range(16):  # Borstenkamm
+        t=i/15; z=.5-t*.86; y=H+.2-t*.08 if z>.3 else Y+.32-(.3-z)*.12; bn='head' if z>.42 else 'neck' if z>.25 else 'body'
+        m.horn([(0,y,z),(0,y+.14-t*.04,z-.05),(0,y+.2-t*.06,z-.14)],.045,d,bn,.004,8,'hair',ro=.6,flat=.5)
+    for n,z in(('f',.24),('b',-.24)):
+        for g,sd in((1,'l'),(-1,'r')):
+            a=n+sd; hip=(g*.17,Y-.06,z); kn=(g*.18,Y*.45,z); ft=(g*.18,.06,z+.02)
+            m.bone(a+'1','body',hip); m.bone(a+'2',a+'1',kn)
+            m.cap(hip,kn,.1,.07,f,a+'1',**hx); m.cap(kn,ft,.065,.06,d,a+'2',**hx); m.ell((g*.18,.05,z+.04),(.07,.05,.08),'#2a1a14',a+'2',L='plate',ro=.4,k=.02)
+    m.horn([(0,Y+.1,-.44),(.05,Y+.14,-.52),(0,Y+.18,-.56),(-.04,Y+.14,-.6)],.025,d,'tail1',.01,7,'hair')
+    m.build()
+
+@mon
+def spider():      # Gruftweberin: runder Hinterleib mit Muster, acht Glanzaugen, haarige Beine, Giftklauen
+    m=Mon('spider','spider',.012,.03,rough=.0012,grain=1.6); f,d,mk,ey='#5a4a6a','#34283e','#e05a8a','#ff3a6a'; m.meta['size']=.9; m.meta['uv']=2.2; m.gleich=1
+    hx=dict(L='hair',ro=.75); Y=.36
+    m.bone('root',None,(0,0,0)); m.bone('body','root',(0,Y,0)); m.bone('head','body',(0,Y+.02,.26)); m.bone('jaw','head',(0,Y-.04,.38)); m.bone('tail1','body',(0,Y+.08,-.2)); m.bone('tail2','tail1',(0,Y+.14,-.42)); m.bone('tail3','tail2',(0,Y+.14,-.6))
+    m.ell((0,Y,.06),(.18,.14,.2),f,'body',**hx); m.ell((0,Y+.16,-.38),(.3,.27,.32),f,'tail2',**hx)
+    for z,w in((-.22,.14),(-.34,.2),(-.46,.18),(-.58,.1)): m.ell((0,Y+.34+(.02 if abs(z+.4)<.1 else -.02),z),(w*.7,.03,.04),mk,'tail2',L='plain',ro=.4,k=.02)
+    m.ell((0,Y+.36,-.36),(.06,.03,.06),mk,'tail2',L='plain',ro=.4,k=.02)
+    m.ell((0,Y+.03,.28),(.15,.13,.13),f,'head',**hx)
+    for x,y,z,r in((.05,.1,.38,.04),(-.05,.1,.38,.04),(.11,.08,.34,.028),(-.11,.08,.34,.028),(.03,.15,.35,.022),(-.03,.15,.35,.022),(.08,.14,.32,.018),(-.08,.14,.32,.018)):
+        m.eye((x,Y+y-.04,z),r,ey,'head',(x*3,.1,1),n=18,white='#2a1a2a',pup='#1a0a14')
+    for g in(1,-1): m.horn([(g*.04,Y-.04,.38),(g*.05,Y-.1,.44),(g*.02,Y-.16,.42)],.025,'#1a1218','jaw',.004,8,'plain',ro=.2)
+    for i in range(8):
+        g=1 if i<4 else -1; k=i%4; z=.16-k*.1; a=(g*.14,Y,z); kn=(g*.42,Y+.28-k*.02,z+(.12-k*.08)); ft=(g*.64,.02,z+(.2-k*.14))
+        b='s%d'%i; m.bone(b,'body',a); m.cap(a,kn,.04,.03,d,b,**hx); m.cap(kn,ft,.03,.012,d,b,**hx)
+        for t in(.3,.6): m.horn([(a[0]+(kn[0]-a[0])*t,a[1]+(kn[1]-a[1])*t+.02,a[2]+(kn[2]-a[2])*t),(a[0]+(kn[0]-a[0])*t,a[1]+(kn[1]-a[1])*t+.07,a[2]+(kn[2]-a[2])*t-.02)],.008,'#1a1218',b,.002,5)
+    m.build()
+
+@mon
+def bat():         # Nachtflatterer: runder Pelzkörper, riesige Ohren, Glanzaugen, Fangzähnchen, Hautflügel
+    m=Mon('bat','fly',.011,.03,rough=.0012,grain=1.6); f,d,w,ey='#8a6aa8','#4a3a5c','#a05a8a','#ffcf4a'; m.meta['fly']=1.0; m.meta['size']=.8; m.meta['uv']=2.2; m.gleich=1
+    hx=dict(L='hair',ro=.75); Y=.3
+    m.bone('root',None,(0,0,0)); m.bone('body','root',(0,Y,0)); m.bone('head','body',(0,Y+.2,.04)); m.bone('wl','body',(.1,Y+.1,0)); m.bone('wr','body',(-.1,Y+.1,0)); m.bone('tail1','body',(0,Y-.1,-.06))
+    m.ell((0,Y,0),(.14,.16,.13),f,'body',**hx); m.ell((0,Y-.02,.06),(.09,.11,.06),'#c8a8d8','body',k=.04,**hx)
+    m.ell((0,Y+.24,.04),(.16,.14,.14),f,'head',**hx); m.cap((0,Y+.2,.14),(0,Y+.2,.2),.05,.035,f,'head',k=.03,**hx); m.ball((0,Y+.215,.215),(.02,.014,.012),'#2a1420','head',ro=.2)
+    zaehne(m,'head',[(g*.025,Y+.17,.19) for g in(1,-1)],.01)
+    for g,sd in((1,'l'),(-1,'r')):
+        m.eye((g*.06,Y+.27,.15),.042,ey,'head',(g*.35,.05,1),n=22,white='#fff0e0')
+        m.cap((g*.08,Y+.34,.02),(g*.2,Y+.56,-.02),.07,.02,f,'head',k=.02,**hx); m.cap((g*.09,Y+.36,.05),(g*.19,Y+.52,.02),.045,.01,'#f0a8c8','head',k=.006,L='plain')
+        m.wing((g*.12,Y+.1,0),[(g*.35,Y+.32,-.04),(g*.6,Y+.26,-.08),(g*.66,Y+.02,-.1),(g*.44,Y-.1,-.06),(g*.2,Y-.08,-.02)],w,'w'+sd,d,.2)
+        m.horn([(g*.05,Y-.14,.02),(g*.05,Y-.2,.03),(g*.04,Y-.23,.06)],.014,'#2a1a2a','body',.004,6)
+    m.build()
+
+@mon
+def beetle():      # Panzerkäfer: glänzender Deckpanzer mit Goldkante, großes Horn, Fühler, Glanzaugen
+    m=Mon('beetle','spider',.012,.03,rough=.0008,grain=2); f,d,gd,ey='#3aa88a','#1c3a40','#e8c050','#ffe070'; m.meta['size']=1.0; m.meta['uv']=2; m.gleich=1
+    Y=.32
+    m.bone('root',None,(0,0,0)); m.bone('body','root',(0,Y,0)); m.bone('head','body',(0,Y+.02,.3)); m.bone('tail1','body',(0,Y+.04,-.2)); m.bone('tail2','tail1',(0,Y+.04,-.4)); m.bone('tail3','tail2',(0,Y+.04,-.5)); m.bone('al1','head',(.08,Y,.4)); m.bone('ar1','head',(-.08,Y,.4))
+    m.ell((0,Y,0),(.24,.13,.3),d,'body',L='leather',ro=.6)
+    for g in(1,-1):
+        m.ell((g*.12,Y+.1,-.1),(.15,.15,.36),f,'tail1',rot=(0,g*-.05,0),L='plain',m=.35,ro=.18,k=.01)
+        m.horn([(g*(.02+.14*S(a)),Y+.1+.13*Co(a),-.1+.36*Co(a*.9)*0-.0) for a in [i*PI/14 for i in range(15)]],.012,gd,'tail1',.012,6,'plain',m=.85,ro=.25) if False else None
+    m.cap((0,Y+.24,.24),(0,Y+.2,-.44),.012,.012,gd,'tail1',L='plain',m=.85,ro=.25)
+    m.ell((0,Y+.04,.3),(.13,.1,.12),d,'head',L='plain',m=.3,ro=.25)
+    m.horn([(0,Y+.1,.38),(0,Y+.26,.5),(0,Y+.42,.46),(0,Y+.46,.38)],.05,f,'head',.006,10,'plain',m=.35,ro=.2,ridge=.06)
+    for g in(1,-1):
+        m.eye((g*.08,Y+.08,.38),.035,ey,'head',(g*.5,.1,1),n=20,white='#fff2c0')
+        m.horn([(g*.05,Y+.1,.4),(g*.12,Y+.22,.5),(g*.2,Y+.3,.52)],.008,d,'al1' if g>0 else 'ar1',.004,6)
+        m.horn([(g*.05,Y-.04,.4),(g*.07,Y-.06,.46),(g*.03,Y-.08,.48)],.016,'#1a1a1a','head',.003,6)
+    for i in range(6):
+        g=1 if i<3 else -1; k=i%3; z=.14-k*.16; a=(g*.16,Y-.02,z); kn=(g*.36,Y+.08,z+(.06-k*.06)); ft=(g*.48,.02,z+(.12-k*.12))
+        b='s%d'%i; m.bone(b,'body',a); m.cap(a,kn,.032,.025,d,b,L='plain',m=.3,ro=.3); m.cap(kn,ft,.025,.01,d,b,L='plain',m=.3,ro=.3)
+    m.build()
+
+@mon
+def shroom():      # Hüpfpilz: glänzender Punkthut, großes Gesicht, Stummelbeine
+    m=Mon('shroom','hop',.011,.03,rough=.0008,grain=2); m.gleich=1; h,sp,st,ey='#e84a4a','#fff6e6','#fff0dc','#3a2010'; m.meta['size']=.8; m.meta['uv']=2
+    m.bone('root',None,(0,0,0)); m.bone('body','root',(0,.12,0)); m.bone('head','body',(0,.6,0))
+    m.ell((0,.3,0),(.2,.24,.19),st,'body',L='plain',ro=.7); m.ell((0,.08,0),(.2,.08,.19),st,'body',L='plain',ro=.7,k=.04)
+    m.ell((0,.62,0),(.42,.24,.42),h,'head',L='plain',m=.05,ro=.3); m.ell((0,.5,0),(.38,.06,.38),'#f0d8c0','head',L='cloth',ro=.8,k=.02)
+    for a,r,y in((0,.18,.78),(1.3,.3,.7),(2.6,.3,.72),(3.9,.28,.7),(5.2,.3,.72),(.7,.32,.62),(4.6,.34,.6)): m.ell((S(a)*r,y,Co(a)*r),(.08,.04,.08),sp,'head',L='plain',ro=.35,k=.015)
+    for g in(1,-1):
+        m.eye((g*.08,.34,.16),.05,ey,'body',(g*.3,0,1),n=22,white='#fff8ee'); m.horn([(g*.03,.4,.18),(g*.08,.42,.175),(g*.13,.4,.16)],.012,'#8a5a3a','body',.005,6)
+        m.ell((g*.13,.27,.15),(.03,.018,.01),'#ff9a9a','body',L='plain',k=.006)
+        m.ell((g*.1,.03,.04),(.07,.04,.09),'#c89a7a','body',L='leather',k=.02)
+    m.ell((0,.25,.19),(.03,.015,.01),'#5a2020','body',cut=True,k=-.003)
+    m.build()
+
+@mon
+def treant():      # Wurzelhirte: dicker Rindenstamm mit Gesicht, Laubkrone mit Blüten, Astarme, Wurzelfüße
+    rng=np.random.default_rng(8)
+    m=Mon('treant','biped',.02,.05,rough=.006,grain=1.2); m.gleich=1; f,d,l,l2,ey='#9a6a44','#6a4628','#6ab848','#4a9a34','#ffe27a'; m.meta['size']=1.6; m.meta['uv']=2
+    bk=dict(L='hair',ro=.9)
+    m.bone('root',None,(0,0,0)); m.bone('body','root',(0,.8,0)); m.bone('head','body',(0,1.5,.05))
+    m.cap((0,.45,0),(0,1.45,0),.36,.3,f,'body',**bk); m.ell((0,.5,0),(.42,.2,.38),f,'body',k=.08,**bk)
+    for i in range(10): a=i/10*2*PI; m.cap((S(a)*.3,1.35,Co(a)*.26),(S(a)*.34,.5,Co(a)*.3),.045,.055,d,'body',k=.04,**bk)
+    m.ell((0,1.16,.32),(.2,.05,.03),'#3a2414','body',cut=True,k=-.01); m.ell((0,1.12,.33),(.14,.018,.02),'#2a140a','body',L='plain')
+    for g in(1,-1):
+        m.ell((g*.11,1.3,.3),(.075,.075,.04),'#3a2414','body',cut=True,k=-.01); m.eye((g*.11,1.3,.29),.045,ey,'body',glow=True)
+        m.horn([(g*.03,1.4,.34),(g*.11,1.43,.33),(g*.2,1.38,.29)],.03,d,'body',.012,7,'hair',flat=.5)
+    for i in range(14):  # Laubkrone aus weichen Büscheln
+        a=rng.uniform(0,2*PI); r=rng.uniform(.1,.42); y=1.75+rng.uniform(-.05,.25)*(1-r)
+        m.ell((S(a)*r,y,Co(a)*r-.05),(.26,.2,.24),l if i%2 else l2,'head',L='hair',ro=.85,k=.08)
+    for i in range(8): a=i/8*2*PI; c=(S(a)*.38,1.86+S(i*1.7)*.08,Co(a)*.36-.05); [m.ball((c[0]+Co(q)*.035,c[1]+S(q)*.035,c[2]),(.03,.03,.015),'#ff9ac0','head',ro=.6,n=10) for q in [k/5*2*PI for k in range(5)]]; m.ball(c,.02,'#ffe06a','head',n=10)
+    for g,s in((1,'l'),(-1,'r')):
+        m.bone('a'+s+'1','body',(g*.34,1.38,0)); m.bone('a'+s+'2','a'+s+'1',(g*.72,1.05,.12))
+        m.horn([(g*.28,1.32,0),(g*.55,1.25,.05),(g*.72,1.05,.12)],.12,f,'a'+s+'1',.08,9,'hair',ro=.9); m.horn([(g*.72,1.05,.12),(g*.82,.82,.2),(g*.84,.62,.26)],.08,f,'a'+s+'2',.05,9,'hair',ro=.9)
+        for k in(-1,0,1): m.horn([(g*.84,.64,.26),(g*(.86+k*.06),.5,.3+k*.04),(g*(.88+k*.1),.38,.28+k*.06)],.035,d,'a'+s+'2',.006,7,'hair')
+        m.ell((g*.6,1.35,.05),(.1,.07,.09),l,'a'+s+'1',L='hair',ro=.85,k=.02)
+        m.bone('l'+s+'1','body',(g*.2,.6,0)); m.bone('l'+s+'2','l'+s+'1',(g*.26,.32,.03))
+        m.cap((g*.2,.6,0),(g*.26,.2,.03),.16,.15,f,'l'+s+'1',**bk)
+        for k in range(4): a=(k-1.5)*.6; m.horn([(g*.26,.18,.03),(g*.26+S(a)*.22,.08,.03+Co(a)*.2),(g*.26+S(a)*.36,.02,.03+Co(a)*.32)],.07,d,'l'+s+'2',.01,8,'hair',ro=.9)
+    m.build()
+
+@mon
+def serpent():     # Riffschlange: glänzende Schuppen, Bauchband, Flossenkragen, große Schlitzaugen
+    m=Mon('serpent','serpent',.014,.03,rough=.0006,grain=2); m.gleich=1; f,b,fin,ey='#4aa08a','#f0e0a8','#ff7a5a','#ffd23a'; pts=[]; m.meta['uv']=2.4
+    m.bone('root',None,(0,0,0)); prev='root'
+    for i in range(16): t=i/15; a=t*2*PI*1.35; r=.62*(1-t*.55); pts.append((S(a)*r*(1 if t<.62 else 1-(t-.62)*2.2),.1+max(0,t-.5)**1.3*3.1,Co(a+.4)*r*(1 if t<.62 else 1-(t-.62)*2)+max(0,t-.72)*.9))
+    names=[]
+    for j,i in enumerate((0,3,6,9,11,13)): n=['body','c1','c2','c3','neck','neck2'][j]; m.bone(n,prev if j else 'root',pts[i]); prev=n; names.append((i,n))
+    hd=pts[-1]; m.bone('head','neck2',hd); m.bone('jaw','head',(hd[0],hd[1]-.04,hd[2]+.06))
+    for i in range(15):
+        bn=[n for k,n in names if k<=i][-1]; r=.05+.12*S(min(1,i/9)*PI*.5)*(1 if i<11 else 1-(i-11)*.06)
+        m.cap(pts[i],pts[i+1],r,r,f,bn,L='scale',ro=.35,m=.15)
+        p,q=np.array(pts[i]),np.array(pts[i+1]); c=(p+q)/2; m.ell(tuple(c+np.array((0,-r*.55,0))),(r*.8,r*.5,r*.8),b,bn,L='plate' if False else 'scale',ro=.45,k=.02)
+        if i%2 and i<13: m.horn([tuple(c+np.array((0,r*.8,0))),tuple(c+np.array((0,r*1.5,-.02))),tuple(c+np.array((0,r*1.7,-.06)))],.03,fin,bn,.004,7,'plain',ro=.3,flat=.3)
+    x,y,z=hd
+    m.ell((x,y+.05,z+.12),(.18,.15,.22),f,'head',L='scale',ro=.35,m=.15); m.ell((x,y+.02,z+.32),(.12,.08,.13),f,'head',L='scale',ro=.35,m=.15,k=.05); m.ell((x,y-.07,z+.24),(.11,.04,.16),b,'jaw',L='scale',k=.02)
+    m.ell((x,y-.02,z+.36),(.08,.01,.06),'#5a1a2a','head',cut=True,k=-.004)
+    for g in(1,-1):
+        m.eye((x+g*.1,y+.12,z+.24),.05,ey,'head',(g*.6,.2,1),slit=True,n=22,white='#fff6d0'); m.horn([(x+g*.05,y+.17,z+.28),(x+g*.11,y+.19,z+.27),(x+g*.16,y+.16,z+.22)],.02,'#2a6a5a','head',.008,7,'plain',flat=.5)
+        m.horn([(x+g*.05,y-.02,z+.38),(x+g*.05,y-.12,z+.38)],.016,'#fff4dc','head',.002,7,ro=.25)
+        m.wing((x+g*.1,y+.02,z+.02),[(x+g*.4,y+.26,z-.14),(x+g*.48,y-.04,z-.18),(x+g*.32,y-.3,z-.14)],fin,'head','#c84a3a')
+    m.build()
+
+@mon
+def harpy():       # Sturmharpyie: Vogelfrau mit Federkrone, großen Schwingen, Krallenfüßen
+    m=Mon('harpy','fly',.013,.035,rough=.0008,grain=2); m.gleich=1; f,b,w,dk,sk,hr,ey='#e0a050','#fff0d8','#f6e6c8','#a86a2a','#f4c8a0','#d85a3a','#3a8a5a'; m.meta['fly']=.5; m.meta['size']=1.3; m.meta['uv']=2.2
+    hx=dict(L='hair',ro=.7)
+    m.bone('root',None,(0,0,0)); m.bone('body','root',(0,.8,0)); m.bone('neck','body',(0,1.0,.16)); m.bone('head','neck',(0,1.28,.24)); m.bone('jaw','head',(0,1.24,.36)); m.bone('wl','body',(.16,.98,0)); m.bone('wr','body',(-.16,.98,0)); m.bone('tail1','body',(0,.68,-.3))
+    m.ell((0,.85,0),(.2,.24,.18),f,'body',**hx); m.ell((0,.86,.08),(.15,.18,.1),b,'body',k=.04,**hx); m.cap((0,1.0,.12),(0,1.2,.22),.08,.07,sk,'neck',L='plain',ro=.6)
+    m.ell((0,1.32,.26),(.17,.17,.16),sk,'head',L='plain',ro=.6); m.ell((0,1.3,.4),(.03,.02,.02),'#e0a080','head',L='plain',k=.01); m.ell((0,1.24,.4),(.04,.008,.02),'#8a2a30','head',cut=True,k=-.003)
+    for i in range(12): a=(i/11-.5)*2.8; m.horn([(S(a)*.12,1.42+Co(a)*.02,.2),(S(a)*.2,1.52+Co(a)*.06,.1),(S(a)*.22,1.58+Co(a)*.08,-.05)],.05,hr if i%2 else f,'head',.006,8,'hair',ro=.6,flat=.35)
+    for i in range(8): a=(i/7-.5)*2; m.horn([(S(a)*.14,1.3,.1),(S(a)*.2,1.1,.0),(S(a)*.18,.92,-.06)],.05,hr,'head',.008,8,'hair',ro=.6,flat=.4)
+    for g,s in((1,'l'),(-1,'r')):
+        m.eye((g*.065,1.34,.38),.045,ey,'head',(g*.3,.03,1),n=22,white='#fff8f0'); m.horn([(g*.02,1.4,.4),(g*.07,1.42,.395),(g*.12,1.38,.37)],.012,'#5a2a1a','head',.004,6)
+        fwing(m,g,'w'+s,(.14,1.0,.02),1.0,(dk,f,w),lagen=3,feder=8,glow=None)
+        m.cap((g*.08,.66,.02),(g*.09,.42,.06),.07,.05,f,'body',**hx); m.cap((g*.09,.42,.06),(g*.09,.16,.04),.025,.022,'#e8b040','body',L='scale',ro=.5)
+        for k in(-1,0,1): m.horn([(g*.09+k*.03,.14,.06),(g*.09+k*.045,.11,.12),(g*.09+k*.05,.06,.14)],.013,'#2a1a14','body',.003,6)
+    for j in range(7): a=(j-3)*.22; m.horn([(S(a)*.04,.7,-.14),(S(a)*.14,.6,-.36),(S(a)*.2,.52,-.58)],.05,dk if j%2 else f,'tail1',.008,8,'hair',ro=.6,flat=.22)
+    m.build()
+
+@mon
+def crab():        # Panzerkrabbe: glänzender Panzer, Stielaugen, riesige Scheren, Seitenbeine
+    m=Mon('crab','spider',.013,.03,rough=.0006,grain=2); m.gleich=1; f,d,b,ey='#f07050','#a83a2a','#fbe2c0','#1a1012'; m.meta['size']=1.0; m.meta['uv']=2
+    m.bone('root',None,(0,0,0)); m.bone('body','root',(0,.42,0)); m.bone('al1','body',(.42,.42,.24)); m.bone('al2','al1',(.62,.5,.5)); m.bone('ar1','body',(-.42,.42,.24)); m.bone('ar2','ar1',(-.62,.5,.5))
+    m.ell((0,.44,0),(.5,.24,.38),f,'body',L='plain',ro=.25,m=.1); m.ell((0,.36,.05),(.44,.15,.33),b,'body',L='plain',ro=.5,k=.03)
+    for x,z,r in((0,-.05,.12),(.24,.02,.08),(-.24,.02,.08),(.14,-.22,.07),(-.14,-.22,.07),(0,.16,.06)): m.ell((x,.64,z),(r,r*.45,r),d,'body',L='plain',ro=.3,k=.03)
+    m.ell((0,.38,.36),(.14,.03,.02),'#5a1a1a','body',cut=True,k=-.005)
+    n=0
+    for g,s in((1,'l'),(-1,'r')):
+        m.cap((g*.4,.4,.22),(g*.66,.5,.46),.09,.075,f,'a'+s+'1',L='plain',ro=.25,k=.02)
+        m.ell((g*.64,.56,.68),(.2,.17,.26),f,'a'+s+'2',L='plain',ro=.2,m=.1,k=.02); m.horn([(g*.72,.62,.86),(g*.7,.7,1.04),(g*.56,.66,1.16)],.09,d,'a'+s+'2',.008,10,'plain',ro=.25); m.horn([(g*.54,.52,.86),(g*.5,.52,1.02),(g*.56,.56,1.14)],.065,d,'a'+s+'2',.008,10,'plain',ro=.25)
+        for k in range(3): m.ball((g*(.6+k*.05),.64,.9+k*.06),.018,b,'a'+s+'2',n=10)
+        m.cap((g*.14,.6,.28),(g*.17,.82,.34),.03,.028,f,'body',k=.01,L='plain'); m.eye((g*.17,.88,.36),.065,ey,'body',(g*.15,0,1),n=22,white='#fffaf0')
+        m.horn([(g*.12,.92,.38),(g*.17,.95,.39),(g*.23,.92,.36)],.014,d,'body',.006,6)
+        for i in range(3): a=1.2+i*.55; dx,dz=S(a)*g,Co(a); A=(dx*.44,.36,dz*.32); K=(dx*.78,.5,dz*.6); s2='s%d'%n; n+=1; m.bone(s2,'body',A); m.bone(s2+'b',s2,K); m.cap(A,K,.055,.045,f,s2,L='plain',ro=.3,k=.02); m.horn([K,(dx*.94,.24,dz*.72),(dx*.98,.01,dz*.76)],.045,d,s2+'b',.006,8,'plain',ro=.3)
+    m.build()
+
+@mon
+def frog():        # Sumpfkröte: riesige Glanzaugen, breites Maul, Rückenflecken, Schwimmfüße
+    m=Mon('frog','hop',.012,.03,rough=.0006,grain=2); m.gleich=1; f,b,sp,ey='#6ab84a','#f4eab0','#3a8a34','#2a1a10'; m.meta['size']=.9; m.meta['uv']=2
+    sl=dict(L='plain',ro=.25)
+    m.bone('root',None,(0,0,0)); m.bone('body','root',(0,.3,0)); m.bone('head','body',(0,.6,.12)); m.bone('jaw','head',(0,.52,.12))
+    m.ell((0,.32,-.04),(.32,.26,.3),f,'body',**sl); m.ell((0,.26,.08),(.24,.18,.22),b,'body',k=.05,**sl)
+    m.ell((0,.52,.14),(.3,.18,.24),f,'head',**sl); m.ell((0,.42,.24),(.25,.06,.14),b,'jaw',k=.03,**sl)
+    m.horn([(.27*S(a),.47+.02*Co(a*2),.14+.2*Co(a)) for a in [(-1+i/8)*PI*.5 for i in range(17)]],.012,'#2a5a2a','head',.012,6,'plain') if False else m.ell((0,.47,.33),(.22,.012,.04),'#3a1a1a','head',cut=True,k=-.004)
+    for x,z,r in((.12,-.1,.06),(-.14,-.02,.05),(.02,-.22,.07),(-.08,-.3,.045),(.18,-.26,.04)): m.ell((x,.56-abs(z)*.2,z),(r,r*.4,r),sp,'body',L='plain',ro=.3,k=.02)
+    for g,s in((1,'l'),(-1,'r')):
+        m.ell((g*.14,.66,.16),(.1,.1,.1),f,'head',k=.04,**sl); m.eye((g*.14,.7,.2),.075,'#ffe060','head',(g*.2,.1,1),n=24,white='#fff8e0',pup=ey)
+        m.horn([(g*.07,.78,.22),(g*.14,.8,.22),(g*.21,.77,.2)],.016,sp,'head',.006,6)
+        m.ell((g*.2,.44,.27),(.035,.02,.01),'#ff9a8a','head',L='plain',k=.006)
+        m.cap((g*.2,.2,.18),(g*.26,.06,.26),.06,.05,f,'body',**sl); m.ell((g*.28,.03,.32),(.08,.025,.07),f,'body',k=.02,**sl)
+        m.cap((g*.24,.24,-.2),(g*.38,.12,-.06),.11,.07,f,'body',**sl); m.ell((g*.38,.04,.06),(.1,.03,.14),f,'body',k=.02,**sl)
+    m.build()
+
+@mon
+def wisp():        # Irrlicht: leuchtender Tropfengeist mit Flammenschopf und großen Augen
+    m=Mon('wisp','float',.011,.04,rough=.0004,grain=2); m.gleich=1; c,c2,ey='#aee0ff','#eaf8ff','#1a2a5a'; m.meta['size']=.9; m.meta['uv']=2
+    m.bone('root',None,(0,0,0)); m.bone('body','root',(0,.5,0)); m.bone('head','body',(0,.8,0)); m.bone('tail1','body',(0,.4,-.05)); m.bone('tail2','tail1',(0,.15,-.12))
+    m.ell((0,.72,0),(.26,.26,.24),c2,'head',L='plain',m=-.35,ro=.2); m.cap((0,.6,-.02),(0,.36,-.08),.2,.12,c,'tail1',L='plain',m=-.35,ro=.2); m.cap((0,.36,-.08),(0,.12,-.18),.12,.02,c,'tail2',L='plain',m=-.35,ro=.2)
+    for i in range(7): a=(i-3)*.35; m.horn([(S(a)*.08,.9,-.02),(S(a)*.15,1.02,-.06),(S(a)*.12+a*.04,1.14-abs(a)*.08,-.14)],.06,c if i%2 else c2,'head',.005,8,'plain',m=-.5,ro=.2,flat=.5)
+    for g in(1,-1): m.ball((g*.09,.74,.21),(.05,.065,.03),ey,'head',ro=.05,n=20); m.ball((g*.09+.015,.77,.235),.015,'#ffffff','head',n=10)
+    m.ell((0,.64,.225),(.03,.012,.01),ey,'head',L='plain')
+    for g,s in((1,'l'),(-1,'r')): m.bone('a'+s+'1','body',(g*.22,.62,0)); m.cap((g*.2,.64,0),(g*.34,.5,.08),.06,.03,c,'a'+s+'1',L='plain',m=-.35,ro=.2)
+    m.build()
+
+@mon
+def imp():         # Kobold: großer Kopf mit Hörnchen, Spitzohren, Fledermausflügelchen, Pfeilschweif
+    m=Mon('imp','biped',.011,.03,rough=.0006,grain=2); m.gleich=1; f,d,be,ey='#e86a5a','#8a2a34','#ffc8a8','#ffe040'; m.meta['size']=1.0; m.meta['uv']=2
+    sk=dict(L='leather',ro=.55)
+    m.bone('root',None,(0,0,0)); m.bone('body','root',(0,.6,0)); m.bone('head','body',(0,1.02,.06)); m.bone('jaw','head',(0,.98,.16)); m.bone('tail1','body',(0,.52,-.12)); m.bone('tail2','tail1',(0,.4,-.42)); m.bone('wl','body',(.1,.9,-.1)); m.bone('wr','body',(-.1,.9,-.1))
+    m.ell((0,.72,0),(.16,.18,.13),f,'body',**sk); m.ell((0,.7,.06),(.1,.12,.06),be,'body',k=.04,**sk)
+    m.ell((0,1.1,.06),(.2,.18,.18),f,'head',**sk); m.ell((0,1.02,.2),(.08,.04,.05),be,'jaw',k=.02,**sk); m.ell((0,1.03,.23),(.07,.012,.02),'#3a0a14','head',cut=True,k=-.004)
+    zaehne(m,'head',[(g*.035,1.03,.225) for g in(1,-1)],.01)
+    for g,s in((1,'l'),(-1,'r')):
+        m.eye((g*.075,1.13,.2),.05,ey,'head',(g*.3,.03,1),slit=True,n=22,white='#fff4e0'); m.horn([(g*.03,1.19,.22),(g*.08,1.21,.215),(g*.13,1.18,.19)],.014,d,'head',.005,6)
+        m.horn([(g*.08,1.24,.06),(g*.12,1.34,.02),(g*.1,1.42,.04)],.035,'#3a1a1c','head',.004,8)
+        m.cap((g*.17,1.12,.04),(g*.32,1.2,-.04),.045,.01,f,'head',k=.02,**sk)
+        m.bone('a'+s+'1','body',(g*.16,.86,0)); m.bone('a'+s+'2','a'+s+'1',(g*.26,.68,.04)); m.cap((g*.15,.86,0),(g*.26,.68,.04),.045,.04,f,'a'+s+'1',**sk); m.cap((g*.26,.68,.04),(g*.28,.52,.12),.04,.045,f,'a'+s+'2',**sk)
+        for k in(-1,0,1): m.horn([(g*.28+k*.02,.5,.14),(g*.29+k*.03,.45,.18)],.011,'#2a1214','a'+s+'2',.003,6)
+        m.bone('l'+s+'1','body',(g*.08,.56,0)); m.bone('l'+s+'2','l'+s+'1',(g*.1,.3,.04)); m.cap((g*.08,.58,0),(g*.1,.3,.04),.06,.045,d,'l'+s+'1',**sk); m.cap((g*.1,.3,.04),(g*.1,.06,.0),.04,.035,d,'l'+s+'2',**sk); m.ell((g*.1,.04,.05),(.05,.035,.08),'#2a1214','l'+s+'2',L='plate',m=.2,ro=.4)
+        m.wing((g*.08,.9,-.1),[(g*.26,1.12,-.16),(g*.5,1.08,-.22),(g*.46,.82,-.2),(g*.24,.72,-.14)],'#c04a5a','w'+s,d,.2)
+    m.horn([(0,.54,-.12),(0,.42,-.3),(.06,.38,-.46),(.1,.44,-.56)],.03,f,'tail1',.012,8,'leather',ro=.55); m.crystal((.1,.45,-.58),(.3,.6,-1),.1,.05,'#3a1a1c','tail2',m=.1,n=4)
+    m.build()
+
+@mon
+def ogre():        # Keulenoger: Kugelbauch, kleiner Kopf mit Hauern, Fellschurz, dicke Keule
+    m=Mon('ogre','biped',.018,.05,rough=.001,grain=1.5); m.gleich=1; f,b,d,cl,ey='#9ac070','#d8e0a0','#5a7a3a','#8a5a34','#ffd040'; m.meta['size']=1.5; m.meta['uv']=2
+    sk=dict(L='leather',ro=.6)
+    m.bone('root',None,(0,0,0)); m.bone('body','root',(0,.95,0)); m.bone('head','body',(0,1.72,.16)); m.bone('jaw','head',(0,1.66,.26))
+    m.ell((0,1.2,.04),(.46,.44,.4),f,'body',**sk); m.ell((0,1.1,.18),(.34,.3,.24),b,'body',k=.06,**sk); m.ell((0,1.56,-.02),(.42,.2,.3),f,'body',k=.08,**sk)
+    m.cap((-.36,.86,0),(.36,.86,0),.3,.3,cl,'body',L='hair',ro=.9,k=.03)
+    for i in range(12): a=i/12*2*PI; m.horn([(S(a)*.4,.8,Co(a)*.34),(S(a)*.44,.66,Co(a)*.38),(S(a)*.42,.58,Co(a)*.36)],.08,cl,'body',.02,7,'hair',ro=.9,flat=.4)
+    m.ell((0,1.78,.2),(.2,.19,.19),f,'head',**sk); m.ell((0,1.7,.32),(.15,.08,.1),f,'jaw',k=.03,**sk); m.ell((0,1.82,.38),(.045,.035,.03),d,'head',k=.02,**sk)
+    m.ell((0,1.7,.4),(.09,.012,.02),'#3a1a14','head',cut=True,k=-.004)
+    for g,s in((1,'l'),(-1,'r')):
+        m.eye((g*.08,1.86,.34),.042,ey,'head',(g*.3,.02,1),n=22,white='#fff4dc'); m.horn([(g*.03,1.92,.37),(g*.09,1.95,.36),(g*.15,1.9,.32)],.025,d,'head',.01,7,'leather',flat=.5)
+        m.horn([(g*.08,1.68,.36),(g*.1,1.76,.42),(g*.08,1.82,.42)],.025,'#fff2dc','jaw',.004,8,ro=.3)
+        m.cap((g*.18,1.82,.16),(g*.28,1.86,.1),.05,.02,f,'head',k=.02,**sk)
+        m.bone('a'+s+'1','body',(g*.48,1.5,0)); m.bone('a'+s+'2','a'+s+'1',(g*.68,1.12,.04))
+        m.ell((g*.5,1.52,0),(.2,.2,.2),f,'a'+s+'1',**sk); m.cap((g*.52,1.46,0),(g*.68,1.12,.04),.15,.13,f,'a'+s+'1',**sk); m.cap((g*.68,1.12,.04),(g*.74,.78,.14),.13,.15,f,'a'+s+'2',**sk); m.ell((g*.76,.68,.18),(.15,.14,.15),f,'a'+s+'2',**sk)
+        m.horn([(g*(.69+.15*Co(a)),1.0,.08+.14*S(a)) for a in [i*2*PI/14 for i in range(15)]],.03,'#a87a4a','a'+s+'2',.03,6,'leather',ro=.7)
+        m.bone('l'+s+'1','body',(g*.2,.72,0)); m.bone('l'+s+'2','l'+s+'1',(g*.23,.4,.05)); m.cap((g*.2,.78,0),(g*.23,.4,.05),.17,.14,f,'l'+s+'1',**sk); m.cap((g*.23,.4,.05),(g*.24,.1,.05),.13,.13,f,'l'+s+'2',**sk); m.ell((g*.25,.07,.12),(.15,.08,.2),f,'l'+s+'2',k=.03,**sk)
+    m.horn([(-.76,.66,.2),(-.78,.3,.3),(-.82,.0,.38)],.05,'#7a5030','ar2',.05,9,'leather',ro=.8); m.ell((-.82,-.06,.4),(.13,.2,.13),'#9a6a40','ar2',L='leather',ro=.8)
+    for k in range(5): a=k*1.25; m.horn([(-.82+S(a)*.12,-.1+k*.05,.4+Co(a)*.12),(-.82+S(a)*.18,-.1+k*.05,.4+Co(a)*.18)],.025,'#e0d8c8','ar2',.004,6)
+    m.build()
+
+@mon
+def lizard():      # Echsenkrieger: aufrechte Echse mit Kamm, Schuppenbauch, Lederharnisch, Krummsäbel
+    m=Mon('lizard','biped',.014,.035,rough=.0006,grain=2); m.gleich=1; f,b,cr,ar,ey='#5aa8b0','#f0e0a8','#ff8a3a','#8a5a34','#ffd23a'; m.meta['size']=1.3; m.meta['uv']=2.4
+    sc=dict(L='scale',ro=.4,m=.1)
+    m.bone('root',None,(0,0,0)); m.bone('body','root',(0,.85,0)); m.bone('neck','body',(0,1.35,.08)); m.bone('head','neck',(0,1.6,.2)); m.bone('jaw','head',(0,1.55,.28)); m.bone('tail1','body',(0,.78,-.16)); m.bone('tail2','tail1',(0,.5,-.55))
+    m.ell((0,1.08,0),(.22,.3,.18),f,'body',**sc); m.ell((0,1.06,.1),(.15,.24,.1),b,'body',k=.04,L='scale',ro=.5); m.cap((0,1.3,.04),(0,1.55,.16),.11,.1,f,'neck',**sc)
+    m.box((0,1.14,.02),(.24,.2,.2),.06,ar,'body',L='leather',ro=.6,k=.01); m.horn([(.24*S(a),.86,.19*Co(a)) for a in [i*2*PI/16 for i in range(17)]],.03,'#5a3a20','body',.03,6,'leather')
+    m.ell((0,1.66,.24),(.15,.14,.16),f,'head',**sc); m.cap((0,1.63,.32),(0,1.6,.5),.1,.07,f,'head',k=.04,**sc); m.cap((0,1.55,.32),(0,1.53,.46),.07,.05,b,'jaw',k=.02,L='scale',ro=.5)
+    m.ell((0,1.56,.44),(.07,.008,.05),'#5a1a2a','head',cut=True,k=-.003)
+    for i in range(10): t=i/9; z=.2-t*.45; y=1.78-t*.5 if z>-.05 else 1.18-(-.05-z)*1.6; m.horn([(0,y,z),(0,y+.1-t*.03,z-.05),(0,y+.12-t*.04,z-.12)],.04,cr,'head' if z>.12 else 'neck' if z>0 else 'body',.004,7,'plain',ro=.3,flat=.3)
+    for g,s in((1,'l'),(-1,'r')):
+        m.eye((g*.08,1.72,.34),.045,ey,'head',(g*.45,.05,1),slit=True,n=22,white='#fff6d8'); m.horn([(g*.04,1.77,.37),(g*.09,1.79,.36),(g*.14,1.76,.32)],.016,'#2a6a70','head',.006,6,'plain',flat=.5)
+        m.bone('a'+s+'1','body',(g*.27,1.3,0)); m.bone('a'+s+'2','a'+s+'1',(g*.42,1.02,.03)); m.cap((g*.24,1.3,0),(g*.42,1.02,.03),.07,.06,f,'a'+s+'1',**sc); m.cap((g*.42,1.02,.03),(g*.46,.8,.16),.06,.055,f,'a'+s+'2',**sc)
+        m.ell((g*.28,1.34,0),(.1,.08,.1),ar,'a'+s+'1',L='leather',ro=.6)
+        for k in(-1,0,1): m.horn([(g*.46+k*.025,.76,.2),(g*.47+k*.03,.7,.24)],.012,'#2a2a2a','a'+s+'2',.003,6)
+        m.bone('l'+s+'1','body',(g*.14,.74,0)); m.bone('l'+s+'2','l'+s+'1',(g*.2,.42,.12)); m.cap((g*.14,.8,0),(g*.2,.42,.12),.1,.07,f,'l'+s+'1',**sc); m.cap((g*.2,.42,.12),(g*.18,.08,-.02),.06,.05,f,'l'+s+'2',**sc); m.ell((g*.19,.05,.08),(.07,.04,.12),f,'l'+s+'2',k=.02,**sc)
+    T=[(0,.82,-.16),(0,.6,-.5),(0,.35,-.82),(.05,.2,-1.1)]
+    for i in range(3): m.cap(T[i],T[i+1],.12-i*.035,.085-i*.03,f,'tail1' if i<1 else 'tail2',k=.03,**sc)
+    m.horn([(-.46,.78,.2),(-.46,.7,.5),(-.44,.66,.9),(-.36,.66,1.1)],.035,'#d8e0e8','ar2',.004,6,'plain',m=.85,ro=.2,flat=.2); m.cap((-.46,.82,.14),(-.46,.74,.26),.025,.025,'#5a3a20','ar2',L='leather')
+    m.build()
+
+@mon
+def scorpion():    # Wüstenskorpion: glänzender Segmentpanzer, große Scheren, Leuchtstachel
+    m=Mon('scorpion','spider',.013,.03,rough=.0006,grain=2); m.gleich=1; f,d,gl,ey='#e0b060','#8a5a2a','#c8ff5a','#1a1010'; m.meta['uv']=2
+    pl=dict(L='plain',ro=.25,m=.15)
+    m.bone('root',None,(0,0,0)); m.bone('body','root',(0,.35,0)); m.bone('al1','body',(.2,.35,.36)); m.bone('al2','al1',(.5,.4,.6)); m.bone('ar1','body',(-.2,.35,.36)); m.bone('ar2','ar1',(-.5,.4,.6)); m.bone('tail1','body',(0,.42,-.5)); m.bone('tail2','tail1',(0,.9,-.85)); m.bone('tail3','tail2',(0,1.4,-.62))
+    for i,(z,w) in enumerate(((.3,.2),(.12,.24),(-.08,.25),(-.28,.22),(-.44,.18))): m.ell((0,.36,z),(w,.11,.12),f if i%2 else d,'body',k=.02,**pl)
+    m.ell((0,.38,.38),(.17,.1,.12),f,'body',k=.02,**pl)
+    for g in(1,-1): m.eye((g*.06,.47,.46),.04,'#ff4a3a','body',(g*.3,.3,1),n=20,white='#2a1010',pup='#1a0808')
+    T=[(0,.42,-.5),(0,.62,-.72),(0,.9,-.85),(0,1.16,-.82),(0,1.36,-.7),(0,1.44,-.56)]
+    for i in range(5): bn='tail1' if i<2 else 'tail2' if i<4 else 'tail3'; m.cap(T[i],T[i+1],.075-i*.008,.07-i*.008,d,bn,k=.02,**pl); m.ell(tuple((np.array(T[i])+np.array(T[i+1]))/2),(.1-i*.01,.095-i*.01,.1-i*.01),f,bn,k=.02,**pl)
+    m.ell((0,1.42,-.5),(.07,.07,.09),gl,'tail3',L='plain',m=-.4,ro=.2); m.horn([(0,1.42,-.44),(0,1.36,-.34),(0,1.26,-.3)],.03,'#2a1a10','tail3',.003,8,ro=.2)
+    for g,s in((1,'l'),(-1,'r')):
+        m.cap((g*.16,.36,.36),(g*.5,.42,.6),.06,.05,f,'a'+s+'1',**pl); m.ell((g*.56,.44,.76),(.13,.09,.18),f,'a'+s+'2',k=.02,**pl)
+        m.horn([(g*.62,.46,.9),(g*.62,.48,1.06),(g*.52,.46,1.14)],.06,d,'a'+s+'2',.006,10,'plain',ro=.25); m.horn([(g*.48,.42,.9),(g*.46,.42,1.02),(g*.5,.44,1.1)],.045,d,'a'+s+'2',.006,10,'plain',ro=.25)
+        for i in range(4):
+            z=.2-i*.17; A=(g*.2,.34,z); K=(g*.5,.46,z+.05); F=(g*.7,.02,z+.08); b='s%d'%(i+(0 if g>0 else 4)); m.bone(b,'body',A); m.cap(A,K,.035,.03,f,b,**pl); m.cap(K,F,.03,.012,d,b,**pl)
+    m.build()
+
+def drachenform(id,f,b,d,hn,w,ey,glut=None):
+    """Drache im AERU-Stil (Feuerdrache, Pyrax): großer Kopf mit Hörnern, Stachelkamm, Hautflügel; glut = leuchtende Bauchplatten/Augen."""
+    m=Mon(id,'quad',.02,.05,rough=.001,grain=1.5); m.gleich=1; m.meta['size']=1.8; m.meta['uv']=2.4
+    sc=dict(L='scale',ro=.4,m=.1)
+    m.bone('root',None,(0,0,0)); m.bone('body','root',(0,1.1,0)); m.bone('neck','body',(0,1.35,.62)); m.bone('neck2','neck',(0,1.75,.95)); m.bone('head','neck2',(0,2.05,1.18)); m.bone('jaw','head',(0,1.98,1.28)); m.bone('tail1','body',(0,1.05,-.75)); m.bone('tail2','tail1',(0,.8,-1.4)); m.bone('tail3','tail2',(0,.55,-2.0)); m.bone('wl','body',(.28,1.5,.2)); m.bone('wr','body',(-.28,1.5,.2))
+    m.ell((0,1.18,.2),(.42,.42,.52),f,'body',**sc); m.ell((0,1.12,-.4),(.36,.36,.44),f,'body',**sc); m.ell((0,.92,.05),(.3,.2,.6),b,'body',k=.06,L='scale',ro=.5)
+    m.cap((0,1.35,.55),(0,1.8,.98),.26,.2,f,'neck',**sc); m.cap((0,1.26,.62),(0,1.7,1.02),.18,.13,b,'neck',k=.04,L='scale',ro=.5)
+    m.ell((0,2.08,1.2),(.3,.27,.3),f,'head',**sc); m.cap((0,2.02,1.34),(0,1.98,1.66),.18,.12,f,'head',k=.06,**sc); m.cap((0,1.9,1.34),(0,1.88,1.6),.13,.09,b,'jaw',k=.03,L='scale',ro=.5)
+    m.ell((0,1.93,1.56),(.12,.015,.1),'#5a1a1a','head',cut=True,k=-.005)
+    zaehne(m,'head',[(g*.08,1.94,1.58) for g in(1,-1)],.025)
+    for g,s in((1,'l'),(-1,'r')):
+        m.eye((g*.15,2.14,1.42),.07,ey,'head',(g*.5,.05,1),slit=True,n=22,white='#fff4d0'); m.horn([(g*.06,2.22,1.47),(g*.15,2.25,1.46),(g*.24,2.2,1.4)],.035,d,'head',.012,7,'scale',flat=.5)
+        m.horn([(g*.14,2.28,1.1),(g*.26,2.5,.92),(g*.3,2.66,.7),(g*.26,2.7,.5)],.08,hn,'head',.006,10,ridge=.08); m.horn([(g*.24,2.1,1.0),(g*.42,2.16,.86),(g*.52,2.1,.72)],.05,hn,'head',.004,8)
+        m.ball((g*.05,2.02,1.67),.02,'#2a0a0a','head',n=10)
+        fw=(g*.3,1.55,.2); m.wing(fw,[(g*.9,2.5,-.1),(g*1.9,2.6,-.5),(g*2.1,1.7,-.8),(g*1.5,1.2,-.9),(g*.7,1.2,-.6)],w,'w'+s,d,.18)
+    for i in range(16):
+        t=i/15; z=1.1-t*3.0; y=2.3-t*.4 if z>.95 else (1.6 if z>.2 else 1.55+z*.3 if z>-.8 else 1.3+(z+.8)*.35)
+        y=max(.7,y) if z>-2.6 else .5
+        bn='head' if z>1.05 else 'neck2' if z>.8 else 'neck' if z>.4 else 'body' if z>-.7 else 'tail1' if z>-1.35 else 'tail2' if z>-1.95 else 'tail3'
+        m.horn([(0,y,z),(0,y+.2-t*.08,z-.05),(0,y+.26-t*.1,z-.16)],.07-t*.03,hn,bn,.004,8,'plain',ro=.35,flat=.35) if i>1 else None
+    T=[(0,1.1,-.7),(0,.85,-1.35),(0,.6,-1.95),(0,.45,-2.5)]
+    for i in range(3): m.cap(T[i],T[i+1],.26-i*.07,.19-i*.06,f,['tail1','tail2','tail3'][i],k=.04,**sc)
+    m.crystal((0,.45,-2.5),(0,.1,-1),.35,.14,hn,'tail3',m=.1,ro=.3,n=4)
+    if glut:
+        for z in(.5,.2,-.1,-.4): m.ell((0,.78,z),(.2,.06,.12),glut,'body',L='plain',m=-.5,ro=.3,k=.02)
+        m.ell((0,1.42,.98),(.08,.1,.05),glut,'neck',L='plain',m=-.5,ro=.3,k=.02)
+    quad(m,1.1,.5,.3,f,b,f,.12,foot=f,claw='#2a1a18')
+    m.build()
+REG['drake']=lambda:drachenform('drake','#d85a44','#f4d098','#8a2a26','#f0e0c0','#e87a50','#ffd23a')
+REG['pyrax']=lambda:drachenform('pyrax','#3a3036','#f0a040','#1a1418','#e8dcc8','#d8482a','#ffb030',glut='#ff8a2a')
+
+@mon
+def maw():         # Rosenschlund: Riesenblüte als Maul mit Zähnen, Blütenkranz, Dornranken
+    m=Mon('maw','plant',.014,.03,rough=.0008,grain=2); m.gleich=1; f,d,pe,pe2,t,ey='#6ab84a','#3a7a34','#ff7ab0','#ffc0d8','#fff4e0','#ffd23a'; m.meta['size']=1.3; m.meta['uv']=2
+    m.bone('root',None,(0,0,0)); m.bone('body','root',(0,.1,0)); m.bone('neck','body',(0,.55,-.12)); m.bone('head','neck',(0,1.1,.02)); m.bone('jaw','head',(0,1.06,.05))
+    m.ell((0,.06,0),(.32,.1,.32),'#7a5a3a','body',L='hair',ro=.9); m.cap((0,.1,0),(0,.6,-.12),.11,.09,d,'body',L='leather'); m.cap((0,.6,-.12),(0,1.06,.0),.09,.09,d,'neck',L='leather')
+    m.ell((0,1.18,.08),(.32,.26,.28),pe,'head',L='plain',ro=.35); m.ell((0,1.18,.3),(.22,.16,.08),'#8a1a3a','head',cut=True,k=-.03)
+    m.ell((0,1.0,.1),(.28,.14,.24),pe,'jaw',L='plain',ro=.35); m.cap((0,1.02,.08),(0,1.06,.3),.07,.05,'#ff3a6a','jaw',L='plain',ro=.2)
+    for i in range(12): a=(i/11-.5)*2.6; m.horn([(S(a)*.2,1.27,.3+Co(a)*.02),(S(a)*.2,1.18,.32)],.025,t,'head',.002,8,ro=.2); m.horn([(S(a+.1)*.18,1.06,.28),(S(a+.1)*.18,1.14,.3)],.022,t,'jaw',.002,8,ro=.2)
+    for i in range(10): a=i/10*2*PI; m.horn([(S(a)*.26,1.18+Co(a)*.2,.0),(S(a)*.44,1.18+Co(a)*.38,-.06),(S(a)*.5,1.18+Co(a)*.44,-.16)],.1,pe2 if i%2 else pe,'head',.01,9,'plain',ro=.45,flat=.2)
+    for g in(1,-1): m.eye((g*.13,1.36,.26),.045,ey,'head',(g*.3,.4,1),slit=True,n=22,white='#fff6d0'); m.horn([(g*.06,1.42,.3),(g*.13,1.45,.29),(g*.2,1.41,.25)],.016,'#a83a6a','head',.006,6,'plain',flat=.5)
+    for i in range(7): a=i/7*2*PI+.3; m.horn([(S(a)*.12,.12,Co(a)*.12),(S(a)*.48,.32,Co(a)*.48),(S(a)*.78,.08,Co(a)*.78)],.15,f if i%2 else d,'body',.01,9,'leather',ro=.5,flat=.15)
+    for i,g in enumerate((1,-1)):
+        m.bone('t%d'%i,'body',(g*.2,.2,0)); m.bone('t%db'%i,'t%d'%i,(g*.75,.85,.1)); m.horn([(g*.16,.2,0),(g*.55,.5,-.05),(g*.75,.85,.1)],.05,d,'t%d'%i,.035,8,'leather'); m.horn([(g*.75,.85,.1),(g*.8,1.1,.3),(g*.66,1.08,.5)],.035,d,'t%db'%i,.01,8,'leather')
+        for k in range(5): m.horn([(g*(.42+k*.07),.44+k*.1,-.02),(g*(.52+k*.07),.5+k*.1,-.08)],.016,t,'t%d'%i,.002,6)
+        m.ball((g*.66,1.08,.5),.06,pe,'t%db'%i,ro=.4,n=14)
+    m.build()
+
+@mon
+def eye():         # Archivauge: großes Glanzauge mit Lidern, Stachelkranz, Tentakel, kleine Flossenflügel
+    m=Mon('eye','float',.013,.03,rough=.0006,grain=2); m.gleich=1; f,d,ir,fin='#a870d8','#5a3a8a','#ffcf3a','#e070c0'; m.meta['fly']=.7; m.meta['uv']=2
+    m.bone('root',None,(0,0,0)); m.bone('body','root',(0,.55,0))
+    m.ell((0,.62,-.04),(.34,.32,.32),f,'body',L='plain',ro=.35); m.ball((0,.64,.14),.25,'#fffaf2','body',ro=.08,n=36); m.ball((0,.64,.33),(.15,.15,.08),ir,'body',ro=.08,n=30); m.ball((0,.64,.39),(.05,.11,.04),'#140a18','body',ro=.04,n=24); m.ball((.05,.7,.42),.025,'#ffffff','body',n=12)
+    m.horn([(.3*Co(a),.64+.28*S(a)*.9,.18+.1*S(a)) for a in [PI*.05+i*PI*.9/12 for i in range(13)]],.05,f,'body',.05,8,'plain',ro=.35)
+    m.horn([(.3*Co(a),.64-.28*S(a)*.9,.18+.1*S(a)) for a in [PI*.05+i*PI*.9/12 for i in range(13)]],.04,f,'body',.04,8,'plain',ro=.35)
+    for i in range(9): a=(i/8-.5)*2.4; m.horn([(S(a)*.2,.9+Co(a)*.06,-.06),(S(a)*.3,1.06+Co(a)*.06,-.12),(S(a)*.32,1.14+Co(a)*.04,-.22)],.045,'#fff0d8','body',.004,8,ro=.3)
+    for g,s in((1,'l'),(-1,'r')): m.wing((g*.3,.66,-.06),[(g*.56,.84,-.14),(g*.62,.6,-.18),(g*.5,.42,-.12)],fin,'body',d,.2)
+    for i in range(6):
+        a=i/6*2*PI; b='t%d'%i; m.bone(b,'body',(S(a)*.2,.25,Co(a)*.2-.08))
+        m.horn([(S(a)*.16,.36,Co(a)*.16-.08),(S(a)*.24,.16,Co(a)*.24-.1),(S(a)*.2,-.04,Co(a)*.2-.08),(S(a)*.26,-.18,Co(a)*.26-.06)],.045,f,b,.008,8,'plain',ro=.4)
+    m.build()
+
+@mon
+def frostling():   # Frostling: Eisgeist mit Kristallkrone, Schneebauch, Eiszapfen-Fäusten
+    m=Mon('frostling','biped',.013,.03,rough=.0006,grain=2); m.gleich=1; f,b,cr,ey='#d8f0ff','#ffffff','#9adcff','#2a5ac8'; m.meta['uv']=2
+    ic=dict(L='plain',ro=.25)
+    m.bone('root',None,(0,0,0)); m.bone('body','root',(0,.7,0)); m.bone('head','body',(0,1.2,.04))
+    m.ell((0,.82,0),(.24,.28,.2),f,'body',**ic); m.ell((0,.8,.08),(.17,.2,.12),b,'body',k=.04,L='hair',ro=.8)
+    m.ell((0,1.28,.06),(.22,.2,.2),f,'head',**ic); m.ell((0,1.2,.2),(.06,.012,.02),'#3a5a8a','head',cut=True,k=-.003)
+    for i in range(7): a=(i-3)*.4; m.crystal((S(a)*.12,1.4,.02-abs(a)*.04),(S(a)*.6,1,-.2),.38-abs(i-3)*.05,.06,cr,'head',m=-.3,ro=.05,n=6)
+    for g,s in((1,'l'),(-1,'r')):
+        m.eye((g*.08,1.3,.22),.05,ey,'head',(g*.3,.03,1),n=22,white='#ffffff'); m.ell((g*.14,1.22,.2),(.03,.018,.01),'#a8d8ff','head',L='plain',k=.006)
+        m.bone('a'+s+'1','body',(g*.28,1.06,0)); m.bone('a'+s+'2','a'+s+'1',(g*.44,.8,.04)); m.cap((g*.24,1.06,0),(g*.44,.8,.04),.07,.06,f,'a'+s+'1',**ic); m.cap((g*.44,.8,.04),(g*.5,.6,.1),.06,.08,f,'a'+s+'2',**ic)
+        for k in range(3): m.crystal((g*.5,.6,.1),(g*(.2+k*.2),-1,(k-1)*.4),.32,.06,cr,'a'+s+'2',m=-.2,ro=.05,n=6)
+        m.crystal((g*.2,1.06,-.06),(g*.6,.6,-.4),.34,.07,cr,'body',m=-.2,ro=.05,n=6); m.crystal((g*.24,1.0,-.1),(g*1,.3,-.3),.26,.06,cr,'body',m=-.2,ro=.05,n=6)
+        m.bone('l'+s+'1','body',(g*.13,.56,0)); m.bone('l'+s+'2','l'+s+'1',(g*.16,.32,.03)); m.cap((g*.12,.6,0),(g*.16,.32,.03),.09,.07,f,'l'+s+'1',**ic); m.cap((g*.16,.32,.03),(g*.16,.06,.02),.07,.08,f,'l'+s+'2',**ic); m.ell((g*.16,.05,.06),(.08,.05,.1),b,'l'+s+'2',k=.02,L='hair',ro=.8)
+    m.build()
+
+@mon
+def jelly():       # Glockenqualle: leuchtende Glocke mit Muster, Glanzaugen, wehende Fäden
+    m=Mon('jelly','float',.012,.04,rough=.0004,grain=2); m.gleich=1; c,c2,sp,ey='#ffa8d8','#ffe0f0','#ffffff','#5a1a4a'; m.meta['fly']=.8; m.meta['uv']=2
+    m.bone('root',None,(0,0,0)); m.bone('body','root',(0,.7,0))
+    m.ell((0,.92,0),(.36,.3,.36),c,'body',L='plain',m=-.18,ro=.15); m.ell((0,.66,0),(.32,.06,.32),c2,'body',L='plain',m=-.25,ro=.15,k=.05); m.ell((0,.7,0),(.24,.14,.24),c2,'body',cut=True,k=-.04)
+    for i in range(8): a=i/8*2*PI; m.ell((S(a)*.26,.98,Co(a)*.26),(.05,.08,.05),sp,'body',L='plain',m=-.3,ro=.15,k=.02)
+    for g in(1,-1): m.ball((g*.11,.86,.31),(.045,.06,.03),ey,'body',ro=.05,n=20); m.ball((g*.11+.015,.89,.335),.014,'#ffffff','body',n=10); m.ell((g*.19,.8,.3),(.035,.018,.01),'#ff6aa8','body',L='plain',k=.006)
+    m.ell((0,.79,.345),(.03,.012,.01),ey,'body',L='plain')
+    for i in range(10):
+        a=i/10*2*PI; r=.26; b='t%d'%i; m.bone(b,'body',(S(a)*r,.62,Co(a)*r))
+        m.horn([(S(a)*r,.64,Co(a)*r),(S(a)*r*1.1,.4,Co(a)*r*1.1),(S(a)*r*.8,.16,Co(a)*r*.8),(S(a)*r*1.05,-.1,Co(a)*r)],.03,c if i%2 else c2,b,.006,8,'plain',m=-.3,ro=.15,flat=.5)
+    for i in range(4): a=i/4*2*PI+.4; m.horn([(S(a)*.1,.66,Co(a)*.1),(S(a)*.14,.42,Co(a)*.14),(S(a)*.08,.2,Co(a)*.08)],.06,c2,'t%d'%(i*2),.01,8,'cloth',m=-.2,ro=.3,flat=.25)
+    m.build()
+
+@mon
+def angler():      # Tiefseeangler: runder Fischkörper, Riesenmaul mit Nadelzähnen, Leuchtköder, Flossen
+    m=Mon('angler','float',.013,.04,rough=.0008,grain=2); m.gleich=1; f,b,d,fin,gl='#4a6ab8','#a8c0e8','#2a3a7a','#6a8ad8','#fff08a'; m.meta['fly']=.75; m.meta['uv']=2
+    sc=dict(L='scale',ro=.35,m=.1)
+    m.bone('root',None,(0,0,0)); m.bone('body','root',(0,.75,0)); m.bone('jaw','body',(0,.6,.12)); m.bone('tail1','body',(0,.78,-.45)); m.bone('tail2','tail1',(0,.78,-.78)); m.bone('t0','body',(0,1.15,.2))
+    m.ell((0,.8,-.04),(.4,.38,.44),f,'body',**sc); m.ell((0,.62,.06),(.32,.2,.34),b,'jaw',k=.05,L='scale',ro=.45); m.ell((0,.7,.36),(.3,.1,.1),'#1a0a2a','body',cut=True,k=-.03)
+    for i in range(11): a=(i/10-.5)*2.4; m.horn([(S(a)*.28,.78,.34+Co(a)*.05),(S(a)*.28,.64,.38)],.022,'#fff6e6','body',.002,8,ro=.2); m.horn([(S(a+.12)*.26,.6,.32+Co(a)*.05),(S(a+.12)*.27,.72,.36)],.02,'#fff6e6','jaw',.002,8,ro=.2)
+    for g in(1,-1): m.eye((g*.2,.96,.28),.06,'#ffffff','body',(g*.5,.2,1),n=22,white='#e8f0ff',pup='#0a0a1a'); m.horn([(g*.12,1.04,.32),(g*.2,1.07,.31),(g*.28,1.03,.27)],.02,d,'body',.008,6)
+    m.horn([(0,1.14,.1),(0,1.34,.2),(0,1.36,.42),(0,1.24,.56)],.02,d,'t0',.012,7,'leather'); m.ball((0,1.2,.6),.07,gl,'t0',m=-.9,ro=.1,n=18)
+    for g,s in((1,'l'),(-1,'r')): m.wing((g*.36,.74,.0),[(g*.6,.92,-.1),(g*.66,.66,-.16),(g*.5,.48,-.1)],fin,'body',d,.22)
+    m.cap((0,.78,-.42),(0,.78,-.72),.14,.07,f,'tail1',k=.04,**sc)
+    for a in(-.6,-.3,0,.3,.6): m.horn([(0,.78,-.72),(0,.78+S(a)*.22,-.92),(0,.78+S(a)*.36,-1.06)],.07,fin,'tail2',.01,8,'plain',ro=.3,flat=.2)
+    for i in range(5): z=.2-i*.14; m.horn([(0,1.16-i*.02,z),(0,1.3-i*.03,z-.08),(0,1.32-i*.04,z-.16)],.04,fin,'body',.005,7,'plain',ro=.3,flat=.25)
+    m.build()
+
+@mon
+def seepferd():    # Seepferd: geschwungener Schuppenleib, Rüsselmaul, Rückenflosse, Rollschwanz, Kronenzacken
+    m=Mon('seepferd','float',.012,.03,rough=.0006,grain=2); m.gleich=1; f,b,fin,ey='#f0a040','#ffe0a0','#ff7ab0','#2a1a40'; m.meta['fly']=.55; m.meta['uv']=2.4
+    sc=dict(L='scale',ro=.35,m=.1)
+    m.bone('root',None,(0,0,0)); m.bone('body','root',(0,.85,0)); m.bone('head','body',(0,1.3,.08)); m.bone('tail1','body',(0,.55,-.04)); m.bone('tail2','tail1',(0,.22,.05)); m.bone('al1','body',(.16,1.0,-.05)); m.bone('ar1','body',(-.16,1.0,-.05))
+    m.ell((0,.9,0),(.18,.3,.18),f,'body',**sc); m.ell((0,.88,.09),(.12,.24,.09),b,'body',k=.04,L='scale',ro=.45)
+    for i in range(7): m.ell((0,.66+i*.08,.13),(.1,.012,.03),'#d87a2a','body',L='scale',k=.01)
+    m.ell((0,1.36,.06),(.17,.17,.18),f,'head',**sc); m.cap((0,1.32,.16),(0,1.28,.42),.07,.045,f,'head',k=.04,**sc); m.ell((0,1.28,.43),(.045,.035,.02),'#3a1a2a','head',cut=True,k=-.004)
+    for i in range(5): a=(i-2)*.4; m.horn([(S(a)*.06,1.5,.02-abs(a)*.03),(S(a)*.08,1.6,-.02),(S(a)*.07,1.66,-.06)],.03,fin,'head',.004,7,'plain',ro=.3)
+    for g in(1,-1): m.eye((g*.1,1.4,.16),.05,'#ffffff','head',(g*.5,.1,1),n=22,white='#fff8f0',pup=ey); m.horn([(g*.05,1.46,.19),(g*.1,1.48,.18),(g*.15,1.45,.15)],.012,'#a85a1a','head',.004,6)
+    for i in range(7): t=i/6; m.horn([(0,1.1-t*.4,-.15),(0,1.08-t*.4,-.3),(0,1.0-t*.42,-.36)],.05,fin,'body',.006,8,'plain',ro=.3,flat=.2)
+    T=[(0,.62,-.02),(0,.4,.02),(0,.22,.12),(0,.14,.26),(0,.2,.36),(0,.3,.32),(0,.3,.22)]
+    for i in range(len(T)-1): m.cap(T[i],T[i+1],.11*(1-i/7)+.02,.11*(1-(i+1)/7)+.02,f,'tail1' if i<2 else 'tail2',k=.03,**sc)
+    for g,s in((1,'l'),(-1,'r')): m.wing((g*.15,1.0,-.05),[(g*.32,1.12,-.1),(g*.36,.94,-.14),(g*.26,.84,-.1)],fin,'a'+s+'1',b,.2)
+    m.build()
+
+@mon
+def krake():       # Königskrake: großer Glanzkopf mit Riesenaugen, Saugnäpfe, Krone mit Juwelen
+    rng=np.random.default_rng(4)
+    m=Mon('krake','float',.02,.05,rough=.001,grain=1.5); m.gleich=1; c,d,be,sp,ey='#c04a7a','#7a2a50','#f8b0c8','#ffd0dc','#ffc83a'; m.meta['size']=2.4; m.meta['fly']=.25; m.meta['uv']=2
+    sl=dict(L='plain',ro=.3)
+    m.bone('root',None,(0,0,0)); m.bone('body','root',(0,1.2,0)); m.bone('jaw','body',(0,.95,.4))
+    m.ell((0,2.05,-.2),(.82,1.0,.8),c,'body',**sl); m.ell((0,1.35,.05),(.78,.52,.7),c,'body',**sl); m.ell((0,1.02,.08),(.62,.32,.56),be,'body',k=.08,**sl)
+    for i in range(22): a,h=rng.random()*6.28,1.5+rng.random()*1.3; q=.8*math.sqrt(max(.05,1-((h-2.05)/1.05)**2)); m.ell((S(a)*q,h,Co(a)*q-.2),(.08,.08,.05),sp,'body',L='plain',ro=.3,k=.02)
+    for g in(1,-1):
+        m.ell((g*.38,1.55,.5),(.3,.27,.2),c,'body',k=.08,**sl); m.eye((g*.38,1.56,.58),.2,ey,'body',(g*.3,0,1),slit=True,n=26,white='#fff6e0')
+        m.horn([(g*.14,1.86,.7),(g*.38,1.92,.72),(g*.62,1.82,.6)],.06,d,'body',.02,8,'plain',ro=.3,flat=.5)
+    m.horn([(0,1.02,.68),(0,.9,.86),(0,.78,.82)],.13,'#2a1a14','jaw',.012,10,ro=.2)
+    for i in range(8):
+        a=(i+.5)/8*2*PI; b='t%d'%i; q=.5; m.bone(b,'body',(S(a)*q,.95,Co(a)*q)); hoch=i in(0,7); P=[(S(a)*q,.98,Co(a)*q),(S(a)*1.05,.62 if not hoch else 1.0,Co(a)*1.05),(S(a)*1.6,.24 if not hoch else 1.5,Co(a)*1.5),(S(a+.3)*2.1,.12 if not hoch else 2.1,Co(a+.3)*1.9),(S(a+.6)*2.35,.2 if not hoch else 2.4,Co(a+.6)*2.0)]
+        m.horn(P,.25,c,b,.03,12,'plain',ro=.3)
+        for k in range(1,5): x,y,z=P[k]; m.ball((x,y+(.06 if hoch else -.05),z),(.09-k*.012,.03,.09-k*.012),sp,b,ro=.3,n=14)
+    for i in range(9): a=i/9*2*PI; m.horn([(S(a)*.44,2.92,Co(a)*.44-.2),(S(a)*.52,3.34+(i%3==0)*.18,Co(a)*.52-.2)],.09,'#f0c040','body',.012,8,m=.9,ro=.2); m.crystal((S(a)*.5,2.98,Co(a)*.5-.2),(S(a),.2,Co(a)),.12,.07,'#5ae0ff' if i%2 else '#ff5a7a','body',m=-.5,n=6)
+    m.raw(*(lambda t:(t[0],t[1]))((lambda n:([[S(i/n*2*PI)*rr,yy,Co(i/n*2*PI)*rr-.2] for yy,rr in((2.8,.5),(3.0,.47)) for i in range(n)],[[i,(i+1)%n,n+i] for i in range(n)]+[[(i+1)%n,n+(i+1)%n,n+i] for i in range(n)]))(32)),'#f0c040','body',m=.9,ro=.2)
+    m.build()
+for n in('vorgal','dornthron','nihl','herz'): STIL[n]=dict(kopf=1.15 if n=='vorgal' else 1.0,auge=1.5,vox=.55 if n=='vorgal' else .45,rough=.3)
