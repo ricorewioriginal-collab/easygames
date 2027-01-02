@@ -71,7 +71,7 @@
     const quad = new T.Mesh(new T.PlaneGeometry(2, 2)), sc = new T.Scene(), cam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1); sc.add(quad);
     const vs = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
     const bright = new T.ShaderMaterial({ uniforms: { t: { value: null }, th: { value: 1.0 } }, vertexShader: vs, depthTest: false, depthWrite: false,
-      fragmentShader: 'uniform sampler2D t; uniform float th; varying vec2 vUv; void main(){ vec3 c = texture2D(t, vUv).rgb; float l = max(c.r, max(c.g, c.b)); gl_FragColor = vec4(c * smoothstep(th, th + 0.6, l), 1.0); }' });
+      fragmentShader: 'uniform sampler2D t; uniform float th; varying vec2 vUv; void main(){ vec3 c = texture2D(t, vUv).rgb; float h = c.r + c.g + c.b; if (!(h >= 0.0 && h < 1e4)) c = vec3(0.0); float l = max(c.r, max(c.g, c.b)); gl_FragColor = vec4(c * smoothstep(th, th + 0.6, l), 1.0); }' });
     const blur = new T.ShaderMaterial({ uniforms: { t: { value: null }, d: { value: new T.Vector2() } }, vertexShader: vs, depthTest: false, depthWrite: false,
       fragmentShader: 'uniform sampler2D t; uniform vec2 d; varying vec2 vUv; void main(){ vec3 c = texture2D(t, vUv).rgb * 0.227; c += (texture2D(t, vUv + d * 1.385).rgb + texture2D(t, vUv - d * 1.385).rgb) * 0.316; c += (texture2D(t, vUv + d * 3.231).rgb + texture2D(t, vUv - d * 3.231).rgb) * 0.07; gl_FragColor = vec4(c, 1.0); }' });
     const TIEFE = 'uniform sampler2D d; uniform vec2 nf; float tief(vec2 u){ float z = texture2D(d, u).r * 2.0 - 1.0; return 2.0 * nf.x * nf.y / (nf.y + nf.x - z * (nf.y - nf.x)); }';
@@ -94,7 +94,7 @@
         vec3 RRTAndODTFit(vec3 v){ vec3 a = v * (v + 0.0245786) - 0.000090537; vec3 b = v * (0.983729 * v + 0.4329510) + 0.238081; return a / b; }
         vec3 aces(vec3 c){ const mat3 i = mat3(0.59719, 0.07600, 0.02840, 0.35458, 0.90834, 0.13383, 0.04823, 0.01566, 0.83777); const mat3 o = mat3(1.60475, -0.10208, -0.00327, -0.53108, 1.10813, -0.07276, -0.07367, -0.00605, 1.07602); c *= ex / 0.6; c = i * c; c = RRTAndODTFit(c); c = o * c; return clamp(c, 0.0, 1.0); }
         vec3 srgb(vec3 c){ return mix(pow(c, vec3(0.41666)) * 1.055 - vec3(0.055), c * 12.92, vec3(lessThanEqual(c, vec3(0.0031308)))); }
-        void main(){ vec4 s = texture2D(t, vUv); vec3 c = s.rgb; float al = clamp(s.a, 0.0, 1.0);
+        void main(){ vec4 s = texture2D(t, vUv); float hs = s.r + s.g + s.b; if (!(hs >= 0.0 && hs < 1e4)) s.rgb = vec3(0.3); vec3 c = s.rgb; float al = clamp(s.a, 0.0, 1.0);
           #ifdef TIEF
           float z = tief(vUv);
           if (fo.z > 0.01) { float cz = clamp(abs(z - fo.x) / max(z, 0.1) * 2.4 - fo.y, 0.0, 1.0) * fo.z; if (cz > 0.02) { vec3 q = c; float w = 1.0; for (int i = 0; i < 18; i++) { float f = sqrt((float(i) + 0.5) / 18.0) * cz * 0.011, g = float(i) * 2.4; vec2 u = vUv + vec2(cos(g) / asp, sin(g)) * f; float zz = tief(u), m = zz < z - 0.6 && abs(zz - fo.x) < 0.8 ? 0.0 : 1.0; q += min(texture2D(t, u).rgb, vec3(6.0)) * m; w += m; } c = q / w; } }

@@ -31,6 +31,7 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <link rel="stylesheet" href="assets/fonts/saira.css" />
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="modern.css" />
+  <link rel="stylesheet" href="haupt.css" />
 </head>
 <body>
   <canvas id="scene" aria-label="Spielansicht RicoReWi World" tabindex="0"></canvas>
@@ -98,14 +99,14 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
     </div>
     <div class="start">
       <p class="wstate" id="worldState"></p>
-      <div class="tiles">
-        <button type="button" class="tile big" id="btnPlay"><i>▶</i><b>Spielen</b><small>Live-Welt betreten</small></button>
-        <button type="button" class="tile story" id="btnStory"><i>📖</i><b>Story</b><small>Die letzte Frequenz · ab 18</small></button>
-        <button type="button" class="tile" id="btnLokal"><i>👥</i><b>Zusammen</b><small>auch ohne Internet</small></button>
-        <button type="button" class="tile" id="btnTitleAvatar"><i>🧍</i><b>Figur</b><small>Aussehen gestalten</small></button>
-        <button type="button" class="tile" id="btnTitleCloud"><i>☁️</i><b>Konto</b><small>Google &amp; Spielstand</small></button>
-        <a class="tile" href="../"><i>🎮</i><b>Alle Spiele</b><small>easygames</small></a>
-      </div>
+      <nav class="tmenu" aria-label="Hauptmenü">
+        <button type="button" class="tm" id="btnPlay"><i>▶</i><b>Spielen</b><small>Live-Welt betreten</small></button>
+        <button type="button" class="tm" id="btnStory"><i></i><b>Story</b><small>Ab 18 Jahren</small></button>
+        <button type="button" class="tm" id="btnLokal"><i></i><b>🌐 Online &amp; Handys</b><small>Per Link oder Code beitreten</small></button>
+        <button type="button" class="tm" id="btnTitleAvatar"><i></i><b>Figur</b><small>Aussehen gestalten</small></button>
+        <button type="button" class="tm" id="btnTitleCloud"><i></i><b>Konto &amp; Optionen</b><small>Google, Spielstand, Grafik</small></button>
+        <a class="tm" href="../"><b>Alle Spiele</b><small>zurück zu easygames</small></a>
+      </nav>
       <div class="tname">
         <label class="field"><span id="titleNameLbl">Dein Name</span><input id="titleName" maxlength="16" placeholder="z. B. Rico" autocomplete="off" /></label>
         <p class="nhint" id="nameHint">🔐 Mit Google anmelden – dann gehört dein Name nur dir und ist auf jedem Gerät gleich.</p>
@@ -669,6 +670,9 @@ d.append(b,x);document.body.appendChild(d);setTimeout(function(){if(d.parentNode
   <script src="js/stadt.js"></script>
   <script src="js/vice.js"></script>
   <script src="js/nord.js"></script>
+  <script src="js/rennen.js"></script>
+  <script src="js/karte.js"></script>
+  <script src="js/haupt.js"></script>
   <script src="js/disco.js"></script>
   <script src="js/podcast.js"></script>
   <script src="js/koop.js"></script>
