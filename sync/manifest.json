@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "abfaa2feea66",
- "generated": "2027-01-02T06:03:49+00:00",
+ "version": "d0da8288c1bb",
+ "generated": "2027-01-02T06:04:34+00:00",
  "commit": null,
  "pinned": false,
  "entry": "index.html",
@@ -41729,8 +41729,8 @@
   },
   {
    "p": "ricorewi-world/js/regen.js",
-   "s": 19759,
-   "h": "b33004477d769a298e9f93bfbcc1a13d0e9dd2a175dd76730e1c30e35457f693"
+   "s": 19868,
+   "h": "788bb8e61515f0f1cb4a0b0eed9e790f7dacff516ce0e0e9ebec5a7a9382e2b0"
   },
   {
    "p": "ricorewi-world/js/regenbogen.js",
@@ -47330,7 +47330,7 @@
   {
    "p": "sync/catalog.json",
    "s": 245366,
-   "h": "95b5b175654b6dc7b992d5772899f7d7b03f171ca9a326532fd7fcfde16edb19"
+   "h": "8ddbc713463b3040904c39b2215bb99ed56270ebd5410fdb2bbfc789323776b1"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
