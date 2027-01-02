@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "62632e74f30a",
- "generated": "2027-01-02T06:04:36Z",
- "commit": "6f857bc04ab784ed8e895f7e9855d610c3375e75",
+ "version": "cdd2e68c2173",
+ "generated": "2027-01-02T06:19:13Z",
+ "commit": "97600ee7f74ae11c45b92676af46ccaeaddc5e13",
  "pinned": true,
  "entry": "index.html",
  "catalog": "sync/catalog.json",
@@ -4484,8 +4484,8 @@
   },
   {
    "p": "anmacha-gold-reels/app.js",
-   "s": 28574,
-   "h": "b05a21ff956bd12aaf5901fc7870709e603a1ac6749275c0e42e73573abaa89b"
+   "s": 32595,
+   "h": "31f6b8e6043ca036d58092064f98b88f8e9cac92c0aa926952760470c5ea9e6d"
   },
   {
    "p": "anmacha-gold-reels/brand.js",
@@ -4499,8 +4499,8 @@
   },
   {
    "p": "anmacha-gold-reels/casino.css",
-   "s": 53870,
-   "h": "4ffbfceaa7249e8b06a986a1202d5882708b6c3d5e7e2bbd793969e10e1d1d46"
+   "s": 55486,
+   "h": "5e3eb0b6aacd7e6fdf721f935ec248bde2d8156127415e6a79d3ce1398e7cc12"
   },
   {
    "p": "anmacha-gold-reels/core.js",
@@ -4514,8 +4514,8 @@
   },
   {
    "p": "anmacha-gold-reels/index.html",
-   "s": 6583,
-   "h": "793bd94016db5e0fc47aedcd5339182e69d544ae32aa459459c34adbd8442349"
+   "s": 6619,
+   "h": "f6c9c9e04ef2f6ffd467440ddc9232d70dc02538a8cfa8e2228971823c912df5"
   },
   {
    "p": "anmacha-gold-reels/levels.js",
@@ -4538,6 +4538,11 @@
    "h": "08a5fbf9c5fe6c328855e3e75596bc5c3e27483d2ad8df28e5708671af5277e4"
   },
   {
+   "p": "anmacha-gold-reels/missions.js",
+   "s": 6401,
+   "h": "6375343ee8aa8a1dd0458b17e026f8476be69560a908db41b6a2e5c0f0c67f8c"
+  },
+  {
    "p": "anmacha-gold-reels/music.js",
    "s": 16693,
    "h": "0d463980f871757511e943673e1ef59f87b5ec2f21c82e1f88460d183c2420fc"
@@ -4554,8 +4559,8 @@
   },
   {
    "p": "anmacha-gold-reels/slot3d.js",
-   "s": 66157,
-   "h": "bfa3c49944e8ac163c13a73addab8a43754ca6b3e159cd2848dd7e33d644727f"
+   "s": 66440,
+   "h": "def11b0e57591fdcded6e480d8dd0bb924b9d59a227b23e4bbd712c87ab2585c"
   },
   {
    "p": "anmacha-gold-reels/sw.js",
@@ -27899,8 +27904,8 @@
   },
   {
    "p": "guides/anmacha-gold-reels.json",
-   "s": 15703,
-   "h": "9086ff5f16006a7593021a944e421a6ab7f51e048530fab0fb22f888f53e9aca"
+   "s": 16223,
+   "h": "cf438504742e87717cb3881a9f57a947edb6561162c5dcb2cfae10a9cd6a95f7"
   },
   {
    "p": "guides/anmacha-hoererwahl.json",
@@ -47310,7 +47315,7 @@
   {
    "p": "sync/catalog.json",
    "s": 245125,
-   "h": "ffcd461a4e9d019b349a09348bf19a94c96a746544b3c00d3d421b6b30cfeaaa"
+   "h": "f9d83ab426a9c33fe0f854bc12ef4a7393cfff354eafd99e0f217efa9e29913f"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
