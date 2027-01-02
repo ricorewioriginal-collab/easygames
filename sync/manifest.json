@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "version": "0fb77fec6bb0",
- "generated": "2027-01-02T06:59:48Z",
- "commit": "095f2748cb4cc750368d82d828fd11c60500a247",
- "pinned": true,
+ "version": "6e550d0b4622",
+ "generated": "2027-01-02T06:59:50+00:00",
+ "commit": null,
+ "pinned": false,
  "entry": "index.html",
  "catalog": "sync/catalog.json",
  "files": [
@@ -11839,18 +11839,18 @@
   },
   {
    "p": "anmacha-quest-rpg/assets/mon/stein1.bin",
-   "s": 332884,
-   "h": "04c970b10d269f93815763fb77b9b6d74ff10b2590a34f18d85e1e8f9aade53e"
+   "s": 809936,
+   "h": "0a4a5ef28d1bc41294ad3a3c4e6de7748be6740a687c77b8b85f83be2b80ea01"
   },
   {
    "p": "anmacha-quest-rpg/assets/mon/stein2.bin",
-   "s": 398704,
-   "h": "4bf132e4a49ce5243af9b01c10730611973f81b5ce679659e2141cc8544b6df1"
+   "s": 864304,
+   "h": "160684e3ba0da31c2186575f9959a4a06eaf465968098f8f75816f50a4e198ad"
   },
   {
    "p": "anmacha-quest-rpg/assets/mon/stein3.bin",
-   "s": 397800,
-   "h": "de0e2104dc6798cb1689e17fb2d97d2df8f124a62f71c47043a0131dc6f17a65"
+   "s": 920632,
+   "h": "2735bfe515c2176fee2465d35632bedda171b63803ff4a2096ff01c8d96172b9"
   },
   {
    "p": "anmacha-quest-rpg/assets/mon/sturm1.bin",
@@ -47855,7 +47855,7 @@
   {
    "p": "sync/catalog.json",
    "s": 245366,
-   "h": "547b7884b7c29532dc930a20add6b556459c8a9f8e89aaeb3e6a4e6fa620bab8"
+   "h": "8213e14bc31c5d5693577c5bcb81a5c8f218d99cd4b1c0a80b72ae6027e5711c"
   },
   {
    "p": "taschi/assets/menschen/anim_f.glb",
