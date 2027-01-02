@@ -39,7 +39,17 @@ float egBox( vec4 r, vec3 p, float h ) { return step( r.x, p.x ) * step( r.y, p.
   #endif`);
   }
   T3.MeshStandardMaterial.prototype.onBeforeCompile = patch;
-  function wrap(m) { if (m.userData.eg || !m.isMeshStandardMaterial) return m; m.userData.eg = 1; const o = m.onBeforeCompile, k = m.customProgramCacheKey; if (o === patch) return m; m.onBeforeCompile = (s, r) => { o.call(m, s, r); patch(s); }; m.customProgramCacheKey = () => 'eg' + k.call(m); return m; }
+  // Kleidung der Figuren: fällt lockerer als die Haut, Stofffalten statt Muskelrelief
+  function cloth(s) {
+    s.vertexShader = 'uniform float uH; uniform vec4 uSt;\n' + s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+{ vec3 rp = ( uD * vec4( transformed, 1.0 ) ).xyz; float h = rp.y / uH, ax = abs( rp.x ), sc = 1.0 / length( uD[ 1 ].xyz ); float waist = smoothstep( .545, .585, h );
+  float leg = uSt.y > .5 ? smoothstep( uSt.y > 1.5 ? .05 : .30, uSt.y > 1.5 ? .075 : .33, h ) * ( 1. - waist ) * step( ax, .3 ) : 0.; float tr = uSt.x > .5 ? waist * ( 1. - smoothstep( .76, .815, h ) ) * ( 1. - smoothstep( .2, .25, ax ) ) : 0.; float sl = uSt.x > 1.5 ? step( .74, h ) * smoothstep( .15, .2, ax ) * ( 1. - smoothstep( uSt.x > 2.5 ? .64 : .33, uSt.x > 2.5 ? .67 : .345, ax ) ) : 0.;
+  float be = exp( -pow( ( h - .62 ) / .055, 2. ) ); transformed += normal * sc * ( leg * ( .010 + .010 * smoothstep( .35, .08, h ) ) + tr * ( .012 + .016 * be ) + sl * .011 ); }`);
+    s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_maps>', `vec3 egN0 = normal;
+#include <normal_fragment_maps>
+{ vec3 q = vRest * vec3( 26., 17., 26. ); float f = sin( q.x + sin( q.y * 1.7 + q.z ) * 1.6 ) * cos( q.y * .8 + sin( q.z * 1.3 + q.x * .6 ) * 1.4 ); vec3 fo = vec3( dFdx( f ), dFdy( f ), 0. ); normal = normalize( mix( normal, normalize( egN0 - fo * .9 ), clothM * .88 ) ); }`);
+  }
+  function wrap(m) { if (m.userData.eg || !m.isMeshStandardMaterial) return m; m.userData.eg = 1; const o = m.onBeforeCompile, k = m.customProgramCacheKey; if (o === patch) return m; m.onBeforeCompile = (s, r) => { o.call(m, s, r); if (s.fragmentShader.includes('clothM')) cloth(s); patch(s); }; m.customProgramCacheKey = () => 'eg' + k.call(m); return m; }
 
   // ---------- Texturen ----------
   let R = null, maxAni = 4, pend = 0, total = 0, cbs = []; const tl = new T3.TextureLoader(), tc = {};
