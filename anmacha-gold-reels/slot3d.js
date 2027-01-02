@@ -308,6 +308,7 @@
       if (this.dead) return;
       this.setWin(round.total);
       const x = round.total / bet;
+      if (this.app.track) { const ty = new Set(round.steps.map(s => s.type)); this.app.track({ spin: true, game: this.cfg.id, bet, win: round.total + (mjp || 0), x, free: ty.has('freeStart'), bonus: ty.has('pick') || ty.has('wheel'), holdwin: ty.has('holdwin'), mystery: !!mjp }); }
       if (x >= 15) await this.celebrate(round.total, x);
       if (mjp) await this.mysteryWin(mjp);
       else if (!this.mqSub) this.drawMarquee('');

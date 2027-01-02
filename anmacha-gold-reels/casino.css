@@ -484,3 +484,16 @@ body.inmenu #sbg canvas,body.inlobby #sbg canvas{filter:brightness(.55) saturate
 @media (orientation:landscape) and (max-height:560px){.mtile{padding:8px 10px;flex-direction:row;align-items:center;gap:8px}.mtile i{font-size:20px}.mtile b{font-size:14px}.mcol{gap:8px}.mbig.slots{min-height:96px}#menu .pcard{padding:6px 12px}#menu .pcard .pl{width:46px;height:46px}}
 .mbig .mtx{z-index:2}.mbig .mart{left:38%}
 @media (orientation:landscape) and (max-height:560px){.mrow{grid-template-columns:repeat(2,1fr);gap:8px}.mtile{min-width:0}.mtile b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mbig.slots{min-height:84px}.mbig.slots b{font-size:clamp(30px,9vh,44px)}}
+
+/* Schritt 7: Aufgaben und Erfolge */
+.mtile{position:relative}.mbadge{position:absolute;top:8px;right:10px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#ff2d55;color:#fff;font:900 13px/22px var(--font);font-style:normal;text-align:center;box-shadow:0 0 12px #ff2d55;animation:tpulse 1.2s ease-in-out infinite}
+.mismodal .mbox{width:min(560px,calc(100vw - 20px));max-height:calc(100vh - 30px);overflow:auto}
+.mistabs{display:flex;gap:6px;margin-bottom:8px}.mistabs .tab{flex:1}
+.mislist{display:grid;gap:8px;margin:8px 0}
+.misrow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:linear-gradient(180deg,rgba(40,20,60,.85),rgba(10,5,20,.9)) padding-box,linear-gradient(160deg,rgba(255,225,140,.8),rgba(140,80,10,.5)) border-box;border:2px solid transparent;text-align:left}
+.misrow .mt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.misrow .mt b{font:800 14px var(--font)}.misrow small{color:var(--mut);font-size:12px}
+.misrow .xpbar{--t:#ffd24a;height:8px}.misrow.got{opacity:.6}.misrow.lock{filter:grayscale(.7);opacity:.75}
+.misrow .pill{flex:none;padding:8px 14px}.misrow .pill[disabled]{opacity:.5}
+.mok{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#16a34a;color:#fff;font-weight:900}
+.amed{flex:none;font-style:normal;font-size:24px}.misrow.chest{background:linear-gradient(180deg,rgba(90,40,10,.9),rgba(20,8,2,.92)) padding-box,linear-gradient(160deg,#fff1b0,#c07a06) border-box}
+@media (orientation:landscape) and (max-height:560px){.mrow{grid-template-columns:repeat(3,1fr)}}
