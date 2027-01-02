@@ -617,3 +617,171 @@ def glutfuchs(st):
     for a in(-.4,.4,0): x,y,z=T(1); m.horn([P(x+S(a)*.05,y-.02,z),P(x+S(a)*.1,y+.12,z-.02),P(x+S(a)*.06+a*.05,y+.28-abs(a)*.08,z-.08)],R(.06),fy,'tail3',R(.004),8,'plain',m=-.15,ro=.3,flat=.5)
     m.build()
 for st in(1,2,3): REG[f'glut{st}']=(lambda st=st:glutfuchs(st))
+
+def kgeist(id,st,f,cr,ey,ac,gem,ears,tail,extra=None,gd='#d8a24a',L='hair',tip=None,inner=None,kopf=1.0):
+    """Kapselgeist-Vierbeiner im AERU-Stil: runder Rumpf, großer Kopf, Glanzaugen, Brustflausch, Stirnjuwel, Halsband. ears/tail wählen Form, extra(m,P,R,H,Y) setzt Besonderes."""
+    s=[.75,1.0,1.35][st-1]; P=lambda x,y,z:(x*s,y*s,z*s); R=lambda r:r*s
+    m=Mon(f'{id}{st}','quad',.011*s,.03*s,rough=.0008*s,grain=2/s); m.meta['size']=.75*s; m.meta['uv']=2.2
+    hx=dict(L=L,ro=.7); pl=dict(L='plain',ro=.75); Y=.27; H=.66; K=kopf
+    m.bone('root',None,(0,0,0)); m.bone('body','root',P(0,Y,0)); m.bone('neck','body',P(0,Y+.1,.13)); m.bone('head','neck',P(0,H-.1,.2)); m.bone('jaw','head',P(0,H-.13,.38))
+    m.bone('tail1','body',P(0,Y+.03,-.19)); m.bone('tail2','tail1',P(0,Y+.2,-.4)); m.bone('tail3','tail2',P(0,Y+.48,-.5))
+    m.ell(P(0,Y+.03,.05),(R(.15),R(.155),R(.18)),f,'body',**hx); m.ell(P(0,Y,-.09),(R(.145),R(.14),R(.15)),f,'body',**hx); m.ell(P(0,Y-.04,.05),(R(.1),R(.09),R(.17)),cr,'body',k=R(.03),**pl)
+    m.cap(P(0,Y+.08,.12),P(0,H-.12,.2),R(.105),R(.095),f,'neck',**hx)
+    m.ell(P(0,H-.22,.22),(R(.1),R(.085),R(.07)),cr,'neck',k=R(.04),**pl)
+    for i in range(9):
+        a=(i-4)*.34; x0,z0=S(a)*.085,.24+Co(a)*.03
+        m.horn([P(x0,H-.2,z0),P(x0*1.4,H-.29,z0+.04),P(x0*1.6,H-.35,z0+.01)],R(.05),cr,'neck',R(.012),9,'hair',ro=.85,flat=.6)
+    m.ell(P(0,H,.24),(R(.215*K),R(.185*K),R(.18*K)),f,'head',**hx); m.ell(P(0,H-.08,.36),(R(.1),R(.06),R(.075)),cr,'head',k=R(.03),**pl)
+    m.cap(P(0,H-.05,.37),P(0,H-.07,.46),R(.07),R(.042),cr,'head',k=R(.035),**pl); m.ell(P(0,H-.105,.42),(R(.045),R(.022),R(.045)),cr,'jaw',k=R(.015),**pl)
+    m.ell(P(0,H-.1,.44),(R(.028),R(.007),R(.02)),'#6a2030','head',cut=True,k=-R(.004))
+    m.ball(P(0,H-.047,.475),(R(.025),R(.019),R(.017)),'#3a2028','head',ro=.08)
+    if gem: m.ell(P(0,H+.1,.405),(R(.032),R(.042),R(.014)),gd,'head',L='plain',m=.85,ro=.25,k=R(.006)); m.crystal(P(0,H+.1,.41),(0,.1,1),R(.028),R(.022),gem,'head',m=-.3,ro=.05,n=6)
+    for g,sd in((1,'l'),(-1,'r')):
+        m.eye(P(g*.088,H+.012,.35),R(.062),ey,'head',(g*.3,.02,1),n=22,white='#fff6ea')
+        m.horn([P(g*.138,H+.06,.375),P(g*.165,H+.08,.35),P(g*.18,H+.085,.33)],R(.007),'#2a1a20','head',R(.002),5)
+        t=tip or f; ii=inner or cr
+        if ears=='fuchs': m.cap(P(g*.11,H+.12,.2),P(g*.25,H+.42,.15),R(.1),R(.02),f,'head',k=R(.02),**hx); m.cap(P(g*.215,H+.34,.16),P(g*.265,H+.46,.14),R(.04),R(.008),t,'head',k=R(.014),**hx); m.cap(P(g*.125,H+.17,.25),P(g*.22,H+.36,.2),R(.045),R(.008),ii,'head',k=R(.006),**pl)
+        if ears=='hase': m.cap(P(g*.09,H+.14,.18),P(g*.2,H+.55,.02),R(.075),R(.05),f,'head',k=R(.02),**hx); m.cap(P(g*.165,H+.4,.07),P(g*.205,H+.6,.0),R(.068),R(.045),t,'head',k=R(.01),**hx); m.cap(P(g*.1,H+.18,.22),P(g*.19,H+.5,.07),R(.045),R(.03),ii,'head',k=R(.006),**pl)
+        if ears=='reh': m.ell(P(g*.24,H+.1,.17),(R(.13),R(.065),R(.03)),f,'head',rot=(0,g*-.5,g*.45),k=R(.02),**hx); m.ell(P(g*.245,H+.102,.19),(R(.1),R(.045),R(.012)),ii,'head',rot=(0,g*-.5,g*.45),k=R(.004),**pl)
+        if ears=='luchs': m.cap(P(g*.11,H+.13,.2),P(g*.2,H+.36,.17),R(.085),R(.02),f,'head',k=R(.02),**hx); m.cap(P(g*.125,H+.17,.24),P(g*.18,H+.32,.2),R(.04),R(.008),ii,'head',k=R(.006),**pl); m.horn([P(g*.2,H+.35,.17),P(g*.21,H+.43,.16),P(g*.2,H+.5,.15)],R(.018),t,'head',R(.003),6,'hair',flat=.6)
+        if ears=='luchs':
+            for dy in(.0,-.05,-.1): m.horn([P(g*.13,H-.02+dy,.27),P(g*.22,H-.05+dy,.24),P(g*.3,H-.11+dy*1.3,.18)],R(.05),cr,'head',R(.008),9,'hair',ro=.85,flat=.6)
+        else:
+            for dy,dz,l in((.0,.0,.12),(-.05,.02,.1),(-.095,.035,.07)): m.horn([P(g*.13,H-.02+dy,.29+dz),P(g*(.15+l*.6),H-.045+dy,.27+dz),P(g*(.15+l*.9),H-.1+dy*1.2,.22+dz)],R(.05),cr,'head',R(.01),9,'hair',ro=.85,flat=.6)
+        for n,z in(('f',.12),('b',-.12)):
+            a=n+sd; hip=P(g*.085,Y-.02,z); kn=P(g*.095,Y*.5,z+(.01 if n=='f' else -.015)); ft=P(g*.095,.05,z+.01)
+            m.bone(a+'1','body',hip); m.bone(a+'2',a+'1',kn)
+            m.cap(hip,kn,R(.08 if n=='b' else .066),R(.052),f,a+'1',**hx); m.cap(kn,ft,R(.05),R(.046),f,a+'2',**hx)
+            m.ell(P(g*.095,.042,z+.035),(R(.056),R(.042),R(.07)),cr if ears!='reh' else ac,a+'2',k=R(.025),**pl)
+    m.horn([P(S(a)*.108,H-.17,.2+Co(a)*.092) for a in [i*2*PI/16 for i in range(17)]],R(.014),gd,'neck',R(.014),6,'plain',m=.85,ro=.25)
+    if gem: m.ell(P(0,H-.2,.3),(R(.036),R(.044),R(.014)),gd,'neck',L='plain',m=.85,ro=.25,k=R(.006)); m.crystal(P(0,H-.2,.305),(0,-.2,1),R(.03),R(.025),gem,'neck',m=-.3,ro=.05,n=6)
+    T=lambda t:(S(t*2.2)*.04,Y+.04+.48*t*t+.12*t,-.18-.38*t+.1*t*t)
+    bt=lambda t:'tail1' if t<.35 else 'tail2' if t<.7 else 'tail3'
+    if tail in('buschig','ringel'):
+        n=9
+        for i in range(n):
+            t0,t1=i/n,(i+1)/n; r0,r1=.05+.11*S(t0*PI*.85),.05+.11*S(t1*PI*.85)
+            m.cap(P(*T(t0)),P(*T(t1)),R(r0),R(r1),(ac if i%2 else f) if tail=='ringel' else (f if i<6 else ac),bt(t0),k=R(.03),**hx)
+    if tail=='puschel': m.ell(P(0,Y+.1,-.24),(R(.09),R(.09),R(.08)),cr,'tail1',k=R(.03),**hx)
+    if tail=='blatt':
+        m.cap(P(0,Y+.04,-.18),P(0,Y+.12,-.3),R(.04),R(.03),f,'tail1',**hx)
+        for a in(-.6,0,.6): m.horn([P(S(a)*.02,Y+.12,-.3),P(S(a)*.12,Y+.2,-.4),P(S(a)*.16,Y+.34,-.5)],R(.06),ac,'tail2',R(.004),8,'leather',ro=.6,flat=.2)
+    if extra: extra(m,P,R,H,Y,T)
+    m.build()
+
+def _welle(m,P,R,H,Y,T):
+    for g in(1,-1):  # Flossen an Wangen und Rücken (leuchten leicht)
+        m.horn([P(g*.2,H-.02,.24),P(g*.3,H+.02,.18),P(g*.36,H+.06,.1)],R(.05),'#5ab4ff','head',R(.006),8,'plain',m=-.08,ro=.2,flat=.25)
+        for j in range(3): m.horn([P(g*.08,Y+.12-j*.03,.02-j*.08),P(g*.16,Y+.2-j*.03,-.02-j*.08),P(g*.22,Y+.18-j*.02,-.1-j*.08)],R(.045),'#4aa0f0','body',R(.004),8,'plain',m=-.08,ro=.2,flat=.25)
+    for j in range(5):  # Wasserflosse am Schweif
+        a=(j-2)*.45; x,y,z=T(.35); m.horn([P(x,y,z),P(x+S(a)*.14,y+.1+Co(a)*.05,z-.1),P(x+S(a)*.2,y+.22-abs(a)*.08,z-.24)],R(.07),'#5ab4ff' if j%2 else '#8ad0ff','tail2',R(.006),8,'plain',m=-.1,ro=.2,flat=.2)
+    for x,y,z,r in((.3,.8,.0,.035),(-.32,.62,-.12,.028),(.26,.5,-.3,.022)): m.ball(P(x,y,z),R(r),'#9ad8ff','body',m=-.25,ro=.05,n=14)
+    m.horn([P(S(a)*.08+.0,Y+.02,.12+Co(a)*.1) for a in [i*PI*1.5/10 for i in range(11)]],R(.012),'#3a8ae8','body',R(.006),6,'plain',ro=.5)  # Wirbelzeichen
+
+def _moos(m,P,R,H,Y,T):
+    rng=np.random.default_rng(3)
+    for g in(1,-1):  # Geweih mit Blüten
+        a=[P(g*.08,H+.15,.22),P(g*.13,H+.3,.18),P(g*.2,H+.42,.12),P(g*.24,H+.52,.06)]
+        m.horn(a,R(.025),'#8a5a34','head',R(.01),7,'leather',ro=.7)
+        for b in((a[1],P(g*.24,H+.38,.24)),(a[2],P(g*.3,H+.48,.18)),(a[2],P(g*.12,H+.52,.04))): m.horn([b[0],b[1]],R(.015),'#8a5a34','head',R(.006),6,'leather',ro=.7)
+        for c in(P(g*.24,H+.38,.24),P(g*.24,H+.53,.06),P(g*.13,H+.2,.27)):
+            for k in range(5): q=k/5*2*PI; m.ball((c[0]+Co(q)*R(.03),c[1]+S(q)*R(.03),c[2]),(R(.026),R(.026),R(.012)),'#ff8ab8','head',ro=.6,n=10)
+            m.ball(c,R(.016),'#ffe06a','head',ro=.4,n=10)
+        for j in range(4): m.horn([P(g*.1,H+.1,.3-j*.05),P(g*.16,H+.14,.28-j*.06),P(g*.2,H+.1,.22-j*.06)],R(.03),'#6ab848','head',R(.003),7,'leather',ro=.6,flat=.25)
+    for i in range(16):  # Blätterkragen und Blätter am Rücken
+        a=i/16*2*PI; m.horn([P(S(a)*.1,H-.16,.2+Co(a)*.09),P(S(a)*.17,H-.2,.2+Co(a)*.15),P(S(a)*.2,H-.28,.2+Co(a)*.17)],R(.045),'#5aa83a' if i%2 else '#7ac84a','neck',R(.004),8,'leather',ro=.6,flat=.22)
+    for j in range(8):
+        x,z=rng.uniform(-.1,.1),rng.uniform(-.18,.12); m.horn([P(x,Y+.14,z),P(x*1.6,Y+.2,z-.04),P(x*2,Y+.2,z-.1)],R(.04),'#6ab848','body',R(.004),8,'leather',ro=.6,flat=.22)
+    for x,z in((.1,.02),(-.06,-.1),(.02,.1)): 
+        c=P(x,Y+.17,z)
+        for k in range(5): q=k/5*2*PI; m.ball((c[0]+Co(q)*R(.025),c[1]+R(.01),c[2]+S(q)*R(.025)),(R(.022),R(.01),R(.022)),'#ff8ab8','body',ro=.6,n=10)
+        m.ball((c[0],c[1]+R(.02),c[2]),R(.013),'#ffe06a','body',ro=.4,n=10)
+
+def _sturm(m,P,R,H,Y,T):
+    bl='#ffe040'
+    for g in(1,-1):  # Blitzzeichen am Rumpf und Stirn (leuchten), Bronzereifen an den Beinen
+        m.horn([P(g*.13,Y+.12,.14),P(g*.155,Y+.05,.06),P(g*.14,Y+.09,.0),P(g*.16,Y+.0,-.1)],R(.014),bl,'body',R(.01),6,'plain',m=-.5,ro=.3,flat=.5)
+        m.horn([P(g*.04,H+.14,.36),P(g*.09,H+.12,.38),P(g*.07,H+.17,.33),P(g*.13,H+.16,.3)],R(.01),bl,'head',R(.006),6,'plain',m=-.5,ro=.3)
+        for n,z in(('f',.12),('b',-.12)): m.horn([P(g*.095+S(a)*.055,.09,z+.01+Co(a)*.055) for a in [i*2*PI/14 for i in range(15)]],R(.016),'#c88a3a',n+('l' if g>0 else 'r')+'2',R(.016),6,'plain',m=.8,ro=.3)
+        for k in range(3): m.horn([P(g*.15,Y+.1-k*.05,-.02-k*.05),P(g*.155,Y+.04-k*.05,-.04-k*.05)],R(.012),'#2a3050','body',R(.01),6,'hair')
+    for k in range(4): t=.15+k*.22; x,y,z=T(t); m.horn([P(x+.06,y+.09,z+.02),P(x+.11,y+.02,z-.03),P(x+.07,y-.0,z-.06),P(x+.12,y-.08,z-.1)],R(.013),bl,'tail2' if t>.35 else 'tail1',R(.008),6,'plain',m=-.5,ro=.3)
+
+for n,kw in dict(welle=dict(f='#a4c8f4',cr='#ffffff',ey='#2a7ae8',ac='#5ab4ff',gem='#3a8aff',ears='hase',tail='puschel',tip='#3a8ae8',inner='#a8d0ff',extra=_welle),
+    moos=dict(f='#efe4c8',cr='#fbf5e6',ey='#3aa040',ac='#5a8a3a',gem=None,ears='reh',tail='blatt',inner='#ffb8c8',extra=_moos),
+    sturm=dict(f='#3c4a7a',cr='#eef0f6',ey='#f0b820',ac='#eef0f6',gem='#3ab0ff',ears='luchs',tail='ringel',tip='#1a2040',inner='#eef0f6',extra=_sturm)).items():
+    for st in(1,2,3): REG[f'{n}{st}']=(lambda n=n,st=st,kw=kw:kgeist(n,st,**kw))
+
+def schattenrabe(st):
+    """Schatten: violetter Rabe mit Leuchtkamm, großen Federflügeln, Fächerschweif, Halsjuwel."""
+    s=[.75,1.0,1.35][st-1]; P=lambda x,y,z:(x*s,y*s,z*s); R=lambda r:r*s
+    m=Mon(f'schatten{st}','quad',.011*s,.03*s,rough=.0008*s,grain=2/s); m.meta['size']=.75*s; m.meta['uv']=2.2
+    f,dk,br,gl,ey,gd='#4a3468','#2a1c3e','#8a5ab8','#d060ff','#ffb040','#d8a24a'; hx=dict(L='hair',ro=.6); pl=dict(L='plain',ro=.5)
+    Y=.36; H=.68
+    m.bone('root',None,(0,0,0)); m.bone('body','root',P(0,Y,0)); m.bone('neck','body',P(0,Y+.12,.1)); m.bone('head','neck',P(0,H-.08,.14)); m.bone('jaw','head',P(0,H-.08,.3))
+    m.bone('tail1','body',P(0,Y,-.16)); m.bone('tail2','tail1',P(0,Y-.04,-.32)); m.bone('wl','body',P(.12,Y+.1,.04)); m.bone('wr','body',P(-.12,Y+.1,.04))
+    m.ell(P(0,Y,0),(R(.15),R(.17),R(.2)),f,'body',rot=(-.35,0,0),**hx); m.ell(P(0,Y+.02,.1),(R(.11),R(.13),R(.1)),br,'body',k=R(.04),**hx)
+    m.cap(P(0,Y+.1,.08),P(0,H-.08,.15),R(.11),R(.1),f,'neck',**hx)
+    m.ell(P(0,H,.17),(R(.17),R(.16),R(.16)),f,'head',**hx)
+    # Schnabel: gebogen, gold
+    m.horn([P(0,H-.02,.3),P(0,H-.03,.38),P(0,H-.07,.43)],R(.05),'#e8b040','head',R(.006),10,'plain',m=.3,ro=.35,flat=.7)
+    m.horn([P(0,H-.06,.29),P(0,H-.07,.35)],R(.03),'#c88a2a','jaw',R(.006),8,'plain',m=.3,ro=.35,flat=.6)
+    m.crystal(P(0,H+.08,.3),(0,.2,1),R(.026),R(.02),gl,'head',m=-.4,ro=.05,n=6)
+    for g,sd in((1,'l'),(-1,'r')):
+        m.eye(P(g*.085,H+.02,.27),R(.05),ey,'head',(g*.45,.02,1),n=22,white='#ffe8c8')
+        m.horn([P(g*.04,H+.065,.3),P(g*.09,H+.07,.3),P(g*.14,H+.05,.26)],R(.016),dk,'head',R(.006),6,'hair',flat=.5)
+        # Flügel: drei Lagen Federn
+        for lay,(ln,n,c) in enumerate(((.5,7,dk),(.38,6,f),(.24,5,br))):
+            for j in range(n):
+                t=j/(n-1); a=P(g*.13,Y+.14-lay*.02,.08-t*.12); e=P(g*(.2+ln*.5+t*.08),Y+.24+ln*.35-t*ln*.5-lay*.03,-.05-t*ln*.7)
+                mid=((a[0]+e[0])/2+g*R(.04),(a[1]+e[1])/2+R(.05),(a[2]+e[2])/2)
+                m.horn([a,mid,e],R(.045-lay*.006),c,'w'+sd,R(.005),8,'hair',ro=.6,flat=.22)
+            m.horn([P(g*(.2+ln*.5),Y+.24+ln*.35-lay*.03,-.05),P(g*(.26+ln*.5),Y+.3+ln*.4,-.02)],R(.02),gl,'w'+sd,R(.003),6,'plain',m=-.35,ro=.3,flat=.4) if lay==0 else None
+        # Beine mit Krallen
+        a='f'+sd; hip=P(g*.07,Y-.1,.04); ft=P(g*.08,.05,.06); m.bone(a+'1','body',hip); m.bone(a+'2',a+'1',P(g*.08,.16,.05))
+        m.ell(hip,(R(.06),R(.08),R(.06)),f,a+'1',k=R(.03),**hx); m.cap(P(g*.075,.2,.05),ft,R(.022),R(.02),'#d8a040',a+'2',L='scale',ro=.5)
+        for k in(-1,0,1): m.horn([P(g*.08+k*.03,.04,.07),P(g*.08+k*.045,.03,.12),P(g*.08+k*.05,.005,.14)],R(.013),'#2a1a1a',a+'2',R(.003),6)
+        m.horn([P(g*.08,.04,.05),P(g*.08,.02,.0)],R(.012),'#2a1a1a',a+'2',R(.003),6)
+    for i in range(7):  # Leuchtkamm
+        a=(i-3)*.28; m.horn([P(S(a)*.05,H+.13,.2-abs(a)*.05),P(S(a)*.1,H+.24,.1),P(S(a)*.12+a*.04,H+.3-abs(a)*.06,-.02)],R(.04),gl if i%2 else br,'head',R(.004),8,'hair',m=-.15 if i%2 else 0,ro=.5,flat=.35)
+    m.horn([P(S(a)*.115,H-.13,.13+Co(a)*.1) for a in [i*2*PI/16 for i in range(17)]],R(.014),gd,'neck',R(.014),6,'plain',m=.85,ro=.25)
+    m.ell(P(0,H-.16,.24),(R(.036),R(.044),R(.014)),gd,'neck',L='plain',m=.85,ro=.25,k=R(.006)); m.crystal(P(0,H-.16,.245),(0,-.2,1),R(.03),R(.025),'#a040ff','neck',m=-.3,ro=.05,n=6)
+    for j in range(9):  # Fächerschweif
+        a=(j-4)*.2; m.horn([P(S(a)*.04,Y-.02,-.16),P(S(a)*.15,Y-.06,-.36),P(S(a)*.24,Y-.04+abs(a)*.02,-.58)],R(.05),dk if j%2 else f,'tail2' if abs(j-4)<3 else 'tail1',R(.008),8,'hair',ro=.6,flat=.2)
+        if j%2==0: m.horn([P(S(a)*.22,Y-.05,-.55),P(S(a)*.26,Y-.04,-.64)],R(.022),gl,'tail2',R(.004),6,'plain',m=-.35,ro=.3,flat=.3)
+    m.build()
+
+def steinkroete(st):
+    """Stein: Felsschildkröte – Panzer aus Felsbrocken mit Moos und Leuchtkristallen, freundlicher Kopf mit grünen Augen."""
+    s=[.75,1.0,1.35][st-1]; P=lambda x,y,z:(x*s,y*s,z*s); R=lambda r:r*s; rng=np.random.default_rng(11)
+    m=Mon(f'stein{st}','quad',.011*s,.02*s,rough=.005*s,grain=1.6/s); m.meta['size']=.75*s; m.meta['uv']=2.2
+    sk,sk2,ro1,ro2,ro3,mo,cr,ey='#6e6656','#a8987a','#5e5a54','#7a7264','#48443e','#3e8a22','#22d840','#3ad040'; rk=dict(L='plain',ro=.9); sh=dict(L='leather',ro=.7)
+    Y=.26; H=.36
+    m.bone('root',None,(0,0,0)); m.bone('body','root',P(0,Y,0)); m.bone('neck','body',P(0,Y+.02,.22)); m.bone('head','neck',P(0,H,.36)); m.bone('jaw','head',P(0,H-.05,.46))
+    m.bone('tail1','body',P(0,Y-.04,-.26)); m.bone('tail2','tail1',P(0,Y-.08,-.36))
+    m.ell(P(0,Y,0),(R(.24),R(.13),R(.27)),sk,'body',**sh); m.ell(P(0,Y-.08,.02),(R(.2),R(.06),R(.24)),sk2,'body',k=R(.03),**sh)
+    # Felsbrocken-Panzer
+    for i in range(26):
+        u=rng.uniform(0,2*PI); v=rng.uniform(.15,1.2); r=rng.uniform(.07,.12); x,z=S(u)*S(v)*.24,Co(u)*S(v)*.27; y=Y+Co(v)*.16+.04
+        m.box(P(x,y,z),(R(r*.85),R(r*.6),R(r*.8)),R(r*.25),[ro1,ro2,ro3][i%3],'body',rot=tuple(rng.uniform(-.7,.7,3)),k=R(.004),**rk)
+    for i in range(40):  # Moos
+        u=rng.uniform(0,2*PI); v=rng.uniform(0,.8); x,z=S(u)*S(v)*.24,Co(u)*S(v)*.27; y=Y+Co(v)*.2+.1
+        m.horn([P(x,y,z),P(x*1.15,y+.03,z*1.1),P(x*1.3,y+.01,z*1.25)],R(.035),mo if i%2 else '#5aa830','body',R(.004),7,'hair',ro=.8,flat=.35)
+    for x,z,l,d in((0,.0,.2,(0,1,0)),(.08,-.06,.14,(.4,1,-.2)),(-.07,.05,.12,(-.4,1,.2)),(-.04,-.1,.1,(-.2,1,-.5)),(.1,.08,.09,(.5,1,.4))):  # Leuchtkristalle
+        m.crystal(P(x,Y+.24,z),d,R(l),R(l*.28),cr,'body',m=-.2,ro=.05,n=6)
+    # Kopf
+    m.cap(P(0,Y+.0,.2),P(0,H-.03,.34),R(.075),R(.07),sk,'neck',**sh)
+    m.ell(P(0,H,.38),(R(.11),R(.1),R(.12)),sk,'head',**sh); m.ell(P(0,H-.04,.46),(R(.08),R(.05),R(.06)),sk2,'jaw',k=R(.02),**sh)
+    m.ell(P(0,H-.035,.5),(R(.06),R(.006),R(.02)),'#3a2a20','head',cut=True,k=-R(.003))
+    m.ell(P(0,H+.08,.37),(R(.07),R(.03),R(.06)),ro2,'head',rot=(.2,0,0),k=R(.01),**rk)
+    for g,sd in((1,'l'),(-1,'r')):
+        m.eye(P(g*.06,H+.02,.46),R(.038),ey,'head',(g*.35,.05,1),n=22,white='#f4f0e0')
+        m.horn([P(g*.025,H+.06,.48),P(g*.065,H+.072,.475),P(g*.1,H+.055,.45)],R(.014),ro3,'head',R(.006),6,'plain',flat=.5)
+        m.ball(P(g*.012,H+.0,.5),R(.007),'#3a2a20','head')
+        for n,z in(('f',.15),('b',-.15)):
+            a=n+sd; hip=P(g*.18,Y-.04,z); ft=P(g*.2,.05,z+.02); m.bone(a+'1','body',hip); m.bone(a+'2',a+'1',P(g*.2,.12,z+.01))
+            m.cap(hip,P(g*.2,.12,z+.01),R(.075),R(.07),sk,a+'1',**sh); m.cap(P(g*.2,.12,z+.01),ft,R(.07),R(.075),sk,a+'2',**sh)
+            m.ell(P(g*.21,.1,z+.02),(R(.06),R(.04),R(.05)),ro2,a+'1',k=R(.01),**rk)
+            for k in(-1,0,1): m.ball(P(g*.2+k*.035,.03,z+.08),(R(.022),R(.018),R(.02)),'#d8ccb0',a+'2',ro=.5,n=10)
+    m.cap(P(0,Y-.04,-.24),P(0,Y-.1,-.36),R(.05),R(.015),sk,'tail1',**sh)
+    m.build()
+for st in(1,2,3): REG[f'schatten{st}']=(lambda st=st:schattenrabe(st)); REG[f'stein{st}']=(lambda st=st:steinkroete(st))
