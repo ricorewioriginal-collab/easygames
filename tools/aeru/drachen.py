@@ -57,15 +57,21 @@ def aeru():
 
 @mon
 def funkel():
-    """Funkel: Glühkäfer mit leuchtendem Hinterleib – Begleiter, zeigt die Lebenskraft."""
-    m = Mon('funkel', 'fly', .008, .02); m.meta['size'] = .3; m.meta['fly'] = 0
-    m.bone('root', None, (0, 0, 0)); m.bone('body', 'root', (0, .0, 0)); m.bone('head', 'body', (0, .02, .07)); m.bone('wl', 'body', (.02, .04, .01)); m.bone('wr', 'body', (-.02, .04, .01)); m.bone('tail1', 'body', (0, -.01, -.05))
-    m.ell((0, .01, .0), (.035, .033, .045), '#3a2a5a', 'body', L='plain', ro=.3); m.ell((0, .025, .075), (.03, .028, .028), '#3a2a5a', 'head', L='plain', ro=.3)
-    m.ell((0, -.01, -.075), (.04, .036, .055), '#fff2a0', 'tail1', L='plain', m=-.95, ro=.2)
+    """Funkel: Glutkolibri mit langem Schnabel, Federschopf und leuchtenden Schwanzfedern – Begleiter, zeigt die Lebenskraft."""
+    m = Mon('funkel', 'fly', .006, .009); m.meta['size'] = .3; m.meta['fly'] = 0
+    bk, hd, be, gl, sn = '#b8124e', '#e01a5c', '#fff0d2', '#ffe98a', '#5a3a4a'
+    m.bone('root', None, (0, 0, 0)); m.bone('body', 'root', (0, 0, 0)); m.bone('head', 'body', (0, .05, .05)); m.bone('wl', 'body', (.035, .035, 0)); m.bone('wr', 'body', (-.035, .035, 0)); m.bone('tail1', 'body', (0, -.035, -.055))
+    m.cap((0, .035, .03), (0, -.03, -.05), .05, .033, bk, 'body', L='plain', ro=.35); m.ell((0, .012, .03), (.037, .044, .036), '#ffc46a', 'body', k=.003, L='plain', m=-.3, ro=.5)
+    m.ell((0, .047, .064), (.036, .016, .02), gl, 'body', L='plain', m=-.9, ro=.3, k=.003)
+    m.ell((0, .092, .062), (.05, .046, .048), hd, 'head', L='plain', ro=.35)
+    m.horn([(0, .083, .105), (0, .08, .155), (0, .066, .215)], .0105, sn, 'head', .0025, 8, 'plain')
+    for a, h in ((-.5, .062), (0, .082), (.5, .062)): m.horn([(S(a) * .014, .128, .05), (S(a) * .034, .128 + h * .7, .025), (S(a) * .05, .125 + h, -.018)], .0115, gl if not a else '#ff9a3c', 'head', .002, 6, 'plain', m=-.5 if not a else 0, ro=.35, flat=.45)
     for g, s in ((1, 'l'), (-1, 'r')):
-        m.eye((g * .018, .035, .098), .012, '#2a1a4a', 'head', (g * .5, .1, 1))
-        m.horn([(g * .012, .05, .09), (g * .03, .09, .11), (g * .05, .1, .1)], .004, '#3a2a5a', 'head', .002, 5)
-        m.wing((g * .02, .04, .01), [(g * .09, .1, -.02), (g * .14, .06, -.08), (g * .08, .03, -.08)], '#cfe8ff', 'w' + s, '#ffffff', .1)
+        m.eye((g * .033, .1, .094), .0155, '#2a1a4a', 'head', (g * .62, .1, 1))
+        m.wing((g * .032, .04, .01), [(g * .085, .088, .012), (g * .175, .1, -.035), (g * .15, .055, -.07), (g * .07, .02, -.055)], '#ffb04a', 'w' + s, bk, .1)
+        m.horn([(g * .014, -.045, .004), (g * .017, -.07, .012)], .006, sn, 'body', .003, 5)
+        m.horn([(g * .012, -.035, -.055), (g * .045, -.085, -.12), (g * .085, -.09, -.2)], .016, '#ff9a3c', 'tail1', .006, 7, 'plain', m=-.35, ro=.3, flat=.4); m.ell((g * .088, -.088, -.208), (.016, .01, .022), gl, 'tail1', L='plain', m=-.95, ro=.2)
+    m.horn([(0, -.035, -.055), (0, -.1, -.13), (0, -.125, -.235)], .019, gl, 'tail1', .007, 8, 'plain', m=-.8, ro=.25, flat=.4); m.ell((0, -.126, -.245), (.02, .013, .028), '#fff6c0', 'tail1', L='plain', m=-.95, ro=.2)
     m.build()
 
 def elder(id, sk, be, hn, rb, beard=None, staff=None, hat=None, wingc=None, size=1.0, eyec='#3a2410'):
