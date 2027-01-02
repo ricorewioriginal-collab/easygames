@@ -10,6 +10,23 @@ monster.OUT = os.path.join(HERE, '..', '..', 'aeru', 'assets', 'mon')
 S, Co, PI = math.sin, math.cos, math.pi
 REG = {}
 V = lambda p: tuple(p)
+def auge(m, c, r, col, b, d=(0, 0, 1), glow=False, pup='#0a0710', white='#f8f4ec', slit=False):
+    """Rundes Trickfilmauge: Iris, dunkler Rand, Pupille und Glanzlichter liegen als saubere Kappen auf dem Augapfel"""
+    c = np.array(c, float); d = np.array(d, float); d /= np.linalg.norm(d)
+    if glow: m.ball(tuple(c), r, col, b, m=-.9, ro=.1); return
+    h = np.cross((0, 1, 0), d); h /= np.linalg.norm(h); u = np.cross(d, h); m.ball(tuple(c), r, white, b, ro=.12)
+    def kappe(R, w, f, mx=0., my=0., sx=1., m_=0, ro=.06):
+        n, k = 28, 5; e = d + h * mx + u * my; e /= np.linalg.norm(e); P = [c + e * R]; F = []
+        for i in range(1, k + 1):
+            t = w * i / k
+            for j in range(n): a = j / n * TAU; P.append(c + R * (Co(t) * e + S(t) * (Co(a) * h * sx + S(a) * u)))
+        for j in range(n):
+            q = (j + 1) % n; F.append([0, 1 + j, 1 + q])
+            for i in range(k - 1): A, B = 1 + i * n, 1 + (i + 1) * n; F += [[A + j, B + j, B + q], [A + j, B + q, A + q]]
+        m.raw(P, F, f, b, 'plain', m_, ro, True)
+    dk = lerpc(col, '#000000', .55); kappe(r * 1.02, .86, dk); kappe(r * 1.035, .74, col); kappe(r * 1.045, .45, lerpc(col, '#ffffff', .22), 0, -.2); kappe(r * 1.055, .42 if not slit else .56, pup, sx=.45 if slit else 1); kappe(r * 1.07, .17, '#ffffff', .24, .3, ro=.02); kappe(r * 1.07, .08, '#ffffff', -.26, -.28, ro=.02)
+Mon.eye = auge
+
 def lerp(a, b, t): return tuple(x + (y - x) * t for x, y in zip(a, b))
 def mon(f): REG[f.__name__] = f; return f
 
@@ -315,53 +332,74 @@ def shroom():
     for i in range(9): a = i * 2.39; t = .3 + (i % 3) * .22; m.ell((S(a) * .46 * t, .7 + .22 * (1 - t * t) ** .5, Co(a) * .46 * t), (.065, .03, .065), dt, 'head', L='plain', ro=.6, k=.01)
     m.build()
 
+def hand(m, c, g, b, sk, s=1.0, halb=None, griff=False, lage='vor'):
+    """Trickfilm-Hand am Ende des Unterarms: Handteller, vier einzelne Finger, Daumen nach innen. griff = Faust um einen Stab, halb = Farbe fingerloser Handschuhe"""
+    c = np.array(c, float); A_, N_, F_ = {'vor': ((-g, 0, 0), (0, 1, 0), (0, 0, 1)), 'hang': ((-g * .25, .12, .96), (g * .97, 0, .25), (0, -.99, .12)), 'halt': ((g, 0, 0), (0, -1, 0), (0, 0, 1))}[lage]
+    P = lambda a, u, v: tuple(c + (a * np.array(A_) + u * np.array(N_) + v * np.array(F_)) * s); hc = halb or sk; L = 'leather' if halb else 'plain'
+    m.cap(P(0, .004, -.05), P(0, 0, 0), .03 * s, .034 * s, hc, b, k=.01, L=L, ro=.55); m.ell(P(0, 0, .022), tuple(np.array((.05, .027, .042) if lage != 'hang' else (.028, .044, .05)) * s), hc, b, k=.01, L=L, ro=.55)
+    for k in range(4):
+        a = (k - 1.5) * .0245; l = (.88, 1, .96, .78)[3 - k]; t = .0135 if k else .012; Q = [P(a, .004, .045), P(a * 1.12, .006, .045 + .032 * l), P(a * 1.16, -.012, .045 + .058 * l), P(a * 1.14, -.034, .045 + .066 * l)] if not griff else [P(a, .004, .045), P(a, .004, .07), P(a, -.026, .078), P(a, -.04, .054), P(a, -.034, .034)]
+        m.horn(Q, t * s * 1.08, sk, b, t * s * .86, 9, 'plain', ro=.5); m.ball(Q[-1], t * s * .9, sk, b, L='plain', ro=.5, n=8); m.ball(Q[0], t * s * 1.12, hc, b, L=L, ro=.5, n=8)
+    Q = [P(.036, .0, .0), P(.066, .004, .022), P(.074, -.004, .05)] if not griff else [P(.036, .0, .0), P(.06, -.016, .03), P(.04, -.034, .062)]
+    m.horn(Q, .0185 * s, sk, b, .0135 * s, 9, 'plain', ro=.5); m.ball(Q[-1], .014 * s, sk, b, L='plain', ro=.5, n=8)
+
 @mon
 def nadim():
-    """Nadim, der Weltenzeichner: Erfinder von AERU als Trickfigur. Lockenkopf, Vollbart, schwarze Steppjacke, Umhängetasche, Skizzenbuch und leuchtender Sternenstift."""
-    m = Mon('nadim', 'biped', .0125, .04, rough=.0012); m.meta['size'] = 1.5; m.meta['uv'] = 2.4
-    sk, hr, jk, jk2, tr, sh, lt = '#eab48a', '#3a2519', '#343846', '#4a5063', '#3a4a78', '#f6f2ea', '#8a5a34'
-    m.bone('root', None, (0, 0, 0)); m.bone('body', 'root', (0, .68, 0)); m.bone('head', 'body', (0, 1.2, .01)); m.bone('jaw', 'head', (0, 1.27, .1))
-    # Steppjacke: Wülste übereinander, Reißverschluss, Bund, Kapuze im Nacken
-    for i, (y, rx, rz) in enumerate([(.66, .2, .15), (.76, .215, .165), (.86, .225, .17), (.96, .23, .17), (1.06, .22, .16)]): m.ell((0, y, 0), (rx, .068, rz), jk if i % 2 else jk2, 'body', L='cloth', ro=.5, k=.018)
-    m.ell((0, .6, 0), (.19, .045, .145), '#15161b', 'body', L='cloth', k=.015); m.cap((0, .62, .158), (0, 1.1, .158), .008, .008, '#c8ccd4', 'body', L='plain', m=.9, ro=.25, k=.004)
-    m.cap((-.12, 1.15, -.02), (.12, 1.15, -.02), .07, .07, jk, 'body', L='cloth', k=.03); m.ell((0, 1.14, -.13), (.15, .1, .07), '#3a3d45', 'body', L='cloth', k=.03); m.ell((0, 1.14, .08), (.07, .05, .05), '#4a4438', 'body', L='cloth', k=.02)
-    m.ell((0, 1.155, .03), (.13, .045, .125), '#ffb52e', 'body', L='cloth', k=.015); m.cap((.03, 1.13, .14), (.07, .98, .185), .035, .05, '#ffb52e', 'body', L='cloth', k=.015)
-    m.crystal((-.13, .98, .165), (0, .2, 1), .03, .035, '#ffe27a', 'body', m=-.6, n=5)
+    """Nadim, der Weltenzeichner: Erfinder von AERU als Trickfigur nach seinem Figurenbogen. Lockenkopf mit kurzen Seiten, Vollbart, schwarze Steppjacke mit Kapuze, Cargohose, Umhängetasche, helle Stiefel-Turnschuhe, Skizzenbuch und leuchtender Sternenstift."""
+    m = Mon('nadim', 'biped', .0115, .035, rough=.0012); m.weich = .004; m.meta['size'] = 1.5; m.meta['uv'] = 2.4; U = .09
+    sk, hr, hr2, jk, jk2, hd, sh, gu = '#e6ab7e', '#140c09', '#180f0b', '#23242b', '#33353f', '#2b2c34', '#f2eee4', '#3e4048'
+    m.bone('root', None, (0, 0, 0)); m.bone('body', 'root', (0, .68 + U, 0)); m.bone('head', 'body', (0, 1.2 + U, .01)); m.bone('jaw', 'head', (0, 1.27 + U, .1)); Cl = dict(L='cloth', ro=.6)
+    # Steppjacke offen über schwarzem Shirt: Wülste, Reißverschlüsse, Bündchen, weißer Hemdsaum
+    for i, (y, rx, rz) in enumerate([(.65, .195, .145), (.745, .212, .16), (.84, .225, .168), (.935, .234, .17), (1.03, .23, .165)]): m.ell((0, y + U, -.005), (rx, .075, rz), jk2 if i % 2 else jk, 'body', k=.02, **Cl)
+    m.cap((0, .62 + U, .1), (0, 1.1 + U, .1), .078, .07, '#111116', 'body', k=.004, **Cl); m.ell((0, .565 + U, 0), (.172, .022, .128), '#e8e4dc', 'body', k=.008, **Cl); m.ell((0, .592 + U, -.004), (.192, .034, .145), '#18191e', 'body', k=.01, **Cl)
+    for g in (1, -1): m.horn([(g * .078, .6 + U, .158), (g * .084, .8 + U, .178), (g * .086, .96 + U, .182), (g * .078, 1.1 + U, .14)], .009, '#a8aeba', 'body', .009, 6, m=.9, ro=.25); m.horn([(g * .04, 1.12 + U, .15), (g * .045, 1.04 + U, .178), (g * .04, .96 + U, .184)], .007, '#4a4c56', 'body', .007, 6)
+    m.box((.135, .98 + U, .15), (.022, .028, .006), .004, '#d8cfae', 'body', rot=(0, .5, 0), L='plain', k=0)
+    m.cap((-.13, 1.1 + U, -.01), (.13, 1.1 + U, -.01), .068, .068, jk, 'body', k=.03, **Cl)
+    for i in range(13): a = (i / 12 - .5) * 5.0 + PI; m.ell((S(a) * .125, 1.135 + U + .022 * Co(a - PI), Co(a) * .115 + .01), (.05, .047, .05), hd, 'body', k=.018, **Cl)
+    m.ell((0, 1.1 + U, -.155), (.135, .105, .07), hd, 'body', k=.03, **Cl); m.ell((0, 1.1 + U, -.165), (.085, .06, .065), '#1a1b20', 'body', k=.01, **Cl)
     # Kopf
-    H = 1.4; m.cap((0, 1.14, 0), (0, 1.24, .01), .06, .06, sk, 'body', L='plain', k=.02)
-    m.ell((0, H, .02), (.165, .18, .16), sk, 'head', L='plain', ro=.55); m.ell((0, H - .1, .05), (.125, .1, .115), sk, 'head', L='plain', ro=.55, k=.04)
-    m.cap((0, H + .02, .17), (0, H - .035, .2), .02, .03, sk, 'head', L='plain', ro=.5, k=.03)
-    # Vollbart und Schnurrbart, Mund
-    m.ell((0, H - .135, .065), (.137, .1, .117), hr, 'jaw', L='hair', ro=.8, k=.012); m.ell((0, H - .06, .14), (.05, .012, .05), sk, 'head', L='plain', k=.01)
-    for g in (1, -1): m.cap((0, H - .075, .185), (g * .07, H - .1, .16), .016, .011, hr, 'head', L='hair', k=.01); m.cap((g * .135, H - .1, .04), (g * .155, H + .02, .0), .03, .018, hr, 'head', L='hair', k=.012)
-    m.horn([(-.05, H - .094, .172), (-.026, H - .112, .186), (.026, H - .112, .186), (.05, H - .094, .172)], .012, '#d8766a', 'head', .012, 7)
+    H = 1.4 + U; m.cap((0, 1.1 + U, .01), (0, 1.25 + U, .01), .066, .066, sk, 'body', L='plain', k=.02)
+    m.ell((0, H, .02), (.158, .18, .158), sk, 'head', L='plain', ro=.55); m.ell((0, H - .1, .052), (.122, .1, .112), sk, 'head', L='plain', ro=.55, k=.04); m.cap((0, H + .035, .168), (0, H - .03, .206), .017, .027, sk, 'head', L='plain', ro=.5, k=.022)
+    for g in (1, -1): m.ell((g * .016, H - .038, .196), (.016, .013, .015), sk, 'head', L='plain', k=.012)
+    # Vollbart: kantig, Schnurrbart, Koteletten bis ins kurze Seitenhaar
+    m.ell((0, H - .142, .066), (.145, .092, .13), hr, 'jaw', L='hair', ro=.85, k=.006); m.box((0, H - .2, .105), (.07, .032, .055), .028, hr, 'jaw', L='hair', ro=.85, k=.02); m.ell((0, H - .062, .148), (.046, .012, .05), sk, 'head', L='plain', k=.008)
+    for g in (1, -1): m.cap((0, H - .072, .19), (g * .075, H - .108, .165), .02, .018, hr, 'head', L='hair', k=.008); m.cap((g * .132, H - .1, .045), (g * .152, H + .05, .012), .042, .03, hr, 'head', L='hair', k=.006)
+    m.horn([(-.036, H - .1, .192), (-.016, H - .11, .2), (.016, H - .11, .2), (.036, H - .098, .192)], .01, '#c8705c', 'head', .01, 7)
+    m.ell((0, H + .045, -.03), (.168, .135, .15), hr2, 'head', L='hair', ro=.9, k=.008)
     for g, sd in ((1, 'l'), (-1, 'r')):
-        m.eye((g * .07, H + .028, .142), .046, '#7a4a22', 'head', (g * .25, .02, 1)); m.horn([(g * .025, H + .083, .175), (g * .07, H + .1, .165), (g * .12, H + .078, .135)], .014, hr, 'head', .006, 7, 'hair', flat=.6)
-        m.ell((g * .165, H, .0), (.025, .045, .03), sk, 'head', L='plain', k=.015); m.ball((g * .182, H - .005, .022), .013, '#ffffff', 'head', ro=.15); m.cap((g * .184, H - .01, .026), (g * .18, H - .05, .032), .006, .005, '#ffffff', 'head', L='plain', ro=.2, k=0)
-        # Arme: wulstige Ärmel, Hände
-        m.bone('a' + sd + '1', 'body', (g * .2, 1.06, 0)); m.bone('a' + sd + '2', 'a' + sd + '1', (g * .31, .84, .04)); A, B, Cc = V((g * .2, 1.06, 0)), V((g * .31, .84, .04)), V((g * .25, .7, .22))
-        for k in range(4): t = k / 3; q = lerp(A, B, t); m.ell(q, (.078, .056, .078), jk if k % 2 else jk2, 'a' + sd + '1', L='cloth', ro=.5, k=.016)
-        for k in range(1, 4): t = k / 3; q = lerp(B, Cc, t); m.ell(q, (.062, .056, .06), jk if k % 2 else jk2, 'a' + sd + '2', L='cloth', ro=.5, k=.016)
-        m.ell((g * .24, .685, .27), (.04, .042, .045), sk, 'a' + sd + '2', L='plain', k=.012)
-        for k in (-1, 0, 1): m.cap((g * .24 + k * .02, .68, .3), (g * .225 + k * .018, .665, .335), .013, .011, sk, 'a' + sd + '2', L='plain', k=.006)
-        # Hose und helle Turnschuhe
-        m.bone('l' + sd + '1', 'body', (g * .09, .58, 0)); m.bone('l' + sd + '2', 'l' + sd + '1', (g * .1, .32, .02))
-        m.cap((g * .09, .58, 0), (g * .1, .32, .02), .095, .075, tr, 'l' + sd + '1', L='cloth', ro=.85, k=.02); m.cap((g * .1, .32, .02), (g * .1, .1, 0), .072, .062, tr, 'l' + sd + '2', L='cloth', ro=.85, k=.02)
-        m.ell((g * .1, .06, .05), (.068, .055, .125), sh, 'l' + sd + '2', L='leather', ro=.5, k=.015); m.box((g * .1, .018, .05), (.066, .018, .12), .015, '#d8d2c4', 'l' + sd + '2', L='plain', k=.006); m.cap((g * .1 - .03, .1, .1), (g * .1 + .03, .1, .1), .008, .008, '#5aa8d8', 'l' + sd + '2', L='plain', k=.004)
-    # Locken: viele kleine Kugeln in Spiralen, oben voll, Seiten kurz
-    for i in range(104):
-        u = (i + .5) / 104; fy = 1 - u * 1.52; a = i * 2.39996; q = math.sqrt(max(0, 1 - fy * fy)); x, z = S(a) * q, Co(a) * q
-        if z > .45 and fy < .5 or z > -.25 and fy < -.18: continue
-        R = .2 + .025 * S(i * 1.7); r = .046 if fy > .25 else .032
-        m.ball((x * R * .9, H + .055 + fy * .165, z * R * .9 - .005), r * (.85 + .3 * ((i * .618) % 1)), '#3d271a' if i % 3 else '#553624', 'head', ro=.55, L='hair', n=8)
-    for i in range(26): a = ((i % 13) / 12 - .5) * 2.1 + (.08 if i > 12 else 0); w = i > 12; m.ball((S(a) * (.158 + .012 * S(i * 2.3)), H + (.185 if w else .145) + .014 * S(i * 1.9), Co(a) * .15 + .03), .034 + .007 * S(i * 3.1), '#3d271a' if i % 3 else '#553624', 'head', ro=.55, L='hair', n=8)
-    # Tasche, Skizzenbuch mit Stern, leuchtender Stift
-    m.cap((-.17, 1.1, .1), (.2, .66, .14), .014, .014, '#3a3c42', 'body', L='leather', k=0); m.cap((-.17, 1.1, .1), (.1, .7, -.18), .014, .014, '#3a3c42', 'body', L='leather', k=0); m.box((.24, .55, -.02), (.05, .11, .13), .025, lt, 'body', L='leather', ro=.55, k=.01); m.box((.292, .54, .0), (.006, .03, .03), .004, '#c8a050', 'body', L='plain', m=.8, ro=.3, k=0)
-    m.box((.2, .73, .34), (.12, .012, .09), .006, '#7a3ac8', 'al2', rot=(-.5, 0, 0), L='leather', k=0); m.box((.2, .742, .346), (.112, .01, .083), .004, '#fff6e0', 'al2', rot=(-.5, 0, 0), L='plain', k=0)
-    m.cap((-.235, .66, .33), (-.2, .9, .42), .012, .012, '#ffc83a', 'ar2', L='plain', m=.7, ro=.25, k=0); m.crystal((-.197, .92, .428), (.15, 1, .35), .1, .03, '#8af0ff', 'ar2', m=-.8, n=5)
-    hz = V((0, 1.2, .01)); K = 1.28; hb = {m.bi['head'], m.bi['jaw']}; up = lambda p: np.array(hz) + (np.array(p) - np.array(hz)) * K
+        m.ell((g * .066, H + .058, .146), (.046, .02, .036), sk, 'head', L='plain', k=.01); m.eye((g * .066, H + .024, .146), .037, '#6a4020', 'head', (g * .2, .0, 1)); m.horn([(g * .018, H + .072, .178), (g * .062, H + .094, .17), (g * .116, H + .07, .138)], .02, hr, 'head', .007, 7, 'hair', flat=.6); m.horn([(g * .028, H + .05, .18), (g * .066, H + .066, .182), (g * .106, H + .04, .156)], .012, lerpc(sk, '#6a3a20', .25), 'head', .006, 6, flat=.6)
+        m.ell((g * .165, H, .0), (.024, .045, .03), sk, 'head', L='plain', k=.012); m.ball((g * .184, H - .004, .02), .014, '#ffffff', 'head', ro=.15); m.cap((g * .186, H - .01, .026), (g * .182, H - .052, .034), .0065, .0055, '#ffffff', 'head', L='plain', ro=.2, k=0)
+        # Arme: wulstige Ärmel, Bündchen, Hände
+        a1, a2 = 'a' + sd + '1', 'a' + sd + '2'; m.bone(a1, 'body', (g * .2, 1.06 + U, 0)); m.bone(a2, a1, (g * .31, .84 + U, .04)); A, B, Cc = V((g * .205, 1.05 + U, 0)), V((g * .31, .84 + U, .04)), V((g * .25, .7 + U, .22))
+        for k in range(4): m.ell(lerp(A, B, k / 3), (.078 - .003 * k, .062, .077), jk2 if k % 2 else jk, a1, k=.018, **Cl)
+        for k in range(1, 4): m.ell(lerp(B, Cc, k / 3.3), (.064, .06, .062), jk2 if k % 2 else jk, a2, k=.018, **Cl)
+        m.ell((g * .247, .69 + U, .232), (.045, .045, .032), '#18191e', a2, k=.008, **Cl); hand(m, (g * .24, .682 + U, .285), g, a2, sk, 1.12, griff=g < 0, lage='halt' if g > 0 else 'vor')
+        # Cargohose: weit, Falten, aufgesetzte Taschen mit Riemen, Bündchen
+        b1, b2 = 'l' + sd + '1', 'l' + sd + '2'; m.bone(b1, 'body', (g * .09, .64, 0)); m.bone(b2, b1, (g * .105, .37, .02))
+        m.cap((g * .088, .64, 0), (g * .108, .38, .02), .102, .088, jk, b1, L='cloth', ro=.85, k=.02); m.cap((g * .108, .38, .02), (g * .108, .19, .0), .086, .08, jk, b2, L='cloth', ro=.85, k=.02); m.ell((g * .108, .165, .0), (.088, .045, .088), jk2, b2, L='cloth', ro=.85, k=.012); m.ell((g * .106, .385, .03), (.09, .03, .088), jk2, b2, L='cloth', ro=.85, k=.014); m.ell((g * .106, .125, .0), (.064, .025, .066), '#18191e', b2, k=.006, **Cl)
+        m.box((g * .198, .47, .01), (.026, .075, .062), .014, gu, b1, rot=(0, 0, g * .08), L='cloth', ro=.8, k=.004); m.box((g * .207, .53, .01), (.028, .024, .068), .01, jk2, b1, rot=(0, 0, g * .08), L='cloth', ro=.8, k=.002); m.box((g * .228, .515, .01), (.006, .008, .012), .002, '#9aa0ac', b1, L='plain', m=.8, ro=.3, k=0); m.cap((g * .2, .4, .02), (g * .196, .27, .03), .012, .012, gu, b2, L='leather', k=.002); m.box((g * .205, .34, .024), (.008, .016, .014), .003, '#8a909c', b2, L='plain', m=.8, ro=.3, k=0)
+        # Hohe helle Turnschuhe
+        m.ell((g * .107, .09, .0), (.066, .062, .078), sh, b2, L='leather', ro=.5, k=.012); m.ell((g * .107, .062, .085), (.07, .05, .1), sh, b2, L='leather', ro=.5, k=.02); m.box((g * .107, .03, .045), (.07, .028, .13), .024, '#d8cdb8', b2, L='plain', k=.012); m.box((g * .107, .128, .068), (.034, .03, .012), .008, '#ffffff', b2, rot=(-.5, 0, 0), L='cloth', k=.003)
+        for k in range(4): m.cap((g * .107 - .03, .125 - k * .014, .075 + k * .024), (g * .107 + .03, .125 - k * .014, .075 + k * .024), .0065, .0065, '#c8bda8', b2, L='plain', k=.002)
+    # Locken: oben dichte Ringellocken, fallen in die Stirn; Seiten und Nacken kurz
+    for i in range(150):
+        u = (i + .5) / 150; fy = 1 - u * .98; a = i * 2.39996; q = math.sqrt(max(0, 1 - fy * fy)); x, z = S(a) * q, Co(a) * q; lk = '#1c110c' if i % 3 else '#38231a'
+        if z > .5 and fy < .3: continue
+        R = .19 + .022 * S(i * 1.7); p = (x * R * .9, H + .075 + fy * .17, z * R * .88 - .006); r = .034 * (.85 + .35 * ((i * .618) % 1)); w = i * 1.3
+        m.horn([(p[0] + r * S(w + t * 1.25), p[1] + r * .55 * Co(w + t * 1.25) + t * .004, p[2] + r * Co(w + t * 1.25)) for t in range(5)], .0165, lk, 'head', .011, 6, 'hair', ro=.5)
+        m.ball(p, r * .95, lk, 'head', ro=.6, L='hair', n=6)
+    for i in range(17):
+        a = (i / 16 - .5) * 2.0; p = (S(a) * .155, H + .14 + .02 * S(i * 1.9), Co(a) * .148 + .022); r = .026 + .005 * S(i * 3.1); w = i * 2.1; lk = '#1c110c' if i % 3 else '#38231a'
+        m.horn([(p[0] + r * S(w + t * 1.3), p[1] + r * Co(w + t * 1.3), p[2] + .01) for t in range(5)], .015, lk, 'head', .01, 6, 'hair', ro=.5); m.ball(p, r * .8, lk, 'head', ro=.6, L='hair', n=6)
+    # Umhängetasche mit Gurt und Schnallen, Skizzenbuch mit Stern, leuchtender Stift im Lichtring
+    m.horn([(-.15, 1.15 + U, .03), (-.13, 1.06 + U, .15), (-.02, .93 + U, .2), (.13, .76 + U, .19), (.23, .64 + U, .09), (.27, .6 + U, .0)], .022, '#4c4e59', 'body', .022, 8, 'leather', ro=.5, flat=.5); m.horn([(-.15, 1.15 + U, .03), (-.13, 1.08 + U, -.17), (.02, .92 + U, -.215), (.16, .74 + U, -.17), (.27, .6 + U, -.05)], .022, '#4c4e59', 'body', .022, 8, 'leather', ro=.5, flat=.5)
+    for p in ((.045, .852 + U, .196), (-.06, .98 + U, .18)): m.box(p, (.024, .018, .008), .003, '#b8bcc6', 'body', rot=(0, 0, -.85), L='plain', m=.9, ro=.25, k=0)
+    m.box((.262, .55 + U, -.03), (.052, .095, .13), .03, '#2c2d35', 'body', L='leather', ro=.5, k=.008); m.box((.3, .58 + U, -.03), (.022, .07, .134), .016, '#3a3c46', 'body', L='leather', ro=.45, k=.003); m.box((.324, .525 + U, -.03), (.006, .018, .016), .003, '#b8bcc6', 'body', L='plain', m=.9, ro=.25, k=0)
+    m.box((.2, .73 + U, .345), (.12, .012, .09), .006, '#22242c', 'al2', rot=(-.5, 0, 0), L='leather', k=0); m.box((.2, .742 + U, .351), (.11, .008, .08), .004, '#fff6e0', 'al2', rot=(-.5, 0, 0), L='plain', k=0); m.crystal((.2, .753 + U, .352), (0, 1, .5), .012, .034, '#3ad8ff', 'al2', m=-.8, n=5)
+    m.cap((-.235, .66 + U, .33), (-.2, .9 + U, .42), .013, .013, '#30323c', 'ar2', L='plain', m=.6, ro=.3, k=0); m.cap((-.212, .82 + U, .39), (-.2, .9 + U, .42), .017, .017, '#ffc83a', 'ar2', L='plain', m=.8, ro=.25, k=0); m.crystal((-.197, .92 + U, .428), (.15, 1, .35), .1, .028, '#8af0ff', 'ar2', m=-.8, n=5); ringe(m, (-.19, .965 + U, .445), (.0, .3, 1), .062, .007, '#5ae0ff', 'ar2', m=-.9)
+    hz = V((0, 1.2 + U, .01)); K = 1.14; hb = {m.bi['head'], m.bi['jaw']}; up = lambda p: np.array(hz) + (np.array(p) - np.array(hz)) * K
     for i, q in enumerate(m.pr):
-        if q[5] in hb: q = list(q); q[1] = up(q[1]); q[2] = up(q[2]) if q[0] == 'c' else q[2] * K; q[3] = tuple(x * K for x in q[3]) if q[0] == 'c' else q[3]; m.pr[i] = tuple(q)
+        if q[5] in hb: q = list(q); q[1] = up(q[1]); q[2] = up(q[2]) if q[0] == 'c' else q[2] * K; q[3] = tuple(x * K for x in q[3]) if q[0] == 'c' else (q[3][0], q[3][1] * K) if q[0] == 'b' else q[3]; m.pr[i] = tuple(q)
     for i, q in enumerate(m.ex):
         if q[3] in ('head', 'jaw'): q = list(q); q[0] = up(q[0]); m.ex[i] = tuple(q)
     m.build()
@@ -542,8 +580,7 @@ def mensch(id, sk='#d89a6c', hr='#2a1a14', kleid='#3a8ab8', kleid2='#f0c860', ho
         if frau: m.ball((g * .178, H - .065, .01), .019, schmuck, 'head', m=.85, ro=.2); m.cap((g * .118, H + .05, .15), (g * .142, H + .068, .132), .008, .004, '#1a1012', 'head', L='hair', k=0)
         m.bone('a' + sd + '1', 'body', (g * br, 1.06, 0)); m.bone('a' + sd + '2', 'a' + sd + '1', (g * (br + .1), .84, .04)); A, B, C = V((g * br, 1.06, 0)), V((g * (br + .1), .84, .04)), V((g * (br + .04), .7, .2)); ae = kleid if art in ('robe', 'mantel') else hemd
         m.cap(A, B, .07, .066, ae, 'a' + sd + '1', L='cloth', k=.02); m.cap(B, C, .06, .08 if art in ('robe', 'mantel', 'kleid') else .05, ae, 'a' + sd + '2', L='cloth', k=.02); ringe(m, C, (g * -.1, -.55, .8), .066 if art in ('robe', 'mantel', 'kleid') else .046, .012, kleid2, 'a' + sd + '2', ro=.5)
-        hx = g * (br + .03); m.ell((hx, .68, .25), (.04, .042, .045), sk, 'a' + sd + '2', L='plain', k=.012)
-        for k in (-1, 0, 1): m.cap((hx + k * .02, .675, .28), (hx + k * .018 - g * .012, .66, .315), .013, .011, sk, 'a' + sd + '2', L='plain', k=.006)
+        hand(m, (g * (br + .03), .68, .262), g, 'a' + sd + '2', sk, 1.1)
         m.bone('l' + sd + '1', 'body', (g * .09 * D, .58, 0)); m.bone('l' + sd + '2', 'l' + sd + '1', (g * .1 * D, .32, .02))
         if art not in ('robe', 'kleid'): m.cap((g * .09 * D, .6, 0), (g * .11 * D, .3, .02), .1 * D, .1 * D, hose, 'l' + sd + '1', L='cloth', ro=.85, k=.025)
         m.cap((g * .11 * D, .3, .02), (g * .1 * D, .13, 0), .095 * D, .052, hose, 'l' + sd + '2', L='cloth', ro=.85, k=.02)

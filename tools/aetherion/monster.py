@@ -111,7 +111,7 @@ class Mon:
         fn=np.cross(P[F[:,1]]-P[F[:,0]],P[F[:,2]]-P[F[:,0]]); 
         if (np.einsum('ij,ij->i',fn,N[F[:,0]])<0).mean()>.5: F=F[:,::-1]
         ds=np.stack([s.dist(P,q) for q in s.pr if not q[-1]],1); Q=[q for q in s.pr if not q[-1]]; dm=ds.min(1,keepdims=True)
-        w=np.exp(-(ds-dm)/.018); w/=w.sum(1,keepdims=True); C=w@np.stack([q[4] for q in Q]); hard=ds.argmin(1); mat=np.array([[q[6],q[7],q[8]] for q in Q])[hard]
+        w=np.exp(-(ds-dm)/getattr(s,'weich',.018)); w/=w.sum(1,keepdims=True); C=w@np.stack([q[4] for q in Q]); hard=ds.argmin(1); mat=np.array([[q[6],q[7],q[8]] for q in Q])[hard]
         nb=max(4,len(s.bones)); wb=np.zeros((len(P),nb)); sw=np.exp(-(ds-dm)/max(.05,s.k)); 
         for j,q in enumerate(Q): wb[:,q[5]]+=sw[:,j]
         ao=np.zeros(len(P)); 
