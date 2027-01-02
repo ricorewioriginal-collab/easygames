@@ -23,6 +23,20 @@ t('Stufen: XP, Aufstieg, Belohnung, Obergrenze', () => {
   const bad = { lvl: NaN, xp: -3 }; LV.add(bad, 0); assert.strictEqual(bad.lvl, 1);
 });
 
+// --- Aufgaben und Erfolge ---
+const MS = require('../missions.js');
+t('Aufgaben: drei je Tag, Fortschritt, Abholen nur einmal', () => {
+  const st = {}, d = new Date('2027-01-02T10:00:00Z');
+  const m = MS.daily(st, d); assert.strictEqual(m.list.length, 3); assert.deepStrictEqual(MS.pick('2027-01-02'), m.list.map(i => i.id));
+  assert.strictEqual(new Set(m.list.map(i => MS.POOL.find(p => p.id === i.id).key)).size, 3);
+  for (let i = 0; i < 200; i++) MS.track(st, { spin: true, bet: 100, win: 200, x: 2, game: 'g' + (i % 4), free: i === 5, bonus: i === 6, holdwin: i === 7, table: i === 8 }, d);
+  MS.track(st, { spin: true, bet: 100, win: 1500, x: 15 }, d);
+  assert(m.list.every(i => i.done), 'alle erledigt'); m.list.forEach(i => { assert(MS.claim(st, i.id)); assert.strictEqual(MS.claim(st, i.id), null); });
+  assert.strictEqual(MS.claim(st, 'all').cents, MS.ALL_BONUS); assert.strictEqual(MS.claim(st, 'all'), null);
+  assert(st.ach.first === 'open' && st.ach.s100 === 'open' && st.ach.big === 'open'); assert(MS.claim(st, 'first')); assert.strictEqual(MS.claim(st, 'first'), null);
+  const m2 = MS.daily(st, new Date('2027-01-03T10:00:00Z')); assert.strictEqual(m2.day, '2027-01-03'); assert(m2.list.every(i => !i.done));
+});
+
 // --- Linien ---
 t('Liniensätze gültig und eindeutig', () => {
   for (const [k, set] of Object.entries(L.LINESETS)) {
@@ -244,7 +258,7 @@ function sim(c, n, scaleOverride) {
 }
 L.setRandom(L.seeded(20261016));
 if (CAL) {
-  const N = +(process.env.N || 3e6), TARGET = 0.935;   // + ca. 3 % aus dem Mystery-Jackpot (app.js)
+  const N = +(process.env.N || 3e6), TARGET = 0.955;   // + ca. 1,5 % aus dem Mystery-Jackpot (app.js) → rund 97 %
   const only = process.argv.slice(2).filter(a => !a.startsWith('--'));
   for (const c of MACHINES.filter(c => !only.length || only.includes(c.id))) {
     const s = sim(c, N, 1); const A = s.rtp - s.hw;
